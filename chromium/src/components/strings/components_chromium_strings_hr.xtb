@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="hr">
+<translation id="130631256467250065">Promjene će početi vrijediti sljedeći put kad ponovo pokrenete uređaj.</translation>
+<translation id="4510386375760545721">Savjet za MDR Browser: spremite zaporke</translation>
+<translation id="3406301702272718267">Otvorite izbornik preglednika MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          i provjerite je li konfiguracija postavljena na "bez proxyja" ili "izravno".</translation>
+<translation id="100998174468990691">Prijavljivanje padova nije dostupno u pregledniku MDR Browser.</translation>
+<translation id="1837347351914624083">Gledate sigurnu stranicu MDR Browsera</translation>
+<translation id="3337265182819501558">MDR Browser pokušava izmijeniti postavke za popunjavanje načina plaćanja.</translation>
+<translation id="1532389757857838362">Logotip MDR Browsera</translation>
+<translation id="204792206127756647">Savjet za MDR Browser: poboljšano sigurno pregledavanje</translation>
+<translation id="4217664567383622017">MDR Browser pokušava urediti načine plaćanja.</translation>
+<translation id="1424172518872979763">MDR Browser omogućuju projekt utemeljen na otvorenom kôdu <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> i drugi <ph name="BEGIN_LINK_OSS" />softveri utemeljeni na otvorenom kôdu<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">MDR Browser je blokirao ovu stranicu</translation>
+<translation id="4338946081076619459">U postavkama vatrozida ili antivirusnog programa omogućite MDR Browseru da pristupa mreži.</translation>
+<translation id="4949828774841497663">Idite na Aplikacije &gt; Postavke sustava &gt; Mreža, odaberite
+          aktivnu mrežu, kliknite gumb Pojedinosti... i poništite odabir svih proxyja
+          koji su možda odabrani.</translation>
+<translation id="3539274324104543820">Podsjetnik: najbolje MDR Browserove sigurnosne značajke u vašem džepu</translation>
+<translation id="6219641124884660544">Otvorite izbornik MDR Browsera &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Mreža i internet &gt; Proxy i poništite odabir opcije Automatski otkrij postavke.</translation>
+<translation id="7867798721740330933">Te su stranice namijenjene razvojnim programerima MDR Browsera i možda se ne održavaju ili testiraju aktivno. Da biste ih omogućili, otvorite <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, kliknite gumb za omogućivanje stranica za otklanjanje pogrešaka, a zatim se ponovo vratite na ovu stranicu.</translation>
+<translation id="5536886810970174710">MDR Browser je omogućio i drugi <ph name="BEGIN_LINK_OSS" />softver otvorenog izvornog koda<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Promjene će početi vrijediti sljedeći put kad ponovo pokrenete MDR Browser.</translation>
+<translation id="2433193051349535249">MDR Browser treba pristup Bluetoothu za nastavak 
+ uparivanja. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Preuzmite aplikaciju MDR Browser da biste uvijek pri ruci imali MDR Browserovu sigurnost</translation>
+<translation id="3445560605800983931">MDR Browser je omogućio <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />, projekt otvorenog izvornog koda.</translation>
+<translation id="8898696938778252876">Otvorite
+        izbornik MDR Browsera &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        pa poništite odabir stavke "<ph name="NO_PREFETCH_DESCRIPTION" />".
+        Ako se time ne riješi poteškoća, preporučujemo da ponovo odaberete tu opciju
+        radi bolje izvedbe.</translation>
+<translation id="8597726643333341451">Pregledavate sigurnu stranicu Chrome for Testing</translation>
+<translation id="7649008147306903635">MDR Browser se nije ispravno zatvorio.</translation>
+<translation id="48736535231418350">Savjet za MDR Browser: pretražujte pomoću Objektiva</translation>
+</translationbundle>

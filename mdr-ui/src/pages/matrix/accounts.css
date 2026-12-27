@@ -1,0 +1,171 @@
+dialog.mx-accounts {
+  width: min(456px, 94vw);
+}
+.mx-accounts[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.mx-accounts.mx-modal header {
+  padding-bottom: 0;
+}
+.mx-accounts :is(header, .ma-scope, .ma-add) {
+  flex: none;
+}
+.mx-accounts .ma-scope,
+.mx-accounts .ma-account,
+.mx-accounts .ma-pick {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+}
+.mx-accounts .ma-scope {
+  justify-content: space-between;
+  padding: 13px 15px;
+  border-radius: 15px;
+  background: var(--pane);
+}
+.mx-accounts .ma-scope:hover {
+  background: var(--hover);
+}
+.mx-accounts .ma-scope small {
+  display: block;
+  margin-top: 3px;
+}
+.mx-accounts .ma-track {
+  width: 40px;
+  padding: 3px;
+  flex: none;
+  background: var(--hint);
+  border-radius: 12px;
+}
+.mx-accounts .ma-track::after {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+}
+.mx-accounts [aria-checked='true'] .ma-track {
+  background: var(--accent);
+}
+.mx-accounts [aria-checked='true'] .ma-track::after {
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mx-accounts .ma-track::after {
+    transition: transform 150ms ease;
+  }
+}
+.mx-accounts .ma-list {
+  margin: 0 -3px;
+  padding: 3px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mx-accounts .ma-account {
+  gap: 4px;
+  padding-right: 6px;
+  border-radius: 15px;
+}
+.mx-accounts .ma-account + .ma-account {
+  margin-top: 4px;
+}
+.mx-accounts .ma-current {
+  background: var(--tint);
+}
+.mx-accounts .ma-pick {
+  flex: 1;
+  padding: 11px 7px 11px 11px;
+  border-radius: 15px;
+}
+.mx-accounts .ma-account:not(.ma-current) .ma-pick:hover {
+  background: var(--hover);
+}
+.mx-accounts .ma-pick .avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+}
+.mx-accounts .ma-info {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.mx-accounts .ma-state,
+.mx-accounts .ma-selected {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mx-accounts .ma-state {
+  margin-top: 3px;
+  flex-wrap: wrap;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--sub), var(--fg) 28%);
+}
+.mx-accounts .ma-state::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--hint);
+}
+.mx-accounts .ma-state[data-mode='online']::before {
+  background: #23ad81;
+}
+.mx-accounts .ma-state[data-mode='offline']::before {
+  background: var(--bad);
+}
+.mx-accounts .ma-selected {
+  margin-left: 5px;
+  gap: 3px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.mx-accounts .ma-unread {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 12px;
+  text-align: center;
+  font: 600 11px/20px Inter, sans-serif;
+  color: white;
+  background: var(--accent);
+}
+.mx-accounts .ma-out:hover {
+  background: color-mix(in srgb, var(--bad) 11%, var(--bg));
+  color: var(--bad);
+}
+.mx-accounts .ma-add.primary {
+  margin-top: 0;
+}
+@media (max-width: 390px) {
+  dialog.mx-accounts {
+    padding-inline: 12px;
+  }
+  .mx-accounts .ma-pick {
+    gap: 7px;
+    padding-inline: 8px 0;
+  }
+  .mx-accounts .ma-pick .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 420px) {
+  .mx-accounts[open] {
+    display: block;
+    overflow-y: auto;
+  }
+  .mx-accounts .ma-scope {
+    width: 100%;
+    margin-block: 8px;
+  }
+}

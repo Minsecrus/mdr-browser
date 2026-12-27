@@ -1,0 +1,392 @@
+/* Copyright 2024 The Chromium Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+/* #css_wrapper_metadata_start
+ * #type=style-lit
+ * #import=chrome://resources/cr_elements/cr_hidden_style_lit.css.js
+ * #import=chrome://resources/cr_elements/cr_shared_vars.css.js
+ * #import=chrome://resources/cr_elements/cr_spinner_style_lit.css.js
+ * #import=./elements/shared_vars.css.js
+ * #import=./pdf_viewer_shared_style.css.js
+ * #import=./elements/scrollbar.css.js
+ * #include=pdf-viewer-shared-style cr-hidden-style-lit cr-spinner-style-lit scrollbar
+ * #css_wrapper_metadata_end */
+
+:host {
+  --viewer-pdf-sidenav-width: 300px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+viewer-pdf-sidenav,
+viewer-toolbar {
+  --pdf-toolbar-text-color: rgb(241, 241, 241);
+}
+
+<if expr="enable_pdf_ink2">
+#side-panel {
+  border-inline-start: 1px solid var(--viewer-border-color);
+}
+</if>
+
+viewer-toolbar {
+  --active-button-bg: rgba(255, 255, 255, 0.24);
+  z-index: 1;
+}
+
+@media(max-width: 200px),
+(max-height: 250px) {
+  viewer-toolbar {
+    display: none;
+  }
+}
+
+#bottom {
+  display: flex;
+  justify-content: center;
+}
+
+#sidenav-container {
+  border-inline-end: 1px solid var(--viewer-border-color);
+  overflow: hidden;
+  transition: transform 250ms cubic-bezier(.6, 0, 0, 1), visibility 250ms;
+  visibility: visible;
+  width: var(--viewer-pdf-sidenav-width);
+}
+
+#sidenav-container.floating {
+  bottom: 0;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+
+#sidenav-container[closed] {
+  transform: translateX(-100%);
+  transition: transform 200ms cubic-bezier(.6, 0, 0, 1),
+      visibility 200ms, width 0ms 200ms;
+  visibility: hidden;
+  width: 0;
+}
+
+:host-context([dir='rtl']) #sidenav-container[closed] {
+  transform: translateX(100%);
+}
+
+@media(max-width: 500px),
+(max-height: 250px) {
+  #sidenav-container {
+    display: none;
+  }
+}
+
+#content-focus-rectangle {
+  border: 2px solid var(--google-grey-500);
+  border-radius: 2px;
+  box-sizing: border-box;
+  height: 100%;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+#container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+#plugin {
+  position: initial;
+}
+
+#content {
+  height: 100%;
+  left: 0;
+  position: sticky;
+  top: 0;
+  user-select: none;
+  z-index: initial;
+}
+
+#sizer {
+  top: 0;
+  width: 100%;
+  z-index: initial;
+}
+
+/* #main and #scroller are intentionally different elements so that a
+ * ResizeObserver can be used on #main without triggering
+ * "ResizeObserver loop limit exceeded".
+ */
+#main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+#scroller {
+  /* TODO(crbug.com/40737077): Fix the plugin to properly support RTL painting
+   * of PDF contents, such that content is aligned to the top-right corner.
+   * Until then force LTR even in RTL languages, so scrolling of the content
+   * can originate in the top-left corner, consistent with the expectations of
+   * the plugin.
+   */
+  direction: ltr;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+}
+
+/* Hide scrollbars when in Presentation mode. */
+#scroller:fullscreen {
+  overflow: hidden;
+}
+
+.spinner {
+  mask-image: url(chrome://resources/images/throbber_small.svg);
+  margin-inline-end: 8px;
+  --cr-spinner-size: 16px;
+}
+
+/* Dark mode styles copied from
+   ui/webui/resources/cr_elements/shared_vars_css.html. Unfortunately there
+   seems to be no great way to share styles with the
+   "prefers-color-scheme: dark" @media query selector.
+   TODO(crbug.com/40779507): Remove these overrides when the PDF viewer
+   supports light and dark modes. */
+#searchifyProgress {
+  /* color-inverse-surface */
+  --cr-toast-background: rgb(227, 227, 227);
+  /* color-surface */
+  --cr-toast-text-color: rgb(31, 31, 31);
+}
+
+<if expr="enable_pdf_ink2">
+  ink-text-annotations {
+    height: calc(100% - var(--horizontal-scrollbar-width, 0px));
+    width: calc(100% - var(--vertical-scrollbar-width, 0px));
+  }
+</if>
+
+/* MDR Enhanced Reader Overlays (Material 3 Dark Tonal, minimal chrome) */
+#mdr-highlights {
+  height: 100%;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+#mdr-ruler-overlay {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
+
+.mdr-ruler-scrim {
+  background: rgba(12, 13, 18, 0.46);
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.mdr-ruler-bottom {
+  bottom: 0;
+  height: auto;
+}
+
+.mdr-ruler-band {
+  border-bottom: 1px solid rgba(168, 199, 250, 0.45);
+  border-top: 1px solid rgba(168, 199, 250, 0.45);
+  box-sizing: border-box;
+  height: 68px;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.mdr-floating-card {
+  background: rgba(28, 30, 36, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  color: #e6e8ee;
+  font-size: 12.5px;
+  max-width: 380px;
+  min-width: 240px;
+  overflow: hidden;
+  position: absolute;
+  z-index: 6;
+}
+
+#mdr-peek-card {
+  bottom: 20px;
+  right: 24px;
+}
+
+.mdr-pin-card {
+  left: 0;
+  top: 0;
+  width: 300px;
+}
+
+.mdr-card-header {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 8px;
+  padding: 7px 10px;
+}
+
+.mdr-drag-handle {
+  cursor: grab;
+  user-select: none;
+}
+
+.mdr-drag-handle:active {
+  cursor: grabbing;
+}
+
+.mdr-card-title {
+  color: #a8c7fa;
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mdr-card-meta {
+  color: #9aa0a6;
+  font-size: 11px;
+}
+
+.mdr-card-action {
+  background: rgba(168, 199, 250, 0.18);
+  border: none;
+  border-radius: 999px;
+  color: #d2e3fc;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+}
+
+.mdr-card-action:hover {
+  background: rgba(168, 199, 250, 0.30);
+}
+
+.mdr-card-close {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: #bdc1c6;
+  cursor: pointer;
+  font-size: 16px;
+  height: 22px;
+  line-height: 1;
+  padding: 0;
+  width: 22px;
+}
+
+.mdr-card-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.mdr-card-body {
+  line-height: 1.48;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mdr-pin-image {
+  background: #141518;
+  display: block;
+  max-height: 360px;
+  object-fit: contain;
+  width: 100%;
+}
+
+#mdr-annotations-sheet {
+  background: #1d1f24;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e6e8ee;
+  display: flex;
+  flex-direction: column;
+  width: 272px;
+  z-index: 4;
+}
+
+.mdr-sheet-header {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.mdr-sheet-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mdr-sheet-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.mdr-sheet-empty {
+  color: #9aa0a6;
+  font-size: 12px;
+  padding: 16px 6px;
+  text-align: center;
+}
+
+.mdr-hl-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-inline-start: 3px solid #fbbc04;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 8px 10px;
+}
+
+.mdr-hl-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.mdr-hl-meta {
+  align-items: center;
+  color: #9aa0a6;
+  display: flex;
+  font-size: 11px;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.mdr-hl-text {
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-word;
+}

@@ -1,0 +1,314 @@
+/* mdr://arcade — Minimal Material 3 Offline Arcade */
+
+.arc-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.arc-bar .mdr-chip {
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.arc-bar .mdr-chip.selected {
+  border: 0;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.arc-surface {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 0 0;
+}
+
+.arc-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.arc-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arc-toolbar .mdr-btn,
+.arc-toolbar .mdr-icon-btn,
+.sdk-pad .mdr-btn,
+.sdk-pad .mdr-icon-btn {
+  border: 0;
+}
+
+.arc-new-btn {
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.arc-soft-btn {
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+}
+
+.arc-digit-btn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* ── Minesweeper ────────────────────────────────────────────────────────── */
+.ms-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container);
+}
+
+.ms-grid {
+  display: grid;
+  gap: 2px;
+  user-select: none;
+}
+
+.ms-cell {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-numeric);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 80ms ease;
+}
+
+.ms-cell:hover:not(.open) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 16%, var(--md-sys-color-surface-container-highest));
+}
+
+.ms-cell.open {
+  background: var(--md-sys-color-surface-container-lowest);
+  cursor: default;
+}
+
+.ms-cell.flag {
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-warning);
+}
+
+.ms-cell.mine {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-error);
+}
+
+.ms-n1 { color: #1a73e8; }
+.ms-n2 { color: #188038; }
+.ms-n3 { color: #d93025; }
+.ms-n4 { color: #5e35b1; }
+.ms-n5 { color: #a52714; }
+.ms-n6 { color: #00838f; }
+.ms-n7 { color: #3c4043; }
+.ms-n8 { color: #747775; }
+
+/* ── 2048 ───────────────────────────────────────────────────────────────── */
+.g2048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 78px);
+  grid-template-rows: repeat(4, 78px);
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--md-sys-shape-corner-xl);
+  background: var(--md-sys-color-surface-container-high);
+  user-select: none;
+  touch-action: none;
+}
+
+.g2048-tile {
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  transition: transform 110ms ease, background-color 120ms ease;
+}
+
+.g2048-tile.pop {
+  animation: arc-pop 140ms ease;
+}
+
+@keyframes arc-pop {
+  0% { transform: scale(0.84); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ── Sudoku ─────────────────────────────────────────────────────────────── */
+.sdk-board {
+  display: grid;
+  grid-template-columns: repeat(9, 44px);
+  grid-template-rows: repeat(9, 44px);
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-md);
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container-lowest);
+  user-select: none;
+}
+
+@media (max-width: 520px) {
+  .sdk-board {
+    grid-template-columns: repeat(9, 34px);
+    grid-template-rows: repeat(9, 34px);
+  }
+}
+
+.sdk-cell {
+  position: relative;
+  border: 0.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  font-family: var(--mdr-font-numeric);
+  font-size: 19px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sdk-cell.br { border-right: 2px solid var(--md-sys-color-outline); }
+.sdk-cell.bb { border-bottom: 2px solid var(--md-sys-color-outline); }
+.sdk-cell.given { color: var(--md-sys-color-on-surface); font-weight: 700; }
+.sdk-cell.peer { background: color-mix(in srgb, var(--md-sys-color-primary) 7%, transparent); }
+.sdk-cell.same { background: color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent); }
+.sdk-cell.sel { background: var(--md-sys-color-primary-container); }
+.sdk-cell.conflict { background: var(--md-sys-color-error-container); color: var(--md-sys-color-error); }
+
+.sdk-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 2px;
+}
+
+.sdk-notes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sdk-pad {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Wordle ─────────────────────────────────────────────────────────────── */
+.wdl-grid {
+  display: grid;
+  grid-template-rows: repeat(6, 52px);
+  gap: 6px;
+}
+
+.wdl-row {
+  display: grid;
+  grid-template-columns: repeat(5, 52px);
+  gap: 6px;
+}
+
+.wdl-tile {
+  border-radius: var(--md-sys-shape-corner-sm);
+  border: 1.5px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 80%, transparent);
+  background: var(--md-sys-color-surface-container-lowest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wdl-tile.filled { border-color: var(--md-sys-color-outline); }
+.wdl-tile.correct { background: #188038; border-color: #188038; color: #fff; }
+.wdl-tile.present { background: #c58a00; border-color: #c58a00; color: #fff; }
+.wdl-tile.absent { background: var(--md-sys-color-surface-container-highest); border-color: transparent; color: var(--md-sys-color-on-surface-variant); }
+
+.wdl-kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.wdl-krow {
+  display: flex;
+  gap: 5px;
+}
+
+.wdl-key {
+  min-width: 34px;
+  height: 40px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wdl-key.correct { background: #188038; color: #fff; }
+.wdl-key.present { background: #c58a00; color: #fff; }
+.wdl-key.absent { opacity: 0.42; }
+
+/* ── Tetris / Snake / Gomoku Canvas ─────────────────────────────────────── */
+.tet-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tet-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 136px;
+}
+
+.arc-canvas {
+  display: block;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-lowest);
+}

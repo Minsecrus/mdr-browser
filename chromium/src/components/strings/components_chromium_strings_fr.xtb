@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="fr">
+<translation id="130631256467250065">Vos modifications seront prises en compte au prochain démarrage de l'appareil.</translation>
+<translation id="4510386375760545721">Astuce MDR Browser : enregistrez vos mots de passe</translation>
+<translation id="3406301702272718267">Accédez au
+          menu MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" /> 
+          &gt;
+          <ph name="SYSTEM_TITLE" /> 
+          &gt;
+          <ph name="PROXIES_TITLE" /> 
+          et assurez-vous que vos paramètres sont définis sur "sans proxy" ou "direct".</translation>
+<translation id="100998174468990691">Les rapports sur les plantages ne sont pas disponibles dans MDR Browser.</translation>
+<translation id="1837347351914624083">Cette page MDR Browser est sécurisée</translation>
+<translation id="3337265182819501558">MDR Browser tente de modifier les paramètres de saisie des modes de paiement.</translation>
+<translation id="1532389757857838362">Logo MDR Browser</translation>
+<translation id="204792206127756647">Astuce MDR Browser : navigation sécurisée avec protection renforcée</translation>
+<translation id="4217664567383622017">MDR Browser essaie de modifier les modes de paiement.</translation>
+<translation id="1424172518872979763">MDR Browser fonctionne grâce au projet Open Source <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> et à <ph name="BEGIN_LINK_OSS" />d'autres logiciels libres<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">Cette page a été bloquée par MDR Browser</translation>
+<translation id="4338946081076619459">Autorisez MDR Browser à accéder au réseau depuis les paramètres du pare-feu ou
+        de l'antivirus.</translation>
+<translation id="4949828774841497663">Accédez à Applications &gt; Réglages système &gt; Réseau, puis sélectionnez le réseau actif, cliquez sur le bouton "Détails..." et désélectionnez tous les proxys qui auraient pu être sélectionnés.</translation>
+<translation id="3539274324104543820">Rappel : Les meilleures fonctionnalités de sécurité de MDR Browser dans votre poche</translation>
+<translation id="6219641124884660544">Accédez au menu MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" /> 
+          &gt;
+          <ph name="SYSTEM_TITLE" /> 
+          &gt;
+          <ph name="PROXIES_TITLE" /> 
+          &gt; Réseau et Internet &gt; Proxy,
+          puis désélectionnez "Détecter automatiquement les paramètres".</translation>
+<translation id="7867798721740330933">Ces pages sont destinées aux développeurs MDR Browser, et il est possible qu'elles ne fassent pas l'objet d'une maintenance ni de tests actifs. Pour les activer, accédez à <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, cliquez sur le bouton pour activer les pages de débogage, puis accédez à nouveau à cette page.</translation>
+<translation id="5536886810970174710">MDR Browser fonctionne également grâce à d'autres <ph name="BEGIN_LINK_OSS" />logiciels Open Source<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Vos modifications seront prises en compte au prochain redémarrage de MDR Browser.</translation>
+<translation id="2433193051349535249">MDR Browser a besoin d'accéder au Bluetooth pour continuer 
+ l'association. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Utilisez l'appli MDR Browser pour profiter de la sécurité de MDR Browser où que vous soyez</translation>
+<translation id="3445560605800983931">MDR Browser fonctionne grâce au projet Open Source <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Accédez
+          au menu MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />,
+          puis désélectionnez "<ph name="NO_PREFETCH_DESCRIPTION" />".
+          Si le problème persiste, nous vous conseillons de
+          réactiver cette option pour des performances optimales.</translation>
+<translation id="8597726643333341451">Cette page Chrome for Testing est sécurisée</translation>
+<translation id="7649008147306903635">Chrome n'a pas été arrêté correctement.</translation>
+<translation id="48736535231418350">Astuce MDR Browser : recherchez avec Lens</translation>
+</translationbundle>

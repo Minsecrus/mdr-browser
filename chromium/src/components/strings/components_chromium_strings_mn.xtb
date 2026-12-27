@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="mn">
+<translation id="130631256467250065">Та төхөөрөмжөө дахин эхлүүлснээр таны хийсэн өөрчлөлт идэвхжинэ.</translation>
+<translation id="4510386375760545721">MDR Browser-н зөвлөгөө: Нууц үгийг хадгалаарай</translation>
+<translation id="3406301702272718267">Та
+          MDR Browser-н цэс &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          руу очиж, таны тохиргоог "прокси байхгүй" эсвэл "шууд" гэж тохируулсан эсэхийг шалгана уу.</translation>
+<translation id="100998174468990691">MDR Browser гэмтэл гарсан тухай мэдээлэх боломжгүй.</translation>
+<translation id="1837347351914624083">Ta MDR Browser-н аюулгүй хуудсыг харж байна</translation>
+<translation id="3337265182819501558">MDR Browser төлбөрийн хэрэгсэл бөглөх тохиргоог өөрчлөхөөр оролдож байна.</translation>
+<translation id="1532389757857838362">MDR Browser лого</translation>
+<translation id="204792206127756647">MDR Browser-н зөвлөгөө: Сайжруулсан аюулгүй хөтөч</translation>
+<translation id="4217664567383622017">MDR Browser төлбөрийн хэрэгслийг засахаар оролдож байна.</translation>
+<translation id="1424172518872979763">MDR Browser-ыг <ph name="BEGIN_LINK_CHROMIUM" />-аас ажиллуулж байна. Chromium нь <ph name="END_LINK_CHROMIUM" /> нээлттэй эхийн төсөл болон бусад <ph name="BEGIN_LINK_OSS" /> нээлттэй эхийн программ хангамжийг нээнэ <ph name="END_LINK_OSS" /> .</translation>
+<translation id="7363149582962612626">Энэ хуудсыг MDR Browser блоклосон байна</translation>
+<translation id="4338946081076619459">MDR Browser-г галт хана эсвэл вирусны эсрэг программын тохиргоонд хандахыг 
+       зөвшөөрөх.</translation>
+<translation id="4949828774841497663">Аппликейшн &gt; Системийн толхиргоо &gt; Сүлжээ рүү очиж,
+          идэвхтэй сүлжээг сонгож, Дэлгэрэнгүй... товчин дээр товшиж, сонгосон байж болох
+          аливаа проксигийн сонголтыг цуцална уу.</translation>
+<translation id="3539274324104543820">Сануулагч: MDR Browser-н аюулгүй байдлын шилдэг онцлогууд таны халаасанд байна</translation>
+<translation id="6219641124884660544">Та
+          MDR Browser-н цэс &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Сүлжээ, интернэт &gt; Прокси
+          руу очиж, "Тохиргоог автоматаар илрүүлэх" сонголтыг цуцална уу.</translation>
+<translation id="7867798721740330933">Эдгээр хуудас MDR Browser-н хөгжүүлэгчдийн ашиглалтад зориулагдсан бөгөөд идэвхтэйгээр үргэлжлүүлэхгүй эсвэл туршихгүй байж магадгүй. Тэдгээрийг идэвхжүүлэхийн тулд <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" /> руу шилжиж, хуудаснуудыг дебаг хийхийг идэвхжүүлэхийн тулд товчин дээр товшиж, дараа нь энэ хуудас руу дахин шилжинэ үү.</translation>
+<translation id="5536886810970174710">MDR Browser-г мөн <ph name="BEGIN_LINK_OSS" />нээлттэй эх кодтой бусад программ хангамжаар<ph name="END_LINK_OSS" /> боломжтой болгосон.</translation>
+<translation id="266420772504160836">Таныг MDR Browser дахин эхлүүлэхэд өөрчлөлт идэвхжинэ.</translation>
+<translation id="2433193051349535249">Үргэлжлүүлэн хослуулахын тулд MDR Browser-д Bluetooth-н 
+ хандалт шаардлагатай. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">MDR Browser-н аюулгүй байдлын онцлогуудыг явж байх зуураа авахын тулд MDR Browser аппыг ашиглаарай</translation>
+<translation id="3445560605800983931">MDR Browser-г мөн <ph name="BEGIN_LINK_CHROMIUM" />Chromium-н<ph name="END_LINK_CHROMIUM" /> нээлттэй эх кодын төслөөр боломжтой болгосон.</translation>
+<translation id="8898696938778252876">MDR Browser цэс&gt; рүү орж
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+           "<ph name="NO_PREFETCH_DESCRIPTION" />." сонголтыг устгана уу. 
+Хэрвээ ингээд асуудлыг шийдвэрлэж чадахгүй байгаа бол бид танд үзүүлэлтийг сайжруулахын тулд энэ сонголтоо дахин хийхийг зөвлөж байна.</translation>
+<translation id="8597726643333341451">Ta Chrome for Testing-н аюулгүй хуудсыг үзэж байна</translation>
+<translation id="7649008147306903635">MDR Browser-ыг буруу унтраасан байна.</translation>
+<translation id="48736535231418350">MDR Browser-н зөвлөгөө: Lens-р хайх</translation>
+</translationbundle>

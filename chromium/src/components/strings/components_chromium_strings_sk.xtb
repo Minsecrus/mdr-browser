@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="sk">
+<translation id="130631256467250065">Zmeny sa prejavia po ďalšom reštartovaní zariadenia.</translation>
+<translation id="4510386375760545721">Tip pre MDR Browser: Ukladanie hesiel</translation>
+<translation id="3406301702272718267">Prejdite do
+          ponuky prehliadača MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          a uistite sa, že máte konfiguráciu nastavenú na hodnotu „žiaden proxy server“ alebo „priame“.</translation>
+<translation id="100998174468990691">Správy o zlyhaní nie sú v prehliadači MDR Browser k dispozícii.</translation>
+<translation id="1837347351914624083">Prezeráte si zabezpečenú stránku prehliadača MDR Browser</translation>
+<translation id="3337265182819501558">MDR Browser sa pokúša upraviť nastavenia vypĺňania spôsobov platby.</translation>
+<translation id="1532389757857838362">Logo prehliadača MDR Browser</translation>
+<translation id="204792206127756647">Tip pre MDR Browser: Zlepšené bezpečné prehliadanie</translation>
+<translation id="4217664567383622017">MDR Browser sa pokúša upraviť spôsoby platby.</translation>
+<translation id="1424172518872979763">Prehliadač MDR Browser mohol vzniknúť vďaka projektu s otvoreným zdrojom <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> a ďalšiemu <ph name="BEGIN_LINK_OSS" />softvéru s otvoreným zdrojom<ph name="END_LINK_OSS" /> .</translation>
+<translation id="7363149582962612626">Táto stránka bola zablokovaná prehliadačom MDR Browser</translation>
+<translation id="4338946081076619459">Prehliadaču MDR Browser povoľte prístup k sieti v nastaveniach brány firewall alebo antivírusového softvéru.</translation>
+<translation id="4949828774841497663">Prejdite do sekcie Aplikácie &gt; Nastavenia systému &gt; Sieť, vyberte aktívnu sieť, kliknite na tlačidlo Podrobnosti… a zrušte výber všetkých vybraných proxy serverov.</translation>
+<translation id="3539274324104543820">Pripomenutie: najlepšie bezpečnostné funkcie prehliadača MDR Browser vo vrecku</translation>
+<translation id="6219641124884660544">Prejdite do
+          ponuky prehliadača MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Sieť a internet &gt; Proxy server a zrušte výber možnosti Automaticky zisťovať nastavenia.</translation>
+<translation id="7867798721740330933">Tieto stránky môžu používať vývojári prehliadača MDR Browser a nemusia byť aktívne udržiavané ani testované. Ak ich chcete povoliť, prejdite na <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, kliknutím na tlačidlo povoľte stránky ladenia a potom sa vráťte na túto stránku.</translation>
+<translation id="5536886810970174710">Prehliadač MDR Browser je založený aj na inom <ph name="BEGIN_LINK_OSS" />softvéri open source<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Zmeny sa prejavia pri nasledujúcom reštartovaní prehliadača MDR Browser.</translation>
+<translation id="2433193051349535249">Prehliadač MDR Browser potrebuje prístup k rozhraniu Bluetooth, aby mohol pokračovať 
+ v párovaní. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Vďaka aplikácii MDR Browser budete mať bezpečnosť prehliadača MDR Browser so sebou aj na cestách</translation>
+<translation id="3445560605800983931">Prehliadač MDR Browser je založený na projekte open source <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Prejdite do
+        ponuky MDR Browser &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        a zrušte výber položky <ph name="NO_PREFETCH_DESCRIPTION" />.
+        Ak to problém nevyrieši, odporúčame túto možnosť vybrať,
+        aby ste získali lepšiu výkonnosť.</translation>
+<translation id="8597726643333341451">Prezeráte si zabezpečenú stránku Chrome for Testing</translation>
+<translation id="7649008147306903635">MDR Browser nebol správne vypnutý.</translation>
+<translation id="48736535231418350">Tip pre prehliadač MDR Browser: vyhľadávajte pomocou funkcie Lens</translation>
+</translationbundle>

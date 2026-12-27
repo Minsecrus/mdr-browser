@@ -1,0 +1,1154 @@
+/* mdr://proxy — Ultra-Clean Minimalist Material 3 Mihomo Control Panel */
+
+.proxy-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Sleek Quiet Header Bar ───────────────────────────────────────────────── */
+
+.proxy-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px 0 8px;
+  border-bottom: 0;
+}
+
+.proxy-header-left,
+.proxy-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.proxy-nav-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.proxy-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.proxy-nav-pill:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.proxy-nav-pill.active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 550;
+}
+
+.proxy-nav-label {
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.proxy-nav-count {
+  margin-left: 5px;
+  font-size: 12px;
+  vertical-align: baseline;
+  opacity: 0.78;
+}
+
+.proxy-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.proxy-status-chip.online {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-success);
+}
+
+.proxy-status-chip.offline {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-status-chip.starting {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+  color: var(--md-sys-color-primary);
+}
+
+/* ── Built-in Core Control Bar & Log Drawer ──────────────────────────────── */
+
+.proxy-core-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 0;
+}
+
+.proxy-core-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.proxy-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--md-sys-shape-corner-full);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.proxy-toggle-chip:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.proxy-toggle-chip.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: transparent;
+  font-weight: 550;
+}
+
+.proxy-toggle-chip.tun.active {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.proxy-toggle-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.proxy-toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.72;
+}
+
+.proxy-core-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  flex-wrap: wrap;
+}
+
+.proxy-core-error {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--md-sys-color-error) 10%, transparent);
+  color: var(--md-sys-color-error);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.proxy-cfg-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.proxy-cfg-checks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-cfg-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.proxy-logs-drawer {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proxy-logs-pre {
+  margin: 0;
+  max-height: 240px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.proxy-status-chip:hover {
+  opacity: 0.88;
+}
+
+.proxy-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.proxy-mode-seg {
+  margin-left: 2px;
+}
+
+/* ── Floating `+` Add Menu (M3 Rounded Menu: exact 3 items) ───────────────── */
+
+.proxy-add-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.proxy-add-trigger {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.proxy-add-trigger.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.proxy-add-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  box-shadow: var(--md-sys-elevation-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top right;
+  animation: proxy-menu-in 150ms var(--md-sys-motion-enter-easing);
+}
+
+:root[data-theme='dark'] .proxy-add-menu {
+  background: var(--md-sys-color-surface-container-high);
+  border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 70%, transparent);
+}
+
+@keyframes proxy-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.proxy-add-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.proxy-add-menu-item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+
+.proxy-add-menu-item:active {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+}
+
+.proxy-add-menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ── Endpoint Config Drawer ───────────────────────────────────────────────── */
+
+.proxy-cfg-drawer {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+}
+
+.proxy-cfg-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.4fr 100px auto;
+  gap: 10px;
+  align-items: end;
+}
+
+@media (max-width: 860px) {
+  .proxy-cfg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proxy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.proxy-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-field .mdr-input {
+  width: 100%;
+}
+
+/* ── Offline Notice (Quiet & Honest) ──────────────────────────────────────── */
+
+.proxy-offline-plain {
+  padding: 12px 6px;
+}
+
+.proxy-offline-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.proxy-offline-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.proxy-offline-sub {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ── Nodes Tab: Horizontal Group Pill Bar + 4-5 Col M3 Tile Grid ──────────── */
+
+.proxy-nodes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proxy-group-bar-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.proxy-group-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.proxy-group-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.proxy-group-bar.expanded {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.proxy-group-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.proxy-group-pill:hover {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
+.proxy-group-pill.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 550;
+}
+
+.proxy-group-expand {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: var(--md-sys-color-surface-container);
+}
+
+.proxy-group-expand svg {
+  transition: transform 160ms ease;
+}
+
+.proxy-group-expand.expanded svg {
+  transform: rotate(180deg);
+}
+
+.proxy-search-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.proxy-search-input {
+  height: 32px;
+  width: 240px;
+  font-size: 13px;
+}
+
+.proxy-node-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.proxy-node-card {
+  position: relative;
+  min-height: 92px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.proxy-node-card:hover {
+  background: var(--md-sys-color-surface-container);
+}
+
+.proxy-node-card.active {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, var(--md-sys-color-surface-container-low));
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+}
+
+.proxy-node-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.proxy-node-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--md-sys-color-on-surface);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.proxy-node-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proxy-node-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.proxy-node-proto {
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proxy-latency {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.2;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.proxy-latency:hover {
+  text-decoration: underline;
+}
+
+.proxy-latency.fast {
+  color: var(--md-sys-color-success);
+}
+
+.proxy-latency.med {
+  color: var(--md-sys-color-warning);
+}
+
+.proxy-latency.slow {
+  color: var(--md-sys-color-error);
+}
+
+.proxy-latency.idle {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ── Profiles Tab (Minimalist M3 Cards + Drag-Drop) ───────────────────────── */
+
+.proxy-profiles-section {
+  min-height: 260px;
+  border-radius: 16px;
+  transition: background-color 150ms ease, outline-color 150ms ease;
+}
+
+.proxy-profiles-section.dragover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 7%, transparent);
+  outline: 1.5px dashed var(--md-sys-color-primary);
+  outline-offset: 6px;
+}
+
+.proxy-profiles-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 56px 20px;
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container-low);
+  text-align: center;
+}
+
+.proxy-profiles-empty-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proxy-profiles-empty-title {
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--md-sys-color-on-surface);
+}
+
+.proxy-profiles-empty-sub {
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 4px;
+}
+
+.proxy-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+}
+
+.proxy-profile-card {
+  border-radius: 14px;
+  padding: 14px 16px 12px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.proxy-profile-card:hover {
+  background: var(--md-sys-color-surface-container);
+}
+
+.proxy-profile-card.active {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 9%, var(--md-sys-color-surface-container-low));
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+}
+
+.proxy-profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.proxy-profile-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.proxy-profile-name {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--md-sys-color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proxy-source-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.proxy-profile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-profile-host {
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Subscription Quota Bar */
+.proxy-quota {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.proxy-quota-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+  overflow: hidden;
+}
+
+.proxy-quota-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.proxy-quota-fill.ok {
+  background: var(--md-sys-color-primary);
+}
+
+.proxy-quota-fill.warn {
+  background: var(--md-sys-color-warning);
+}
+
+.proxy-quota-fill.danger {
+  background: var(--md-sys-color-error);
+}
+
+.proxy-quota-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-profile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 28%, transparent);
+}
+
+.proxy-profile-enable {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.proxy-profile-enable:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+}
+
+.proxy-profile-enable.is-active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.proxy-profile-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.proxy-profile-actions .mdr-icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.proxy-del-btn:hover {
+  color: var(--md-sys-color-error);
+}
+
+.is-spinning svg,
+.is-busy svg {
+  animation: proxy-spin 0.9s linear infinite;
+}
+
+@keyframes proxy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Connections Tab & HiDPI Sparkline ────────────────────────────────────── */
+
+.proxy-conns-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proxy-traffic-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.proxy-speeds {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.proxy-speed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.proxy-speed-lbl {
+  font-size: 11px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-speed-val {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.proxy-spark-wrap {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+  height: 44px;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container);
+  overflow: hidden;
+  padding: 3px 6px;
+}
+
+.proxy-spark-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.proxy-spark-peak {
+  position: absolute;
+  top: 3px;
+  right: 7px;
+  font-size: 10px;
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+}
+
+.proxy-rule-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  white-space: nowrap;
+}
+
+.proxy-tab-hit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.proxy-conn-scroll {
+  overflow-x: auto;
+}
+
+/* ── Modals (URL Import, QR Import, CodeMirror 6 YAML Editor) ─────────────── */
+
+.proxy-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--md-sys-color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: proxy-fade-in 140ms ease;
+}
+
+@keyframes proxy-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.proxy-modal {
+  width: min(92vw, 460px);
+  max-height: 90vh;
+  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  box-shadow: var(--md-sys-elevation-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:root[data-theme='dark'] .proxy-modal {
+  background: var(--md-sys-color-surface-container);
+}
+
+.proxy-modal-wide {
+  width: min(94vw, 880px);
+}
+
+.proxy-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 32%, transparent);
+}
+
+.proxy-modal-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+}
+
+.proxy-modal-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.proxy-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px 16px;
+}
+
+.proxy-modal-body .proxy-modal-foot {
+  padding: 4px 0 0;
+}
+
+.proxy-modal-error {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  font-size: 12.5px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.proxy-modal-status {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 12.5px;
+}
+
+/* QR Import Modal */
+.proxy-qr-dropzone {
+  border: 1.5px dashed color-mix(in srgb, var(--md-sys-color-outline-variant) 85%, transparent);
+  border-radius: 14px;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--md-sys-color-surface-container-low);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.proxy-qr-dropzone:hover,
+.proxy-qr-dropzone.dragover {
+  border-color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary) 7%, var(--md-sys-color-surface-container-low));
+}
+
+.proxy-qr-drop-icon {
+  color: var(--md-sys-color-primary);
+  margin-bottom: 2px;
+}
+
+.proxy-qr-drop-title {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--md-sys-color-on-surface);
+}
+
+.proxy-qr-drop-hint {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.proxy-qr-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.proxy-qr-camera-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0e0f10;
+  max-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proxy-qr-camera-wrap video {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+/* CodeMirror 6 YAML Editor Modal */
+.proxy-edit-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.proxy-edit-name {
+  height: 32px;
+  max-width: 300px;
+  flex: 1;
+  font-size: 13px;
+}
+
+.proxy-edit-body {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  gap: 10px;
+}
+
+.proxy-yaml-status {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.proxy-yaml-status.valid {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-success);
+}
+
+.proxy-yaml-status.invalid {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.proxy-cm-wrap {
+  width: 100%;
+  min-height: 440px;
+}
+
+.proxy-edit-foot {
+  justify-content: space-between;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 32%, transparent);
+}

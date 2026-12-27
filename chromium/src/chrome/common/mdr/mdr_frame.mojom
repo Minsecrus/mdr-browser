@@ -1,0 +1,161 @@
+// Copyright 2026 MDR Browser Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+module mdr.mojom;
+
+import "url/mojom/url.mojom";
+
+struct MdrDomPatch {
+  string id;
+  string kind;      // "css", "hide", or "dom"
+  string selector;
+  string payload;
+};
+
+struct MdrUserScript {
+  string id;
+  string name;
+  string run_at;    // "document-start", "document-end", "document-idle"
+  array<string> grants;
+  string code;
+  bool main_world;
+  string values_json;
+};
+
+struct MdrDomainPayload {
+  string page_agent_js;
+  array<MdrDomPatch> patches;
+  array<MdrUserScript> scripts;
+  double time_dilation = 1.0;
+  bool god_mode = false;
+  bool auto_reader = false;
+  double video_rate = 1.0;
+  bool block_autoplay = false;
+  bool vim_enabled = true;
+  bool gestures_enabled = true;
+  bool super_drag_enabled = true;
+  bool mini_menu_enabled = true;
+  bool dwell_index_enabled = true;
+  bool video_gestures_enabled = true;
+};
+
+struct MdrGmHttpRequest {
+  string method;
+  string url;
+  string headers_json;
+  string body;
+  int32 timeout_ms = 30000;
+};
+
+struct MdrGmHttpResponse {
+  int32 status;
+  string status_text;
+  string response_headers_json;
+  string response_text;
+  string final_url;
+  string error;
+};
+
+// Browser -> Renderer associated interface per RenderFrame.
+interface MdrRenderFrame {
+  // Provides the host callback channel directly from the verified browser-side
+  // MdrTabHelper without requiring global interface binder hooks.
+  BindHost(pending_remote<MdrRenderFrameHost> host);
+
+  // Pushes domain-matched Writable Web patches, UserScripts, page agent code,
+  // and per-site prefs prior to document commit for zero-flicker injection.
+  ApplyDomainPayload(MdrDomainPayload payload);
+
+  // Updates Blink time dilation factor (0.1x ~ 10.0x) on the owning WebView.
+  SetTimeDilation(double factor);
+
+  // Updates Blink God Mode visibilityState/hidden spoof on the owning WebView.
+  SetGodModeVisibilitySpoof(bool enabled);
+
+  // Dispatches an interactive page command to the injected page agent
+  // (e.g. "toggleReaderView", "toggleFocusRuler", "toggleRedline",
+  // "toggleA11yAudit", "translateBilingual", "toggleGodMode").
+  // Injects the micro core stub and required lazy module on demand if needed.
+  ExecuteAction(string action, string payload_json);
+
+  // Dispatches an interactive page command while supplying an optional lazy
+  // module bundle (e.g. "reading", "uiux", "advanced", "page-tools") so the
+  // renderer injects each module at most once per document before dispatching.
+  ExecuteActionWithModule(string action,
+                          string payload_json,
+                          string module_name,
+                          string module_js);
+
+  // Enables unrestricted Document PiP on WebView and tears off the matched DOM
+  // element (or currently hovered/selected element when selector is empty).
+  TearOffElement(string selector);
+
+  // Extracts clean main-document text for FTS5 indexing, AI summary, or clip.
+  ExtractPageText() => (string title, string text, string url);
+
+  // Launches the 2D rigid-body DOM physics destruction easter egg.
+  TriggerPhysicsDestruction();
+};
+
+// Renderer -> Browser host bridge per RenderFrame.
+interface MdrRenderFrameHost {
+  // CORS-free GM_xmlhttpRequest executed by the browser process.
+  GmXmlHttpRequest(MdrGmHttpRequest request) => (MdrGmHttpResponse response);
+
+  // Persistent per-script KV storage backed by SQLite userscript_kv.
+  GmGetValue(string script_id, string key) => (string? value);
+  GmSetValue(string script_id, string key, string value);
+
+  // Persists a Writable Web DOM/CSS patch or Distraction Control hide rule.
+  SaveDomPatch(string host_pattern,
+               string kind,
+               string selector,
+               string payload);
+
+  // Persists a web highlight / annotation.
+  SaveAnnotation(string doc_url,
+                 string doc_title,
+                 string anchor,
+                 string quote,
+                 string note,
+                 string color);
+
+  // Persists a web clipping with Text Fragment URL.
+  SaveClipping(string url,
+               string text_fragment_url,
+               string title,
+               string excerpt,
+               string note);
+
+  // Indexes page text into SQLite FTS5 after 10 seconds of active dwell.
+  ReportDwellText(string url, string title, string snippet);
+
+  // Executes a Super Drag gesture ("text" or "link" + direction).
+  SuperDragAction(string kind, string text, string url, string direction);
+
+  // Executes a Mouse Gesture command (e.g. "L", "R", "DR", "U", "D").
+  MouseGestureAction(string gesture);
+
+  // Opens a URL in Glance preview overlay / foreground tab.
+  OpenGlance(url.mojom.Url url);
+
+  // Sends selected code snippet directly to mdr://lab.
+  SendToLab(string language, string code);
+
+  // Reports live page FPS / V8 heap / LongTask telemetry for X-Ray & HUD.
+  ReportPerfMetrics(double fps, double heap_mb, int32 long_tasks);
+
+  // Streams an asynchronous mdr-page-agent result (e.g. "designTokens",
+  // "eyeDropper", "selectionTranslate") back to connected mdr:// WebUI panels.
+  ReportAgentResult(string kind, string data_json);
+
+  // Persists per-domain site preferences updated from page overlays
+  // (e.g. Auto Reader toggle).
+  SetSitePref(string pref_json);
+
+  // Loads the micro core stub ("core") or a named lazy page-agent module
+  // ("reading", "uiux", "advanced", "page-tools") on demand from the browser's
+  // asset cache. Returns empty string if unknown or unavailable.
+  LoadAgentModule(string module_name) => (string js);
+};

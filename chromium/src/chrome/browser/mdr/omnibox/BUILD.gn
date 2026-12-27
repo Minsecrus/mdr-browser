@@ -1,0 +1,30 @@
+# Copyright 2026 MDR Browser Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("omnibox") {
+  sources = [
+    "mdr_omnibox_provider.cc",
+    "mdr_omnibox_provider.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//components/omnibox/browser",
+  ]
+
+  deps = [
+    "//chrome/browser/bookmarks",
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/common/mdr",
+    "//components/bookmarks/browser",
+    "//components/query_parser",
+    "//components/sessions",
+    "//content/public/browser",
+    "//ui/base",
+    "//url",
+  ]
+}

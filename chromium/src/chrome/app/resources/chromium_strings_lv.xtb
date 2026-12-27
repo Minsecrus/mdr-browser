@@ -1,0 +1,820 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="lv">
+<translation id="1006344083777662909">Jūs kopīgojat šo cilni ar pakalpojumu Meklēšana</translation>
+<translation id="1026101648481255140">Atsākt instalēšanu</translation>
+<translation id="1029669172902658969">Atkārtoti palaist, lai atjauninātu &amp;Chromium OS</translation>
+<translation id="1063173780212118828">MDR Browser komanda iesaka pārskatīt šo paplašinājumu.</translation>
+<translation id="1596641722865515418">Kad vietnē tiek piedāvāts privāti iepriekš ielādēt saites lapā, pārlūks MDR Browser izmanto Google serverus. Tādējādi jūsu identitāte tiek slēpta no iepriekš ielādētās lapas īpašniekiem, taču Google uzzina, kādas lapas tiek iepriekš ielādētas.</translation>
+<translation id="1065672644894730302">Jūsu preferences nevar nolasīt. Dažas funkcijas var nebūt pieejamas, un preferenču izmaiņas netiks saglabātas</translation>
+<translation id="2877681709302862523">Viens no jūsu vecākiem ir izslēdzis iestatījumu “Atļaujas vietnēm, lietotnēm un paplašinājumiem” pārlūkam MDR Browser.</translation>
+<translation id="4016751277292207133">Pārlūkam MDR Browser ir nepieciešama piekļuve jūsu lokālajam tīklam, lai atrastu un izmantotu tuvumā esošās ierīces.</translation>
+<translation id="1974323784169736283">Lai meklētu konkrētu MDR Browser funkciju vai paplašinājumu, adreses joslā ievadiet tā saīsni un pēc tam nospiediet izvēlēto īsinājumtaustiņu</translation>
+<translation id="1600712790136839314">Rādīt meklēšanu pārlūkā MDR Browser sistēmas teknē un ieslēgt īsinājumtaustiņu</translation>
+<translation id="810234784458531393">Pārlūkā MDR Browser tiek mēģināts eksportēt jūsu paroles. Lai to atļautu, ievadiet savu Windows paroli.</translation>
+<translation id="112640046208448578">Varat identificēt priekšmetus vai vietas un kopēt vai tulkot tekstu. Kad izmantojat funkciju Attēlu meklēšana, uz serveri tiek nosūtīts lapas ekrānuzņēmums. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Lai pārbaudītu, vai jūsu paroles ir aizsargātas pret datu pārkāpumiem un citām drošības problēmām, <ph name="BEGIN_LINK" />pierakstieties pārlūkā MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. Ir atvērts inkognito vai izolēts logs. Pēc atkārtotas palaišanas tas vairs netiks atvērts.}zero{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}one{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. Dažādos profilos ir atvērts # inkognito režīma un izolēts logs. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}other{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}}</translation>
+<translation id="6205307903370775419">Noklikšķiniet uz MDR Browser izvēlnes</translation>
+<translation id="1157985233335035034">Nesen izmantotās valodas</translation>
+<translation id="1184145431117212167">Instalēšana neizdevās, jo jūsu izmantotā Windows versija netiek atbalstīta.</translation>
+<translation id="7967709235970107061">Par MDR Browser</translation>
+<translation id="1305775601261705717">Brīdinājumu saņemšana par cenu izsekošanu, izmantojot pārlūku MDR Browser savā tālrunī</translation>
+<translation id="1203500561924088507">Pateicamies, ka veicāt instalēšanu. Pirms <ph name="BUNDLE_NAME" /> izmantošanas ir jārestartē pārlūkprogramma.</translation>
+<translation id="1208896746806402915">Jauna ikona, tā pati saīsne: noklikšķiniet, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanu sānu panelī.</translation>
+<translation id="1232234696885483911">Kad atvērsiet attēlu meklēšanu, serverim tiks automātiski nosūtīts lapas nosaukums, vietrādis URL un saturs, tostarp PDF faili. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Kamēr esat pierakstījies, pārlūkā MDR Browser varat izmantot savas paroles un citu saturu no Google konta. Lai to mainītu, pārejiet uz sadaļu “Jūsu konts pārlūkā MDR Browser”.</translation>
+<translation id="7375735945217439379">Rādīt Gemini pārlūkā MDR Browser Mac izvēļņu joslā</translation>
+<translation id="4712681210068499688">Lai pakalpojumā Gemini pārlūkā MDR Browser atlasītu ekrāna daļu, izmantojiet īsinājumtaustiņu.</translation>
+<translation id="781541207589339192">Kamēr šī cilne bija neaktīva, tika atbrīvota atmiņa pārlūka MDR Browser ātrākai darbībai. Varat izvēlēties vienmēr saglabāt šo vietni aktīvu.</translation>
+<translation id="1013140656982813513">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo fails ir bīstams.</translation>
+<translation id="2590623741516022013">Ja pierakstāties Google pakalpojumos, piemēram, Gmail vai YouTube, ar kontu <ph name="USER_EMAIL" />, varat automātiski pierakstīties pārlūkā MDR Browser ar to pašu kontu.</translation>
+<translation id="1290883685122687410">Iestatīšanas kļūda: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Rīkjoslas pogai “Meklēšana pārlūkā Chrome” ir jauna ikona. Noklikšķiniet uz tās, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanu pārlūkā Chrome.</translation>
+<translation id="8431721089536312616">Jaunā MDR Browser profila iestatīšana</translation>
+<translation id="5073017331151013667">Izmēģināt, izmantojot Gemini pārlūkā MDR Browser</translation>
+<translation id="4926371107468237585">Pārlūkam MDR Browser ir nepieciešama Bluetooth piekļuve, lai atrastu Bluetooth ierīces. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Pierakstieties pārlūkā MDR Browser savā tālrunī</translation>
+<translation id="1330562121671411446">Valodas noteikšana</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. Ir atvērts inkognito vai izolēts logs. Pēc atkārtotas palaišanas tas vairs netiks atvērts.}zero{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}one{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. Dažādos profilos ir atvērts # inkognito režīma un izolēts logs. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}other{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}}</translation>
+<translation id="1345251407431278948">Piesprausts! Varat atkal piekļūt funkcijai Attēlu meklēšana, izmantojot jauno pogu rīkjoslā.</translation>
+<translation id="1383876407941801731">Meklēt</translation>
+<translation id="141901961143729572">Dalieties domās!</translation>
+<translation id="3014898883841035872">Lai kopīgotu logu, sistēmas iestatījumos atļaujiet ekrāna ierakstīšanu pārlūkā MDR Browser.</translation>
+<translation id="1478370723027452770">Saņemt palīdzību saistībā ar Chrome for Testing</translation>
+<translation id="1214977552553768679">Lai piekļūtu saglabātajai informācijai un citiem datiem no ierīces <ph name="DEVICE" />, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="1497802159252041924">Instalēšanas kļūda: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Šī lapa ir aizsargāta</translation>
+<translation id="6321021329965898183">MDR Browser cilnes kopīgošana</translation>
+<translation id="1254839803698561600">Pierakstīties pārlūkā MDR Browser</translation>
+<translation id="1547469039832541117">Tiek pabeigts atzīmētais uzdevums.</translation>
+<translation id="8318946571528090914">Piespraust pārlūku MDR Browser</translation>
+<translation id="1572572333538561328">Atkārtoti atvērt meklēšanas MI režīmu</translation>
+<translation id="6879635540030952554">MDR Browser drošības rīki</translation>
+<translation id="534804848199726380">MDR Browser pieprasa dzēst jūsu paroļu pārvaldnieka datus. Lai to atļautu, ierakstiet savu Windows paroli.</translation>
+<translation id="3049554636540812050">Ja šis iestatījums ir izslēgts, pārlūkā MDR Browser tiek noņemti ierīcē saglabātie MI modeļi un tie vairs netiek lejupielādēti. Dažas vietnes un MDR Browser funkcijas var nedarboties.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Lai lietotu atjauninājumu, administrators pieprasa restartēt pārlūku MDR Browser.}=1{Lai lietotu atjauninājumu, administrators pieprasa restartēt pārlūku MDR Browser. Jūsu inkognito režīma logs netiks atkārtoti atvērts.}zero{Lai lietotu atjauninājumu, administrators pieprasa restartēt pārlūku MDR Browser. # jūsu inkognito režīma logi netiks atkārtoti atvērti.}one{Lai lietotu atjauninājumu, administrators pieprasa restartēt pārlūku MDR Browser. # jūsu inkognito režīma logs netiks atkārtoti atvērts.}other{Lai lietotu atjauninājumu, administrators pieprasa restartēt pārlūku MDR Browser. # jūsu inkognito režīma logi netiks atkārtoti atvērti.}}</translation>
+<translation id="8456559974742426437">Pārskatiet svarīgākās konfidencialitātes un drošības vadīklas pārlūkā MDR Browser.</translation>
+<translation id="1640672724030957280">Notiek lejupielāde...</translation>
+<translation id="1648201623125974721">Jauna ikona, tā pati saīsne: noklikšķiniet, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot kontekstuālus uzdevumus.</translation>
+<translation id="1665602916345474427">Veikta pierakstīšanās kā lietotājam <ph name="USER_NAME" /> (<ph name="USER_EMAIL" />), un jums ir abonements. Atvērt konta izvēlni</translation>
+<translation id="2156277572695307885">Varat izmantot pārlūku MDR Browser ikreiz, kad noklikšķināt uz saitēm ziņojumos, dokumentos un citās lietotnēs. Tas arī tiks piesprausts uzdevumu joslai.</translation>
+<translation id="1709772298389099340">Nodrošina augstas privilēģijas pārlūkam <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Tādējādi varēsiet atlasīt kādu no pieejamām ierīcēm un parādīt tajā saturu.</translation>
+<translation id="6618702351245128674">Pārlūkā MDR Browser drīz tiks dzēsti pārlūkošanas dati</translation>
+<translation id="4343972904694521711">Pārlūkā MDR Browser tiks mēģināts navigācijai izmantot HTTPS.</translation>
+<translation id="7839153580401444210">MDR Browser dati dzēsti</translation>
+<translation id="7191277370258965214">Pārlūks MDR Browser tiks restartēts pēc: <ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Ja HTTPS nav pieejams, pārlūkā MDR Browser bez brīdinājuma tiks izmantots nedrošs savienojums.</translation>
+<translation id="5296366705444436189">Ļaut MDR Browser darboties fonā</translation>
+<translation id="336344127903559756">Varat jebkurā laikā tos noņemt. Pārlūks MDR Browser var tos automātiski lejupielādēt vēlreiz, kad tie būs nepieciešami kādai vietnei vai funkcijai.</translation>
+<translation id="7811504829675422817">Windows paziņojumā noklikšķiniet uz <ph name="BEGIN_BOLD" />Jā<ph name="END_BOLD" />, lai piespraustu pārlūku MDR Browser uzdevumu joslai, tādējādi nodrošinot ātru piekļuvi.</translation>
+<translation id="3706673125080443653">Pārinstalēt MDR Browser</translation>
+<translation id="4124052492501408608">Izmantojiet lietotni MDR Browser savā tālrunī, lai iegūtu MDR Browser labākās drošības funkcijas, atrodoties ceļā</translation>
+<translation id="5058295025337433805">MDR Browser mēģina <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt paplašinājumiem un citiem datiem no <ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">Kad nākamreiz savā ierīcē (<ph name="DEVICE_TYPE" />) atvērsiet pārlūku MDR Browser, tiks parādīts aicinājums izmantot Google paroļu pārvaldnieku.</translation>
+<translation id="4132438722349469292">Lai vienmēr varētu atgriezties vietnēs, ko saglabājāt kā grāmatzīmes, skenējiet kvadrātkodu ar tālruņa kameru un pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="1838374766361614909">Notīrīt meklēšanas vaicājumu</translation>
+<translation id="3172024106507003472">Lai dzēstu pārlūkošanas datus tikai no šīs ierīces un paturētu tos Google kontā, <ph name="BEGIN_LINK" />izrakstieties no MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Lejupielādējiet pārlūku MDR Browser savā tālrunī, lai atvērtu vai izveidotu jaunas ciļņu grupas, atrodoties ceļā.</translation>
+<translation id="1858576284142106424">Aizvērt meklēšanas MI režīmu</translation>
+<translation id="1862852878885210965">Meklēšana, izmantojot funkciju Attēlu meklēšana</translation>
+<translation id="3381398029624784051">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem no <ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731"><ph name="DEVICE_TYPE" /> ierīce ir atjaunināta.</translation>
+<translation id="1880495786739455486">Varat atkārtoti atvērt meklēšanu sānu panelī, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="1880677175115548835">Atlasīt tekstu</translation>
+<translation id="188102464690227119">Rīkjoslā pieejamajai pogai “Meklēšana sānu panelī” ir jauna ikona. Noklikšķiniet uz tās, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanu sānu panelī.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> — jūs kopīgojat šo cilni ar pakalpojumu Meklēšana</translation>
+<translation id="1113868051057028281">Pārlūkā MDR Browser tiek taupīta akumulatora enerģija, ierobežojot darbības fonā un vizuālos efektus, piemēram, vienmērīgu ritināšanu un video kadru nomaiņas ātrumu. Varat <ph name="BEGIN_LINK" />uzzināt vairāk par enerģijas taupīšanas režīmu<ph name="END_LINK" />.</translation>
+<translation id="3308058889449372237">MDR Browser atjauninātāja pakalpojums</translation>
+<translation id="2262848671098199773">MDR Browser nereaģē. Vai restartēt to tūlīt?</translation>
+<translation id="7485451158455392742">Saskaņā ar jūsu organizācijas (<ph name="MANAGER" />) politiku jums ir jāpierakstās pārlūkā MDR Browser.</translation>
+<translation id="193439633299369377">Chromium OS ir jārestartē, lai lietotu atjauninājumu.</translation>
+<translation id="6367536086705237008">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo šī tipa faili parasti netiek lejupielādēti un var būt bīstami.</translation>
+<translation id="2884488166854331609">MDR Browser nevar noteikt vai iestatīt noklusējuma pārlūku.</translation>
+<translation id="197326043290947695">Viedāka pārlūkošana, izmantojot attēlu meklēšanu</translation>
+<translation id="3094253319369627107">Uzzināt, kāpēc pārlūkā MDR Browser daži faili tiek bloķēti (saite tiks atvērta jaunā cilnē)</translation>
+<translation id="5895746405418044543">Nodrošina MDR Browser programmatūras pastāvīgu atjaunināšanu. Ja šis pakalpojums tiks atspējots vai pārtraukts, jūsu MDR Browser programmatūra netiks pastāvīgi atjaunināta, kas nozīmē, ka nebūs iespējams labot drošības ievainojamības, ja tādas radīsies, turklāt var nedarboties funkcijas. Šis pakalpojums pats tiek atinstalēts, ja neviena MDR Browser programmatūra to neizmanto.</translation>
+<translation id="4791392711449420091">Veicot šo darbību, no šīs ierīces tiks dzēsts 1 vienums. Lai vēlāk izgūtu datus, pierakstieties pārlūkā MDR Browser kā <ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Instalēšana neizdevās. Lūdzu, mēģiniet vēlreiz.</translation>
+<translation id="2039417478970545937">Iestatījumi.</translation>
+<translation id="1406342336096971962">Izvēlieties, vai iekļaut MDR Browser vēsturi, lai iegūtu personalizētākas iespējas Google pakalpojumos.</translation>
+<translation id="3587237530372479969">Iebūvēts pārlūkā MDR Browser, lai palīdzētu jums izveidot, saglabāt un automātiski aizpildīt drošas paroles. Pievienojiet saīsni ērtai piekļuvei.</translation>
+<translation id="5604971670337499479">Jaunas cilnes lapā noklikšķiniet uz pogas Pielāgot MDR Browser, lai piešķirtu pārlūkam MDR Browser jaunu izskatu.</translation>
+<translation id="8712061473643243656">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo fails ir maldinošs un var veikt neparedzētas izmaiņas jūsu ierīcē.</translation>
+<translation id="7891900757353990257">Kad nākamreiz iOS ierīcē atvērsiet pārlūku MDR Browser, tiks parādīts aicinājums izmēģināt funkciju <ph name="FEATURE_NAME" />.</translation>
+<translation id="8453706836856243190">Jūsu paroles un citi MDR Browser dati, ko saglabājāt savā Google kontā, tiks noņemti no šīs ierīces. Lai atkal izmantotu šos datus pārlūkā MDR Browser, atkārtoti pierakstieties.</translation>
+<translation id="1479086495628902491">Varat pārslēgties uz Gemini, kas sākotnēji bija saistīts ar jūsu Google kontu un ko nepārvalda <ph name="DOMAIN" />. Lai pārslēgtos, ir atkārtoti jāpalaiž pārlūks MDR Browser.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Jūsu organizācija automātiski dzēš pārlūkošanas datus, ja pārlūks MDR Browser nav izmantots vienu minūti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes. Cilnes joprojām būs atvērtas.}zero{Jūsu organizācija automātiski dzēš pārlūkošanas datus, ja pārlūks MDR Browser nav izmantots # minūtes. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes. Cilnes joprojām būs atvērtas.}one{Jūsu organizācija automātiski dzēš pārlūkošanas datus, ja pārlūks MDR Browser nav izmantots # minūti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes. Cilnes joprojām būs atvērtas.}other{Jūsu organizācija automātiski dzēš pārlūkošanas datus, ja pārlūks MDR Browser nav izmantots # minūtes. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes. Cilnes joprojām būs atvērtas.}}</translation>
+<translation id="2126108037660393668">Neizdevās verificēt lejupielādēto failu.</translation>
+<translation id="2135919691573380097">Ziņošana par šo vietni</translation>
+<translation id="2137162749895930932">Aizvērt tulkošanas ekrānu</translation>
+<translation id="2147218225094845757">Slēpt sānu paneli</translation>
+<translation id="7069795413214541464">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo vietnē netiek izmantots drošs savienojums un, iespējams, failā ir veiktas izmaiņas.</translation>
+<translation id="2170098639895543546">Atlasīt jebkādu saturu lapā</translation>
+<translation id="2798992010001078315">Pielāgot pārlūkprogrammu MDR Browser</translation>
+<translation id="2174917724755363426">Instalēšana nav pabeigta. Vai tiešām vēlaties atcelt?</translation>
+<translation id="4445530672692114849">MDR Browser — pierakstīšanās tīklā — <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Atjauninājumu pārbaudes kļūda: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Ja visās savās ierīcēs pārlūkā MDR Browser izmantojat vienu un to pašu kontu, varat piekļūt lielākam datu apjomam un turpināt darbu no vietas, kur to pārtraucāt.</translation>
+<translation id="7752509623162897701">Noņemt kontu no pārlūka MDR Browser</translation>
+<translation id="2199625713624030299">Aizvērt meklēšanu pārlūkā Chrome</translation>
+<translation id="5389366791365237308">Izolēt pārlūku MDR Browser no citām lietotnēm</translation>
+<translation id="5263283278313969223">Saņemiet labāku aizsardzību, atrodoties ceļā, ar funkciju “Droša pārlūkošana ar papildu aizsardzību” pārlūkā MDR Browser operētājsistēmai iOS.</translation>
+<translation id="8893729931872411303">Bīstama vietne. Pārlūkā MDR Browser tika noņemti paziņojumi.</translation>
+<translation id="2236949375853147973">Manas darbības</translation>
+<translation id="3233885221498550047">Pierakstieties pārlūkā MDR Browser, lai varētu piekļūt adresēm un citiem datiem visās savās ierīcēs. Šī adrese tiks saglabāta jūsu Google kontā pēc pierakstīšanās.</translation>
+<translation id="9129836169272196691">Prasmes pārlūkā MDR Browser</translation>
+<translation id="2283803047247799269">Meklēt šajā cilnē, izmantojot attēlu meklēšanas funkciju</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser iesaka pārtraukt tās cilnes darbību, kas palēnina pārlūka darbību}zero{MDR Browser iesaka pārtraukt to ciļņu darbību, kas palēnina pārlūka darbību}one{MDR Browser iesaka pārtraukt to ciļņu darbību, kas palēnina pārlūka darbību}other{MDR Browser iesaka pārtraukt to ciļņu darbību, kas palēnina pārlūka darbību}}</translation>
+<translation id="2307973900865360088">Paturēt dokā</translation>
+<translation id="4118666591665214386">Vietrāži URL tiek pārbaudīti, salīdzinot ar nedrošo vietņu sarakstu, kas ir saglabāts pārlūkprogrammā MDR Browser. Ja kādā vietnē tiek mēģināts nozagt jūsu paroli vai ja jūs lejupielādējat kaitīgu failu, MDR Browser var arī nosūtīt attiecīgos URL, tostarp lapas satura fragmentus, uz funkciju Droša pārlūkošana.</translation>
+<translation id="2356070529366658676">Vaicāt</translation>
+<translation id="2359808026110333948">Turpināt</translation>
+<translation id="1420061238327994722">Paplašinājums “<ph name="EXTENSION_NAME" />” pieprasa, lai jūs pierakstītos pārlūkā MDR Browser</translation>
+<translation id="865821618168389853">Atspējot MDR Browser darbību fonā lietotnēm</translation>
+<translation id="6929378024717533467">Lai izmantotu šo paplašinājumu kontā <ph name="USER_EMAIL_ADDRESS" />, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{Vismaz viens MDR Browser paplašinājums piekļuva 1 HID ierīcei}=1{Vismaz viens MDR Browser paplašinājums piekļūst 1 HID ierīcei}zero{Vismaz viens MDR Browser paplašinājums piekļūst # HID ierīcēm}one{Vismaz viens MDR Browser paplašinājums piekļūst # HID ierīcei}other{Vismaz viens MDR Browser paplašinājums piekļūst # HID ierīcēm}}</translation>
+<translation id="6368133008740859228">Pārlūkam MDR Browser ir nepieciešama atļauja izmantot kameru un mikrofonu šajā vietnē.</translation>
+<translation id="2403703063067034158">Palaišanas kļūda: pašlaik ir aktīvs cits iestatīšanas process. Lūdzu, vēlāk mēģiniet vēlreiz.</translation>
+<translation id="5149266497168443494">Izmantojiet lietotni MDR Browser savā ierīcē (<ph name="DEVICE_TYPE" />), lai piekļūtu MDR Browser drošības iespējām, atrodoties ceļā</translation>
+<translation id="8416334126710956851">Atveriet saites pārlūkā MDR Browser no jebkuras lietotnes un saglabājiet pārlūku pieejamu uzdevumu joslā.</translation>
+<translation id="6792147041319935247">Noklikšķiniet uz pogas Apkopot, lai kopīgotu šo dokumentu ar Gemini pārlūkā MDR Browser, iegūtu īsu kopsavilkumu un uzdotu papildu jautājumus.</translation>
+<translation id="4680746844161906720">Izmantojot <ph name="BEGIN_LINK" />MDR Browser rīkus<ph name="END_LINK" />, varat droši pārlūkot saturu un pārvaldīt jums pieejamās iespējas.</translation>
+<translation id="2143023177308025704">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs.</translation>
+<translation id="5397814371816504161">Lai varētu izmantot saglabātās paroles dažādās ierīcēs, skenējiet kvadrātkodu ar tālruņa kameru un pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="2451727308784734061">Izmantojot saīsni, varat ātri piekļūt Google paroļu pārvaldniekam. Varat pārvietot saīsni uz datora sākuma ekrānu vai lietotņu palaidēju.</translation>
+<translation id="4867626464662518904">MDR Browser drīz tiks aizvērts</translation>
+<translation id="3050584701133639056">Pārlūkā MDR Browser</translation>
+<translation id="2485422356828889247">Atinstalēt</translation>
+<translation id="2513154137948333830">Nepieciešama atkārtota palaišana: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">jūsu organizācija</translation>
+<translation id="2542968102051442371">Atlasiet tekstu, ko meklēt, izmantojot funkciju Attēlu meklēšana</translation>
+<translation id="2890017696982075891">Pārlūkā MDR Browser tiek mēģināts aizstāt esošās paroles. Lai to atļautu, ierakstiet savu Windows paroli.</translation>
+<translation id="6503572761154387431">MDR Browser palīgs</translation>
+<translation id="2575822587468774919">Atlasiet jebko, lai to meklētu, izmantojot funkciju Attēlu meklēšana</translation>
+<translation id="3992671939022346302">Pierakstieties pārlūkā MDR Browser, lai varētu piekļūt parolēm un citiem datiem visās savās ierīcēs.</translation>
+<translation id="1485235422131399968">Skenējiet kvadrātkodu, izmantojot tālruni, lai lejupielādētu pārlūku MDR Browser un pierakstītos savā Google kontā.</translation>
+<translation id="692283369761767645">meklēšanai pārlūkā MDR Browser.</translation>
+<translation id="1413805071692217288">Turpināt lietot MDR Browser</translation>
+<translation id="259935314519650377">Lejupielādēto instalēšanas programmu neizdevās saglabāt kešatmiņā. Kļūda: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Sistēma</translation>
+<translation id="3561677705735865333">Jūsu organizācija var skatīt un pārvaldīt pārlūkošanas datus, piemēram, grāmatzīmes, vēsturi un paroles. Tā nevar skatīt pārlūkošanas datus citos MDR Browser profilos.</translation>
+<translation id="6645886649203234621">Lai izmantotu un saglabātu MDR Browser datus savā kontā (<ph name="ACCOUNT_EMAIL" />), apstipriniet savu identitāti.</translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir jāpalaiž atkārtoti, lai atjauninājums tiktu lietots.}=1{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir jāpalaiž atkārtoti, lai atjauninājums tiktu lietots. Inkognito režīma logs netiks atkārtoti atvērts.}zero{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir jāpalaiž atkārtoti, lai atjauninājums tiktu lietots. # inkognito režīma logi netiks atkārtoti atvērti.}one{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir jāpalaiž atkārtoti, lai atjauninājums tiktu lietots. # inkognito režīma logs netiks atkārtoti atvērts.}other{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir jāpalaiž atkārtoti, lai atjauninājums tiktu lietots. # inkognito režīma logi netiks atkārtoti atvērti.}}</translation>
+<translation id="6571394102541338463">Startēt MDR Browser</translation>
+<translation id="8707953206743053999">Instalācijas laikā radās operētājsistēmas kļūda. Lejupielādējiet MDR Browser vēlreiz.</translation>
+<translation id="7224910901473611090">Ērti piekļūstiet pakalpojumam Gemini pārlūkā MDR Browser savā ierīcē, pat ja pārlūka MDR Browser logs ir minimizēts.</translation>
+<translation id="4663146279619056668">MDR Browser cilne</translation>
+<translation id="2905102002497789127">Papildu drošības nolūkos MDR Browser šifrēs jūsu datus.</translation>
+<translation id="3433689945358025278">Pierakstieties pārlūkā MDR Browser, lai varētu piekļūt parolēm, grāmatzīmēm un citiem datiem visās savās ierīcēs.</translation>
+<translation id="2738871930057338499">Nevar izveidot savienojumu ar internetu. HTTP 403 — aizliegts. Lūdzu, pārbaudiet starpniekservera konfigurāciju.</translation>
+<translation id="2753623023919742414">Noklikšķiniet, lai meklētu</translation>
+<translation id="5649126791327332810">Iestatiet MDR Browser kā noklusējuma PDF failu skatītāju.</translation>
+<translation id="8849582027716345760">Šis paplašinājums satur ļaunprātīgu programmatūru un nav drošs. Noņemiet to no pārlūka MDR Browser, lai tas jūsu apmeklētajās vietnēs vairs nevarētu skatīt un mainīt jūsu datus, tostarp jūsu personas informāciju.</translation>
+<translation id="2799223571221894425">Restartēt</translation>
+<translation id="4694375817868962056">Jūsu MDR Browser</translation>
+<translation id="2816462166102338036">Meklēt šo videoklipu, izmantojot attēlu meklēšanas funkciju</translation>
+<translation id="7012405357604721806">Brīdinājums! MDR Browser nevar novērst to, ka paplašinājumi ieraksta jūsu pārlūkošanas vēsturi. Lai atspējotu šo paplašinājumu izolētajā režīmā, noņemiet šīs opcijas atlasi.</translation>
+<translation id="2841525013647267359">Tulkot no šādas valodas:</translation>
+<translation id="2846251086934905009">Instalēšanas kļūda: instalēšanas programma nepabeidza darbu. Instalēšana ir priekšlaikus pārtraukta.</translation>
+<translation id="6209428693285460773">Tiek nodrošināta jūsu aizsardzība pārlūkprogrammā MDR Browser. Šis režīms var tikt izmantots jūsu drošības uzlabošanai citās Google lietotnēs, kad esat pierakstījies.</translation>
+<translation id="2885378588091291677">Uzdevumu pārvaldnieks</translation>
+<translation id="731281995255631640">Par &amp;MDR Browser</translation>
+<translation id="2915996080311180594">Restartēt vēlāk</translation>
+<translation id="7197557718896338428">Jūsu dati ir šifrēti, izmantojot ieejas frāzi. Ievadiet ieejas frāzi, lai izmantotu un saglabātu MDR Browser datus savā Google kontā.</translation>
+<translation id="2945997411976714835">Instalēšanas kļūda: neizdevās palaist instalēšanas programmu.</translation>
+<translation id="3689365281557226329">Ātrāk pierakstieties vietnēs, izmantojot saglabātās paroles pārlūkam MDR Browser operētājsistēmā iOS.</translation>
+<translation id="1284854116743124470">Pārlūku MDR Browser pārvalda jūsu organizācija</translation>
+<translation id="2630340172486892304">MDR Browser ir atjaunināts</translation>
+<translation id="5039321609912184708">Ja kādā vietnē tiek mēģināts nozagt jūsu paroli vai ja jūs lejupielādējat kaitīgu failu, MDR Browser var arī nosūtīt attiecīgos URL, tostarp lapas satura fragmentus, uz funkciju Droša pārlūkošana.</translation>
+<translation id="2198585458398120469">Lai tiktu lietoti jūsu vecāka izvēlētie iestatījumi un jūs tiešsaistē saņemtu labāku aizsardzību, pierakstieties pārlūkā MDR Browser</translation>
+<translation id="9120056894895952067">Tiek aizsargāta MDR Browser atmiņa no citām lietojumprogrammām jūsu datorā.</translation>
+<translation id="3003694935412297923">Visi uzdevumi</translation>
+<translation id="8031159123173469205">{count,plural, =1{Pārlūkā MDR Browser ir jāverificē jūsu identitāte, lai noteiktus datus varētu saglabāt jūsu Google kontā un izmantot visās jūsu ierīcēs. Ja izrakstīsieties tūlīt, šie dati (1 vienums) tiks dzēsti.}zero{Pārlūkā MDR Browser ir jāverificē jūsu identitāte, lai noteiktus datus varētu saglabāt jūsu Google kontā un izmantot visās jūsu ierīcēs. Ja izrakstīsieties tūlīt, šie dati ({count} vienumu) tiks dzēsti.}one{Pārlūkā MDR Browser ir jāverificē jūsu identitāte, lai noteiktus datus varētu saglabāt jūsu Google kontā un izmantot visās jūsu ierīcēs. Ja izrakstīsieties tūlīt, šie dati ({count} vienums) tiks dzēsti.}other{Pārlūkā MDR Browser ir jāverificē jūsu identitāte, lai noteiktus datus varētu saglabāt jūsu Google kontā un izmantot visās jūsu ierīcēs. Ja izrakstīsieties tūlīt, šie dati ({count} vienumi) tiks dzēsti.}}</translation>
+<translation id="3902776025902467862">Atveriet vietrādi <ph name="URL" /> jaunā cilnē pārlūkā MDR Browser.</translation>
+<translation id="8752627756707493907">Lai piekļūtu paplašinājumiem un citiem datiem visās savās ierīcēs, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="474655906279130804">Notiek pievienošana pārlūkam MDR Browser...</translation>
+<translation id="3038232873781883849">Gaida, lai instalētu...</translation>
+<translation id="3045032126857188731">Tulkojuma valoda: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Aizvērt atsauksmju dialoglodziņu</translation>
+<translation id="5447397335277700168">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem no <ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Citi MDR Browser profili</translation>
+<translation id="2464420885801058130">Paplašinājumi ir papildinājumi, kas ļauj pielāgot pārlūku MDR Browser. Paplašinājumi palīdz jums pielāgot pārlūku MDR Browser, sākot no darba organizēšanas līdz ikdienas uzdevumu vienkāršošanai.</translation>
+<translation id="6007550551556665862">Palīdzēt uzlabot MDR Browser, nosūtot Google serveriem avāriju pārskatus un <ph name="UMA_LINK" /></translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{Vismaz viens MDR Browser paplašinājums piekļuva 1 USB ierīcei}=1{Vismaz viens MDR Browser paplašinājums piekļūst 1 USB ierīcei}zero{Vismaz viens MDR Browser paplašinājums piekļūst # USB ierīcēm}one{Vismaz viens MDR Browser paplašinājums piekļūst # USB ierīcei}other{Vismaz viens MDR Browser paplašinājums piekļūst # USB ierīcēm}}</translation>
+<translation id="656864492553740065">Lai iegūtu lasīšanas sarakstu un citus datus no ierīces <ph name="DEVICE" />, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="5337356016664705072">MDR Browser vēsture</translation>
+<translation id="5301393738310796504">Instalēšanas programmai neizdevās atarhivēt arhīvu. Lejupielādējiet MDR Browser vēlreiz.</translation>
+<translation id="310459126943037700">Neizdevās pabeigt uzdevumus.</translation>
+<translation id="7444714569515977681">Nevainojami sinhronizējiet savas paroles, grāmatzīmes un vēsturi visās ierīcēs. Ērti piekļūstiet zināmajām un iecienītajām funkcijām, atjauninot noklusējuma pārlūku uz MDR Browser.</translation>
+<translation id="655491730723969740">Pārlūkā MDR Browser tiek izmantots jūsu mikrofons.</translation>
+<translation id="3137969841538672700">Velciet, lai meklētu</translation>
+<translation id="515084003485441036">Šī cilne izmanto papildu resursus. Lai uzlabotu veiktspēju, ļaujiet pārlūkam MDR Browser padarīt to neaktīvu.</translation>
+<translation id="5623295609630032409">Lai kopīgotu ekrānu, sistēmas iestatījumos atļaujiet ekrāna ierakstīšanu pārlūkā MDR Browser.</translation>
+<translation id="4670188058545312707">Restartēt MDR Browser</translation>
+<translation id="3161522574479303604">Visas valodas</translation>
+<translation id="6806397034627088611">Atvērt saiti inko&amp;gnito režīma logā</translation>
+<translation id="3183555099201190073">Piekļūstiet meklēšanai no jebkuras cilnes</translation>
+<translation id="8023215668761228298">Pielāgojiet savu jauno MDR Browser profilu.</translation>
+<translation id="7262499536803365026">Varat turpināt tērzēšanu MI režīmā, nepārslēdzot cilnes. Lai sāktu darbu, pierakstieties pārlūkā MDR Browser. Jūs arī varēsiet piekļūt parolēm un citiem datiem visās savās ierīcēs.</translation>
+<translation id="3379903171742060925">Vēlāk pārlūkā MDR Browser var tikt vaicāts, vai vēlaties izmantot saglabāto informāciju veidlapu automātiskai aizpildei.</translation>
+<translation id="3973309655529494472">MDR Browser nevar nolasīt savu datu direktoriju un ierakstīt tajā:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Lai piekļūtu paplašinājumiem un citiem datiem no ierīces <ph name="DEVICE" />, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. Izolētais logs netiks atkārtoti atvērts.}zero{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. # izolētie logi netiks atkārtoti atvērti.}one{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. # izolētais logs netiks atkārtoti atvērts.}other{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. # izolētie logi netiks atkārtoti atvērti.}}</translation>
+<translation id="3286538390144397061">Restartēt tūlīt</translation>
+<translation id="6029927841294050172">Trūkst Google API atslēgu. Tiks atspējotas dažas MDR Browser funkcijas.</translation>
+<translation id="8365101736791205358">Turpināt lietotņu izpildi fonā, kad MDR Browser ir aizvērts</translation>
+<translation id="3154978389047687165">Pārlūkā MDR Browser tiks parādīts brīdinājums pirms jebkuras vietnes ielādes, izmantojot nedrošu savienojumu.</translation>
+<translation id="3352986031709923790">meklēšanas apgabala augšējais labais stūris: <ph name="RIGHT" />% pa labi, <ph name="TOP" />% augšdaļā</translation>
+<translation id="6849163490687420204">MDR Browser dati jūsu kontā</translation>
+<translation id="2456438712786658624">Izmantojiet savas paroles pārlūkā MDR Browser savā tālrunī</translation>
+<translation id="3387527074123400161">Chromium OS</translation>
+<translation id="1535298790988178149">Vai pāriet uz esošo MDR Browser profilu?</translation>
+<translation id="3412460710772753638">Tā tiks atjaunināta Paroļu pārvaldniekā šajā ierīcē</translation>
+<translation id="4174158660128257296">Lai piekļūtu grāmatzīmēm un citiem datiem no ierīces <ph name="DEVICE" />, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="3438772217992559640">Meklēt šajā cilnē, izmantojot attēlu meklēšanas funkciju</translation>
+<translation id="7209019370581845850">Izmantojiet funkciju “Droša pārlūkošana ar papildu aizsardzību” pārlūkā MDR Browser savā tālrunī</translation>
+<translation id="8180822627899084651">Notiek MDR Browser pielāgošana…</translation>
+<translation id="2061704242949199267">Veicot šo darbību, no šīs ierīces tiks dzēsts(-i) <ph name="ITEMS_COUNT" /> vienums(-i). Lai vēlāk izgūtu datus, pierakstieties pārlūkā MDR Browser kā <ph name="USER_EMAIL" />.</translation>
+<translation id="6145005470318763610">Lai pārslēgtos starp MDR Browser profiliem, izmantojiet īsinājumtaustiņu <ph name="SHORTCUT" />.</translation>
+<translation id="4292802680189097908">Aizveriet visus MDR Browser logus un mēģiniet vēlreiz.</translation>
+<translation id="4776455890940056665">Lai kopīgotu logu, sistēmas iestatījumos atļaujiet ekrāna ierakstīšanu pārlūkā MDR Browser.</translation>
+<translation id="7180124689052054715">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />.  Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="1687901521066865822">Kvadrātkods pārlūka MDR Browser lejupielādei mobilajās ierīcēs</translation>
+<translation id="8673161739488428094">Lai kopīgotu ekrānu, sistēmas iestatījumos atļaujiet ekrāna ierakstīšanu pārlūkā MDR Browser.</translation>
+<translation id="3597003331831379823">Neizdevās izpildīt iestatīšanu ar augstām privilēģijām. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Pierakstīšanās pārlūkā MDR Browser</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Abonements.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz restartēsiet pārlūku.}=1{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz restartēsiet pārlūku. Jūsu inkognito režīma logs netiks atkārtoti atvērts.}zero{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz restartēsiet pārlūku. # jūsu inkognito režīma logi netiks atkārtoti atvērti.}one{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz restartēsiet pārlūku. # jūsu inkognito režīma logs netiks atkārtoti atvērts.}other{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz restartēsiet pārlūku. # jūsu inkognito režīma logi netiks atkārtoti atvērti.}}</translation>
+<translation id="3667616615096815454">Nevar instalēt. Lietojumprogramma serverim nav zināma.</translation>
+<translation id="859996714801708641">Izmantot jūsu <ph name="BEGIN_LINK" />ieejas frāzi<ph name="END_LINK" /> visu MDR Browser datu šifrēšanai jūsu Google kontā. Maksājumu veidi un adreses no pakalpojuma Google Pay netiks šifrētas. Pārlūkā MDR Browser saglabātā pārlūkošanas vēsture netiks sinhronizēta.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Lai lietotu šo atjauninājumu, administrators lūdz restartēt pārlūku MDR Browser.}=1{Lai lietotu šo atjauninājumu, administrators lūdz restartēt pārlūku MDR Browser. Jūsu inkognito režīma logs netiks atkārtoti atvērts.}zero{Lai lietotu šo atjauninājumu, administrators lūdz restartēt pārlūku MDR Browser. # jūsu inkognito režīma logi netiks atkārtoti atvērti.}one{Lai lietotu šo atjauninājumu, administrators lūdz restartēt pārlūku MDR Browser. # jūsu inkognito režīma logs netiks atkārtoti atvērts.}other{Lai lietotu šo atjauninājumu, administrators lūdz restartēt pārlūku MDR Browser. # jūsu inkognito režīma logi netiks atkārtoti atvērti.}}</translation>
+<translation id="7494440066974007215">Atvērt saiti jaunā MDR Browser &amp;cilnē</translation>
+<translation id="1142432405964005937">Saistiet pārlūku MDR Browser un citus Google pakalpojumus personalizēšanai un citiem mērķiem</translation>
+<translation id="3729187154190517324">Padziļiniet meklēšanu, izmantojot pogu “Pievienot cilni un citu kontekstu”, lai pievienotu vairākas cilnes, failus un rīkus.</translation>
+<translation id="3751920144677881410">Izmantojot rīkjoslā pieejamo pogu “Meklēšanas sānu panelis”, varat atkārtoti atvērt meklēšanas sānu paneli, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="1966673974663065668">Pārvaldīt MDR Browser profilus</translation>
+<translation id="6138388086943962167">Uzziniet, kāpēc MDR Browser bloķē noteiktas lejupielādes</translation>
+<translation id="1771746530083306946">Tiek izmantota ierīces krātuve. MDR Browser noņem neizmantotos MI modeļus pēc 45 dienām vai tad, ja krātuvē ir maz vietas.</translation>
+<translation id="2618897748276260147">Ja kaut kas būs jāpārskata, saņemsiet MDR Browser paziņojumu</translation>
+<translation id="2064246880163605640">Pārlūkā MDR Browser tiek iepriekš ielādētas lapas, ko jūs, iespējams, apmeklēsiet. Tādējādi var tās ielādēt ātrāk tad, kad tās tiešām apmeklējat.</translation>
+<translation id="3810973564298564668">Pārvaldīt</translation>
+<translation id="322671736171207869">Lai izmantotu savas saglabātās paroles, izmantojiet saiti kvadrātkodā, lejupielādējiet pārlūku MDR Browser operētājsistēmai iOS un pierakstieties savā Google kontā.</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> — MDR Browser</translation>
+<translation id="846941845342688853">Lai piekļūtu grāmatzīmēm un citiem datiem visās savās ierīcēs, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. Izolētais logs netiks atkārtoti atvērts.}zero{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. # izolētie logi netiks atkārtoti atvērti.}one{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. # izolētais logs netiks atkārtoti atvērts.}other{Lai lietotu šo atjauninājumu, administrators lūdz atkārtoti palaist pārlūku MDR Browser. # izolētie logi netiks atkārtoti atvērti.}}</translation>
+<translation id="3885770153807205175">Valodas atlasītājs</translation>
+<translation id="1549240839292824457">Pielāgojiet un kontrolējiet pārlūkprogrammu MDR Browser. Ir nepieciešama jūsu uzmanība. Noklikšķiniet, lai skatītu plašāku informāciju.</translation>
+<translation id="3892148308691398805">Kopēt tekstu</translation>
+<translation id="6058090227653357262">Šis paplašinājums pārkāpj Chrome interneta veikala politiku, un, iespējams, tas nav drošs. Noņemiet to no pārlūka MDR Browser, lai tas jūsu apmeklētajās vietnēs vairs nevarētu skatīt un mainīt jūsu datus, tostarp jūsu personas informāciju.</translation>
+<translation id="3909954316701345612">Jauna ikona, tā pati saīsne: noklikšķiniet, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanas paneli.</translation>
+<translation id="3941890832296813527">Instalēšanas kļūda: instalēšanas programmas faila nosaukums nav derīgs vai netiek atbalstīts.</translation>
+<translation id="8584764500664713471">MDR Browser mēģina nokopēt paroles. Lai to atļautu, ierakstiet savu Windows paroli.</translation>
+<translation id="8416331904807454488">Lai iegūtu saglabāto informāciju un citus datus visās savās ierīcēs, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="5394481518945856987">Šis pārvaldītais pārlūks var izmantot Gemini, ko darbam iestatīja <ph name="DOMAIN" />. Tas var atrast informāciju un sniegt atbildes, kuru pamatā ir organizācijas faili un pakalpojumi. Lai pārslēgtos, ir atkārtoti jāpalaiž pārlūks MDR Browser.</translation>
+<translation id="395904275706073188">Aizsargātas lapas nevar lasīt. Izmēģiniet citu lapu.</translation>
+<translation id="9197657550793246813">Uzziniet, kā MDR Browser rūpējas par jūsu drošību</translation>
+<translation id="3967822245660637423">Lejupielāde pabeigta</translation>
+<translation id="5903393561386185025">Kad rakstāt adreses joslā vai meklēšanas lodziņā, pārlūks MDR Browser nosūta rakstīto tekstu jūsu organizācijas meklēšanas, MI un starpnieku rīkiem, lai iegūtu ieteikumus.</translation>
+<translation id="3975724895399328945">Par Google Chrome for Testing</translation>
+<translation id="399788104667917863">Piespraust rīkjoslai</translation>
+<translation id="4016217212818346953">Gādājiet par drošību, izmantojot paroļu pārvaldnieku</translation>
+<translation id="4022972681110646219">Tulkot ekrāna tekstu</translation>
+<translation id="4023601594785368013">Oriģinālvaloda: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Atveriet saites pārlūkā MDR Browser no jebkuras lietotnes. Turklāt pārlūks tiks piesprausts uzdevumjoslā, lai nodrošinātu ērtāku piekļuvi.</translation>
+<translation id="2690749336038562525">Palīdziet uzlabot pārlūku MDR Browser, ziņojot par <ph name="BEGIN_LINK" />pašreizējiem iestatījumiem<ph name="END_LINK" />.</translation>
+<translation id="4055805654398742145">P&amp;aroļu pārvaldnieks</translation>
+<translation id="4062925381179797083">Rīkjoslā pieejamajai pogai “Meklēšanas panelis” ir jauna ikona. Noklikšķiniet uz tās, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanas paneli.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots vienu minūti. Pārlūkošanas dati tiek izdzēsti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes.}zero{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots # minūtes. Pārlūkošanas dati tiek izdzēsti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes.}one{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots # minūti. Pārlūkošanas dati tiek izdzēsti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes.}other{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots # minūtes. Pārlūkošanas dati tiek izdzēsti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes.}}</translation>
+<translation id="5069381938622488898">MDR Browser inkognito režīms</translation>
+<translation id="6315903673430525284">Pāriet uz lapu “Par MDR Browser”</translation>
+<translation id="5756699027694211259">Pielāgojiet pārlūku MDR Browser, lai piešķirtu tam jaunu izskatu.</translation>
+<translation id="7076739473598670131">P&amp;ielāgot pārlūku MDR Browser</translation>
+<translation id="4148957013307229264">Notiek instalēšana...</translation>
+<translation id="201672634609022878">Atjauniniet MDR Browser, lai gādātu par savu drošību</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> — pierakstīšanās tīklā — MDR Browser</translation>
+<translation id="2822045625666043406">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs.</translation>
+<translation id="6069926468739824214">Atklājiet lieliskas lietotnes, spēles, paplašinājumus un motīvus, ko varat izmantot pārlūkā MDR Browser.</translation>
+<translation id="8957046193922728382">Lai piekļūtu šim paplašinājumam un citiem datiem visos savos datoros, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="4488910921611093539">Lai tiktu lietoti jūsu vecāka izvēlētie iestatījumi un jūs tiešsaistē saņemtu labāku aizsardzību, pārslēdzieties uz MDR Browser profilu, kurā jau pierakstījāties ar kontu <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="4222932583846282852">Notiek atcelšana...</translation>
+<translation id="4224210481850767180">Instalēšana ir atcelta.</translation>
+<translation id="1334448238760841014">Tiek rādīts brīdinājums par bīstamām vietnēm (pat ja Google par tām iepriekš nezināja), analizējot vairāk datu no vietnēm, nekā analizē standarta aizsardzība. Varat izlaist MDR Browser brīdinājumus.</translation>
+<translation id="2106283763935989209">Izrakstīties no pārlūka MDR Browser</translation>
+<translation id="105379758786178132">Saņemt palīdzību par MDR Browser</translation>
+<translation id="4275788652681621337">Aizvērt sānu paneli</translation>
+<translation id="4281844954008187215">Google pakalpojumu noteikumi</translation>
+<translation id="5021133987729193121">Instalācija neizdevās nenoteiktas kļūdas dēļ. Ja MDR Browser šobrīd darbojas, aizveriet to un mēģiniet vēlreiz.</translation>
+<translation id="3288435999126552884">Paroļu eksportēšana no pārlūka MDR Browser</translation>
+<translation id="4304713468139749426">Paroļu pārvaldnieks</translation>
+<translation id="4334241893986177674">Meklēt šajā ekrānuzņēmumā</translation>
+<translation id="2100622604519138193">Palaist pārlūku MDR Browser, kad tiek palaista operētājsistēma Windows</translation>
+<translation id="4400772909124543403">Neviens atjauninājums nav pieejams.</translation>
+<translation id="7845259862053543963">Vai tik un tā aizvērt pārlūku MDR Browser?</translation>
+<translation id="4413205837991854510">Vienmēr rādīt funkcijas Attēlu meklēšana saīsni</translation>
+<translation id="1485369995412601905">Ļaut pārlūkam MDR Browser darboties fonā</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser iesaka to noņemt. <ph name="BEGIN_LINK" />Uzziniet vairāk par atbalstītajiem paplašinājumiem<ph name="END_LINK" />.}zero{MDR Browser iesaka tos noņemt. <ph name="BEGIN_LINK" />Uzziniet vairāk par atbalstītajiem paplašinājumiem<ph name="END_LINK" />.}one{MDR Browser iesaka tos noņemt. <ph name="BEGIN_LINK" />Uzziniet vairāk par atbalstītajiem paplašinājumiem<ph name="END_LINK" />.}other{MDR Browser iesaka tos noņemt. <ph name="BEGIN_LINK" />Uzziniet vairāk par atbalstītajiem paplašinājumiem<ph name="END_LINK" />.}}</translation>
+<translation id="3841179876694616308">Pielāgot un kontrolēt MDR Browser</translation>
+<translation id="4427306783828095590">Uzlabotā aizsardzība labāk bloķē pikšķerēšanas mēģinājumus un ļaunprātīgu programmatūru</translation>
+<translation id="4434353761996769206">Instalēšanas kļūda: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596">Pārlūku MDR Browser pārvalda organizācija “<ph name="MANAGER" />”</translation>
+<translation id="2882173109344517905">Pievienot MDR Browser profilu</translation>
+<translation id="4447409407328223819">Par Chrome for Testing</translation>
+<translation id="3301434841985579173">Lai izmantotu un saglabātu MDR Browser datus savā Google kontā, ievadiet ieejas frāzi.</translation>
+<translation id="4493028449971051158">Palaišanas kļūda: lūdzu, palaidiet instalēšanas programmu kā administrators.</translation>
+<translation id="4501471624619070934">Instalēšana neizdevās, jo šajā valstī piekļuve ir ierobežota.</translation>
+<translation id="503112054478658818">Nav norādīta konfidencialitātes prakse šim paplašinājumam, piemēram, kā tas vāc un izmanto datus. MDR Browser iesaka to noņemt.</translation>
+<translation id="1757739158539396408">Laipni lūdzam pārlūkā MDR Browser (tika atvērts jauns pārlūka logs)!</translation>
+<translation id="322192317743646663">Pārlūkam MDR Browser ir nepieciešama atļauja jūsu apkārtnes kartēšanai un roku kustību izsekošanai</translation>
+<translation id="3658814715607415342">Ar kontu <ph name="USER_EMAIL_ADDRESS" /> jau esat pierakstījies citā MDR Browser profilā</translation>
+<translation id="6574428179951041348">Pārlūkā MDR Browser tiek iepriekš ielādētas lapas, tādējādi paātrinot pārlūkošanu un meklēšanu. Varat <ph name="BEGIN_LINK" />uzzināt vairāk par lapu iepriekšēju ielādi<ph name="END_LINK" />.</translation>
+<translation id="4549180975214802957">Uzlabojiet tiešsaistes drošību visiem lietotājiem, ziņojot par vietni, kas, jūsuprāt, ir kaitīga.</translation>
+<translation id="8485859001201637411">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo jūs izslēdzāt drošu pārlūkošanu un failu nevar verificēt.</translation>
+<translation id="102490036046070606">Izmēģiniet Google Lens pārlūkā MDR Browser savā tālrunī</translation>
+<translation id="4594305310729380060">Tā tiks saglabāta Paroļu pārvaldniekā šajā ierīcē</translation>
+<translation id="8280499656782147020">MDR Browser lietotnes</translation>
+<translation id="4598116752460667024">Sarakstā meklējiet jebkuru procesu.</translation>
+<translation id="4602691126289526388">Ērti uzdodiet jautājumus pārlūkošanas laikā, izmantojot meklēšanu.</translation>
+<translation id="1767893573208388575">Atjaunināšana ir gandrīz pabeigta. Lai pabeigtu atjaunināšanu, atkārtoti palaidiet pārlūku MDR Browser.</translation>
+<translation id="6897131831939630033">Paātrina vietņu darbību, izmantojot MDR Browser programmu V8, taču nedaudz samazina MDR Browser izturību pret uzbrukumiem.</translation>
+<translation id="1823081020718386632">Atvērt meklēšanu pārlūkā MDR Browser</translation>
+<translation id="6796948664203193990">Kopīgojiet ekrānuzņēmumu ar saturu ārpus pārlūka MDR Browser, piemēram, ar citām lietotnēm vai failiem.</translation>
+<translation id="335555709419943217">MDR Browser profils</translation>
+<translation id="7212283635739427532">Brīdinājums! MDR Browser nevar novērst to, ka paplašinājumi ieraksta jūsu pārlūkošanas vēsturi. Lai atspējotu šo paplašinājumu inkognito režīmā, noņemiet šīs opcijas atlasi.</translation>
+<translation id="7426475031302484643">Ja kopīgojat arī MDR Browser lietojuma pārskatus, šajos pārskatos tiek iekļauti jūsu apmeklētie vietrāži URL.</translation>
+<translation id="4673710618874938871">Veikta pierakstīšanās kā lietotājam <ph name="USER_NAME" />, un jums ir abonements. Atvērt konta izvēlni</translation>
+<translation id="3765435908332225348">Šķiet, ka profils tiek izmantots citā MDR Browser procesā (<ph name="PROCESS_ID" />) citā datorā (<ph name="HOST_NAME" />). Lai profils netiktu bojāts, pārlūkā MDR Browser tas ir bloķēts. Ja esat pārliecināts, ka šis profils netiek izmantots citos procesos, varat to atbloķēt un restartēt pārlūku MDR Browser.</translation>
+<translation id="4680828127924988555">Atcelt instalēšanu</translation>
+<translation id="3381330762675307939">Noteikti jūsu MDR Browser dati vēl nav saglabāti jūsu Google kontā. Pirms izrakstāties, uzgaidiet dažas minūtes. Ja izrakstīsieties tūlīt, šie dati tiks dzēsti.</translation>
+<translation id="1687660168246777811">Kamēr esat pierakstījies, pārlūkā MDR Browser varat izmantot savas paroles un citu saturu no Google konta. <ph name="SHORTCUT" /> var mainīt jūsu Google pakalpojumu iestatījumus.</translation>
+<translation id="6684821366215134420">Kāds iepriekš pierakstījās pārlūkā MDR Browser šajā datorā, izmantojot e-pasta adresi <ph name="ACCOUNT_EMAIL_LAST" />. Lūdzu, izveidojiet jaunu MDR Browser lietotāju, lai nošķirtu savu informāciju.</translation>
+<translation id="4724676981607797757">Instalēšana neizdevās, jo radās neatbalstīta protokola kļūda.</translation>
+<translation id="2065467587095833265">Vai tik un tā aizvērt pārlūku MDR Browser?</translation>
+<translation id="6972919806696340123">Tikko tika piemērots īpašs MDR Browser drošības atjauninājums. Restartējiet tūlīt, un mēs atjaunosim jūsu cilnes.</translation>
+<translation id="3456317363952172806">Pēdējā laikā šī vietne nav apmeklēta. Pārlūkā MDR Browser tika noņemtas šādas atļaujas: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> un vēl <ph name="COUNT" />.</translation>
+<translation id="546199343847913327">Plašāka piekļuve jūsu pārlūkā MDR Browser saglabātajai informācijai</translation>
+<translation id="6655337366131331908">Ja pakalpojums Gemini pārlūkā MDR Browser ir atvērts, jaunu ciļņu izveidošanas laikā sānu panelis paliek atvērts.</translation>
+<translation id="479167709087336770">Šeit tiek izmantota tāds pats pareizrakstības pārbaudītājs, kāds tiek izmantots Google meklēšanā. Pārlūkprogrammā ievadītais teksts tiek nosūtīts Google serveriem. Jebkurā brīdī varat mainīt šo darbību iestatījumos.</translation>
+<translation id="1074062470043687655">Izmantot MDR Browser, nepierakstoties kontā</translation>
+<translation id="4723346246352070488">Ienākošo savienojumu kārtula pārlūkam MDR Browser, lai atļautu mDNS datplūsmu.</translation>
+<translation id="882115700940315531">Atkārtoti palaist, lai atjauninātu &amp;MDR Browser</translation>
+<translation id="4918086044614829423">Pieņemt</translation>
+<translation id="4918844574251943176">Attēls ir nokopēts</translation>
+<translation id="9028081038728158856">Lai piekļūtu lasīšanas sarakstam un citiem datiem visās savās ierīcēs, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="6624170372726963896">MDR Browser darbojas fona režīmā.</translation>
+<translation id="3357712412121675994">Noklikšķiniet, lai aizvērtu MDR Browser pierakstīšanās dialoglodziņu</translation>
+<translation id="3163205996600552963">Izmantojot MDR Browser profilus, varat nodalīt visu savu MDR Browser saturu. Izveidojiet profilus draugiem un ģimenes locekļiem vai nodaliet darba un izklaides saturu.</translation>
+<translation id="2867563665791530360">Jūsu konts pārlūkā MDR Browser</translation>
+<translation id="5088350632679445418">Sākt jaunu pavedienu, izmantojot pakalpojumu Meklēšana</translation>
+<translation id="7694469628235884236">Pārlūkam MDR Browser ir nepieciešama atļauja izsekot jūsu roku kustības.</translation>
+<translation id="4412837887439157634">Pēdējā laikā šī vietne nav apmeklēta. Pārlūkā MDR Browser tika noņemtas šādas atļaujas: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />, <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Pierakstīšanās pārlūkprogrammā MDR Browser</translation>
+<translation id="5174969993834422967">Parasti jūs bloķējat paziņojumus. Lai ļautu šai vietnei sūtīt jums paziņojumus, noklikšķiniet uz paziņojumu ikonas atrašanās vietas joslas labajā stūrī.</translation>
+<translation id="5174983315706567306">Diskā nepietiek brīvas vietas.</translation>
+<translation id="5184662919967270437">Notiek ierīces atjaunināšana</translation>
+<translation id="4732881223548539328">MDR Browser kontam nepieciešama atkārtota autentifikācija</translation>
+<translation id="5902606251666248063">Izrakstīšanās no MDR Browser</translation>
+<translation id="5234764350956374838">Nerādīt</translation>
+<translation id="5248765037108226189">Varat atkārtoti atvērt meklēšanu pārlūkā Chrome, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="1795718903437651329">Atvērt saiti inko&amp;gnito režīma logā</translation>
+<translation id="5251599664870628153">Rīkjoslā pieejamajai pogai “Meklēšanas sānu panelis” ir jauna ikona. Noklikšķiniet uz tās, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanas sānu paneli.</translation>
+<translation id="5254294706894496832">Varat piespraust meklēšanas paneli, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="3776585911507848288">Lai ieviestu veiktās izmaiņas, atkārtoti palaidiet pārlūku MDR Browser.</translation>
+<translation id="5328530575321866681">Iegūt lietotni MDR Browser</translation>
+<translation id="5794779315189846589">Ja veicat pārlūkošanu inkognito režīmā, pārlūkā MDR Browser tiks parādīts brīdinājums pirms vietnes ielādes, izmantojot nedrošu savienojumu.</translation>
+<translation id="3759917131288367400">Meklēšana pārlūkā MDR Browser</translation>
+<translation id="4976530349758652279">MDR Browser atjauninātājs: iekšējais pakalpojums</translation>
+<translation id="8785702970435703454">Izmantojiet tās kopā ar citām Gemini funkcijām pārlūkā MDR Browser.</translation>
+<translation id="5346389065299425353">Padziļiniet meklēšanu, pievienojot vairākas cilnes, failus un rīkus.</translation>
+<translation id="3297943073712945203">Pārlūkā MDR Browser tika atrasti daži drošības ieteikumi par jūsu atsauksmi</translation>
+<translation id="6578666477434983265">Citi MDR Browser profili</translation>
+<translation id="5368118228313795342">Papildu kods: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Lai izmantotu personalizēšanu, iekļaujiet pārlūku MDR Browser iestatījumā “Darbības tīmeklī un lietotnēs”</translation>
+<translation id="3695535096270971764">Atvērt meklēšanu pārlūkā MDR Browser</translation>
+<translation id="2204145301767973622">Uzzināt, kāpēc pārlūkā MDR Browser daži faili tiek bloķēti</translation>
+<translation id="4003411774448482947">Notiek MDR Browser atjaunināšana (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs.</translation>
+<translation id="4125335347095960128">Atļaut pierakstīties pārlūkā MDR Browser</translation>
+<translation id="8676776310883036707">Noņemt no pārlūka MDR Browser</translation>
+<translation id="4622639926532827347">Samazina veiktspēju, taču uzlabo MDR Browser izturību pret uzbrukumiem.</translation>
+<translation id="6702144393897379516">Iestatīt MDR Browser kā noklusējuma pārlūku</translation>
+<translation id="6438541570702665986">Rādīt MDR Browser meklēšanu Windows uzdevumu joslā un ieslēgt īsinājumtaustiņus.</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> — MDR Browser beta versija</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser iesaka pārtraukt tās cilnes darbību, kas palēnina pārlūka darbību}zero{MDR Browser iesaka pārtraukt to ciļņu darbību, kas palēnina pārlūka darbību}one{MDR Browser iesaka pārtraukt to ciļņu darbību, kas palēnina pārlūka darbību}other{MDR Browser iesaka pārtraukt to ciļņu darbību, kas palēnina pārlūka darbību}}</translation>
+<translation id="6536080860521889956">Iespējams, pārlūks MDR Browser nedarbosies pareizi, jo tas vairs netiek atbalstīts šajā Linux izdevumā.</translation>
+<translation id="5447409524894069858">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo šis fails var kaitēt jūsu personīgajiem un sociālo tīklu kontiem</translation>
+<translation id="5029881908017935689">MDR Browser mēģina rediģēt paroles. Lai to atļautu, ierakstiet savu Windows paroli.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Pārtraukt cilnes kopīgošanu ar pakalpojumu Meklēšana}zero{Pārtraukt # ciļņu kopīgošanu ar pakalpojumu Meklēšana}one{Pārtraukt # cilnes kopīgošanu ar pakalpojumu Meklēšana}other{Pārtraukt # ciļņu kopīgošanu ar pakalpojumu Meklēšana}}</translation>
+<translation id="5524890928877629608">meklēšanas apgabala augšējais kreisais stūris: <ph name="LEFT" />% pa kreisi, <ph name="TOP" />% augšdaļā</translation>
+<translation id="1021244590469317317">Atvērt PDF failus pārlūkā MDR Browser</translation>
+<translation id="5557035028197464376">Meklēšana ir piesprausta rīkjoslai pārlūkā Chrome.</translation>
+<translation id="4807424000515955653">Drošības apsvērumu dēļ pārlūkā MDR Browser tiek izslēgta JavaScript optimizācija, kad pirmoreiz apmeklējat kādu vietni.
+
+Ja šī lapa nedarbojas, kā paredzēts, mēģiniet atļaut optimizāciju.</translation>
+<translation id="4637588204431169008">Rādīt pakalpojumu Gemini pārlūkā MDR Browser Mac izvēļņu joslā un ieslēgt īsinājumtaustiņu</translation>
+<translation id="352389859914127594">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem no <ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Palaišanas kļūda: lūdzu, palaidiet instalēšanas programmu kā parasts lietotājs, nevis kā administrators.</translation>
+<translation id="8794410605212679232">Izmantojiet pārlūku MDR Browser pēc noklusējuma un piespraudiet to</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Kopīgot cilni ar pakalpojumu Meklēšana}zero{Kopīgot # cilnes ar pakalpojumu Meklēšana}one{Kopīgot # cilni ar pakalpojumu Meklēšana}other{Kopīgot # cilnes ar pakalpojumu Meklēšana}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. Izolētais logs netiks atkārtoti atvērts.}zero{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. # izolētie logi netiks atkārtoti atvērti.}one{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. # izolētais logs netiks atkārtoti atvērts.}other{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. # izolētie logi netiks atkārtoti atvērti.}}</translation>
+<translation id="5596627076506792578">Citas opcijas</translation>
+<translation id="3887521020527023889">Jūs neizmantojat jaunās funkcijas un drošības labojumus. Lai atjauninātu pārlūku MDR Browser, izmantojiet pakotnes pārvaldības sistēmu.</translation>
+<translation id="5608863008645990586">Pārslēgties uz Gemini Enterprise, ko pārvalda <ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524"><ph name="IMPORTANT_UPDATE" /> ir gatavs. Varat veikt atkārtotu palaišanu tūlīt vai iestatīt, lai pārlūks MDR Browser tiktu atjaunināts, kad nākamreiz ekrāns būs ieslēgts un netiks izmantots vismaz <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Ir pieejams MDR Browser atjauninājums}=1{Ir pieejams MDR Browser atjauninājums}zero{MDR Browser atjauninājums ir pieejams jau # dienu}one{MDR Browser atjauninājums ir pieejams jau # dienu}other{MDR Browser atjauninājums ir pieejams jau # dienas}}</translation>
+<translation id="983760886331266267">Vienmēr notīrīt vietnes datus no ierīces, kad tiek aizvērts pārlūks MDR Browser</translation>
+<translation id="8320686815188409410">Lūdzu, nekavējoties restartējiet pārlūku MDR Browser</translation>
+<translation id="4145036144870790810">Lai saņemtu turpmākus MDR Browser atjauninājumus, nepieciešama operētājsistēma Windows 10 versija 1809 vai jaunāka versija. Šajā datorā tiek izmantota vecāka Windows 10 versija.</translation>
+<translation id="5669863904928111203">ChromeOS ir novecojusi.</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Rādīt MDR Browser šajā valodā</translation>
+<translation id="569897634095159764">Nevar izveidot savienojumu ar internetu. Starpniekserverī ir nepieciešama autentifikācija.</translation>
+<translation id="3611437007936303173">Vietnes un pārlūks MDR Browser var izmantot MI, kas darbojas tieši jūsu ierīcē, lai nodrošinātu tādas funkcijas kā kopsavilkumi, pareizrakstības pārbaude, subtitri un citas funkcijas. Tas atšķiras no Gemini pārlūkā MDR Browser. <ph name="BEGIN_LINK" />Uzziniet vairāk par ierīcē iebūvētu MI<ph name="END_LINK" />.</translation>
+<translation id="5762954990778294910">Izmantojot rīkjoslā pieejamo pogu “Meklēšanas panelis”, varat atkārtoti atvērt meklēšanas paneli, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="8024214579254262509">Pārlūkā MDR Browser neaktīvās cilnēs tiek atbrīvota atmiņa. Tādējādi aktīvajām cilnēm un citām lietotnēm tiek nodrošināts vairāk datora resursu un tiek uzlabots MDR Browser darbības ātrums. Neaktīvās cilnes atkal tiek automātiski aktivizētas, kad tās atverat. Varat <ph name="BEGIN_LINK" />uzzināt vairāk par atmiņas taupīšanas režīmu<ph name="END_LINK" />.</translation>
+<translation id="5450491565151149617">Ja aizmirsāt ieejas frāzi vai vēlaties mainīt šo iestatījumu, varat <ph name="SETTINGS_LINK" /> MDR Browser datus savā kontā.</translation>
+<translation id="5446592011018791035">Nevainojami sinhronizējiet savas paroles, grāmatzīmes un vēsturi visās ierīcēs, iestatot MDR Browser kā noklusējuma pārlūku.</translation>
+<translation id="5809516625706423866">Nevar izveidot savienojumu ar internetu. HTTP 401 — neatļauts. Lūdzu, pārbaudiet starpniekservera konfigurāciju.</translation>
+<translation id="6916518169255602599">Paātrina vietņu darbību, izmantojot MDR Browser programmu V8, bet nedaudz samazina MDR Browser izturību pret uzbrukumiem. Šis iestatījums ir izslēgts.</translation>
+<translation id="2755931993508597368">Lai izmantotu un saglabātu MDR Browser datus Google kontā, atjauniniet pārlūku MDR Browser.</translation>
+<translation id="5824893331272123205">Nevarēja ielādēt šo paneli. Mēģiniet vēlreiz.</translation>
+<translation id="5840880340010374616">Aizvērt meklēšanas paneli</translation>
+<translation id="1285727082955518791">Laipni lūdzam pārlūkā MDR Browser!</translation>
+<translation id="5871205389137001634">Noklikšķiniet, lai izietu no funkcijas Attēlu meklēšana</translation>
+<translation id="923644507698181077">Pārlūkā MDR Browser tika konstatēts, ka tālāk norādītie vienumi satur ļaunprātīgu programmatūru:</translation>
+<translation id="8635087044761476091">MDR Browser regulāri pārbauda, vai pārlūkā ir atlasīti visdrošākie iestatījumi. Ja kaut kas būs jāpārskata, saņemsiet paziņojumu.</translation>
+<translation id="5895138241574237353">Restartēt</translation>
+<translation id="3296543970393848202">Gemini Enterprise pārlūkā MDR Browser</translation>
+<translation id="6036443005134451447">Lai nodrošinātu tādas funkcijas kā krāpniecības noteikšana, pārlūkā MDR Browser var tikt izmantoti MI modeļi, kas darbojas tieši jūsu ierīcē. Ja šī opcija ir izslēgta, šīs funkcijas var nedarboties. <ph name="BEGIN_LINK" />Uzziniet vairāk par ierīcē iebūvētu MI<ph name="END_LINK" />.</translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> — pierakstīšanās tīklā</translation>
+<translation id="5906655207909574370">Atjaunināšana ir gandrīz pabeigta. Restartējiet ierīci, lai pabeigtu atjaunināšanu.</translation>
+<translation id="5924017743176219022">Notiek savienojuma izveide ar internetu...</translation>
+<translation id="5941711191222866238">Minimizēt</translation>
+<translation id="7726557317006748594">MDR Browser personalizēšana</translation>
+<translation id="3251536219516558689">Varat jebkurā laikā pārvaldīt savu kontu pārlūkā MDR Browser, izmantojot šo izvēlni.</translation>
+<translation id="5960071705175224773">Jūsu iestatījumus mainīja nezināma lietotne</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots vienu minūti.}zero{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots # minūtes.}one{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots # minūti.}other{Jūsu organizācija automātiski aizver pārlūku MDR Browser, ja tas nav izmantots # minūtes.}}</translation>
+<translation id="5990360079535151574">Izmantojot rīkjoslā pieejamo pogu “Kontekstuālie uzdevumi”, varat atkārtoti atvērt kontekstuālos uzdevumus, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="5996342273201332056">Varat piespraust meklēšanas sānu paneli, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="6009821354356307391">Uzdot papildu jautājumu</translation>
+<translation id="6040143037577758943">Aizvērt</translation>
+<translation id="2862392938164503900">Lai aizsargātu savus datus, ļaujiet pārlūkā MDR Browser atsaukt atļaujas vietnēm, ko pēdējā laikā neesat apmeklējis (paziņojumi netiks bloķēti)</translation>
+<translation id="1551638000447709078">&amp;Atvērt pārlūkā MDR Browser</translation>
+<translation id="6069027071882229820">Kopēt kā attēlu</translation>
+<translation id="1298900054569122106">Paplašinājums <ph name="EXTENSION_NAME" /> ir pievienots pārlūkam MDR Browser</translation>
+<translation id="6076631285161795690">Izmantojot rīkjoslā pieejamo pogu “Meklēšana pārlūkā Chrome”, varat atkārtoti atvērt meklēšanu pārlūkā Chrome, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="6090632163254655665">Atkārtoti atvērt meklēšanas sānu paneli</translation>
+<translation id="2957574633366841632">Pielāgojiet un pārvaldiet pārlūku MDR Browser. Ir pieejams atjauninājums.</translation>
+<translation id="9177226433421506717">Ieslēgts • MDR Browser nevar pārbaudīt šī paplašinājuma izcelsmi</translation>
+<translation id="1499777371593925736">Jūsu konts pārlūkā MDR Browser</translation>
+<translation id="6114975763361458436">Aizvērt Meklēšanu sānu panelī</translation>
+<translation id="3563855669210670892">Atļaut paplašinājumam rādīt piekļuves pieprasījumus MDR Browser rīkjoslā</translation>
+<translation id="2557490700671951567">Fails <ph name="FILE_NAME" /> ir bīstams, tādēļ MDR Browser to bloķēja.</translation>
+<translation id="3382329128924824037">MDR Browser drīz tiks aizvērts, un dati tiks izdzēsti</translation>
+<translation id="4498447928743664554">Šeit varat pārslēgties starp MDR Browser profiliem.</translation>
+<translation id="8542687028580250856">Ja atļaujat sīkfailus, pārlūks MDR Browser var tos izmantot iepriekšējai ielādei.</translation>
+<translation id="6165508094623778733">Uzzināt vairāk</translation>
+<translation id="2495656044333814094">Notīrīt MDR Browser datus savā kontā</translation>
+<translation id="1134409530990669747">Šis fails var būt bīstams.<ph name="LINE_BREAK" />MDR Browser var pārbaudīt šo lejupielādi, ja norādīsiet paroli. Informācija par failu tiek nosūtīta funkcijai “Google droša pārlūkošana”, taču faila saturs un parole paliek jūsu ierīcē.</translation>
+<translation id="6182736845697986886">Instalēšana neizdevās, jo radās atjauninājumu servera iekšēja kļūda.</translation>
+<translation id="8470513115801560865">Ierīcē <ph name="TARGET_DEVICE_NAME" /> pierakstieties pārlūkā MDR Browser un pēc tam vēlreiz mēģiniet veikt sūtīšanu.</translation>
+<translation id="1716912148125670157">Meklējiet un uzdodiet jautājumus no jebkuras vietas, pat ja pārlūka MDR Browser logs ir minimizēts. Pārlūks MDR Browser var darboties fonā.</translation>
+<translation id="6210269448287455102">Atkārtoti atvērt Meklēšanu sānu panelī</translation>
+<translation id="2208630301808872483">Šim datoram jau ir jaunākā MDR Browser versija. Ja programmatūra nedarbojas, atinstalējiet pārlūku MDR Browser un mēģiniet vēlreiz.</translation>
+<translation id="4001988066156084860">{0,plural, =0{Pārlūks MDR Browser tūlīt tiks restartēts}=1{Pārlūks MDR Browser pēc 1 sekundes tiks restartēts}zero{Pārlūks MDR Browser pēc # sekundēm tiks restartēts}one{Pārlūks MDR Browser pēc # sekundes tiks restartēts}other{Pārlūks MDR Browser pēc # sekundēm tiks restartēts}}</translation>
+<translation id="7918499345820270755">Pārlūks MDR Browser tiks atjaunināts, kad ekrāns netiks izmantots.</translation>
+<translation id="9042200557682389945">Vietrāži URL tiek pārbaudīti, salīdzinot ar nedrošo vietņu sarakstu, kas ir saglabāts pārlūkprogrammā MDR Browser.</translation>
+<translation id="1857801635321867334">Padarīt MDR Browser par noklusējuma pārlūku</translation>
+<translation id="6248988683584659830">Meklēt iestatījumus</translation>
+<translation id="5768573369106274863">MDR Browser automātiski lejupielādē un atjaunina šos MI modeļus.</translation>
+<translation id="7202322024822237113">Vai izrakstīties no MDR Browser?</translation>
+<translation id="703907233149076370">Šīs cilnes izmanto papildu resursus. Lai uzlabotu veiktspēju, ļaujiet pārlūkam MDR Browser padarīt tās neaktīvas.</translation>
+<translation id="1300170359476082780">Pielāgot MDR Browser profilu</translation>
+<translation id="2689165476398401510">MDR Browser profila nosaukšana</translation>
+<translation id="70244753876328373">Viens no paplašinājumiem pieprasa, lai jūs pierakstītos pārlūkā MDR Browser</translation>
+<translation id="5051215950151668768">Fails <ph name="FILE_NAME" /> var būt bīstams, tādēļ MDR Browser to bloķēja.</translation>
+<translation id="7016591061930994904">Chrome saitē tiek izmantota kamera.</translation>
+<translation id="4376551080175541365">Tiek veikta cita darbība pārlūkā MDR Browser. Lūdzu, vēlāk mēģiniet vēlreiz.</translation>
+<translation id="1352812802191143512">Iegūstiet ērtu piekļuvi zināmajām, iecienītajām un uzticamajām funkcijām, iestatot MDR Browser kā noklusējuma pārlūku.</translation>
+<translation id="3626674256610131087">MDR Browser saīsne</translation>
+<translation id="6980615641538401805">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo fails parasti netiek lejupielādēts un var būt bīstams.</translation>
+<translation id="4834196391805871040">Vai tiešām vēlaties atinstalēt pārlūku MDR Browser?</translation>
+<translation id="6375219077595103062">Saīsnes pievienošana paroļu pārvaldniekam</translation>
+<translation id="2904964033495792743">Lai turpinātu, pierakstieties pārlūkā MDR Browser ar kontu <ph name="EMAIL" />. Tas nodrošinās jūsu organizācijas politiku ievērošanu.</translation>
+<translation id="4948733072560162079">MDR Browser logotips datora ekrānā.</translation>
+<translation id="5240687994479642691">MDR Browser ir tīmekļa pārlūks, kas darbina tīmekļa lapas un lietojumprogrammas zibenīgā ātrumā. Tas ir ātrs, stabils un ērti lietojams. Pārlūkojiet tīmekli vēl drošāk ar aizsardzību pret ļaunprātīgu programmatūru un pikšķerēšanu, kas iebūvēta pārlūkā MDR Browser.</translation>
+<translation id="5165949701568372277">MDR Browser darbojas ātrāk, un funkcijas, kurās tiek izmantota valoda JavaScript, darbojas paredzētajā veidā</translation>
+<translation id="6434631832954028336">Atkārtoti atvērt meklēšanas paneli</translation>
+<translation id="6436260184216827876">Funkcija Attēlu meklēšana nav pieejama. Vēlāk mēģiniet vēlreiz.</translation>
+<translation id="6436991218539695041">Jauna ikona, tā pati saīsne: noklikšķiniet, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanu pārlūkā Chrome.</translation>
+<translation id="6442900851116057561">Chromium OS restartēšana</translation>
+<translation id="1453515997716216224">Pārlūkā MDR Browser tiek iepriekš ielādēts vēl vairāk lapu, ko jūs, iespējams, apmeklēsiet. Tādējādi var tās ielādēt ātrāk tad, kad tās tiešām apmeklējat.</translation>
+<translation id="6771314673300186309">Lejupielādējiet pārlūku MDR Browser savā tālrunī, lai izsekotu cenas un saņemtu brīdinājumus, kad kādā vietnē tiek konstatēts cenas samazinājums.</translation>
+<translation id="7775116937250217541">Izslēgts • MDR Browser nevar pārbaudīt šī paplašinājuma izcelsmi</translation>
+<translation id="6496182030641285145">Laipni lūdzam MDR Browser profilos!</translation>
+<translation id="7473903236736486137">Kad nākamreiz savā ierīcē (<ph name="DEVICE_TYPE" />) atvērsiet pārlūku MDR Browser, tiks parādīts aicinājums izmantot ciļņu grupas.</translation>
+<translation id="5005785708011800148">Noņemt kontu no pārlūka MDR Browser</translation>
+<translation id="6475125381371849386">Sākt jaunu pavedienu, izmantojot pakalpojumu Meklēšana</translation>
+<translation id="8306683386966109843">Tas nosaka arī to, kāda lapa tiks rādīta, kad atvērsiet pārlūku MDR Browser.</translation>
+<translation id="7400108255514476582">Atinstalēt MDR Browser</translation>
+<translation id="8608421510168550599">Saīsnes tiek atvērtas pārlūkā MDR Browser</translation>
+<translation id="6534946732446042463">Varat atkārtoti atvērt meklēšanas sānu paneli, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="5053026793939249807">Jūsu organizācija aizver pārlūku MDR Browser, ja tas <ph name="TIMEOUT_DURATION" /> netiek izmantots. Pārlūkošanas dati tika izdzēsti. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes.</translation>
+<translation id="6556755379298048869">Veiciet meklēšanu, izmantojot īsinājumtaustiņu.</translation>
+<translation id="6021977453281506852">Uzziniet vairāk par to, <ph name="BEGIN_LINK" />kā pārlūkā MDR Browser tiek saglabāta jūsu datu konfidencialitāte<ph name="END_LINK" />.</translation>
+<translation id="2332704071321796726">Šī iestatījuma izmaiņas tiks lietotas pēc pārlūka MDR Browser restartēšanas.</translation>
+<translation id="4800269016600789006">Pārvaldiet savus paplašinājumus, MDR Browser galvenajā izvēlnē noklikšķinot uz Paplašinājumi.</translation>
+<translation id="6393793264476959215">Varat pārslēgties, lai skatītu paroles no cita MDR Browser profila.</translation>
+<translation id="9138346227200750912">Lai izlabotu pareizrakstības kļūdas, MDR Browser nosūta teksta laukos ievadīto tekstu Google serveriem.</translation>
+<translation id="2036889132506339635">Pāriet uz MDR Browser paziņojumu iestatījumiem</translation>
+<translation id="6600016381025017075">Meklēt informāciju par jebkuru šīs lapas satura daļu</translation>
+<translation id="266420772504160836">Izmaiņas stāsies spēkā, kad restartēsiet MDR Browser.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Kopīgot cilni ar pakalpojumu Meklēšana}zero{Kopīgot # cilnes ar pakalpojumu Meklēšana}one{Kopīgot # cilni ar pakalpojumu Meklēšana}other{Kopīgot # cilnes ar pakalpojumu Meklēšana}}</translation>
+<translation id="2565448142926846948">Kad nākamreiz savā ierīcē (<ph name="DEVICE_TYPE" />) atvērsiet pārlūku MDR Browser, tiks parādīts aicinājums iegūt MDR Browser labākās drošības funkcijas.</translation>
+<translation id="41796698353533786">Tagad pārlūks MDR Browser tiek palaists, kad tiek palaista operētājsistēma Windows, lai jūs varētu uzreiz sākt pārlūkošanu. Šo funkciju var izslēgt iestatījumos.</translation>
+<translation id="6644846457769259194">Notiek ierīces atjaunināšana (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">Pārlūkam MDR Browser ir nepieciešama atļauja izmantot kameru, lai varētu izveidot jūsu apkārtnes 3D karti.</translation>
+<translation id="3806775198983416868">Ja saglabāsiet grāmatzīmes arī Google kontā, varēsiet izsekot produktu cenām pārlūkā MDR Browser un saņemt paziņojumus par cenu kritumiem.</translation>
+<translation id="6676384891291319759">Piekļūt internetam</translation>
+<translation id="8825545059166857076">Noņemt šo lietotņu datus no MDR Browser</translation>
+<translation id="4815583527890844184">Pārlūkam MDR Browser ir nepieciešama atļauja izmantot mikrofonu šajā vietnē.</translation>
+<translation id="6712881677154121168">Lejupielādes kļūda: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Jūsu profilu nevar izmantot, jo tas ir no jaunākas MDR Browser versijas.
+
+Dažas funkcijas var nebūt pieejamas. Norādiet citu profila direktoriju vai izmantojiet jaunāku MDR Browser versiju.</translation>
+<translation id="1384458942799108215">Lai varētu izmantot personalizēšanu un citas funkcijas, iekļaujiet pārlūku MDR Browser iestatījumos “Darbības tīmeklī un lietotnēs” un “Saistītie Google pakalpojumi”.</translation>
+<translation id="7152861318058416438">Pārlūks MDR Browser jau ir instalēts visiem lietotājiem jūsu datorā.</translation>
+<translation id="6737759643107005803">Pārslēgties atpakaļ uz Gemini, ko nepārvalda <ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Pierakstieties pārlūkā MDR Browser, lai varētu piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Šī grāmatzīme tiks saglabāta jūsu Google kontā pēc pierakstīšanās.</translation>
+<translation id="674891594898436429">Nerādīt aktīvo meklēšanu šajā cilnē</translation>
+<translation id="3881878251676500087">Paātrina vietņu darbību, izmantojot MDR Browser programmu V8, bet nedaudz samazina MDR Browser izturību pret uzbrukumiem. Šis iestatījums ir ieslēgts.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Noteikti jūsu MDR Browser dati vēl nav saglabāti jūsu Google kontā. Pirms izrakstāties, uzgaidiet dažas minūtes. Ja izrakstīsieties tūlīt, šie dati (1 vienums) tiks dzēsti.}zero{Noteikti jūsu MDR Browser dati vēl nav saglabāti jūsu Google kontā. Pirms izrakstāties, uzgaidiet dažas minūtes. Ja izrakstīsieties tūlīt, šie dati ({count} vienumu) tiks dzēsti.}one{Noteikti jūsu MDR Browser dati vēl nav saglabāti jūsu Google kontā. Pirms izrakstāties, uzgaidiet dažas minūtes. Ja izrakstīsieties tūlīt, šie dati ({count} vienumus) tiks dzēsti.}other{Noteikti jūsu MDR Browser dati vēl nav saglabāti jūsu Google kontā. Pirms izrakstāties, uzgaidiet dažas minūtes. Ja izrakstīsieties tūlīt, šie dati ({count} vienumi) tiks dzēsti.}}</translation>
+<translation id="6804256634866838775">Nerādīt aktīvo meklēšanu</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Abonements.</translation>
+<translation id="6831043979455480757">Tulkot</translation>
+<translation id="684888714667046800">Nevar izveidot savienojumu ar internetu. Ja izmantojat ugunsmūri, failam <ph name="PRODUCT_EXE_NAME" /> noteikti ir jābūt iekļautam atļaušanas sarakstā.</translation>
+<translation id="8056203596858693871">MDR Browser — <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Nospiediet tabulēšanas taustiņu, lai turpinātu</translation>
+<translation id="6862030660799253820">Meklēt šo attēlu, izmantojot attēlu meklēšanas funkciju</translation>
+<translation id="6869568587896659271">Ērti piekļūstiet tīmekļa vietnēm zem adreses joslas.</translation>
+<translation id="3991455682254668458">Pārlūkā MDR Browser tika konstatēts, ka paplašinājums “<ph name="EXTENSION_NAME" />” satur ļaunprātīgu programmatūru.</translation>
+<translation id="6877155553248388166">meklēšanas apgabala apakšējais labais stūris: <ph name="RIGHT" />% pa labi, <ph name="BOTTOM" />% apakšdaļā</translation>
+<translation id="6896758677409633944">Kopēt</translation>
+<translation id="6898028264630240901">Varat piespraust kontekstuālos uzdevumus, lai pārlūkošanas laikā uzdotu jautājumus.</translation>
+<translation id="3374794718328124640">Iestatiet MDR Browser kā noklusējuma pārlūku un piespraudiet to uzdevumjoslai</translation>
+<translation id="409983070043540694">&amp;Pārvaldīt MDR Browser profilus</translation>
+<translation id="3358242393260110339">Veicot šo darbību, tiks ieviestas tālāk norādītās izmaiņas.
+          <ph name="LINE_BREAKS" />
+            • Tiks atiestatīta jūsu sākumlapa, jaunas cilnes lapa, meklētājprogramma un piespraustās cilnes.
+            <ph name="LINE_BREAK" />
+            • Tiks atspējoti paplašinājumi.
+            <ph name="LINE_BREAK" />
+            • Tiks dzēsti sīkfaili un citi vietņu pagaidu dati.
+            <ph name="LINE_BREAK" />
+            • Tiks atiestatīti MDR Browser īsinājumtaustiņi.
+            <ph name="LINE_BREAKS" />
+            Grāmatzīmes, vēsture un saglabātās paroles netiks ietekmētas.</translation>
+<translation id="6910835500531437823">Ir sasniegts MDR Browser grāmatzīmju skaita ierobežojums (<ph name="BOOKMARK_LIMIT" />), tāpēc noteiktas jūsu grāmatzīmes vēl nav saglabātas jūsu Google kontā.
+
+Jaunas grāmatzīmes nevar saglabāt jūsu kontā, kamēr neizdzēsīsiet dažas no tām. Ja izrakstīsieties tūlīt, nesaglabātās grāmatzīmes tiks dzēstas.</translation>
+<translation id="3793848831832738082">Atvērt saiti inko&amp;gnito režīma logā</translation>
+<translation id="6965382102122355670">Labi</translation>
+<translation id="8815808393623266036">Lai savā kontā (<ph name="ACCOUNT_EMAIL" />) izmantotu un saglabātu MDR Browser datus, ievadiet ieejas frāzi.</translation>
+<translation id="7011190694940573312">Instalēšana neizdevās, jo šī operētājsistēmas versija netiek atbalstīta.</translation>
+<translation id="7024536598735240744">Atpakošanas kļūda: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. Izolētais logs netiks atkārtoti atvērts.}zero{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. # izolētie logi netiks atkārtoti atvērti.}one{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. # izolētais logs netiks atkārtoti atvērts.}other{Ja tiek izmantota papildu aizsardzība, pārlūkprogramma MDR Browser ir atkārtoti jāpalaiž, lai atjauninājums tiktu lietots. # izolētie logi netiks atkārtoti atvērti.}}</translation>
+<translation id="8763384018958982175">Pielāgojiet pārlūku MDR Browser savām vajadzībām</translation>
+<translation id="7047386856539490735">Vai šie rezultāti ir noderīgi?</translation>
+<translation id="7056949952597412593">Izmantojot rīkjoslā pieejamo pogu “Meklēšana sānu panelī”, varat atkārtoti atvērt meklēšanu sānu panelī, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="9120026431281615359">Atjaunināt MDR Browser</translation>
+<translation id="6527345426867670744">Ja attēlam nav vērtīga apraksta, pārlūks MDR Browser mēģinās jums tādu nodrošināt. Lai izveidotu aprakstus, attēli tiek nosūtīti uzņēmumam Google.</translation>
+<translation id="7141270731789036260">Pielāgot versiju Chrome for Testing</translation>
+<translation id="6950046614049103707">Varat izmantot pārlūku MDR Browser ikreiz, kad noklikšķināt uz saitēm ziņojumos, dokumentos un citās lietotnēs.</translation>
+<translation id="7201444137290641305">Noņemt paplašinājumu <ph name="EXTENSION_NAME" /> no pārlūka MDR Browser</translation>
+<translation id="885121540385308500">Jūsu organizācija dzēš MDR Browser datus, ja šis pārlūks <ph name="TIMEOUT_DURATION" /> netiek izmantots. Tie var ietvert vēsturi, automātiskās aizpildes datus un lejupielādes.</translation>
+<translation id="4187119701618292487">Pārlūkam MDR Browser ir nepieciešama atļauja izmantot kameru šajā vietnē.</translation>
+<translation id="6711616102273631619">Neizdevās palaist MDR Browser. Mēģiniet vēlreiz.</translation>
+<translation id="6912734644629098761">Atvērtajā ekrānā varat jautāt jebko Gemini pārlūkā MDR Browser</translation>
+<translation id="4398559469754379684">Paturiet pārlūku MDR Browser dokā, lai jebkurā laikā varētu tam ātri piekļūt.</translation>
+<translation id="4751865345409578806">Izmantojiet MDR Browser ikreiz, kad noklikšķināt uz saitēm ziņojumos, dokumentos un citās lietotnēs</translation>
+<translation id="7216228761061470870">Kad izmantojat attēlu meklēšanu, serverim tiek nosūtīts lapas nosaukums, URL un saturs, tostarp PDF faili.</translation>
+<translation id="2014887417082704568">Uzdevumu pārvaldnieks — MDR Browser</translation>
+<translation id="5528984294504350901">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs.</translation>
+<translation id="1667400521161666066">Sāciet pārlūkošanu uzreiz: tagad pārlūks MDR Browser var tikt palaists, kad tiek palaista operētājsistēma Windows.</translation>
+<translation id="7274695763216404502">Piesprausts! Varat atkal piekļūt funkcijai Attēlu meklēšana no rīkjoslas.</translation>
+<translation id="7288567540154601580">Cilnes un paplašinājumi</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser iesaka to noņemt.}zero{MDR Browser iesaka tos noņemt.}one{MDR Browser iesaka tos noņemt.}other{MDR Browser iesaka tos noņemt.}}</translation>
+<translation id="7746803690592806886">Lai kopīgotu sistēmas audio, pārejiet uz sistēmas iestatījumiem un iespējojiet iestatījumu “Tikai sistēmas audio ierakstīšana” pārlūkam MDR Browser. Pēc tam jums būs jārestartē pārlūks MDR Browser.</translation>
+<translation id="7299899569525778554">Meklēšana no darbvirsmas</translation>
+<translation id="4365389108252583299">Notiek MDR Browser atjaunināšana</translation>
+<translation id="2357749803247888217">Jūsu preferenču fails ir bojāts vai nederīgs. MDR Browser nespēj atkopt jūsu iestatījumus.</translation>
+<translation id="7324051657739063017">Varat atkārtoti atvērt kontekstuālos uzdevumus, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="7294797017530627416">Jūsu šifrētos datus var lasīt tikai personas, kurām ir jūsu ieejas frāze. Ieejas frāze netiek sūtīta uzņēmumam Google, un uzņēmums Google to neuzglabā. Ja aizmirsīsiet ieejas frāzi vai vēlēsieties mainīt šo iestatījumu, jums būs <ph name="BEGIN_LINK" />jāizdzēš MDR Browser dati savā kontā<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Jūsu sistēmas administrators ir konfigurējis MDR Browser atvērt <ph name="ALTERNATIVE_BROWSER_NAME" />, lai piekļūtu <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="7352651011704765696">Radās problēma</translation>
+<translation id="3822601242289330948">Lai saņemtu turpmākus MDR Browser atjauninājumus, nepieciešama operētājsistēma macOS 13 vai jaunāka versija. Šajā datorā tiek izmantota operētājsistēma macOS 12.</translation>
+<translation id="4891801662909506178">Pēdējā laikā šī vietne nav apmeklēta. Pārlūkā MDR Browser tika noņemtas šādas atļaujas: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Atveriet Chrome interneta veikalu</translation>
+<translation id="5692263217831920926">Rādīt Gemini pārlūkā MDR Browser sistēmas teknē</translation>
+<translation id="7401687852903179959">Meklēt šo videoklipu, izmantojot attēlu meklēšanas funkciju</translation>
+<translation id="4473785728078388521">Tagad MDR Browser ir jūsu noklusējuma pārlūks.</translation>
+<translation id="6750201704489432283">Turpiniet darbu no vietas, kur to pārtraucāt: pārlūkā MDR Browser tiek atjaunotas jūsu cilnes ikreiz, kad to restartējat. Lai to izslēgtu, pārejiet uz lapu</translation>
+<translation id="7034163284602815540">Paroļu importēšana pārlūkā MDR Browser</translation>
+<translation id="4651745875476148695">1. Noklikšķiniet uz tālāk redzamās pogas <ph name="BUTTON_LABEL" />.
+2. Windows iestatījumos noklikšķiniet uz <ph name="BUTTON_2" />.
+3. Windows paziņojumā noklikšķiniet uz <ph name="BUTTON_3" />, lai piespraustu pārlūku MDR Browser uzdevumu joslai, tādējādi nodrošinot ātru piekļuvi.</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> — MDR Browser izstrādātāju versija</translation>
+<translation id="7450541714075000668">Teksts ir nokopēts</translation>
+<translation id="2487167405026793260">Lai izmantotu mikrofonu, piešķiriet pārlūkam MDR Browser piekļuvi <ph name="BEGIN_LINK" />sistēmas iestatījumos<ph name="END_LINK" />.</translation>
+<translation id="7772223000937231493">Lai saņemtu turpmākus MDR Browser atjauninājumus, nepieciešama operētājsistēma Windows 10 vai jaunāka versija. Šajā datorā tiek izmantota operētājsistēma Windows 7.</translation>
+<translation id="2621394554319476216">Vai atkārtoti palaist MDR Browser?</translation>
+<translation id="4663504609759561980">Nevar instalēt to pašu MDR Browser versiju, kas jau šobrīd darbojas. Aizveriet MDR Browser un mēģiniet vēlreiz.</translation>
+<translation id="6909377318769132928">Vietnes, visticamāk, darbosies, kā paredzēts. Aizverot visus MDR Browser logus, automātiski izrakstīsieties no lielākās daļas vietņu, bet ne no Google konta, ja esat pierakstījies pārlūkā MDR Browser.</translation>
+<translation id="7527373353833064142">Varat atkārtoti atvērt meklēšanas paneli, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="929724231348480917">{0,plural, =1{Pārlūks MDR Browser pēc 1 minūtes tiks restartēts}zero{Pārlūks MDR Browser pēc # minūtēm tiks restartēts}one{Pārlūks MDR Browser pēc # minūtes tiks restartēts}other{Pārlūks MDR Browser pēc # minūtēm tiks restartēts}}</translation>
+<translation id="6105361195836492204">Lai aizsargātu savus datus, ļaujiet pārlūkā MDR Browser noņemt atļaujas vietnēm, ko pēdējā laikā neesat apmeklējis.</translation>
+<translation id="7582826101081069259">Atkārtoti atvērt meklēšanu pārlūkā Chrome</translation>
+<translation id="5677580192539590993">Automātiski palaidiet pārlūku MDR Browser, lai uzreiz sāktu pārlūkošanu.</translation>
+<translation id="7583399374488819119"><ph name="COMPANY_NAME" /> instalēšanas programma</translation>
+<translation id="7583487342282700781">Jauna ikona, tā pati saīsne: noklikšķiniet, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot meklēšanas sānu paneli.</translation>
+<translation id="7603292664535326725">Gatavs! Tagad varat ērti uzdot jautājumus pārlūkošanas laikā, izmantojot meklēšanas sānu paneli.</translation>
+<translation id="3679789249551543234">Pārlūkā MDR Browser tiek izmantota jūsu kamera un mikrofons.</translation>
+<translation id="3544387803568155123">Tagad pārlūkā MDR Browser ir pieejams vairāk funkciju.</translation>
+<translation id="7624307931717240213">Mēs izmantojam informāciju, lai uzlabotu šo pakalpojumu. Skatiet konfidencialitātes politiku un pakalpojumu sniegšanas noteikumus.</translation>
+<translation id="7649070708921625228">Palīdzība</translation>
+<translation id="3065918682458438728">Iegūt lietotni MDR Browser</translation>
+<translation id="7658239707568436148">Atcelt</translation>
+<translation id="8493323161032639585">MDR Browser nav jūsu noklusējuma pārlūks.</translation>
+<translation id="8711148424413201760">MDR Browser sinhronizēšana un personalizēšana visās savās ierīcēs</translation>
+<translation id="3601789857276847830">MDR Browser atjauninājums</translation>
+<translation id="7041555827955833506">Jūsu darbs ir aizsargāts pārlūkā MDR Browser</translation>
+<translation id="7716950018788545737">Uzdevumi ir pabeigti.</translation>
+<translation id="77283119132245232">Nodrošina sistēmas izsekošanas pakalpojumus pārlūkā <ph name="BROWSER_NAME" />. Ja šis pakalpojums ir atspējots, pārlūka izveidotajos veiktspējas izsekošanas datos netiek ietverti sistēmas līmeņa notikumi, piemēram, konteksta maiņas un pavedienu gatavības notikumi.</translation>
+<translation id="4039967630031092954">Veicot šo darbību, no šīs ierīces tiks dzēsti pārlūkošanas dati. Lai vēlāk izgūtu datus, pierakstieties pārlūkā MDR Browser kā <ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">Instalētājam neizdevās izveidot pagaidu katalogu. Lūdzu, pārbaudiet, vai diskā pietiek vietas un vai ir atļauja instalēt programmatūru.</translation>
+<translation id="7429838056144769672">Atiestatīt MDR Browser noklusējuma motīvu</translation>
+<translation id="8077296542467137492">Lai aizsargātu jūsu darbu pārlūkā MDR Browser, jūsu organizācija varēs skatīt vai pārvaldīt noteiktu informāciju, kad būsiet pierakstījies pārlūkā MDR Browser.</translation>
+<translation id="2299642642431535279">Iestatiet MDR Browser kā noklusējuma pārlūku un piespraudiet to uzdevumu joslai</translation>
+<translation id="218059025130615510">Pārlūka MDR Browser darbības paātrināšana</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> — MDR Browser Canary</translation>
+<translation id="8126615972119104465">Neļaujiet personām, kurām ir piekļuve jūsu interneta datplūsmai, viegli skatīt jūsu apmeklētās vietnes. MDR Browser izmanto drošu savienojumu, lai meklētu vietnes IP adresi sistēmā DNS (domēnu nosaukumu sistēmā).</translation>
+<translation id="7810005234485217901">Varat piespraust funkciju Attēlu meklēšana, lai ērti tai varētu piekļūt.</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. Ir atvērts inkognito vai izolēts logs. Pēc atkārtotas palaišanas tas vairs netiks atvērts.}zero{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}one{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. Dažādos profilos ir atvērts # inkognito režīma un izolēts logs. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}other{Pieejams MDR Browser atjauninājums, un tas tiks lietots, tiklīdz atkārtoti palaidīsiet pārlūku. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}}</translation>
+<translation id="2711815178929807079">Izvēlieties, kādu saturu kopīgot ar MDR Browser</translation>
+<translation id="7042547299938468225">Šajā ierīcē jau pastāv MDR Browser profils ar šādu kontu.</translation>
+<translation id="7845233973568007926">Pateicamies, ka veicāt instalēšanu. Pirms <ph name="BUNDLE_NAME" /> izmantošanas ir jārestartē dators.</translation>
+<translation id="4474125376530970031">Jūsu meklētājprogramma tika mainīta ārpus pārlūka MDR Browser. Lai jūs aizsargātu, pārlūkā MDR Browser tā tika atiestatīta uz sākotnējo noklusējuma meklētājprogrammu. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Pielāgojiet pārlūku MDR Browser, lai piešķirtu tam jaunu izskatu.</translation>
+<translation id="887173923547940699">Kad rakstāt adreses joslā vai meklēšanas lodziņā, pārlūks MDR Browser nosūta ierakstīto tekstu jūsu noklusējuma meklētājprogrammai, lai iegūtu labākus ieteikumus. Inkognito režīmā šis iestatījums ir izslēgts.</translation>
+<translation id="6309706589701930303">Nevarēja atjaunināt uz jaunāko MDR Browser versiju, tādēļ jūs nevarēsiet piekļūt jaunākajām funkcijām un drošības labojumiem.</translation>
+<translation id="7154970008175314888">Ja aizmirstat ieejas frāzi vai vēlaties mainīt šo iestatījumu, <ph name="BEGIN_LINK" />izdzēsiet MDR Browser datus savā kontā<ph name="END_LINK" />.</translation>
+<translation id="5349171780545442367">Ātri atveriet pakalpojumu Gemini pārlūkā MDR Browser, kad tas ir nepieciešams.</translation>
+<translation id="6787216941289152671">Pārlūkā MDR Browser nedrošie savienojumi tiek automātiski jaunināti uz HTTPS, ja iespējams.</translation>
+<translation id="173486121211570381">Operētājsistēmā MDR Browser iepriekš pierakstījāties kā lietotājs <ph name="USER_EMAIL_ADDRESS" />. Lai pierakstītos vēlreiz, lūdzu, izmantojiet to pašu kontu.</translation>
+<translation id="1017449543232563287">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs.</translation>
+<translation id="7947655529129620297">Varat piespraust meklēšanu sānu panelī, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="6466067279795015102">Šī ir MDR Browser papildu instalācija, un to nevar izmantot kā noklusējuma pārlūku.</translation>
+<translation id="6825461767064464026">No nezināmiem avotiem iegūti paplašinājumi, lietotnes un motīvi var kaitēt ierīcei. MDR Browser komanda iesaka instalēt tos tikai no veikala <ph name="IDS_EXTENSION_WEB_STORE_TITLE" />.</translation>
+<translation id="8004582292198964060">Pārlūkprogramma</translation>
+<translation id="8008233848513969696">Aizvērt meklēšanas sānu paneli</translation>
+<translation id="2923810244423700839">Tiklīdz pārlūkam MDR Browser tiks sniegta piekļuve, vietnes varēs lūgt jums piekļuvi.</translation>
+<translation id="8014387184082426885">Gatavs! Tagad varat ērti uzdot jautājumus pārlūkošanas laikā, izmantojot meklēšanas paneli.</translation>
+<translation id="5563864125405153735">Piespraudiet pārlūku MDR Browser uzdevumu joslai, lai jebkurā laikā varētu tam ātri piekļūt.</translation>
+<translation id="80471789339884597">Pateicamies, ka veicāt instalēšanu. Pirms <ph name="BUNDLE_NAME" /> izmantošanas ir jārestartē visas pārlūkprogrammas.</translation>
+<translation id="8054112667659782652">Vienmēr rādīt funkcijas Attēlu meklēšana saīsni</translation>
+<translation id="7038390827375361759">Atspējot MDR Browser darbību fonā lietotnēm</translation>
+<translation id="80790299200510644">Attēlu meklēšana</translation>
+<translation id="8086881907087796310">Instalēšana neizdevās, jo jūsu dators neatbilst minimālajām aparatūras prasībām.</translation>
+<translation id="8095439028686936591">ChromeOS ir atjaunināta.</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> — Google Chrome for Testing</translation>
+<translation id="1553416481296587462">Pārlūkam MDR Browser ir nepieciešama atrašanās vietas atļauja šai vietnei.</translation>
+<translation id="8878092982409633084">Kad nākamreiz savā ierīcē (<ph name="DEVICE_TYPE" />) atvērsiet pārlūku MDR Browser, tiks parādīts aicinājums iespējot brīdinājumus par cenu izsekošanu.</translation>
+<translation id="8118331347066725040">Sūtiet atsauksmes par meklēšanu, izmantojot Lens</translation>
+<translation id="1552613220356016930">MDR Browser personalizēšana</translation>
+<translation id="813913629614996137">Notiek inicializēšana...</translation>
+<translation id="8158143604667288086">Varat piespraust meklēšanu pārlūkā Chrome, lai uzdotu jautājumus pārlūkošanas laikā.</translation>
+<translation id="7908047018987419103">Atveriet pakalpojumu Gemini pārlūkā MDR Browser, izmantojot īsinājumtaustiņu.</translation>
+<translation id="6348771637869869957">MDR Browser pakalpojumu sniegšanas papildu noteikumi</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. Ir atvērts inkognito vai izolēts logs. Pēc atkārtotas palaišanas tas vairs netiks atvērts.}zero{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}one{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. Dažādos profilos ir atvērts # inkognito režīma un izolēts logs. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}other{Lai lietotu atjauninājumu, administrators pieprasa atkārtoti palaist pārlūku MDR Browser. Dažādos profilos ir atvērti # inkognito režīma un izolēti logi. Pēc atkārtotas palaišanas tie vairs netiks atvērti.}}</translation>
+<translation id="1237511813905132100">Šis fails ir bīstams, tāpēc MDR Browser to bloķēja.</translation>
+<translation id="8177472873527554730">Nevar atrast saturu lapā</translation>
+<translation id="3599972261725377445">Lai savā kontā (<ph name="USER_EMAIL" />) izmantotu un saglabātu MDR Browser datus, ievadiet ieejas frāzi.</translation>
+<translation id="820759916613250543">Meklēt šo attēlu, izmantojot attēlu meklēšanas funkciju</translation>
+<translation id="8221491193165283816">Parasti jūs bloķējat paziņojumus. Lai ļautu šai vietnei sūtīt jums paziņojumus, noklikšķiniet šeit.</translation>
+<translation id="3440832554399680443">Lai izmantotu kameru, piešķiriet pārlūkam MDR Browser piekļuvi <ph name="BEGIN_LINK" />sistēmas iestatījumos<ph name="END_LINK" />.</translation>
+<translation id="7951297055478539774">MDR Browser nevar pārbaudīt šī paplašinājuma izcelsmi, un, iespējams, tas nav drošs. Noņemiet to no pārlūka MDR Browser, lai tas jūsu apmeklētajās vietnēs vairs nevarētu skatīt un mainīt jūsu datus, tostarp personas informāciju.</translation>
+<translation id="7333991270711747561">Ja attēlam nav vērtīga apraksta, pārlūks MDR Browser mēģinās jums tādu nodrošināt. Lai izveidotu aprakstus, attēli tiek nosūtīti uzņēmumam Google. Jebkurā brīdī iestatījumos varat izslēgt šo iespēju.</translation>
+<translation id="4125899189859431324">Vai pierakstīties pārlūkā MDR Browser, izmantojot jaunu profilu?</translation>
+<translation id="7097486903562784703">Jau ir pierakstījies lietotājs <ph name="EXISTING_USER" />. Lai atdalītu pārlūkošanu, pierakstieties pārlūkā MDR Browser savā profilā, izmantojot e-pasta adresi <ph name="USER_EMAIL_ADDRESS" />. Varēsiet arī piekļūt parolēm un citiem datiem no <ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Rādīt pakalpojumu Gemini pārlūkā MDR Browser sistēmas teknē un ieslēgt īsinājumtaustiņu</translation>
+<translation id="6210523691880111619">Pārlūkā <ph name="BEGIN_LINK" />MDR Browser tiek rādīti brīdinājumi<ph name="END_LINK" /> par nedrošām vietnēm un lejupielādēm</translation>
+<translation id="3863132796450960981">Pēdējā laikā šī vietne nav apmeklēta. Pārlūkā MDR Browser tika noņemta šāda atļauja: <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Iepērcieties, tulkojiet un identificējiet redzamo saturu, izmantojot kameru iOS lietotnē MDR Browser.</translation>
+<translation id="8947378795159963634">Kvadrātkods, lai pierakstītos pārlūkā MDR Browser ar kontu <ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Palaišanas kļūda: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Jūsu organizācija aizver pārlūku MDR Browser, ja tas <ph name="TIMEOUT_DURATION" /> netiek izmantots.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> iepriekš izmantoja MDR Browser</translation>
+<translation id="7064111455461742009">Iespējot prasmes pārlūkā MDR Browser</translation>
+<translation id="6464876008415374025">Lai turpinātu izmantot MDR Browser datus savā Google kontā (<ph name="ACCOUNT_EMAIL" />), atjauniniet pārlūku MDR Browser.</translation>
+<translation id="7017563325084612354">Lai saņemtu turpmākus MDR Browser atjauninājumus, nepieciešama operētājsistēma Windows 10 vai jaunāka versija. Šajā datorā tiek izmantota operētājsistēma Windows 8.</translation>
+<translation id="8362914115861174987">Tulkot šādā valodā:</translation>
+<translation id="8370517070665726704">Autortiesības: <ph name="YEAR" /> Google LLC. Visas tiesības paturētas.</translation>
+<translation id="225449948267550543">Pierakstieties pārlūkā MDR Browser, lai varētu piekļūt parolēm un citiem datiem visās savās ierīcēs. Šī parole tiks saglabāta jūsu Google kontā pēc pierakstīšanās.</translation>
+<translation id="7958494144380612519">Pēc tam jums būs jārestartē pārlūks MDR Browser.</translation>
+<translation id="271124670300149591">MDR Browser iesaka to noņemt. <ph name="BEGIN_LINK" />Uzziniet vairāk par atbalstītajiem paplašinājumiem<ph name="END_LINK" />.</translation>
+<translation id="3890938092188227804">Šī paplašinājuma publicēšanu atcēla izstrādātājs, un paplašinājums, iespējams, nav drošs. Noņemiet to no pārlūka MDR Browser, lai tas jūsu apmeklētajās vietnēs vairs nevarētu skatīt un mainīt jūsu datus, tostarp jūsu personas informāciju.</translation>
+<translation id="771080512245588564">Pārlūkā MDR Browser ir jāverificē jūsu identitāte, lai noteiktus datus varētu saglabāt jūsu Google kontā un izmantot visās jūsu ierīcēs. Ja izrakstīsieties tūlīt, šie dati tiks dzēsti.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Restartējiet pārlūku MDR Browser vienas dienas laikā}zero{Restartējiet pārlūku MDR Browser # dienu laikā}one{Restartējiet pārlūku MDR Browser # dienas laikā}other{Restartējiet pārlūku MDR Browser # dienu laikā}}</translation>
+<translation id="8438543370129609977">Kad izmantojat funkciju Attēlu meklēšana, serverim tiek nosūtīts lapas nosaukums, URL un saturs, tostarp PDF faili. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Uzzināt vairāk par meklēšanu, izmantojot attēlu meklēšanu pārlūkā MDR Browser</translation>
+<translation id="4978787386255679457">Instalēšanas programmas arhīvs ir bojāts vai nav derīgs. Lejupielādējiet MDR Browser vēlreiz.</translation>
+<translation id="5378463125013952491">Lai izmantotu un saglabātu MDR Browser datus savā Google kontā, apstipriniet savu identitāti.</translation>
+<translation id="8738413285522962871">Tiek rādīti aicinājumi pierakstīties pārlūkā MDR Browser.</translation>
+<translation id="4618144777066638659">MDR Browser versija ir novecojusi</translation>
+<translation id="6721877385433506872">Paldies, ka izvēlējāties MDR Browser kā noklusējuma pārlūku!</translation>
+<translation id="7844707161641251594">Pārlūkprogrammā MDR Browser var pārbaudīt jūsu paroles, ja jūs tās saglabājat.</translation>
+<translation id="8525579356836940628">Instalēšana apturēta</translation>
+<translation id="8555465886620020932">Pakalpojuma kļūda: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Dažām MDR Browser funkcijām un paplašinājumiem ir pieejamas saīsnes. Varat izvēlēties tos atkal ieslēgt.</translation>
+<translation id="8556420416730706394">Varat piespraust funkciju Attēlu meklēšana, lai ērti tai piekļūtu. Sānu paneļa augšdaļā noklikšķiniet uz pogas “Piespraust”.</translation>
+<translation id="856656450041460113">Meklēt valodu sarakstā</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Pārtraukt cilnes kopīgošanu ar pakalpojumu Meklēšana}zero{Pārtraukt # ciļņu kopīgošanu ar pakalpojumu Meklēšana}one{Pārtraukt # cilnes kopīgošanu ar pakalpojumu Meklēšana}other{Pārtraukt # ciļņu kopīgošanu ar pakalpojumu Meklēšana}}</translation>
+<translation id="4244106580955441131">Pārlūku MDR Browser pārvalda vairākas organizācijas</translation>
+<translation id="8586442755830160949">Autortiesības <ph name="YEAR" /> Chromium autori. Visas tiesības paturētas.</translation>
+<translation id="6068565345594004897">Notiek MDR Browser palaišana...</translation>
+<translation id="8624541899164515475">Iestatījumi; tiks atvērta jauna cilne.</translation>
+<translation id="8647316383949836607">Gatavs! Tagad varat ērti uzdot jautājumus pārlūkošanas laikā, izmantojot meklēšanu sānu panelī.</translation>
+<translation id="8648201657708811153">Google Chrome for Testing nevar iestatīt kā noklusējuma pārlūku.</translation>
+<translation id="1972372103392424183">Meklēšana pārlūkā MDR Browser no jebkuras vietas</translation>
+<translation id="1933269241094983930">Tas nosaka arī to, kāda lapa tiks rādīta, kad atvērsiet pārlūku MDR Browser vai meklēsiet, izmantojot universālo lodziņu.</translation>
+<translation id="2980667808817952765">Lai nosūtītu šo cilni uz citu ierīci, otrā ierīcē pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="8712637175834984815">Sapratu!</translation>
+<translation id="4248319187888492693">Vai pierakstīties pārlūkā MDR Browser?</translation>
+<translation id="8747073452963259673">meklēšanas apgabala apakšējais kreisais stūris: <ph name="LEFT" />% pa kreisi, <ph name="BOTTOM" />% apakšdaļā</translation>
+<translation id="878572486461146056">Instalēšanas kļūda: administrators ir piemērojis grupas politiku, kas neļauj veikt instalēšanu: <ph name="INSTALL_ERROR" />.</translation>
+<translation id="8813277370772331957">Atgādināt vēlāk</translation>
+<translation id="3674652007550383894">Kopīgojiet šo dokumentu ar Gemini pārlūkā MDR Browser, lai iegūtu īsu kopsavilkumu un uzdotu papildu jautājumus.</translation>
+<translation id="5969842258749871505">Vai pierakstīties pārlūkā MDR Browser?</translation>
+<translation id="8826492472752484139">Noklikšķiniet uz vienuma Paroļu pārvaldnieks.</translation>
+<translation id="2906751572619665054">Šī valoda tiek izmantota, lai rādītu izvēlnes, iestatījumus, brīdinājumus un citu tekstu pārlūkā MDR Browser.</translation>
+<translation id="8862326446509486874">Jums nav vajadzīgo tiesību, lai instalētu sistēmas līmenī. Mēģiniet vēlreiz palaist instalēšanas programmu kā administrators.</translation>
+<translation id="6597656615718771171">Pievienot MDR Browser profilu</translation>
+<translation id="7158150121834287713">Saskaņā ar jūsu organizācijas politiku jums ir jāpierakstās pārlūkā MDR Browser.</translation>
+<translation id="8005471285199690251">Pārlūka MDR Browser izmantošanai nepieciešama operētājsistēma Windows 10 (versija 1809) vai jaunāka versija.</translation>
+<translation id="5275300997017481059">MDR Browser mēģina rādīt paroles. Lai to atļautu, ierakstiet savu Windows paroli.</translation>
+<translation id="8910309838319708610">Gatavs! Tagad varat ērti uzdot jautājumus pārlūkošanas laikā, izmantojot meklēšanas MI režīmu.</translation>
+<translation id="584716268658074392">MDR Browser vairs nav jūsu noklusējuma pārlūks. Vai iestatīt MDR Browser par noklusējuma pārlūku?</translation>
+<translation id="5204627297514505979">Izmantojiet lietotni MDR Browser, lai iegūtu MDR Browser labākās drošības funkcijas, atrodoties ceļā.</translation>
+<translation id="8992964100686160326">Nevar atjaunināt MDR Browser</translation>
+<translation id="8944232836376404813">Veicot šo darbību, tiks ieviestas tālāk norādītās izmaiņas.
+          <ph name="LINE_BREAKS" />
+            • Tiks atiestatīta jūsu sākumlapa, jaunas cilnes lapa, meklētājprogramma un piespraustās cilnes.
+            <ph name="LINE_BREAK" />
+            • Tiks atspējoti paplašinājumi.
+            <ph name="LINE_BREAK" />
+            • Tiks dzēsti sīkfaili un citi vietņu pagaidu dati.
+            <ph name="LINE_BREAKS" />
+            Grāmatzīmes, vēsture un saglabātās paroles netiks ietekmētas.</translation>
+<translation id="2252754842741314409">Rādīt vietņu saīsnes pārlūkā MDR Browser</translation>
+<translation id="4901678967723454772">MDR Browser Enterprise logotips</translation>
+<translation id="5835587107155392454">Nevar palaist pārlūku MDR Browser, jo radās problēma, atverot jūsu profilu. Mēģiniet restartēt pārlūku MDR Browser.</translation>
+<translation id="2405163265479832196">meklēšanai pārlūkā MDR Browser vai pielāgošanai sadaļā <ph name="BEGIN_LINK" />Iestatījumi<ph name="END_LINK" />.</translation>
+<translation id="7910405459297039092">Pārvaldīt MDR Browser profilus</translation>
+<translation id="3018348487152426112">Izmantojiet tastatūru, lai pārvietotos starp Gemini pārlūkā MDR Browser un atvērto cilni.</translation>
+<translation id="5877903563528657501">MDR Browser noņems MI modeļus no šīs ierīces. Dažas vietnes un MDR Browser funkcijas var nedarboties.</translation>
+<translation id="9018218886431812662">Instalēšana pabeigta</translation>
+<translation id="349398458773184868">Pierakstieties pārlūkā MDR Browser</translation>
+<translation id="5248220586226899390">Rādīt meklēšanu pārlūkā MDR Browser Mac izvēļņu joslā un ieslēgt īsinājumtaustiņu</translation>
+<translation id="6191293790399519785">Pārlūkā MDR Browser šī lejupielāde tika bloķēta, jo šajā arhīva failā ir ietverti citi faili, kas, iespējams, slēpj ļaunprātīgu programmatūru</translation>
+<translation id="5552718908531824742">Nevainojami sinhronizējiet savas paroles, grāmatzīmes un vēsturi visās ierīcēs. Ērti piekļūstiet zināmajām un iecienītajām funkcijām, atjauninot noklusējuma pārlūku uz MDR Browser. Lai nodrošinātu ātru piekļuvi, pārlūks MDR Browser tiks piesprausts uzdevumu joslai.</translation>
+<translation id="5756564865895503303">Lai iegūtu paroles un citus datus no ierīces <ph name="DEVICE" />, pierakstieties pārlūkā MDR Browser.</translation>
+<translation id="7685885458209637136">Automātiska pierakstīšanās pārlūkā MDR Browser, kad pierakstāties citos Google pakalpojumos</translation>
+<translation id="6731586938795224195">Pārlūks MDR Browser tika automātiski aizvērts</translation>
+<translation id="3266787419781006418">MDR Browser versija ir novecojusi.</translation>
+<translation id="5800872577277878419">{0,plural, =1{Pārlūks MDR Browser pēc stundas tiks restartēts}zero{Pārlūks MDR Browser pēc # stundām tiks restartēts}one{Pārlūks MDR Browser pēc # stundas tiks restartēts}other{Pārlūks MDR Browser pēc # stundām tiks restartēts}}</translation>
+<translation id="9106236359747881194">Atlasiet tekstu, ko meklēt</translation>
+<translation id="7260170448058109008">Lai saņemtu turpmākus MDR Browser atjauninājumus, nepieciešama operētājsistēma Windows 10 vai jaunāka versija. Šajā datorā tiek izmantota operētājsistēma Windows 8.1.</translation>
+<translation id="6902550128286929043">Atvērt saiti jaunā MDR Browser &amp;cilnē</translation>
+<translation id="911206726377975832">Vai dzēst arī pārlūkošanas datus?</translation>
+<translation id="9118146721060781133">Rīkjoslā pieejamajai pogai “Kontekstuāli uzdevumi” ir jauna ikona. Noklikšķiniet uz tās, lai uzdotu jautājumus pārlūkošanas laikā, izmantojot kontekstuālus uzdevumus.</translation>
+<translation id="9148058034647219655">Iziet</translation>
+<translation id="2639644736950441120">Turpiniet darbu no vietas, kur to pārtraucāt: pārlūkā MDR Browser var tikt atjaunotas jūsu cilnes ikreiz, kad to restartējat. Lai to ieslēgtu, pārejiet uz lapu</translation>
+<translation id="1319596100618508536">Sistēmas administrators ir konfigurējis MDR Browser, lai vietne <ph name="TARGET_URL_HOSTNAME" /> tiktu atvērta papildu pārlūkā.</translation>
+<translation id="9165824416732784256">Gatavs! Tagad varat ērti uzdot jautājumus pārlūkošanas laikā, izmantojot meklēšanu pārlūkā Chrome.</translation>
+<translation id="2206783927387257719">Atkārtoti palaist, lai atjauninātu &amp;MDR Browser</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS ienākošie savienojumi)</translation>
+<translation id="4147012910056709958">Pielāgojiet pārlūku MDR Browser savām vajadzībām</translation>
+<translation id="8422421721161951566">Iespējams, MDR Browser nedarbosies pareizi, jo tas vairs netiek atbalstīts operētājsistēmās Windows XP un Windows Vista.</translation>
+<translation id="945522503751344254">Sūtīt atsauksmes</translation>
+<translation id="1287537360488082646">Kas izmanto pārlūku MDR Browser?</translation>
+<translation id="3878333146968184065">Visaugstākais MDR Browser drošības līmenis</translation>
+<translation id="983803489796659991">Instalēšana neizdevās, jo atjauninājumu serverim nav nekādu jaukšanas datu lietojumprogrammai.</translation>
+<translation id="2011887200709891219">Izmantot MDR Browser, nepierakstoties kontā</translation>
+<translation id="985602178874221306">Chromium autori</translation>
+<translation id="989970834842471429">Atlasiet jebkuru tekstu vai attēlu, lai to meklētu, izmantojot funkciju Attēlu meklēšana</translation>
+<translation id="622709967264914410">Lai izmantotu atrašanās vietas datus, piešķiriet pārlūkam MDR Browser piekļuvi <ph name="BEGIN_LINK" />sistēmas iestatījumos<ph name="END_LINK" />.</translation>
+</translationbundle>

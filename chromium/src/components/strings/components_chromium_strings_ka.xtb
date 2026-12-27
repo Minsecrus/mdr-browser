@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="ka">
+<translation id="130631256467250065">ცვლილებები გააქტიურდება მოწყობილობის შემდეგი გადატვირთვისას.</translation>
+<translation id="4510386375760545721">MDR Browser მინიშნება: პაროლების შენახვა</translation>
+<translation id="3406301702272718267">გახსენით:
+          MDR Browser-ის მენიუ &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          და დარწმუნდით, რომ თქვენი კონფიგურაცია შეიცავს შემდეგი პარამეტრებიდან ერთ-ერთს: „პროქსი-სერვერის გარეშე“ ან „პირდაპირი“.</translation>
+<translation id="100998174468990691">ჩაშლის ანგარიშები ხელმისაწვდომი არ არის MDR Browser-ზე.</translation>
+<translation id="1837347351914624083">თქვენ ათვალიერებთ MDR Browser-ის დაცულ გვერდს</translation>
+<translation id="3337265182819501558">MDR Browser ცდილობს პარამეტრების შეცვლას, გადახდის მეთოდების შესავსებად.</translation>
+<translation id="1532389757857838362">MDR Browser-ის ლოგო</translation>
+<translation id="204792206127756647">MDR Browser მინიშნება: გაძლიერებული Safe Browsing</translation>
+<translation id="4217664567383622017">MDR Browser ცდილობს გადახდის მეთოდების რედაქტირებას.</translation>
+<translation id="1424172518872979763">MDR Browser არსებობს <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> ღია წყაროს პროექტის და სხვა <ph name="BEGIN_LINK_OSS" />ღია წყაროს პროგრამული უზრუნველყოფის<ph name="END_LINK_OSS" /> წყალობით.</translation>
+<translation id="7363149582962612626">ეს გვერდი დაბლოკილია MDR Browser-ის მიერ</translation>
+<translation id="4338946081076619459">თქვენი ქსელის დაცვის ან ანტივირუსის პარამეტრებში, მიეცით MDR Browser-ს ქსელზე წვდომის
+          უფლება.</translation>
+<translation id="4949828774841497663">გახსენით: აპები &gt; სისტემის პარამეტრები &gt; ქსელი, აირჩიეთ
+          აქტიური ქსელი, დააწკაპუნეთ ღილაკზე „დეტალები...“ და გააუქმეთ ნებისმიერი პროქსი-სერვერის
+          არჩევა.</translation>
+<translation id="3539274324104543820">შეხსენება: MDR Browser-ის უსაფრთხოების საუკეთესო ფუნქციები თქვენს ჯიბეში</translation>
+<translation id="6219641124884660544">გახსენით:
+          MDR Browser-ის მენიუ &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          ქსელი და ინტერნეტი &gt; პროქსი-სერვერი
+          და გააუქმეთ არჩევა „პარამეტრების ავტომატური ამოცნობა“.</translation>
+<translation id="7867798721740330933">ეს გვერდები განკუთვნილია MDR Browser დეველოპერების მიერ გამოყენებისთვის და მათი აქტიურად შენარჩუნება ან ტესტირება დაუშვებელია. მათ ჩასართავად გახსენით <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, დააწკაპუნეთ ღილაკზე გვერდების გამართვის ჩასართავად და შემდეგ ისევ გადადით ამ გვერდზე.</translation>
+<translation id="5536886810970174710">MDR Browser, ასევე, მუშაობს <ph name="BEGIN_LINK_OSS" />ღია კოდის სხვა პროგრამული უზრუნველყოფის<ph name="END_LINK_OSS" /> დამსახურებით.</translation>
+<translation id="266420772504160836">თქვენი ცვლილებები გააქტიურდება MDR Browser-ის შემდეგი გაშვებისას.</translation>
+<translation id="2433193051349535249">დაწყვილების გასაგრძელებლად MDR Browser საჭიროებს Bluetooth-ზე წვდომას. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">გამოიყენეთ MDR Browser აპი, რომ MDR Browser-ის უსაფრთხოება ყველგან თან იქონიოთ</translation>
+<translation id="3445560605800983931">MDR Browser არსებობს <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />-ის ღია კოდის პროექტის წყალობით.</translation>
+<translation id="8898696938778252876">გახსენით
+         MDR Browser-ის მენიუ &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          და მოხსენით მონიშვნა ელემენტიდან „<ph name="NO_PREFETCH_DESCRIPTION" />“.
+          თუ პრობლემა ვერ გადაწყდა, გირჩევთ ხელახლა აირჩიოთ
+          ეს პარამეტრი, გაუმჯობესებული ეფექტურობისთვის.</translation>
+<translation id="8597726643333341451">თქვენი უყურებთ Chrome for Testing-ის დაცულ გვერდს</translation>
+<translation id="7649008147306903635">MDR Browser სწორად ვერ გაითიშა.</translation>
+<translation id="48736535231418350">მინიშნება MDR Browser-ისთვის: Lens-ით ძიება</translation>
+</translationbundle>

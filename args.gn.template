@@ -1,0 +1,24 @@
+# Chromium 160.x 日常开发/快速增量 Release 构建模板（~6.6s 链接）
+# 复制到 d:\Projects\mdr-browser\chromium\src\out\Release\args.gn 使用
+# 正式发版（ThinLTO + PGO）请使用 args.official.gn.template -> out/Official/args.gn
+
+target_cpu = "x64"
+
+# 非 Debug 构建：大幅降低体积与编译内存占用
+is_debug = false
+dcheck_always_on = false
+is_official_build = false
+chrome_pgo_phase = 0
+
+# 关闭调试符号：可省 30–60 GB 磁盘空间与大量链接内存（32 GB RAM 强烈推荐）
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+
+# 成品模式：false 生成独立完整浏览器（启动快，适合日常自用）
+# 开发迭代模式：如果频繁修改 C++ 代码并需要快速增量链接，可先临时改为 true
+is_component_build = false
+
+# 开启常见音视频解码（H.264 / AAC / MP4，个人自用强烈建议开启；注意商业分发专利授权限制）
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"

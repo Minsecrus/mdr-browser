@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="uk">
+<translation id="130631256467250065">Ваші зміни почнуть діяти під час наступного перезапуску пристрою.</translation>
+<translation id="4510386375760545721">Порада щодо MDR Browser: зберігайте паролі</translation>
+<translation id="3406301702272718267">Відкрийте
+          меню MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          і переконайтеся, що вибрано налаштування No proxy (Без проксі) або Direct (Пряме підключення).</translation>
+<translation id="100998174468990691">Функція повідомлення про аварійне завершення роботи не доступна в MDR Browser.</translation>
+<translation id="1837347351914624083">Ви переглядаєте безпечну сторінку MDR Browser</translation>
+<translation id="3337265182819501558">MDR Browser намагається змінити параметри заповнення способів оплати.</translation>
+<translation id="1532389757857838362">Логотип MDR Browser</translation>
+<translation id="204792206127756647">Порада щодо MDR Browser: увімкніть Безпечний перегляд із розширеним захистом</translation>
+<translation id="4217664567383622017">MDR Browser намагається змінити способи оплати.</translation>
+<translation id="1424172518872979763">MDR Browser став можливим завдяки проекту з відкритим кодом <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> та іншому <ph name="BEGIN_LINK_OSS" />програмному забезпеченню з відкритим кодом<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">Веб-переглядач MDR Browser заблокував цю сторінку</translation>
+<translation id="4338946081076619459">Надайте MDR Browser доступ до мережі в налаштуваннях брандмауера чи
+        антивірусної програми.</translation>
+<translation id="4949828774841497663">Перейдіть у меню Applications (Програми) &gt; System Settings (Системні параметри) &gt; Network (Мережа) і виберіть активну мережу, а потім натисніть кнопку Details (Докладніше) і зніміть прапорці біля всіх вибраних проксі-серверів.</translation>
+<translation id="3539274324104543820">Нагадування: найкращі функції безпеки MDR Browser у вашій кишені</translation>
+<translation id="6219641124884660544">Відкрийте
+          меню MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          "Мережа й Інтернет" &gt; "Проксі-сервер"
+          і зніміть прапорець біля опції "Автоматичне визначення налаштувань".</translation>
+<translation id="7867798721740330933">Ці сторінки призначені для розробників MDR Browser. Вони можуть не підтримуватися й не тестуватися. Щоб увімкнути їх, перейдіть за посиланням <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, натисніть кнопку, щоб увімкнути сторінки налагодження, а потім поверніться сюди.</translation>
+<translation id="5536886810970174710">MDR Browser також працює завдяки іншому <ph name="BEGIN_LINK_OSS" />програмному забезпеченню з відкритим кодом<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Ваші зміни почнуть діяти після наступного перезапуску MDR Browser.</translation>
+<translation id="2433193051349535249">Щоб продовжити підключення, надайте веб-переглядачу MDR Browser
+доступ до Bluetooth. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Користуйтеся функціями безпеки MDR Browser, де б ви не були, у додатку MDR Browser</translation>
+<translation id="3445560605800983931">MDR Browser було створено на основі проекту програмного забезпечення з відкритим кодом <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Перейдіть у
+          меню MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          і зніміть прапорець біля опції "<ph name="NO_PREFETCH_DESCRIPTION" />".
+          Якщо проблема не зникне, радимо знову вибрати цю опцію,
+          щоб покращити стабільність.</translation>
+<translation id="8597726643333341451">Ви переглядаєте безпечну сторінку Chrome for Testing</translation>
+<translation id="7649008147306903635">MDR Browser було неправильно закрито.</translation>
+<translation id="48736535231418350">Підказка щодо MDR Browser: шукайте за допомогою Об’єктива</translation>
+</translationbundle>

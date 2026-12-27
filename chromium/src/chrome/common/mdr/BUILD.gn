@@ -1,0 +1,26 @@
+# Copyright 2026 MDR Browser Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//mojo/public/tools/bindings/mojom.gni")
+
+mojom("mojo_bindings") {
+  sources = [ "mdr_frame.mojom" ]
+
+  public_deps = [ "//url/mojom:url_mojom_gurl" ]
+}
+
+static_library("mdr") {
+  sources = [
+    "mdr_file_extensions.cc",
+    "mdr_file_extensions.h",
+    "mdr_url_constants.cc",
+    "mdr_url_constants.h",
+  ]
+
+  public_deps = [
+    ":mojo_bindings",
+    "//base",
+    "//url",
+  ]
+}

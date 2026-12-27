@@ -1,0 +1,25 @@
+/* ==========================================================================
+   mdr-browser 4-Slot Font CSS Variables
+   Actual @font-face rules live canonically in /assets/fonts/fonts.css
+   (loaded automatically by nav-shell.ts without duplicating TTFs in dist).
+   ========================================================================== */
+
+:root {
+  --mdr-font-ui-en: 'Inter';
+  --mdr-font-ui-zh: 'Source Han Sans SC';
+  --mdr-font-ui: var(--mdr-font-ui-en), var(--mdr-font-ui-zh), 'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif;
+
+  --mdr-font-numeric: 'Inter', var(--mdr-font-ui);
+
+  --mdr-font-reading-en: 'Inter';
+  --mdr-font-reading-zh: 'LXGW WenKai';
+  --mdr-font-reading: var(--mdr-font-reading-en), var(--mdr-font-reading-zh), 'Source Han Sans SC', serif;
+  --mdr-font-hitokoto: 'LXGW WenKai', var(--mdr-font-reading-zh), var(--mdr-font-reading-en), serif;
+
+  --mdr-font-mono: 'Maple Mono', 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+  --mdr-font-ligatures: 'liga' 1, 'calt' 1;
+
+  --mdr-font-ui-size: 13.5px;
+  --mdr-font-mono-size: 13px;
+  --mdr-font-reading-size: 18px;
+}

@@ -1,0 +1,347 @@
+# Copyright 2026 MDR Browser Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+assert(!is_android)
+
+# Leaf target 1: 4-slot built-in 9-font manager (used by chrome_browser_main,
+# status_pills, and :ui without circular dependencies).
+source_set("font_manager") {
+  sources = [
+    "mdr_font_manager.cc",
+    "mdr_font_manager.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//ui/gfx",
+  ]
+
+  deps = [
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/common:constants",
+    "//components/prefs",
+    "//ui/base",
+  ]
+
+  if (is_win) {
+    libs = [ "gdi32.lib" ]
+  }
+}
+
+# Leaf target 2: per-tab Trail / 24h Auto-Archive / Branching History feature &
+# Multi-Account Container manager (used by tab_features, Tab::OnPaint, and :ui).
+source_set("tab_feature") {
+  sources = [
+    "mdr_container_manager.cc",
+    "mdr_container_manager.h",
+    "mdr_tab_feature.cc",
+    "mdr_tab_feature.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//components/tabs:public",
+    "//content/public/browser",
+    "//skia",
+    "//ui/base/unowned_user_data",
+    "//url",
+  ]
+
+  deps = [
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_enums",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//components/sessions",
+    "//ui/base",
+  ]
+}
+
+# Leaf target 3a: Anchored Floating Hub Bubble (used by status_pills and :ui).
+source_set("hub_bubble") {
+  sources = [
+    "mdr_hub_bubble.cc",
+    "mdr_hub_bubble.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//content/public/browser",
+    "//ui/views",
+  ]
+
+  deps = [
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui:browser_tabstrip",
+    "//chrome/browser/ui/browser_window",
+    "//components/input",
+    "//third_party/blink/public/common:headers",
+    "//ui/base/metadata",
+    "//ui/base/mojom:ui_base_types",
+    "//ui/events",
+    "//ui/gfx",
+    "//ui/views/controls/webview",
+    "//url",
+  ]
+}
+
+# Leaf target 3: Material 3 top-bar status pills (used by ToolbarView and :ui).
+source_set("status_pills") {
+  sources = [
+    "mdr_status_pills_view.cc",
+    "mdr_status_pills_view.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//components/prefs",
+    "//ui/base/metadata",
+    "//ui/views",
+  ]
+
+  deps = [
+    ":font_manager",
+    ":hub_bubble",
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui:browser_tabstrip",
+    "//chrome/browser/ui:layout_constants",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/color:color_headers",
+    "//chrome/browser/ui/performance_controls",
+    "//chrome/browser/ui/side_panel",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/tabs:tab_strip_model_observer",
+    "//chrome/common/mdr",
+    "//components/sessions",
+    "//components/tabs:public",
+    "//content/public/browser",
+    "//skia",
+    "//ui/color",
+    "//ui/gfx",
+    "//url",
+  ]
+}
+
+# Leaf target 4: Easy Files upload popover (used by FileSelectHelper, :overlays,
+# and :ui).
+source_set("easy_files") {
+  sources = [
+    "mdr_easy_files_bubble.cc",
+    "mdr_easy_files_bubble.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//ui/base/metadata",
+    "//ui/views",
+  ]
+
+  deps = [
+    "//chrome/common:constants",
+    "//content/public/browser",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//ui/base/mojom:ui_base_types",
+    "//ui/color",
+    "//ui/gfx",
+  ]
+
+  if (is_win) {
+    libs = [
+      "ole32.lib",
+      "shell32.lib",
+    ]
+  }
+}
+
+# Leaf target 5: Frameless overlays & screenshot engine (used by BrowserView
+# accelerators and :ui; intentionally zero deps on browser_view).
+source_set("overlays") {
+  sources = [
+    "mdr_command_palette_overlay.cc",
+    "mdr_command_palette_overlay.h",
+    "mdr_glance_overlay.cc",
+    "mdr_glance_overlay.h",
+    "mdr_screenshot_controller.cc",
+    "mdr_screenshot_controller.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//content/public/browser",
+    "//ui/gfx/geometry",
+    "//ui/views",
+    "//url",
+  ]
+
+  deps = [
+    ":easy_files",
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_enums",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/common:constants",
+    "//chrome/common/mdr",
+    "//components/input",
+    "//components/sessions",
+    "//components/viz/common",
+    "//skia",
+    "//third_party/blink/public/common:headers",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//ui/base/mojom:ui_base_types",
+    "//ui/color",
+    "//ui/compositor",
+    "//ui/events",
+    "//ui/gfx",
+    "//ui/gfx/codec",
+    "//ui/views/controls/webview",
+  ]
+}
+
+# Leaf target 6: Windows 11 Modern Shell (Mica, rounded viewport, compact mode,
+# vertical tabs bridge, overlay scrollbar, context menu de-clutter).
+source_set("win11_shell") {
+  sources = [
+    "mdr_win11_shell.cc",
+    "mdr_win11_shell.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//chrome/browser/ui/tabs:tab_strip_model_observer",
+    "//ui/base/unowned_user_data",
+    "//ui/events",
+    "//ui/views",
+  ]
+
+  deps = [
+    "//cc/paint",
+    "//chrome/app:command_ids",
+    "//chrome/browser/mdr",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/color:color_headers",
+    "//chrome/browser/ui/tabs",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/views/frame:browser_view_header",
+    "//chrome/browser/ui/views/frame:multi_contents_view",
+    "//chrome/browser/ui/views/frame:top_container_view",
+    "//chrome/browser/ui/views/toolbar",
+    "//chrome/common/mdr",
+    "//components/prefs",
+    "//content/public/browser",
+    "//skia",
+    "//ui/base/metadata",
+    "//ui/color",
+    "//ui/compositor",
+    "//ui/gfx",
+    "//ui/menus",
+    "//ui/native_theme",
+  ]
+
+  if (is_win) {
+    libs = [ "dwmapi.lib" ]
+  }
+}
+
+# Top-level Views shell coordinator target (used ONLY by
+# //chrome/browser/ui/browser_window/internal:internal — strictly acyclic).
+source_set("ui") {
+  sources = [
+    "mdr_kernel_bridge.cc",
+    "mdr_kernel_bridge.h",
+    "mdr_matrix_window.cc",
+    "mdr_matrix_window.h",
+    "mdr_side_sheet.cc",
+    "mdr_side_sheet.h",
+    "mdr_split_sync_controller.cc",
+    "mdr_split_sync_controller.h",
+    "mdr_theme_tinter.cc",
+    "mdr_theme_tinter.h",
+    "mdr_tray_controller.cc",
+    "mdr_tray_controller.h",
+    "mdr_web_panel_manager.cc",
+    "mdr_web_panel_manager.h",
+  ]
+
+  public_deps = [
+    ":easy_files",
+    ":font_manager",
+    ":hub_bubble",
+    ":overlays",
+    ":status_pills",
+    ":tab_feature",
+    ":win11_shell",
+    "//base",
+    "//chrome/browser/mdr",
+    "//components/split_tabs",
+    "//content/public/browser",
+    "//media/mojo/mojom",
+    "//mojo/public/cpp/bindings",
+    "//services/media_session/public/mojom",
+    "//skia",
+    "//ui/base/unowned_user_data",
+    "//url",
+  ]
+
+  deps = [
+    "//cc/debug",
+    "//cc/paint",
+    "//chrome/browser:browser_process",
+    "//chrome/browser/bookmarks",
+    "//chrome/browser:file_select_helper",
+    "//chrome/browser/lifetime",
+    "//chrome/browser/lifetime:termination_notification",
+    "//chrome/browser/media/webrtc",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/profiles:profile_manager",
+    "//chrome/browser/profiles/keep_alive",
+    "//chrome/browser/status_icons",
+    "//chrome/browser/themes",
+    "//chrome/browser/ui:browser_commands",
+    "//chrome/browser/ui:browser_tabstrip",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/side_panel",
+    "//chrome/browser/ui/side_panel:side_panel_views_dependent",
+    "//chrome/browser/ui/tabs",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/tabs:tab_strip_model_observer",
+    "//chrome/browser/ui/views/eye_dropper",
+    "//chrome/browser/ui/views/frame:browser_view_header",
+    "//chrome/browser/ui/views/toolbar",
+    "//chrome/common/mdr",
+    "//components/bookmarks/browser",
+    "//components/eye_dropper",
+    "//components/keep_alive_registry",
+    "//components/prefs",
+    "//components/query_parser",
+    "//components/sessions",
+    "//components/tabs:public",
+    "//services/media_session/public/cpp",
+    "//third_party/blink/public/common:headers",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//ui/base/mojom:ui_base_types",
+    "//ui/color",
+    "//ui/compositor",
+    "//ui/gfx",
+    "//ui/menus",
+    "//ui/views",
+    "//ui/views/controls/webview",
+  ]
+
+  if (is_win) {
+    deps += [
+      "//chrome/browser/win",
+      "//ui/message_center/public/cpp",
+    ]
+    libs = [ "dwmapi.lib" ]
+  }
+}

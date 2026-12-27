@@ -1,0 +1,823 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="da">
+<translation id="1006344083777662909">Du deler denne fane med Søgning</translation>
+<translation id="1026101648481255140">Genoptag installation</translation>
+<translation id="1029669172902658969">Genstart og opdater &amp;Chromium OS</translation>
+<translation id="1063173780212118828">MDR Browser anbefaler, at du gennemgår denne udvidelse</translation>
+<translation id="1596641722865515418">Når et website anmoder om at forudindlæse links privat på websitets side, anvender MDR Browser Googles servere. På denne måde skjules din identitet fra det forudindlæste website, men Google registrerer, hvilke websites der forudindlæses.</translation>
+<translation id="1065672644894730302">Dine præferencer kan ikke læses. Visse funktioner er muligvis ikke tilgængelige, og ændringer af præferencer gemmes ikke.</translation>
+<translation id="2877681709302862523">Din forælder har deaktiveret "Tilladelser for websites, apps og udvidelser" for MDR Browser</translation>
+<translation id="4016751277292207133">MDR Browser skal have adgang til dit lokale netværk for at finde og bruge enheder i nærheden</translation>
+<translation id="1974323784169736283">Hvis du vil søge efter en bestemt MDR Browser-funktion eller -udvidelse, skal du angive genvejen til den i adresselinjen efterfulgt af din valgte tastaturtast</translation>
+<translation id="1600712790136839314">Vis søgning med MDR Browser i systembakken, og aktivér tastaturgenvejen</translation>
+<translation id="810234784458531393">MDR Browser anmoder om at eksportere dine adgangskoder. Angiv din Windows-adgangskode for at tillade dette.</translation>
+<translation id="112640046208448578">Identificer ting eller steder, og kopiér eller oversæt tekst. Når du bruger billedsøgning, sendes der et screenshot af siden til serveren. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Du kan tjekke, om dine adgangskoder er beskyttet mod brud på datasikkerheden og andre sikkerhedsproblemer ved at <ph name="BEGIN_LINK" />logge ind på MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. Der er et åbent inkognitovindue eller isoleret vindue. Det åbnes ikke igen, når du har genstartet.}one{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. Der er # inkognitovindue og isoleret vindue åbent på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}other{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. Der er # inkognitovinduer og isolerede vinduer åbne på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}}</translation>
+<translation id="6205307903370775419">Klik på MDR Browser-menuen</translation>
+<translation id="1157985233335035034">Seneste sprog</translation>
+<translation id="1184145431117212167">Installationen mislykkedes, da din version af Windows ikke understøttes.</translation>
+<translation id="7967709235970107061">Om MDR Browser</translation>
+<translation id="1305775601261705717">Få underretninger om prissporing med MDR Browser på din telefon</translation>
+<translation id="1203500561924088507">Tak for installationen. Du skal genstarte browseren, før du bruger <ph name="BUNDLE_NAME" />.</translation>
+<translation id="1208896746806402915">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning i sidepanelet.</translation>
+<translation id="1232234696885483911">Når du åbner Billedsøgning, sendes sidetitlen, webadressen og indholdet, herunder PDF-filer, automatisk til serveren. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Mens du er logget ind, kan du bruge dine adgangskoder m.m. fra din Google-konto i MDR Browser. Du kan ændre dette ved at gå til "Din konto i MDR Browser".</translation>
+<translation id="7375735945217439379">Vis Gemini i MDR Browser på Mac-menulinjen</translation>
+<translation id="4712681210068499688">Brug tastaturgenvejen til at markere en del af skærmen i Gemini i MDR Browser.</translation>
+<translation id="781541207589339192">Mens denne fane var inaktiv, blev der frigjort hukommelse for at sikre, at MDR Browser kører hurtigt. Du kan vælge, at dette website altid skal være inaktivt.</translation>
+<translation id="1013140656982813513">MDR Browser har blokeret denne download, fordi filen er skadelig</translation>
+<translation id="2590623741516022013">Når du logger ind i Google-tjenester som f.eks. Gmail eller YouTube med <ph name="USER_EMAIL" />, kan du automatisk logge ind i MDR Browser med den samme konto</translation>
+<translation id="1290883685122687410">Konfigurationsfejl: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Knappen "Søgning i Chrome" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning i Chrome.</translation>
+<translation id="8431721089536312616">Konfigurer din nye MDR Browser-profil</translation>
+<translation id="5073017331151013667">Prøv med Gemini i MDR Browser</translation>
+<translation id="4926371107468237585">MDR Browser skal have adgang til Bluetooth for at finde 
+ Bluetooth-enheder. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Log ind i MDR Browser på din telefon</translation>
+<translation id="1330562121671411446">Registrer sprog</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. Der er et åbent inkognitovindue eller isoleret vindue. Det åbnes ikke igen, når du har genstartet.}one{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. Der er # inkognitovindue og isoleret vindue åbent på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}other{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. Der er # inkognitovinduer og isolerede vinduer åbne på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}}</translation>
+<translation id="1345251407431278948">Panelet er fastgjort. Du kan tilgå billedsøgning igen via den nye knap på værktøjslinjen</translation>
+<translation id="1383876407941801731">Søg</translation>
+<translation id="141901961143729572">Del dine tanker</translation>
+<translation id="3014898883841035872">Tillad skærmoptagelse for MDR Browser under Systemindstillinger for at dele dit vindue.</translation>
+<translation id="1478370723027452770">Få hjælp til Chrome for Testing</translation>
+<translation id="1214977552553768679">Log ind i MDR Browser for at få adgang til dine gemte oplysninger m.m. fra <ph name="DEVICE" /></translation>
+<translation id="1497802159252041924">Installationsfejl: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Denne side er beskyttet</translation>
+<translation id="6321021329965898183">Del en MDR Browser-fane</translation>
+<translation id="1254839803698561600">Log ind i MDR Browser</translation>
+<translation id="1547469039832541117">Afslutter den fremhævede opgave.</translation>
+<translation id="8318946571528090914">Fastgør MDR Browser</translation>
+<translation id="1572572333538561328">Genåbn AI-tilstand i Søgning</translation>
+<translation id="6879635540030952554">MDR Browsers sikkerhedsværktøjer</translation>
+<translation id="534804848199726380">MDR Browser anmoder om tilladelse til at slette dine data i Adgangskodeadministrator. Angiv din Windows-adgangskode for at tillade dette.</translation>
+<translation id="3049554636540812050">Når indstillingen er deaktiveret, fjerner MDR Browser AI-modeller på enheden og downloader dem ikke igen. Visse websites og MDR Browser-funktioner fungerer muligvis ikke.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering}=1{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. Dit inkognitovindue åbnes ikke igen.}one{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. # inkognitovindue åbnes ikke igen.}other{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. Dine # inkognitovinduer åbnes ikke igen.}}</translation>
+<translation id="8456559974742426437">Gennemgå vigtige privatlivs- og sikkerhedsindstillinger i MDR Browser</translation>
+<translation id="1640672724030957280">Downloader...</translation>
+<translation id="1648201623125974721">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser med Kontekstbaserede opgaver.</translation>
+<translation id="1665602916345474427">Logget ind som <ph name="USER_NAME" />, <ph name="USER_EMAIL" />, medlemskab. Åbn kontomenuen</translation>
+<translation id="2156277572695307885">Du kan bruge MDR Browser, hver gang du klikker på links i beskeder, dokumenter og andre apps. Den fastgøres også til proceslinjen.</translation>
+<translation id="1709772298389099340">Giver udvidede adgangsrettigheder til <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Dette giver dig mulighed for at vælge mellem tilgængelige enheder og vise indhold på dem.</translation>
+<translation id="6618702351245128674">MDR Browser sletter snart browserdataene</translation>
+<translation id="4343972904694521711">MDR Browser vil forsøge at opgradere navigationen til HTTPS</translation>
+<translation id="7839153580401444210">MDR Browser-data blev ryddet</translation>
+<translation id="7191277370258965214">MDR Browser genstarter om <ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Når HTTPS er utilgængelig, anvender MDR Browser en usikker forbindelse uden at advare dig</translation>
+<translation id="5296366705444436189">Lad MDR Browser køre i baggrunden</translation>
+<translation id="336344127903559756">Du kan til enhver tid fjerne dem. MDR Browser kan automatisk downloade dem igen, når et website eller en funktion har brug for dem.</translation>
+<translation id="7811504829675422817">Klik på <ph name="BEGIN_BOLD" />Ja<ph name="END_BOLD" /> i Windows-notifikationen for at fastgøre MDR Browser til proceslinjen og få hurtig adgang.</translation>
+<translation id="3706673125080443653">Geninstaller MDR Browser</translation>
+<translation id="4124052492501408608">Få MDR Browsers bedste sikkerhedsfunktioner på farten med MDR Browser-appen på din telefon</translation>
+<translation id="5058295025337433805">MDR Browser forsøger at <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine udvidelser og meget mere fra <ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">Næste gang du åbner MDR Browser på din <ph name="DEVICE_TYPE" />, får du en meddelelse om at bruge Google Adgangskodeadministrator.</translation>
+<translation id="4132438722349469292">Hvis du altid vil kunne vende tilbage til de websites, du har bogmærket, skal du scanne QR-koden med din telefons kamera for at logge ind i MDR Browser.</translation>
+<translation id="1838374766361614909">Ryd søgning</translation>
+<translation id="3172024106507003472"><ph name="BEGIN_LINK" />Log ud af MDR Browser<ph name="END_LINK" /> for kun at slette browserdata fra denne enhed uden at slette dataene på din Google-konto.</translation>
+<translation id="3722473472969432152">Download MDR Browser på din telefon for at åbne eller oprette nye fanegrupper på farten.</translation>
+<translation id="1858576284142106424">Luk AI-tilstand i Søgning</translation>
+<translation id="1862852878885210965">Søg med billedsøgning</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine bogmærker og meget mere fra <ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731">Din <ph name="DEVICE_TYPE" /> er opdateret</translation>
+<translation id="1880495786739455486">Du kan genåbne Søgning i sidepanelet for at stille spørgsmål, mens du browser</translation>
+<translation id="1880677175115548835">Vælg tekst</translation>
+<translation id="188102464690227119">Knappen "Søgning i sidepanel" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning i sidepanelet.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> – Du deler denne fane med Søgning</translation>
+<translation id="1113868051057028281">MDR Browser sparer på batteriet ved at begrænse aktivitet i baggrunden og visuelle effekter, f.eks. smooth scrolling og videobilledfrekvenser. <ph name="BEGIN_LINK" />Få flere oplysninger om Energisparefunktion<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">MDR Browser Updater Service</translation>
+<translation id="2262848671098199773">MDR Browser svarer ikke. Vil du genstarte nu?</translation>
+<translation id="7485451158455392742">Din organisation, <ph name="MANAGER" />, kræver, at du logger ind i MDR Browser</translation>
+<translation id="193439633299369377">Chromium OS skal genstartes, før opdateringen kan anvendes.</translation>
+<translation id="6367536086705237008">MDR Browser har blokeret denne download, fordi filtypen normalt ikke downloades og kan være skadelig</translation>
+<translation id="2884488166854331609">MDR Browser kan ikke fastlægge eller angive standardbrowseren</translation>
+<translation id="197326043290947695">Browse smartere med Billedsøgning</translation>
+<translation id="3094253319369627107">Se, hvorfor MDR Browser blokerer visse filer (åbnes på en ny fane)</translation>
+<translation id="5895746405418044543">Holder din MDR Browser-software opdateret. Hvis denne tjeneste deaktiveres eller stoppes, bliver din MDR Browser-software ikke opdateret. Dette betyder, at eventuelle sikkerhedsbrister ikke kan rettes, og at funktioner muligvis ikke fungerer. Denne tjeneste afinstallerer sig selv, når den ikke bruges af nogen MDR Browser-software.</translation>
+<translation id="4791392711449420091">Denne handling sletter ét element på denne enhed. Hvis du senere vil hente dine data igen, skal du logge ind på MDR Browser som <ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Installationen mislykkedes. Prøv igen.</translation>
+<translation id="2039417478970545937">Indstillinger.</translation>
+<translation id="1406342336096971962">Vælg, om du vil inkludere MDR Browser-historikken for at få mere personligt tilpassede oplevelser i Googles tjenester</translation>
+<translation id="3587237530372479969">Indbygget i MDR Browser for at hjælpe dig med at oprette, gemme og automatisk udfylde stærke adgangskoder. Tilføj genvejen for at få nem adgang.</translation>
+<translation id="5604971670337499479">Klik på knappen Tilpas MDR Browser på siden Ny fane for at give MDR Browser et nyt udseende</translation>
+<translation id="8712061473643243656">MDR Browser har blokeret denne download, fordi filen er vildledende og kan foretage uventede ændringer på din enhed</translation>
+<translation id="7891900757353990257">Du får en meddelelse om at prøve <ph name="FEATURE_NAME" />, næste gang du åbner MDR Browser til iOS.</translation>
+<translation id="8453706836856243190">Dine adgangskoder og andre MDR Browser-data, som du har gemt på din Google-konto, fjernes fra denne enhed. Hvis du vil bruge dem igen i MDR Browser, skal du logge ind igen.</translation>
+<translation id="1479086495628902491">Du kan skifte til den Gemini-assistent, der oprindeligt var knyttet til din Google-konto, og som ikke administreres af <ph name="DOMAIN" />. Hvis du vil skifte, skal du genstarte MDR Browser.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Din organisation sletter automatisk browserdata, når MDR Browser ikke bruges i 1 minut. Disse kan omfatte historik, autofyld og downloads. Dine faner forbliver åbne.}one{Din organisation sletter automatisk browserdata, når MDR Browser ikke bruges i # minut. Disse kan omfatte historik, autofyld og downloads. Dine faner forbliver åbne.}other{Din organisation sletter automatisk browserdata, når MDR Browser ikke bruges i # minutter. Disse kan omfatte historik, autofyld og downloads. Dine faner forbliver åbne.}}</translation>
+<translation id="2126108037660393668">Verificering af den downloadede fil mislykkedes.</translation>
+<translation id="2135919691573380097">Rapportér dette website</translation>
+<translation id="2137162749895930932">Luk oversættelsesskærmen</translation>
+<translation id="2147218225094845757">Skjul sidepanel</translation>
+<translation id="7069795413214541464">MDR Browser har blokeret denne download, fordi websitet ikke anvender en sikker forbindelse, og der kan være blevet manipuleret med filen</translation>
+<translation id="2170098639895543546">Markér hvad som helst på siden</translation>
+<translation id="2798992010001078315">Tilpas MDR Browser</translation>
+<translation id="2174917724755363426">Installationen er ikke fuldført. Er du sikker på, at du vil annullere?</translation>
+<translation id="4445530672692114849">MDR Browser – Login på netværk – <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Fejl ved søgning efter opdatering: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Når du bruger den samme konto i MDR Browser på alle dine enheder, kan du få adgang til flere af dine data og fortsætte, hvor du slap.</translation>
+<translation id="7752509623162897701">Fjern kontoen fra MDR Browser</translation>
+<translation id="2199625713624030299">Luk Søgning i Chrome</translation>
+<translation id="5389366791365237308">Isoler MDR Browser fra andre apps</translation>
+<translation id="5263283278313969223">Øg sikkerheden på farten med Udvidet beskyttet browsing i MDR Browser til iOS</translation>
+<translation id="8893729931872411303">Farligt website. MDR Browser har fjernet notifikationer.</translation>
+<translation id="2236949375853147973">Min aktivitet</translation>
+<translation id="3233885221498550047">For at kunne se dine adresser m.m. på alle dine enheder skal du logge ind i MDR Browser. Denne adresse gemmes på din Google-konto, når du er logget ind.</translation>
+<translation id="9129836169272196691">Færdigheder i MDR Browser</translation>
+<translation id="2283803047247799269">Søg på denne fane med Billedsøgning</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser anbefaler, at du sætter den fane, der gør din browser langsom, på pause}one{MDR Browser anbefaler, at du sætter den fane, der gør din browser langsom, på pause}other{MDR Browser anbefaler, at du sætter de faner, der gør din browser langsom, på pause}}</translation>
+<translation id="2307973900865360088">Behold på applinje</translation>
+<translation id="4118666591665214386">Tjekker webadresser ift. en liste over usikre websites, der er gemt i MDR Browser. Hvis et website forsøger at stjæle din adgangskode, eller hvis du downloader en skadelig fil, sender MDR Browser muligvis også webadresser og bl.a. mindre mængder sideindhold til Beskyttet browsing.</translation>
+<translation id="2356070529366658676">Spørg</translation>
+<translation id="2359808026110333948">Fortsæt</translation>
+<translation id="1420061238327994722">Udvidelsen "<ph name="EXTENSION_NAME" />" vil have dig til at logge ind i MDR Browser</translation>
+<translation id="865821618168389853">Deaktiver, at MDR Browser-apps kører i baggrunden</translation>
+<translation id="6929378024717533467">Log ind i MDR Browser for at bruge denne udvidelse som <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{En eller flere MDR Browser-udvidelser havde adgang til 1 HID-enhed}=1{En eller flere MDR Browser-udvidelser har adgang til 1 HID-enhed}one{En eller flere MDR Browser-udvidelser har adgang til # HID-enhed}other{En eller flere MDR Browser-udvidelser har adgang til # HID-enheder}}</translation>
+<translation id="6368133008740859228">MDR Browser skal have adgangstilladelse til kamera og mikrofon for at bruge dette website</translation>
+<translation id="2403703063067034158">Opstartsfejl: En anden konfigurationsinstans kører i øjeblikket. Prøv igen senere.</translation>
+<translation id="5149266497168443494">Tag MDR Browsers sikkerhedsfunktioner med på farten med MDR Browser-appen på din <ph name="DEVICE_TYPE" /></translation>
+<translation id="8416334126710956851">Åbn links i MDR Browser fra en hvilken som helst app, og sørg for, at browseren altid er tilgængelig på proceslinjen</translation>
+<translation id="6792147041319935247">Klik på knappen Opsummer for at dele dette dokument med Gemini i MDR Browser for at få en hurtig oversigt og stille opfølgende spørgsmål</translation>
+<translation id="4680746844161906720">Med <ph name="BEGIN_LINK" />værktøjer fra MDR Browser<ph name="END_LINK" /> kan du søge sikkert på nettet og bevare styringen</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine adgangskoder og meget mere på alle dine enheder.</translation>
+<translation id="5397814371816504161">Hvis du vil bruge dine gemte adgangskoder på alle dine enheder, skal du scanne QR-koden med din telefons kamera for at logge ind i MDR Browser.</translation>
+<translation id="2451727308784734061">Brug din genvej til hurtigt at gå til Adgangs­kode­admin­istrator. Du kan flytte din genvej til din computers startskærm eller appliste.</translation>
+<translation id="4867626464662518904">MDR Browser lukkes snart</translation>
+<translation id="3050584701133639056">I MDR Browser</translation>
+<translation id="2485422356828889247">Afinstaller</translation>
+<translation id="2513154137948333830">Genstart er påkrævet: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">din organisation</translation>
+<translation id="2542968102051442371">Vælg tekst med billedsøgning</translation>
+<translation id="2890017696982075891">MDR Browser forsøger at erstatte eksisterende adgangskoder. Angiv din Windows-adgangskode for at tillade dette.</translation>
+<translation id="6503572761154387431">MDR Browser Helper</translation>
+<translation id="2575822587468774919">Vælg det, du vil søge efter med billedsøgning</translation>
+<translation id="3992671939022346302">For at kunne se dine adgangskoder m.m. på alle dine enheder skal du logge ind på MDR Browser</translation>
+<translation id="1485235422131399968">Scan QR-koden med din telefon for at downloade MDR Browser og logge ind på din Google-konto.</translation>
+<translation id="692283369761767645">for at søge med MDR Browser.</translation>
+<translation id="1413805071692217288">Fortsæt med at bruge MDR Browser</translation>
+<translation id="259935314519650377">Det downloadede installationsprogram kunne ikke gemmes i cache. Fejl: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">System</translation>
+<translation id="3561677705735865333">Din organisation kan se og administrere browserdata, f.eks. bogmærker, historik og adgangskoder. Den kan ikke se browserdata på dine andre MDR Browser-profiler</translation>
+<translation id="6645886649203234621">Verificer din identitet for at bruge og gemme MDR Browser-data på din konto, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering}=1{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. Dit inkognitovindue åbnes ikke igen.}one{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. # inkognitovindue åbnes ikke igen.}other{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. # inkognitovinduer åbnes ikke igen.}}</translation>
+<translation id="6571394102541338463">Start MDR Browser</translation>
+<translation id="8707953206743053999">Der opstod en fejl i operativsystemet under installationen. Download MDR Browser igen.</translation>
+<translation id="7224910901473611090">Nem adgang til Gemini i MDR Browser overalt på din enhed, selvom MDR Browser er minimeret.</translation>
+<translation id="4663146279619056668">Fanen MDR Browser</translation>
+<translation id="2905102002497789127">Som et ekstra sikkerhedsniveau krypterer MDR Browser dine data.</translation>
+<translation id="3433689945358025278">For at kunne se dine adgangskoder m.m. på alle dine enheder skal du logge ind i MDR Browser</translation>
+<translation id="2738871930057338499">Der kan ikke oprettes forbindelse til internettet. HTTP 403 (forbudt). Tjek din proxykonfiguration.</translation>
+<translation id="2753623023919742414">Klik for at søge</translation>
+<translation id="5649126791327332810">Angiv MDR Browser som din standard PDF-fremviser</translation>
+<translation id="8849582027716345760">Denne udvidelse indeholder malware og er ikke sikker. Fjern den fra MDR Browser, så den ikke længere kan se og ændre dine data på de websites, du besøger, bl.a. dine personlige oplysninger.</translation>
+<translation id="2799223571221894425">Genstart</translation>
+<translation id="4694375817868962056">Dit MDR Browser</translation>
+<translation id="2816462166102338036">Søg med denne video via Billedsøgning</translation>
+<translation id="7012405357604721806">Advarsel! MDR Browser kan ikke forhindre udvidelser i at registrere din browserhistorik. Fjern markeringen af denne valgmulighed for at deaktivere denne udvidelse i isoleret tilstand.</translation>
+<translation id="2841525013647267359">Oversæt fra</translation>
+<translation id="2846251086934905009">Installationsfejl: Installationen blev ikke gennemført. Installationen er blevet annulleret.</translation>
+<translation id="6209428693285460773">Beskytter dig i MDR Browser og kan bruges til at forbedre din sikkerhed i andre Google-apps, når du er logget ind.</translation>
+<translation id="2885378588091291677">Jobliste</translation>
+<translation id="731281995255631640">Om &amp;MDR Browser</translation>
+<translation id="2915996080311180594">Genstart senere</translation>
+<translation id="7197557718896338428">Dine data krypteres med din adgangssætning. Angiv adgangssætningen for at bruge og gemme MDR Browser-data på din Google-konto.</translation>
+<translation id="2945997411976714835">Installationsfejl: Installationsprocessen kunne ikke startes.</translation>
+<translation id="3689365281557226329">Log hurtigere ind på websites ved hjælp af gemte adgangskoder til MDR Browser i iOS</translation>
+<translation id="1284854116743124470">Din organisation administrerer MDR Browser</translation>
+<translation id="2630340172486892304">MDR Browser er opdateret</translation>
+<translation id="5039321609912184708">Hvis et website forsøger at stjæle din adgangskode, eller hvis du downloader en skadelig fil, sender MDR Browser muligvis også webadresser, bl.a. mindre mængder sideindhold, til Beskyttet browsing</translation>
+<translation id="2198585458398120469">Log ind i MDR Browser for at blive beskyttet på nettet med dine forældres valg</translation>
+<translation id="9120056894895952067">Beskytter MDR Browsers hukommelse mod andre apps på din computer.</translation>
+<translation id="3003694935412297923">Alle opgaver</translation>
+<translation id="8031159123173469205">{count,plural, =1{MDR Browser skal verificere din identitet, før visse data kan gemmes på din Google-konto og bruges på alle dine enheder. Hvis du logger ud nu, slettes disse data (1 element).}one{MDR Browser skal verificere din identitet, før visse data kan gemmes på din Google-konto og bruges på alle dine enheder. Hvis du logger ud nu, slettes disse data ({count} element).}other{MDR Browser skal verificere din identitet, før visse data kan gemmes på din Google-konto og bruges på alle dine enheder. Hvis du logger ud nu, slettes disse data ({count} elementer).}}</translation>
+<translation id="3902776025902467862">Åbn <ph name="URL" /> på en ny fane i MDR Browser.</translation>
+<translation id="8752627756707493907">Log ind i MDR Browser for at få adgang til dine udvidelser m.m. på alle dine enheder</translation>
+<translation id="474655906279130804">Føjer til MDR Browser...</translation>
+<translation id="3038232873781883849">Venter på at installere…</translation>
+<translation id="3045032126857188731">Oversat sprog: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Luk dialogboks til feedback</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se din læseliste og meget mere fra <ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Andre MDR Browser-profiler</translation>
+<translation id="2464420885801058130">Udvidelser er tilføjelser, der giver dig mulighed for at tilpasse MDR Browser. Udvidelser hjælper dig med at organisere og forenkle hverdagens opgaver ved at tilpasse MDR Browser efter dine behov.</translation>
+<translation id="6007550551556665862">Hjælp med at gøre MDR Browser bedre ved at sende fejlrapporter og <ph name="UMA_LINK" /> til Google</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{En eller flere MDR Browser-udvidelser havde adgang til 1 USB-enhed}=1{En eller flere MDR Browser-udvidelser har adgang til 1 USB-enhed}one{En eller flere MDR Browser-udvidelser har adgang til # USB-enhed}other{En eller flere MDR Browser-udvidelser har adgang til # USB-enheder}}</translation>
+<translation id="656864492553740065">Log ind i MDR Browser for at få adgang til din læseliste m.m. fra <ph name="DEVICE" /></translation>
+<translation id="5337356016664705072">MDR Browser-historik</translation>
+<translation id="5301393738310796504">Installationsprogrammet kunne ikke pakke arkivet ud. Download MDR Browser igen.</translation>
+<translation id="310459126943037700">Opgaverne kunne ikke afsluttes.</translation>
+<translation id="7444714569515977681">Hold dine adgangskoder, bogmærker og din historik perfekt synkroniseret på alle enheder. Få nem adgang til de funktioner, du kender og elsker, ved at opdatere din standardbrowser til MDR Browser.</translation>
+<translation id="655491730723969740">MDR Browser bruger din mikrofon.</translation>
+<translation id="3137969841538672700">Træk for at søge</translation>
+<translation id="515084003485441036">Denne fane bruger ekstra ressourcer. Du kan forbedre ydeevnen ved at give MDR Browser tilladelse til at gøre den inaktiv.</translation>
+<translation id="5623295609630032409">Tillad skærmoptagelse for MDR Browser under Systemindstillinger for at dele din skærm.</translation>
+<translation id="4670188058545312707">Genstart MDR Browser</translation>
+<translation id="3161522574479303604">Alle sprog</translation>
+<translation id="6806397034627088611">Åbn linket i et MDR Browser-inko&amp;gnitovindue</translation>
+<translation id="3183555099201190073">Tilgå Søgning fra en hvilken som helst fane</translation>
+<translation id="8023215668761228298">Tilpas din nye MDR Browser-profil</translation>
+<translation id="7262499536803365026">Du kan fortsætte med at chatte med AI-tilstand uden at skifte faner. Log ind i MDR Browser for at komme i gang. Du kan også se dine adgangskoder m.m. på alle dine enheder.</translation>
+<translation id="3379903171742060925">Senere kan MDR Browser spørge, om du vil bruge gemte oplysninger til automatisk at udfylde formularer</translation>
+<translation id="3973309655529494472">MDR Browser kan ikke læse og skrive til sin datamappe:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Log ind i MDR Browser for at få adgang til dine udvidelser m.m. fra <ph name="DEVICE" /></translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. Dit isolerede vindue åbnes ikke igen.}one{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. # isoleret vindue åbnes ikke igen.}other{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. # isolerede vinduer åbnes ikke igen.}}</translation>
+<translation id="3286538390144397061">Genstart nu</translation>
+<translation id="6029927841294050172">Der mangler Google API-nøgler. Nogle funktioner i MDR Browser deaktiveres.</translation>
+<translation id="8365101736791205358">Fortsæt med at køre baggrundsapps, når MDR Browser er lukket</translation>
+<translation id="3154978389047687165">MDR Browser advarer dig, inden et website indlæses via en usikker forbindelse</translation>
+<translation id="3352986031709923790">øverste højre hjørne af søgeområdet: højre <ph name="RIGHT" /> %, øverste <ph name="TOP" /> %</translation>
+<translation id="6849163490687420204">MDR Browser-data på din konto</translation>
+<translation id="2456438712786658624">Brug dine adgangskoder med MDR Browser på din telefon</translation>
+<translation id="3387527074123400161">Chromium OS</translation>
+<translation id="1535298790988178149">Vil du skifte til den eksisterende MDR Browser-profil?</translation>
+<translation id="3412460710772753638">I Adgangs­kode­admin­istrator på denne enhed</translation>
+<translation id="4174158660128257296">Log ind i MDR Browser for at få adgang til dine bogmærker m.m. fra <ph name="DEVICE" /></translation>
+<translation id="3438772217992559640">Søg på denne fane via billedsøgning</translation>
+<translation id="7209019370581845850">Udvid anvendelsen af Udvidet beskyttet browsing med MDR Browser på din telefon</translation>
+<translation id="8180822627899084651">Tilpasser MDR Browser…</translation>
+<translation id="2061704242949199267">Denne handling sletter <ph name="ITEMS_COUNT" /> elementer på denne enhed. Hvis du senere vil hente dine data igen, skal du logge ind på MDR Browser som <ph name="USER_EMAIL" />.</translation>
+<translation id="6145005470318763610"><ph name="SHORTCUT" /> kan skifte mellem MDR Browser-profiler</translation>
+<translation id="4292802680189097908">Luk alle MDR Browser-vinduer, og prøv igen.</translation>
+<translation id="4776455890940056665">Tillad skærmoptagelse for MDR Browser under Systemindstillinger for at dele dit vindue.</translation>
+<translation id="7180124689052054715"><ph name="EXISTING_USER" /> er allerede logget ind.  Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="1687901521066865822">QR-kode til at downloade MDR Browser-browseren til mobilenheder</translation>
+<translation id="8673161739488428094">Tillad skærmoptagelse for MDR Browser under Systemindstillinger for at dele din skærm.</translation>
+<translation id="3597003331831379823">Konfigurationen med udvidede adgangsrettigheder kunne ikke køres. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Log ind i MDR Browser</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Medlemskab.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter.}=1{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. Dit inkognitovindue åbnes ikke igen.}one{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. # inkognitovindue åbnes ikke igen.}other{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. Dine # inkognitovinduer åbnes ikke igen.}}</translation>
+<translation id="3667616615096815454">Appen kan ikke installeres. Serveren kender ikke appen.</translation>
+<translation id="859996714801708641">Brug din <ph name="BEGIN_LINK" />egen adgangssætning<ph name="END_LINK" /> til at kryptere alle MDR Browser-data på din Google-konto. Betalingsmetoder og adresser fra Google Pay krypteres ikke. Browserhistorik fra MDR Browser synkroniseres ikke.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering}=1{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. Dit inkognitovindue åbnes ikke igen.}one{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. # inkognitovindue åbnes ikke igen.}other{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. Dine # inkognitovinduer åbnes ikke igen.}}</translation>
+<translation id="7494440066974007215">Åbn linket på en ny MDR Browser-&amp;fane</translation>
+<translation id="1142432405964005937">Tilknyt MDR Browser og andre Google-tjenester med henblik på personlig tilpasning og andre formål</translation>
+<translation id="3729187154190517324">Gør din søgning mere dybdegående ved at tilføje flere faner, filer og værktøjer ved hjælp af knappen "Tilføj en fane og meget mere".</translation>
+<translation id="3751920144677881410">Via knappen "Søgning-sidepanel" på værktøjslinjen kan du genåbne Søgning-sidepanelet for at stille spørgsmål, mens du browser</translation>
+<translation id="1966673974663065668">Administrer MDR Browser-profiler</translation>
+<translation id="6138388086943962167">Få flere oplysninger om, hvorfor MDR Browser blokerer visse downloads</translation>
+<translation id="1771746530083306946">Bruger lagerplads på enheden. MDR Browser fjerner ubrugte AI-modeller efter 45 dage, eller når der er begrænset lagerplads</translation>
+<translation id="2618897748276260147">MDR Browser giver dig besked, hvis der er noget, du skal gennemgå</translation>
+<translation id="2064246880163605640">MDR Browser forudindlæser sider, du sandsynligvis vil besøge, så disse sider indlæses hurtigere, når du besøger dem</translation>
+<translation id="3810973564298564668">Administrer</translation>
+<translation id="322671736171207869">Hvis du vil bruge dine gemte adgangskoder, skal du følge QR-koden, downloade MDR Browser til iOS og logge ind på din Google-konto</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> – MDR Browser</translation>
+<translation id="846941845342688853">Log ind i MDR Browser for at få adgang til dine bogmærker m.m. på alle dine enheder</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. Dit isolerede vindue åbnes ikke igen.}one{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. # isoleret vindue åbnes ikke igen.}other{Din administrator anmoder om, at du genstarter MDR Browser for at anvende denne opdatering. # isolerede vinduer åbnes ikke igen.}}</translation>
+<translation id="3885770153807205175">Sprogvælger</translation>
+<translation id="1549240839292824457">Tilpas og administrer MDR Browser. Noget kræver din opmærksomhed – klik for at få oplysninger.</translation>
+<translation id="3892148308691398805">Kopiér tekst</translation>
+<translation id="6058090227653357262">Denne udvidelse overtræder politikken for Chrome Webshop og er muligvis ikke sikker. Fjern den fra MDR Browser, så den ikke længere kan se og ændre dine data på de websites, du besøger, bl.a. dine personlige oplysninger.</translation>
+<translation id="3909954316701345612">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning-panelet.</translation>
+<translation id="3941890832296813527">Installationsfejl: Installationens filnavn er ugyldigt eller understøttes ikke.</translation>
+<translation id="8584764500664713471">MDR Browser forsøger at kopiere adgangskoder. Angiv din Windows-adgangskode for at tillade dette.</translation>
+<translation id="8416331904807454488">Log ind i MDR Browser for at få adgang til dine gemte oplysninger m.m. på alle dine enheder</translation>
+<translation id="5394481518945856987">Denne administrerede browser kan bruge Gemini, der er konfigureret til arbejdsbrug af <ph name="DOMAIN" />. Den kan finde oplysninger og give svar, der er baseret på organisationens filer og tjenester. Hvis du vil skifte, skal du genstarte MDR Browser.</translation>
+<translation id="395904275706073188">Beskyttede sider kan ikke læses. Prøv en anden side.</translation>
+<translation id="9197657550793246813">Se, hvordan MDR Browser beskytter dig</translation>
+<translation id="3967822245660637423">Download fuldført</translation>
+<translation id="5903393561386185025">Når du skriver i adresselinjen eller søgefeltet, sender MDR Browser det, du skriver, til din organisations søge-, AI- og agentværktøjer for at få forslag.</translation>
+<translation id="3975724895399328945">Om &amp;Google Chrome for Testing</translation>
+<translation id="399788104667917863">Fastgør til værktøjslinje</translation>
+<translation id="4016217212818346953">Beskyt dine oplysninger med Adgangskodeadministrator</translation>
+<translation id="4022972681110646219">Oversæt skærmen</translation>
+<translation id="4023601594785368013">Originalsprog: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Åbn links i MDR Browser fra en hvilken som helst app. Den fastgøres også til proceslinjen, så du nemt kan tilgå den.</translation>
+<translation id="2690749336038562525">Hjælp med at gøre MDR Browser bedre ved at rapportere de <ph name="BEGIN_LINK" />aktuelle indstillinger<ph name="END_LINK" />.</translation>
+<translation id="4055805654398742145">Adgangs­kode­admin­istrator</translation>
+<translation id="4062925381179797083">Knappen "Søgning-panel" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning-panelet.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Din organisation lukker automatisk MDR Browser, når den ikke bruges i 1 minut. Browserdataene slettes. Disse kan omfatte historik, autofyld og downloads.}one{Din organisation lukker automatisk MDR Browser, når den ikke bruges i # minut. Browserdataene slettes. Disse kan omfatte historik, autofyld og downloads.}other{Din organisation lukker automatisk MDR Browser, når den ikke bruges i # minutter. Browserdataene slettes. Disse kan omfatte historik, autofyld og downloads.}}</translation>
+<translation id="5069381938622488898">Inkognitotilstand i MDR Browser</translation>
+<translation id="6315903673430525284">Gå til siden Om MDR Browser</translation>
+<translation id="5756699027694211259">Tilpas MDR Browser for at give din browser et nyt udseende</translation>
+<translation id="7076739473598670131">Tilpas MDR Browser</translation>
+<translation id="4148957013307229264">Installerer...</translation>
+<translation id="201672634609022878">Opdater MDR Browser for at forblive beskyttet</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> – Login på netværk – MDR Browser</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se din læseliste og meget mere på alle dine enheder.</translation>
+<translation id="6069926468739824214">Find fantastiske apps, spil, udvidelser og temaer til MDR Browser.</translation>
+<translation id="8957046193922728382">Log ind i MDR Browser for at få denne udvidelse m.m. på alle dine computere</translation>
+<translation id="4488910921611093539">Du kan skifte til din MDR Browser-profil, hvor du allerede er logget ind som <ph name="USER_EMAIL_ADDRESS" />, for at beskytte dig selv bedre på nettet med dine forældres valg</translation>
+<translation id="4222932583846282852">Annullerer…</translation>
+<translation id="4224210481850767180">Installationen er blevet annulleret.</translation>
+<translation id="1334448238760841014">Advarer dig om skadelige websites – også websites, som Google ikke tidligere har kendt til – ved at analysere flere data fra websites end Standardbeskyttelse. Du kan vælge at springe MDR Browser-advarsler over.</translation>
+<translation id="2106283763935989209">Log ud af MDR Browser</translation>
+<translation id="105379758786178132">Få hjælp til MDR Browser</translation>
+<translation id="4275788652681621337">Luk sidepanelet</translation>
+<translation id="4281844954008187215">Servicevilkår</translation>
+<translation id="5021133987729193121">Installationen mislykkedes på grund af en ikke-specificeret fejl. Hvis MDR Browser kører, skal du lukke programmet og prøve igen.</translation>
+<translation id="3288435999126552884">Eksportér adgangskoder fra MDR Browser</translation>
+<translation id="4304713468139749426">Adgangskode­administrator</translation>
+<translation id="4334241893986177674">Søg i dette screenshot</translation>
+<translation id="2100622604519138193">Åbn MDR Browser, når Windows starter</translation>
+<translation id="4400772909124543403">Der er ingen tilgængelig opdatering</translation>
+<translation id="7845259862053543963">Vil du afslutte MDR Browser alligevel?</translation>
+<translation id="4413205837991854510">Vis altid genvejen til billedsøgning</translation>
+<translation id="1485369995412601905">Lad MDR Browser køre i baggrunden</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser anbefaler, at du fjerner den. <ph name="BEGIN_LINK" />Få flere oplysninger om understøttede udvidelser<ph name="END_LINK" />}one{MDR Browser anbefaler, at du fjerner den. <ph name="BEGIN_LINK" />Få flere oplysninger om understøttede udvidelser<ph name="END_LINK" />}other{MDR Browser anbefaler, at du fjerner dem. <ph name="BEGIN_LINK" />Få flere oplysninger om understøttede udvidelser<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Tilpas og kontrollér MDR Browser</translation>
+<translation id="4427306783828095590">Forbedret beskyttelse gør mere end at blokere phishing og malware</translation>
+<translation id="4434353761996769206">Installationsfejl: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> administrerer MDR Browser</translation>
+<translation id="2882173109344517905">Tilføj MDR Browser-profil</translation>
+<translation id="4447409407328223819">Om Chrome for Testing</translation>
+<translation id="3301434841985579173">Angiv din adgangssætning for at bruge og gemme MDR Browser-data på din Google-konto</translation>
+<translation id="4493028449971051158">Opstartsfejl: Kør installationsprogrammet som administrator.</translation>
+<translation id="4501471624619070934">Installationen mislykkedes, fordi der er begrænset adgang i dette land.</translation>
+<translation id="503112054478658818">Denne udvidelse har ikke offentliggjort privatlivsprocedurer, f.eks. hvordan den indsamler og bruger data. MDR Browser anbefaler, at du fjerner den.</translation>
+<translation id="1757739158539396408">Velkommen til MDR Browser – Et nyt browservindue er åbnet</translation>
+<translation id="322192317743646663">MDR Browser skal have tilladelse til at registrere dine omgivelser og håndbevægelser</translation>
+<translation id="3658814715607415342">Du er allerede logget ind som <ph name="USER_EMAIL_ADDRESS" /> på en anden MDR Browser-profil</translation>
+<translation id="6574428179951041348">MDR Browser forudindlæser sider, hvilket gør det hurtigere at browse og søge. <ph name="BEGIN_LINK" />Få flere oplysninger om forudindlæsning af sider<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Vær med til at forbedre onlinesikkerheden for alle ved at rapportere et website, du mener er skadeligt.</translation>
+<translation id="8485859001201637411">MDR Browser har blokeret denne download, fordi du har deaktiveret Beskyttet browsing, og filen ikke kan verificeres</translation>
+<translation id="102490036046070606">Prøv Google Lens med MDR Browser på din telefon</translation>
+<translation id="4594305310729380060">I Adgangs­kode­admin­istrator på denne enhed</translation>
+<translation id="8280499656782147020">MDR Browser-apps</translation>
+<translation id="4598116752460667024">Søg efter en proces på listen.</translation>
+<translation id="4602691126289526388">Stil nemt spørgsmål, mens du browser, med Søgning</translation>
+<translation id="1767893573208388575">Næsten opdateret. Genstart MDR Browser for at afslutte opdateringen.</translation>
+<translation id="6897131831939630033">Gør websites hurtigere ved hjælp af MDR Browsers V8-maskine, men gør MDR Browser en smule mindre modstandsdygtig over for angreb</translation>
+<translation id="1823081020718386632">Åbn søgning med MDR Browser</translation>
+<translation id="6796948664203193990">Del et screenshot af indhold uden for MDR Browser, f.eks. andre apps eller filer</translation>
+<translation id="335555709419943217">MDR Browser-profil</translation>
+<translation id="7212283635739427532">Advarsel! MDR Browser kan ikke forhindre udvidelser i at registrere din browserhistorik. Fjern markeringen af denne valgmulighed for at deaktivere denne udvidelse i inkognitotilstand.</translation>
+<translation id="7426475031302484643">Hvis du også deler MDR Browser-brugsrapporter, omfatter de pågældende rapporter de webadresser, du besøger</translation>
+<translation id="4673710618874938871">Logget ind som <ph name="USER_NAME" />, medlemskab. Åbn kontomenuen</translation>
+<translation id="3765435908332225348">Profilen ser ud til at være i brug i en anden MDR Browser-proces (<ph name="PROCESS_ID" />) på en anden computer (<ph name="HOST_NAME" />). MDR Browser har låst profilen, så den ikke bliver beskadiget. Hvis du er sikker på, at ingen andre processer anvender denne profil, kan du fjerne blokeringen af profilen og genstarte MDR Browser.</translation>
+<translation id="4680828127924988555">Annuller installation</translation>
+<translation id="3381330762675307939">Nogle af dine MDR Browser-data er endnu ikke gemt på din Google-konto. Prøv at vente et par minutter, før du logger ud. Hvis du logger ud nu, slettes disse data.</translation>
+<translation id="1687660168246777811">Mens du er logget ind, kan du bruge dine adgangskoder m.m. fra din Google-konto i MDR Browser. <ph name="SHORTCUT" /> kan ændre dine indstillinger for Google-tjenester.</translation>
+<translation id="6684821366215134420">Nogen har tidligere logget ind på MDR Browser på denne computer som <ph name="ACCOUNT_EMAIL_LAST" />. Opret en ny MDR Browser-bruger for at holde dine oplysninger adskilt.</translation>
+<translation id="4724676981607797757">Installationen mislykkedes på grund af en fejl med ikke-understøttet protokol.</translation>
+<translation id="2065467587095833265">Vil du slutte MDR Browser alligevel?</translation>
+<translation id="6972919806696340123">En særlig sikkerhedsopdatering til MDR Browser blev netop anvendt. Genstart nu, hvorefter vi gendanner dine faner.</translation>
+<translation id="3456317363952172806">Du har ikke besøgt websitet for nylig. MDR Browser har fjernet <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> og <ph name="COUNT" /> andre.</translation>
+<translation id="546199343847913327">Få adgang til flere af dine gemte MDR Browser-oplysninger</translation>
+<translation id="6655337366131331908">Hvis Gemini i MDR Browser er åben, forbliver sidepanelet åbent, når der oprettes nye faner</translation>
+<translation id="479167709087336770">Dette anvender den samme stavekontrol, som anvendes i Google Søgning. Tekst, som du angiver i browseren, sendes til Google. Du kan altid ændre denne adfærd i indstillingerne.</translation>
+<translation id="1074062470043687655">Brug MDR Browser uden en konto</translation>
+<translation id="4723346246352070488">Indgående regel for MDR Browser om at tillade mDNS-trafik.</translation>
+<translation id="882115700940315531">Genstart og opdater &amp;MDR Browser</translation>
+<translation id="4918086044614829423">Accepter</translation>
+<translation id="4918844574251943176">Billedet er kopieret</translation>
+<translation id="9028081038728158856">Log ind i MDR Browser for at få adgang til din læseliste m.m. på alle dine enheder</translation>
+<translation id="6624170372726963896">MDR Browser kører i baggrunden.</translation>
+<translation id="3357712412121675994">Klik for at lukke dialogboksen til login i MDR Browser</translation>
+<translation id="3163205996600552963">Du kan organisere alle dine ting i MDR Browser ved hjælp af MDR Browser-profiler. Opret profiler til venner og familie, eller brug dem til at holde arbejde og fornøjelse adskilt.</translation>
+<translation id="2867563665791530360">Din konto i MDR Browser</translation>
+<translation id="5088350632679445418">Start en ny tråd med Søgning</translation>
+<translation id="7694469628235884236">MDR Browser skal have tilladelse til at registrere dine håndbevægelser</translation>
+<translation id="4412837887439157634">Du har ikke besøgt websitet for nylig. MDR Browser har fjernet <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> og <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Log ind på MDR Browser</translation>
+<translation id="5174969993834422967">Du blokerer som regel notifikationer. Klik på notifikationsikonet i højre hjørne af din adresselinje for at give websitet tilladelse til at sende notifikationer.</translation>
+<translation id="5174983315706567306">Der er ikke nok diskplads.</translation>
+<translation id="5184662919967270437">Opdaterer din enhed</translation>
+<translation id="4732881223548539328">MDR Browser-kontoen kræver fornyet godkendelse</translation>
+<translation id="5902606251666248063">Log ud af MDR Browser</translation>
+<translation id="5234764350956374838">Luk</translation>
+<translation id="5248765037108226189">Du kan genåbne Søgning i Chrome for at stille spørgsmål, mens du browser</translation>
+<translation id="1795718903437651329">Åbn linket i et inkognitovindue i MDR Browser</translation>
+<translation id="5251599664870628153">Knappen "Søgning-sidepanel" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning-sidepanelet.</translation>
+<translation id="5254294706894496832">Du kan fastgøre Søgning-panelet for at stille spørgsmål, mens du browser</translation>
+<translation id="3776585911507848288">Åbn MDR Browser igen for at anvende ændringerne</translation>
+<translation id="5328530575321866681">Hent MDR Browser-appen</translation>
+<translation id="5794779315189846589">Når du browser i inkognitotilstand, advarer MDR Browser dig, inden et website indlæses via en usikker forbindelse</translation>
+<translation id="3759917131288367400">Søg med MDR Browser</translation>
+<translation id="4976530349758652279">MDR Browser Updater Internal Service</translation>
+<translation id="8785702970435703454">Brug dem sammen med andre Gemini-funktioner i MDR Browser</translation>
+<translation id="5346389065299425353">Gør din søgning mere dybdegående ved at tilføje flere faner, filer og værktøjer</translation>
+<translation id="3297943073712945203">MDR Browser har fundet nogle sikkerhedsanbefalinger, du kan gennemgå</translation>
+<translation id="6578666477434983265">Andre MDR Browser-profiler</translation>
+<translation id="5368118228313795342">Ekstra kode: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Medtag MDR Browser i Web- og appaktivitet for at få personlig tilpasning</translation>
+<translation id="3695535096270971764">Åbn søgning med MDR Browser</translation>
+<translation id="2204145301767973622">Se, hvorfor MDR Browser blokerer visse filer</translation>
+<translation id="4003411774448482947">Opdaterer MDR Browser (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine udvidelser og meget mere på alle dine enheder.</translation>
+<translation id="4125335347095960128">Tillad login via MDR Browser</translation>
+<translation id="8676776310883036707">Fjern fra MDR Browser</translation>
+<translation id="4622639926532827347">Reducerer ydeevnen, men gør MDR Browser mere modstandsdygtig over for angreb</translation>
+<translation id="6702144393897379516">Angiv MDR Browser som din standardbrowser</translation>
+<translation id="6438541570702665986">Vis søgning med MDR Browser på Windows-proceslinjen, og aktivér tastaturgenvejen</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> – MDR Browser beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser anbefaler, at du sætter den fane, der gør din browser langsom, på pause}one{MDR Browser anbefaler, at du sætter den fane, der gør din browser langsom, på pause}other{MDR Browser anbefaler, at du sætter de faner, der gør din browser langsom, på pause}}</translation>
+<translation id="6536080860521889956">MDR Browser fungerer muligvis ikke korrekt, da det ikke længere understøttes af denne Linux-distribution</translation>
+<translation id="5447409524894069858">MDR Browser har blokeret denne download, fordi filen kan skade dine personlige konti og dine konti på sociale netværk</translation>
+<translation id="5029881908017935689">MDR Browser forsøger at redigere adgangskoder. Angiv din Windows-adgangskode for at tillade dette.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Ophæv deling af fane med Søgning}one{Ophæv deling af # fane med Søgning}other{Ophæv deling af # faner med Søgning}}</translation>
+<translation id="5524890928877629608">øverste venstre hjørne af søgeområdet: venstre <ph name="LEFT" /> %, øverste <ph name="TOP" /> %</translation>
+<translation id="1021244590469317317">Åbn PDF-filer i MDR Browser</translation>
+<translation id="5557035028197464376">Søgning i Chrome er fastgjort til værktøjslinjen.</translation>
+<translation id="4807424000515955653">Af sikkerhedsmæssige årsager deaktiverer MDR Browser JavaScript-optimering, når du besøger et website for første gang.
+
+Hvis denne side ikke fungerer som forventet, kan du prøve at tillade optimering.</translation>
+<translation id="4637588204431169008">Vis Gemini i MDR Browser på Mac-menulinjen, og aktivér tastaturgenvejen</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine gemte oplysninger og meget mere fra <ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Opstartsfejl: Kør installationsprogrammet som almindelig bruger, ikke som administrator.</translation>
+<translation id="8794410605212679232">Brug MDR Browser som standard, og fastgør den</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Del fane med Søgning}one{Del # fane med Søgning}other{Del # faner med Søgning}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. Dit isolerede vindue åbnes ikke igen.}one{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. # isoleret vindue åbnes ikke igen.}other{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. # isolerede vinduer åbnes ikke igen.}}</translation>
+<translation id="5596627076506792578">Flere valgmuligheder</translation>
+<translation id="3887521020527023889">Du går glip af nye funktioner og sikkerhedsrettelser. Brug din pakkeadministrator til at opdatere MDR Browser.</translation>
+<translation id="5608863008645990586">Skift til Gemini Enterprise, der administreres af <ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524">En <ph name="IMPORTANT_UPDATE" /> er klar. Du kan genstarte nu eller indstille MDR Browser til at opdatere, næste gang din skærm forbliver tændt og ikke bruges i <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Der er en tilgængelig MDR Browser-opdatering}=1{Der er en tilgængelig MDR Browser-opdatering}one{En MDR Browser-opdatering har været tilgængelig i # dag}other{En MDR Browser-opdatering har været tilgængelig i # dage}}</translation>
+<translation id="983760886331266267">Slet altid websitedata fra din enhed, når du lukker MDR Browser</translation>
+<translation id="8320686815188409410">Genstart MDR Browser nu</translation>
+<translation id="4145036144870790810">Hvis du vil have MDR Browser-opdateringer fremover, skal du have Windows 10 version 1809 eller nyere. Denne computer anvender en ældre version af Windows 10.</translation>
+<translation id="5669863904928111203">ChromeOS er forældet</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Vis MDR Browser på dette sprog</translation>
+<translation id="569897634095159764">Der kan ikke oprettes forbindelse til internettet. Proxyserveren kræver godkendelse.</translation>
+<translation id="3611437007936303173">Websites og MDR Browser kan bruge AI, der kører direkte på din enhed, til funktioner som f.eks. opsummeringer, korrekturlæsning, undertekster m.m. Dette er adskilt fra Gemini i MDR Browser. <ph name="BEGIN_LINK" />Få flere oplysninger om AI på enheden<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Via knappen "Søgning-panel" på værktøjslinjen kan du genåbne Søgning-panelet for at stille spørgsmål, mens du browser</translation>
+<translation id="8024214579254262509">MDR Browser frigør hukommelse fra inaktive faner. Dette tildeler aktive faner og andre apps flere computerressourcer og gør MDR Browser hurtig. Dine inaktive faner bliver automatisk aktive igen, når du vender tilbage til dem. <ph name="BEGIN_LINK" />Få flere oplysninger om Hukommelsessparefunktion<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Hvis du glemmer din adgangssætning eller vil ændre denne indstilling, skal du <ph name="SETTINGS_LINK" /> MDR Browser-dataene på din konto.</translation>
+<translation id="5446592011018791035">Hold dine adgangskoder, dine bogmærker og din historik perfekt synkroniseret på alle enheder ved at angive MDR Browser som din standardbrowser.</translation>
+<translation id="5809516625706423866">Der kan ikke oprettes forbindelse til internettet. HTTP 401 (uautoriseret). Tjek din proxykonfiguration.</translation>
+<translation id="6916518169255602599">Gør websites hurtigere ved hjælp af MDR Browsers V8-maskine, men gør MDR Browser en smule mindre modstandsdygtig over for angreb. Denne indstilling er deaktiveret.</translation>
+<translation id="2755931993508597368">For at bruge og gemme MDR Browser-data på din Google-konto skal du opdatere MDR Browser</translation>
+<translation id="5824893331272123205">Dette panel kunne ikke indlæses. Prøv igen</translation>
+<translation id="5840880340010374616">Luk Søgning-panelet</translation>
+<translation id="1285727082955518791">Velkommen til MDR Browser</translation>
+<translation id="5871205389137001634">Klik for at afslutte billedsøgning</translation>
+<translation id="923644507698181077">MDR Browser har registreret malware i disse elementer:</translation>
+<translation id="8635087044761476091">MDR Browser tjekker regelmæssigt, om din browser har de sikreste indstillinger. Vi giver dig besked, hvis der er noget, du skal gennemgå.</translation>
+<translation id="5895138241574237353">Genstart</translation>
+<translation id="3296543970393848202">Gemini Enterprise i MDR Browser</translation>
+<translation id="6036443005134451447">For at understøtte funktioner som f.eks. Svindelregistrering kan MDR Browser bruge AI-modeller, der kører direkte på din enhed. Når denne indstilling er deaktiveret, fungerer disse funktioner muligvis ikke. <ph name="BEGIN_LINK" />Få flere oplysninger om AI på enheden<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> – Login på netværk</translation>
+<translation id="5906655207909574370">Næsten opdateret. Genstart din enhed for at afslutte opdateringen.</translation>
+<translation id="5924017743176219022">Opretter forbindelse til internettet…</translation>
+<translation id="5941711191222866238">Minimer</translation>
+<translation id="7726557317006748594">Sæt dit personlige præg på MDR Browser</translation>
+<translation id="3251536219516558689">Du kan til enhver tid administrere din konto i MDR Browser via denne menu.</translation>
+<translation id="5960071705175224773">Dine indstillinger blev ændret af en ukendt app</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Din organisation lukker automatisk MDR Browser, når den ikke bruges i 1 minut.}one{Din organisation lukker automatisk MDR Browser, når den ikke bruges i # minut.}other{Din organisation lukker automatisk MDR Browser, når den ikke bruges i # minutter.}}</translation>
+<translation id="5990360079535151574">Via knappen "Kontekstbaserede opgaver" på værktøjslinjen kan du genåbne Kontekstbaserede opgaver for at stille spørgsmål, mens du browser</translation>
+<translation id="5996342273201332056">Du kan fastgøre Søgning-sidepanelet for at stille spørgsmål, mens du browser</translation>
+<translation id="6009821354356307391">Stil et opfølgende spørgsmål</translation>
+<translation id="6040143037577758943">Luk</translation>
+<translation id="2862392938164503900">Du kan beskytte dine data ved at lade MDR Browser fjerne tilladelser fra websites, du ikke har besøgt for nylig. Dette forhindrer ikke notifikationer.</translation>
+<translation id="1551638000447709078">Åbn i &amp;MDR Browser</translation>
+<translation id="6069027071882229820">Kopiér som billede</translation>
+<translation id="1298900054569122106"><ph name="EXTENSION_NAME" /> er føjet til MDR Browser</translation>
+<translation id="6076631285161795690">Ved hjælp af knappen "Søgning i Chrome" på værktøjslinjen kan du genåbne Søgning i Chrome for at stille spørgsmål, mens du browser</translation>
+<translation id="6090632163254655665">Genåbn Søgning-sidepanelet</translation>
+<translation id="2957574633366841632">Tilpas og administrer MDR Browser. Der er en tilgængelig opdatering.</translation>
+<translation id="9177226433421506717">Til • MDR Browser kan ikke verificere, hvor denne udvidelse kommer fra</translation>
+<translation id="1499777371593925736">Din konto i MDR Browser</translation>
+<translation id="6114975763361458436">Luk Søgning i sidepanel</translation>
+<translation id="3563855669210670892">Tillad, at udvidelsen viser adgangsanmodninger på MDR Browser-værktøjslinjen</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> er skadelig, så MDR Browser har blokeret den.</translation>
+<translation id="3382329128924824037">MDR Browser lukkes snart, og dataene slettes</translation>
+<translation id="4498447928743664554">Her kan du skifte mellem MDR Browser-profiler</translation>
+<translation id="8542687028580250856">Hvis du tillader cookies, kan MDR Browser bruge dem under forudindlæsning</translation>
+<translation id="6165508094623778733">Flere oplysninger</translation>
+<translation id="2495656044333814094">Ryd MDR Browser-dataene på din konto</translation>
+<translation id="1134409530990669747">Denne fil kan være skadelig<ph name="LINE_BREAK" />MDR Browser kan tjekke denne download for dig, hvis du angiver adgangskoden. Oplysninger om filen sendes til Google Beskyttet browsing, men filens indhold og adgangskoden forbliver på din enhed.</translation>
+<translation id="6182736845697986886">Installationen mislykkedes på grund af en intern fejl i opdateringsserveren.</translation>
+<translation id="8470513115801560865">Sørg for, at du er logget ind på MDR Browser på din <ph name="TARGET_DEVICE_NAME" />, og prøv derefter at sende igen.</translation>
+<translation id="1716912148125670157">Søg og stil spørgsmål overalt, selvom MDR Browser er minimeret. Tillader, at MDR Browser kører i baggrunden.</translation>
+<translation id="6210269448287455102">Åbn Søgning i sidepanelet igen</translation>
+<translation id="2208630301808872483">Computeren har allerede en nyere version af MDR Browser. Hvis softwaren ikke virker, skal du afinstallere MDR Browser og prøve igen.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser genstarter nu}=1{MDR Browser genstarter om 1 sekund}one{MDR Browser genstarter om # sekund}other{MDR Browser genstarter om # sekunder}}</translation>
+<translation id="7918499345820270755">MDR Browser opdateres, når din skærm ikke er i brug</translation>
+<translation id="9042200557682389945">Webadresser tjekkes i forhold til en liste over usikre websites, der er gemt i MDR Browser</translation>
+<translation id="1857801635321867334">Gør MDR Browser til din standardbrowser</translation>
+<translation id="6248988683584659830">Søg efter indstillinger</translation>
+<translation id="5768573369106274863">MDR Browser downloader og opdaterer automatisk disse AI-modeller</translation>
+<translation id="7202322024822237113">Vil du logge ud af MDR Browser?</translation>
+<translation id="703907233149076370">Disse faner bruger ekstra ressourcer. Du kan forbedre ydeevnen ved at give MDR Browser tilladelse til at gøre dem inaktive.</translation>
+<translation id="1300170359476082780">Tilpas din MDR Browser-profil</translation>
+<translation id="2689165476398401510">Giv din MDR Browser-profil et navn</translation>
+<translation id="70244753876328373">En udvidelse vil have dig til at logge ind i MDR Browser</translation>
+<translation id="5051215950151668768"><ph name="FILE_NAME" /> kan være skadelig, så MDR Browser har blokeret den.</translation>
+<translation id="7016591061930994904">MDR Browser bruger dit kamera.</translation>
+<translation id="4376551080175541365">En anden handling i MDR Browser er i gang. Prøv igen senere.</translation>
+<translation id="1352812802191143512">Få nem adgang til de funktioner, du kender, elsker og har tillid til, ved at angive MDR Browser som din standardbrowser.</translation>
+<translation id="3626674256610131087">MDR Browser-genvej</translation>
+<translation id="6980615641538401805">MDR Browser har blokeret denne download, fordi filen normalt ikke downloades og kan være skadelig</translation>
+<translation id="4834196391805871040">Er du sikker på, at du vil afinstallere MDR Browser?</translation>
+<translation id="6375219077595103062">Tilføj en genvej til Adgangs­kode­admin­istrator</translation>
+<translation id="2904964033495792743">Log ind i MDR Browser som <ph name="EMAIL" /> for at fortsætte. Dette sikrer, at du har din organisations politikker.</translation>
+<translation id="4948733072560162079">MDR Browser-logo på en computerskærm.</translation>
+<translation id="5240687994479642691">MDR Browser er en webbrowser, der kører websider og apps med lynets hast. Den er hurtig, stabil og brugervenlig. Beskyttelse mod malware og phishing er indbygget i MDR Browser, så du kan søge mere sikkert på internettet.</translation>
+<translation id="5165949701568372277">MDR Browser kører hurtigere, og funktioner, der bruger JavaScript, bør fungere som forventet</translation>
+<translation id="6434631832954028336">Genåbn Søgning-panelet</translation>
+<translation id="6436260184216827876">Billedsøgning er ikke tilgængelig. Prøv igen senere.</translation>
+<translation id="6436991218539695041">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning i Chrome.</translation>
+<translation id="6442900851116057561">Genstart Chromium OS</translation>
+<translation id="1453515997716216224">MDR Browser forudindlæser endnu flere sider, som du sandsynligvis vil besøge, så de indlæses hurtigere, når du besøger dem</translation>
+<translation id="6771314673300186309">Download MDR Browser på din telefon for at overvåge priser og få underretninger, når prisen falder på et website</translation>
+<translation id="7775116937250217541">Fra • MDR Browser kan ikke verificere, hvor denne udvidelse kommer fra</translation>
+<translation id="6496182030641285145">Velkommen til MDR Browser-profiler</translation>
+<translation id="7473903236736486137">Næste gang du åbner MDR Browser på din <ph name="DEVICE_TYPE" />, får du en meddelelse om at bruge fanegrupper.</translation>
+<translation id="5005785708011800148">Fjern kontoen fra MDR Browser</translation>
+<translation id="6475125381371849386">Start en ny tråd med Søgning</translation>
+<translation id="8306683386966109843">Den styrer også, hvilken side der vises, når du åbner MDR Browser.</translation>
+<translation id="7400108255514476582">Afinstaller MDR Browser</translation>
+<translation id="8608421510168550599">Genveje åbnes i MDR Browser</translation>
+<translation id="6534946732446042463">Du kan genåbne Søgning-sidepanelet for at stille spørgsmål, mens du browser</translation>
+<translation id="5053026793939249807">Din organisation lukker MDR Browser, når browseren ikke har været i brug i <ph name="TIMEOUT_DURATION" />. Browserdataene blev slettet. Disse data kan omfatte historik, Autofyld og downloads.</translation>
+<translation id="6556755379298048869">Søg med en tastaturgenvej.</translation>
+<translation id="6021977453281506852">Se, <ph name="BEGIN_LINK" />hvordan MDR Browser beskytter dine data<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Ændringerne af denne indstilling anvendes, når MDR Browser genstartes.</translation>
+<translation id="4800269016600789006">Administrer dine udvidelser ved at klikke på Udvidelser i MDR Browser-hovedmenuen.</translation>
+<translation id="6393793264476959215">Du kan skifte for at se adgangskoder fra en anden MDR Browser-profil</translation>
+<translation id="9138346227200750912">MDR Browser sender den tekst, du skriver i tekstfelter, til Google for at rette stavefejl</translation>
+<translation id="2036889132506339635">Gå til indstillinger for MDR Browser-notifikationer</translation>
+<translation id="6600016381025017075">Søg efter hvad som helst på denne side</translation>
+<translation id="266420772504160836">Dine ændringer træder i kraft, næste gang du genstarter MDR Browser.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Del fane med Søgning}one{Del # fane med Søgning}other{Del # faner med Søgning}}</translation>
+<translation id="2565448142926846948">Næste gang du åbner MDR Browser på din <ph name="DEVICE_TYPE" />, får du en meddelelse, hvor du kan aktivere MDR Browsers bedste sikkerhedsfunktioner.</translation>
+<translation id="41796698353533786">MDR Browser åbnes nu, når Windows starter, så du kan begynde at browse med det samme. Du kan deaktivere dette i indstillingerne.</translation>
+<translation id="6644846457769259194">Opdaterer din enhed (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser skal have kameratilladelse for at oprette et 3D-kort over dine omgivelser</translation>
+<translation id="3806775198983416868">Hvis du også gemmer dine bogmærker på din Google-konto, kan du holde øje med produktpriser i MDR Browser og få besked, når prisen falder</translation>
+<translation id="6676384891291319759">Få adgang til internettet</translation>
+<translation id="8825545059166857076">Fjern denne apps data fra MDR Browser</translation>
+<translation id="4815583527890844184">MDR Browser skal have adgangstilladelse til mikrofon for at bruge dette website</translation>
+<translation id="6712881677154121168">Downloadfejl: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Din profil kan ikke bruges, da den stammer fra en nyere version af MDR Browser.
+
+Visse funktioner kan være utilgængelige. Angiv en anden profilmappe, eller brug en nyere version af MDR Browser.</translation>
+<translation id="1384458942799108215">For at få personlig tilpasning og andre funktioner skal du medtage MDR Browser i Web- og appaktivitet og tilknyttede Google-tjenester</translation>
+<translation id="7152861318058416438">MDR Browser er allerede installeret for alle brugere på computeren.</translation>
+<translation id="6737759643107005803">Skift tilbage til Gemini, der ikke administreres af <ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Hvis du vil have dine bogmærker m.m. på alle dine enheder, skal du logge ind i MDR Browser. Denne adgangskode gemmes på din Google-konto, når du er logget ind.</translation>
+<translation id="674891594898436429">Luk den aktive søgning på denne fane</translation>
+<translation id="3881878251676500087">Gør websites hurtigere ved hjælp af MDR Browsers V8-maskine, men gør MDR Browser en smule mindre modstandsdygtig over for angreb. Denne indstilling er aktiveret.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Nogle af dine MDR Browser-data er endnu ikke gemt på din Google-konto. Prøv at vente et par minutter, før du logger ud. Hvis du logger ud nu, slettes disse data (1 element).}one{Nogle af dine MDR Browser-data er endnu ikke gemt på din Google-konto. Prøv at vente et par minutter, før du logger ud. Hvis du logger ud nu, slettes disse data ({count} element).}other{Nogle af dine MDR Browser-data er endnu ikke gemt på din Google-konto. Prøv at vente et par minutter, før du logger ud. Hvis du logger ud nu, slettes disse data ({count} elementer).}}</translation>
+<translation id="6804256634866838775">Luk aktiv søgning</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Medlemskab.</translation>
+<translation id="6831043979455480757">Oversæt</translation>
+<translation id="684888714667046800">Der kunne ikke oprettes forbindelse til internettet. Hvis du bruger en firewall, skal du angive <ph name="PRODUCT_EXE_NAME" /> på tilladelseslisten.</translation>
+<translation id="8056203596858693871">MDR Browser – <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Tryk på Tab for at fortsætte</translation>
+<translation id="6862030660799253820">Søg med dette billede via Billedsøgning</translation>
+<translation id="6869568587896659271">Nem adgang til websites under adresselinjen</translation>
+<translation id="3991455682254668458">MDR Browser har registreret malware i "<ph name="EXTENSION_NAME" />"</translation>
+<translation id="6877155553248388166">nederste højre hjørne af søgeområdet: højre <ph name="RIGHT" /> %, nederste <ph name="BOTTOM" /> %</translation>
+<translation id="6896758677409633944">Kopiér</translation>
+<translation id="6898028264630240901">Du kan fastgøre kontekstbaserede opgaver for nemt at stille spørgsmål, mens du browser</translation>
+<translation id="3374794718328124640">Angiv MDR Browser som din standardbrowser, og fastgør den til din proceslinje</translation>
+<translation id="409983070043540694">&amp;Administrer MDR Browser-profiler</translation>
+<translation id="3358242393260110339">Denne handling gør følgende:
+          <ph name="LINE_BREAKS" />
+            • Nulstiller din opstartsside, siden Ny fane, din søgemaskine og dine fastgjorte faner
+            <ph name="LINE_BREAK" />
+            • Deaktiverer udvidelser
+            <ph name="LINE_BREAK" />
+            • Sletter cookies og andre midlertidige websitedata
+            <ph name="LINE_BREAK" />
+            • Nulstiller MDR Browser-genveje
+            <ph name="LINE_BREAKS" />
+            Bogmærker, historik og gemte adgangskoder påvirkes ikke.</translation>
+<translation id="6910835500531437823">Du har nået MDR Browsers grænse på <ph name="BOOKMARK_LIMIT" /> bogmærker, så nogle af dine bogmærker er endnu ikke gemt på din Google-konto.
+
+Nye bogmærker kan ikke gemmes på din konto, før du sletter nogle. Hvis du logger ud nu, slettes bogmærker, der ikke er gemt.</translation>
+<translation id="3793848831832738082">Åbn linket i et MDR Browser-inko&amp;gnitovindue</translation>
+<translation id="6965382102122355670">OK</translation>
+<translation id="8815808393623266036">Angiv din adgangssætning for at bruge og gemme MDR Browser-data på din konto, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7011190694940573312">Installationen mislykkedes, fordi denne version af operativsystemet ikke understøttes.</translation>
+<translation id="7024536598735240744">Fejl under udpakning: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. Dit isolerede vindue åbnes ikke igen.}one{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. # isoleret vindue åbnes ikke igen.}other{Avanceret beskyttelse kræver, at du genstarter MDR Browser for at anvende en opdatering. # isolerede vinduer åbnes ikke igen.}}</translation>
+<translation id="8763384018958982175">Tilpas MDR Browser</translation>
+<translation id="7047386856539490735">Er disse resultater nyttige?</translation>
+<translation id="7056949952597412593">Via knappen "Søgning i sidepanel" på værktøjslinjen kan du genåbne Søgning-sidepanelet for at stille spørgsmål, mens du browser</translation>
+<translation id="9120026431281615359">Opdater MDR Browser</translation>
+<translation id="6527345426867670744">Hvis et billede ikke har en brugbar beskrivelse, forsøger MDR Browser at angive en for dig. Billederne sendes til Google, så der kan oprettes beskrivelser.</translation>
+<translation id="7141270731789036260">Tilpas Chrome for Testing</translation>
+<translation id="6950046614049103707">Du kan bruge MDR Browser, hver gang du klikker på links i beskeder, dokumenter og andre apps</translation>
+<translation id="7201444137290641305">Fjern <ph name="EXTENSION_NAME" /> fra MDR Browser</translation>
+<translation id="885121540385308500">Din organisation sletter MDR Browser-data, når de ikke har været i brug i <ph name="TIMEOUT_DURATION" />. Disse data kan omfatte historik, Autofyld og downloads.</translation>
+<translation id="4187119701618292487">MDR Browser skal have kameratilladelse for at bruge dette website</translation>
+<translation id="6711616102273631619">MDR Browser kunne ikke startes. Prøv igen.</translation>
+<translation id="6912734644629098761">Spørg om alt, lige der hvor du er, med Gemini i MDR Browser</translation>
+<translation id="4398559469754379684">Behold MDR Browser på din applinje, så du hurtigt kan tilgå appen</translation>
+<translation id="4751865345409578806">Brug MDR Browser, hver gang du klikker på links i beskeder, dokumenter og andre apps</translation>
+<translation id="7216228761061470870">Når du bruger Billedsøgning på en computer, sendes sidetitlen, webadressen og indholdet, herunder PDF-filer, til serveren</translation>
+<translation id="2014887417082704568">Jobliste – MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine gemte oplysninger og meget mere på alle dine enheder.</translation>
+<translation id="1667400521161666066">Begynd at browse med det samme: MDR Browser kan nu åbnes, når Windows starter.</translation>
+<translation id="7274695763216404502">Panelet er fastgjort. Brug billedsøgning igen via værktøjslinjen</translation>
+<translation id="7288567540154601580">Faner og udvidelser</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser anbefaler, at du fjerner den}one{MDR Browser anbefaler, at du fjerner den}other{MDR Browser anbefaler, at du fjerner dem}}</translation>
+<translation id="7746803690592806886">Hvis du vil dele systemlyd, skal du åbne Systemindstillinger og tillade "Kun optagelse af systemlyd" for MDR Browser. Genstart derefter MDR Browser.</translation>
+<translation id="7299899569525778554">Søg fra computeren</translation>
+<translation id="4365389108252583299">MDR Browser opdateres</translation>
+<translation id="2357749803247888217">Din præferencefil er beskadiget eller ugyldig.
+
+MDR Browser kan ikke gendanne dine præferencer.</translation>
+<translation id="7324051657739063017">Du kan genåbne Kontekstbaserede opgaver for at stille spørgsmål, mens du browser</translation>
+<translation id="7294797017530627416">Kun personer med din adgangssætning kan læse dine krypterede data. Adgangssætningen bliver ikke sendt til eller gemt af Google. Hvis du glemmer din adgangssætning eller vil ændre denne indstilling, skal du <ph name="BEGIN_LINK" />slette MDR Browser-dataene på din konto<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Din systemadministrator har konfigureret MDR Browser til at åbne <ph name="ALTERNATIVE_BROWSER_NAME" /> for at få adgang til <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="7352651011704765696">Noget gik galt</translation>
+<translation id="3822601242289330948">Hvis du vil have MDR Browser-opdateringer fremover, skal du have macOS 13 eller nyere. Denne computer anvender macOS 12.</translation>
+<translation id="4891801662909506178">Du har ikke besøgt websitet for nylig. MDR Browser har fjernet <ph name="PERMISSION_1" /> og <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Åbn Chrome Webshop</translation>
+<translation id="5692263217831920926">Vis Gemini i MDR Browser i systembakken</translation>
+<translation id="7401687852903179959">Søg i denne video via billedsøgning</translation>
+<translation id="4473785728078388521">MDR Browser er nu din standardbrowser</translation>
+<translation id="6750201704489432283">Fortsæt, hvor du slap: MDR Browser gendanner dine faner, hver gang du genstarter. For at deaktivere dette skal du gå til</translation>
+<translation id="7034163284602815540">Importér adgangskoder til MDR Browser</translation>
+<translation id="4651745875476148695">1. Klik på <ph name="BUTTON_LABEL" /> nedenfor
+2. Klik på <ph name="BUTTON_2" /> i dine Windows-indstillinger
+3. Klik på <ph name="BUTTON_3" /> i Windows-notifikationen for at fastgøre MDR Browser til proceslinjen, så du hurtigt kan tilgå browseren</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> – MDR Browser for udviklere</translation>
+<translation id="7450541714075000668">Teksten blev kopieret</translation>
+<translation id="2487167405026793260">Giv MDR Browser adgang i <ph name="BEGIN_LINK" />systemindstillingerne<ph name="END_LINK" /> for at bruge din mikrofon</translation>
+<translation id="7772223000937231493">Hvis du vil have fremtidige MDR Browser-opdateringer, skal du have Windows 10 eller nyere. Denne computer anvender Windows 7.</translation>
+<translation id="2621394554319476216">Vil du genstarte MDR Browser?</translation>
+<translation id="4663504609759561980">Kan ikke installere den samme version af MDR Browser som den, der kører i øjeblikket. Luk MDR Browser, og prøv igen.</translation>
+<translation id="6909377318769132928">Websites fungerer sandsynligvis som forventet. Du logges ud af de fleste websites, når du lukker alle MDR Browser-vinduer, med undtagelse af din Google-konto, hvis du er logget ind i MDR Browser.</translation>
+<translation id="7527373353833064142">Du kan genåbne Søgning-panelet for at stille spørgsmål, mens du browser</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser genstarter om 1 minut}one{MDR Browser genstarter om # minut}other{MDR Browser genstarter om # minutter}}</translation>
+<translation id="6105361195836492204">Du kan beskytte dine data ved at lade MDR Browser fjerne tilladelser fra websites, du ikke har besøgt for nylig.</translation>
+<translation id="7582826101081069259">Genåbn Søgning i Chrome</translation>
+<translation id="5677580192539590993">Åbn MDR Browser automatisk for at begynde at browse med det samme.</translation>
+<translation id="7583399374488819119">Installationsprogram til <ph name="COMPANY_NAME" /></translation>
+<translation id="7583487342282700781">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning-sidepanelet.</translation>
+<translation id="7603292664535326725">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med Søgning-sidepanelet</translation>
+<translation id="3679789249551543234">MDR Browser bruger dit kamera og din mikrofon.</translation>
+<translation id="3544387803568155123">Du har nu flere tilgængelige funktioner i MDR Browser</translation>
+<translation id="7624307931717240213">Vi bruger oplysninger til at forbedre denne tjeneste. Se privatlivspolitikken og servicevilkårene.</translation>
+<translation id="7649070708921625228">Hjælp</translation>
+<translation id="3065918682458438728">Hent MDR Browser-appen</translation>
+<translation id="7658239707568436148">Annuller</translation>
+<translation id="8493323161032639585">MDR Browser er ikke din standardbrowser</translation>
+<translation id="8711148424413201760">Synkroniser og personligt tilpas MDR Browser på alle dine enheder</translation>
+<translation id="3601789857276847830">MDR Browser-opdatering</translation>
+<translation id="7041555827955833506">Dit arbejde beskyttes i MDR Browser</translation>
+<translation id="7716950018788545737">Opgaverne er afsluttet.</translation>
+<translation id="77283119132245232">Leverer systemsporingstjenester til <ph name="BROWSER_NAME" />. Hvis denne tjeneste er deaktiveret, omfatter registreringer, der er oprettet af browseren, ikke systemhændelser som f.eks. kontekstskift og hændelser med klargjorte tråde.</translation>
+<translation id="4039967630031092954">Denne handling sletter dine browserdata på denne enhed. Hvis du senere vil hente dine data igen, skal du logge ind på MDR Browser som <ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">Installationsprogrammet kunne ikke oprette en midlertidig mappe. Tjek, om der er tilstrækkelig diskplads, og om der er tilladelse til at installere software.</translation>
+<translation id="7429838056144769672">Nulstil til standardversionen af MDR Browser</translation>
+<translation id="8077296542467137492">For at beskytte dit arbejde i MDR Browser kan din organisation se eller administrere visse oplysninger, når du er logget ind i MDR Browser.</translation>
+<translation id="2299642642431535279">Angiv MDR Browser som standard, og fastgør den til proceslinjen</translation>
+<translation id="218059025130615510">Gør MDR Browser hurtigere</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> – MDR Browser Canary</translation>
+<translation id="8126615972119104465">Gør det sværere for brugere med adgang til din internettrafik at se, hvilke websites du besøger. MDR Browser anvender en sikker forbindelse til at slå et websites IP-adresse op i domænenavnesystemet (DNS, Domain Name System).</translation>
+<translation id="7810005234485217901">Du kan fastgøre billedsøgning for at få nem adgang</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. Der er et åbent inkognitovindue eller isoleret vindue. Det åbnes ikke igen, når du har genstartet.}one{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. Der er # inkognitovindue og isoleret vindue åbent på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}other{Der er en ny MDR Browser-opdatering, som anvendes, så snart du genstarter. Der er # inkognitovinduer og isolerede vinduer åbne på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}}</translation>
+<translation id="2711815178929807079">Vælg, hvad du vil dele med MDR Browser</translation>
+<translation id="7042547299938468225">Der findes allerede en MDR Browser-profil med denne konto på enheden</translation>
+<translation id="7845233973568007926">Tak for installationen. Du skal genstarte computeren, før du bruger <ph name="BUNDLE_NAME" />.</translation>
+<translation id="4474125376530970031">Din søgemaskine blev ændret uden for MDR Browser. MDR Browser har nulstillet den til den oprindelige standard for at beskytte dig. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Tilpas MDR Browser for at give browseren et nyt udseende</translation>
+<translation id="887173923547940699">Når du indtaster noget i adresselinjen eller søgefeltet, sender MDR Browser det, du skriver, til din standardsøgemaskine for at få bedre forslag. Dette er deaktiveret i inkognitotilstand.</translation>
+<translation id="6309706589701930303">MDR Browser kunne ikke opdatere til den nyeste version, så du går glip af nye funktioner og sikkerhedsrettelser.</translation>
+<translation id="7154970008175314888">Hvis du glemmer din adgangssætning eller vil ændre denne indstilling, skal du <ph name="BEGIN_LINK" />slette MDR Browser-dataene på din konto<ph name="END_LINK" /></translation>
+<translation id="5349171780545442367">Åbn hurtigt Gemini i MDR Browser, når du har brug for det</translation>
+<translation id="6787216941289152671">MDR Browser opgraderer automatisk usikre forbindelser til HTTPS, når det er muligt</translation>
+<translation id="173486121211570381">Du loggede ind på MDR Browser som <ph name="USER_EMAIL_ADDRESS" />. Brug den samme konto til at logge ind igen.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine bogmærker og meget mere på alle dine enheder.</translation>
+<translation id="7947655529129620297">Du kan fastgøre Søgning i sidepanelet for at stille spørgsmål, mens du browser</translation>
+<translation id="6466067279795015102">Dette er en sekundær installation af MDR Browser, og den kan ikke gøres til din standardbrowser.</translation>
+<translation id="6825461767064464026">Udvidelser, apps og temaer fra ukendte kilder kan skade din enhed. MDR Browser anbefaler, at de kun installeres via <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /></translation>
+<translation id="8004582292198964060">Browser</translation>
+<translation id="8008233848513969696">Luk Søgning-sidepanelet</translation>
+<translation id="2923810244423700839">Når MDR Browser har adgang, kan websites bede dig om adgang.</translation>
+<translation id="8014387184082426885">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med Søgning-panelet</translation>
+<translation id="5563864125405153735">Fastgør MDR Browser til proceslinjen, så du hurtigt kan få adgang til den</translation>
+<translation id="80471789339884597">Tak for installationen. Du skal genstarte alle dine browsere, før du bruger <ph name="BUNDLE_NAME" />.</translation>
+<translation id="8054112667659782652">Vis altid genvejen til billedsøgning</translation>
+<translation id="7038390827375361759">Deaktiver, at MDR Browser-apps kører i baggrunden</translation>
+<translation id="80790299200510644">Billedsøgning</translation>
+<translation id="8086881907087796310">Installationen mislykkedes, fordi din computer ikke opfylder minimumskravene til hardware.</translation>
+<translation id="8095439028686936591">ChromeOS er opdateret</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> – Google Chrome for Testing</translation>
+<translation id="1553416481296587462">MDR Browser skal have lokationstilladelse for at bruge dette website</translation>
+<translation id="8878092982409633084">Næste gang du åbner MDR Browser på din <ph name="DEVICE_TYPE" />, får du en meddelelse om at aktivere underretninger om prissporing.</translation>
+<translation id="8118331347066725040">Send feedback om søgning via Lens</translation>
+<translation id="1552613220356016930">Tilpas MDR Browser</translation>
+<translation id="813913629614996137">Initialiserer...</translation>
+<translation id="8158143604667288086">Du kan fastgøre Søgning i Chrome for at stille spørgsmål, mens du browser</translation>
+<translation id="7908047018987419103">Åbn Gemini i MDR Browser med en tastaturgenvej.</translation>
+<translation id="6348771637869869957">Yderligere servicevilkår for MDR Browser</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. Der er et åbent inkognitovindue eller isoleret vindue. Det åbnes ikke igen, når du har genstartet.}one{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. Der er # inkognitovindue og isoleret vindue åbent på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}other{Din administrator kræver, at du genstarter MDR Browser for at anvende en opdatering. Der er # inkognitovinduer og isolerede vinduer åbne på tværs af profilerne. De åbnes ikke igen, når du har genstartet.}}</translation>
+<translation id="1237511813905132100">Denne fil er farlig, så MDR Browser har blokeret den.</translation>
+<translation id="8177472873527554730">Der blev ikke fundet indhold på siden</translation>
+<translation id="3599972261725377445">Angiv din adgangssætning for at bruge og gemme MDR Browser-data på din konto, <ph name="USER_EMAIL" /></translation>
+<translation id="820759916613250543">Søg i dette billede via billedsøgning</translation>
+<translation id="8221491193165283816">Du blokerer som regel notifikationer. Klik her for at give websitet tilladelse til at sende notifikationer.</translation>
+<translation id="3440832554399680443">Giv MDR Browser adgang i <ph name="BEGIN_LINK" />systemindstillingerne<ph name="END_LINK" /> for at bruge dit kamera</translation>
+<translation id="7951297055478539774">MDR Browser kan ikke verificere, hvor denne udvidelse kommer fra, og den kan derfor være skadelig. Du bør fjerne udvidelsen fra MDR Browser, så den ikke længere kan se og ændre dine data på de websites, du besøger, bl.a. dine personlige oplysninger.</translation>
+<translation id="7333991270711747561">Hvis et billede ikke har en brugbar beskrivelse, forsøger MDR Browser at angive en for dig. Billederne sendes til Google, så der kan oprettes beskrivelser. Du kan til enhver tid deaktivere denne funktion i indstillingerne.</translation>
+<translation id="4125899189859431324">Vil du logge ind i MDR Browser med en ny profil?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> er allerede logget ind. Hvis du vil holde din browsing adskilt, skal du logge ind i MDR Browser på din egen profil som <ph name="USER_EMAIL_ADDRESS" />. Du kan også se dine adgangskoder og meget mere fra <ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Vis Gemini i MDR Browser i systembakken, og aktivér tastaturgenvejen</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser advarer dig<ph name="END_LINK" /> om usikre websites og downloads</translation>
+<translation id="3863132796450960981">Du har ikke besøgt websitet for nylig. MDR Browser har fjernet <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Køb, oversæt og identificer det, du ser gennem dit kamera, i MDR Browser-appen til iOS</translation>
+<translation id="8947378795159963634">QR-kode til at logge ind i MDR Browser som <ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Opstartsfejl: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Din organisation lukker MDR Browser, når browseren ikke har været i brug i <ph name="TIMEOUT_DURATION" />.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> brugte tidligere MDR Browser</translation>
+<translation id="7064111455461742009">Aktivér Færdigheder i MDR Browser</translation>
+<translation id="6464876008415374025">Opdater MDR Browser for at fortsætte med at bruge MDR Browser-dataene på din Google-konto, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7017563325084612354">Hvis du vil have fremtidige MDR Browser-opdateringer, skal du have Windows 10 eller nyere. Denne computer har Windows 8.</translation>
+<translation id="8362914115861174987">Oversæt til</translation>
+<translation id="8370517070665726704">Copyright <ph name="YEAR" /> Google LLC. Alle rettigheder forbeholdes.</translation>
+<translation id="225449948267550543">For at kunne se dine adgangskoder m.m. på alle dine enheder skal du logge ind på MDR Browser. Denne adgangskode gemmes på din Google-konto, når du er logget ind.</translation>
+<translation id="7958494144380612519">Du skal derefter genstarte MDR Browser.</translation>
+<translation id="271124670300149591">MDR Browser anbefaler, at du fjerner den. <ph name="BEGIN_LINK" />Få flere oplysninger om understøttede udvidelser<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Udgivelsen af denne udvidelse blev fjernet af dens udvikler og er muligvis ikke sikker. Fjern den fra MDR Browser, så den ikke længere kan se og ændre dine data på de websites, du besøger, bl.a. dine personlige oplysninger.</translation>
+<translation id="771080512245588564">MDR Browser skal verificere din identitet, før visse data kan gemmes på din Google-konto og bruges på alle dine enheder. Hvis du logger ud nu, slettes disse data.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Genstart MDR Browser inden for en dag}one{Genstart MDR Browser inden for # dag}other{Genstart MDR Browser inden for # dag}}</translation>
+<translation id="8438543370129609977">Når du bruger Billedsøgning, sendes sidetitlen, webadressen og indholdet, herunder PDF-filer, til serveren. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Få flere oplysninger om at bruge billedsøgning i MDR Browser</translation>
+<translation id="4978787386255679457">Installationsarkivet er beskadiget eller ugyldigt. Download MDR Browser igen.</translation>
+<translation id="5378463125013952491">Verificer din identitet for at bruge og gemme MDR Browser-data på din Google-konto</translation>
+<translation id="8738413285522962871">Viser meddelelser om at logge ind i MDR Browser</translation>
+<translation id="4618144777066638659">MDR Browser er forældet</translation>
+<translation id="6721877385433506872">Tak, fordi du har valgt MDR Browser som din standardbrowser.</translation>
+<translation id="7844707161641251594">MDR Browser kan tjekke dine adgangskoder, når du gemmer dem</translation>
+<translation id="8525579356836940628">Installationen blev afbrudt</translation>
+<translation id="8555465886620020932">Tjenestefejl: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Nogle MDR Browser-funktioner og -udvidelser har genveje. Du kan vælge at aktivere dem igen.</translation>
+<translation id="8556420416730706394">Du kan fastgøre billedsøgning for at få nem adgang. Klik på knappen Fastgør øverst i sidepanelet</translation>
+<translation id="856656450041460113">Søg i sproglisten</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Ophæv deling af fane med Søgning}one{Ophæv deling af # fane med Søgning}other{Ophæv deling af # faner med Søgning}}</translation>
+<translation id="4244106580955441131">Flere organisationer administrerer MDR Browser</translation>
+<translation id="8586442755830160949">Copyright <ph name="YEAR" /> Forfatterne bag Chromium. Alle rettigheder forbeholdes.</translation>
+<translation id="6068565345594004897">Starter MDR Browser...</translation>
+<translation id="8624541899164515475">Indstillinger (åbnes på en ny fane).</translation>
+<translation id="8647316383949836607">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med Søgning i sidepanelet</translation>
+<translation id="8648201657708811153">Google Chrome for Testing kan ikke angives som din standardbrowser.</translation>
+<translation id="1972372103392424183">Søg med MDR Browser hvor som helst</translation>
+<translation id="1933269241094983930">Den styrer også, hvilken side der vises, når du åbner MDR Browser eller søger via omnifeltet.</translation>
+<translation id="2980667808817952765">Hvis du vil sende denne fane til en anden enhed, skal du logge ind i MDR Browser på den pågældende enhed</translation>
+<translation id="8712637175834984815">OK</translation>
+<translation id="4248319187888492693">Vil du logge ind i MDR Browser?</translation>
+<translation id="8747073452963259673">nederste venstre hjørne af søgeområdet: venstre <ph name="LEFT" /> %, nederste <ph name="BOTTOM" /> %</translation>
+<translation id="878572486461146056">Installationsfejl: Din netværksadministrator anvender en gruppepolitik, der forhindrer installationen: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Påmind mig senere</translation>
+<translation id="3674652007550383894">Del dette dokument med Gemini i MDR Browser for at få en hurtig oversigt og stille opfølgende spørgsmål</translation>
+<translation id="5969842258749871505">Vil du logge ind i MDR Browser?</translation>
+<translation id="8826492472752484139">Klik på "Adgangs­kode­admin­istrator"</translation>
+<translation id="2906751572619665054">Dette sprog bruges i menuer, indstillinger, underretninger og anden tekst i MDR Browser</translation>
+<translation id="8862326446509486874">Du har ikke de nødvendige rettigheder til en installation på systemniveau. Prøv at køre installationsprogrammet igen som administrator.</translation>
+<translation id="6597656615718771171">Tilføj MDR Browser-profil</translation>
+<translation id="7158150121834287713">Din organisation kræver, at du logger ind i MDR Browser</translation>
+<translation id="8005471285199690251">MDR Browser kræver Windows 10 version 1809 eller nyere.</translation>
+<translation id="5275300997017481059">MDR Browser forsøger at vise adgangskoder. Angiv din Windows-adgangskode for at tillade dette.</translation>
+<translation id="8910309838319708610">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med AI-tilstand i Søgning</translation>
+<translation id="584716268658074392">MDR Browser er ikke længere din standardbrowser. Vil du gøre MDR Browser til din standardbrowser?</translation>
+<translation id="5204627297514505979">Få MDR Browsers bedste sikkerhedsfunktioner på farten med MDR Browser</translation>
+<translation id="8992964100686160326">MDR Browser kunne ikke opdateres</translation>
+<translation id="8944232836376404813">Denne handling gør følgende:
+          <ph name="LINE_BREAKS" />
+            • Nulstiller din opstartsside, siden Ny fane, din søgemaskine og dine fastgjorte faner
+            <ph name="LINE_BREAK" />
+            • Deaktiverer udvidelser
+            <ph name="LINE_BREAK" />
+            • Sletter cookies og andre midlertidige websitedata
+            <ph name="LINE_BREAKS" />
+            Bogmærker, historik og gemte adgangskoder påvirkes ikke.</translation>
+<translation id="2252754842741314409">Vis MDR Browser-websitegenveje</translation>
+<translation id="4901678967723454772">MDR Browser Enterprise-logo</translation>
+<translation id="5835587107155392454">MDR Browser kan ikke startes, da der gik noget galt ved åbningen af din profil. Prøv at genstarte MDR Browser.</translation>
+<translation id="2405163265479832196">for at søge med MDR Browser eller tilpasse i <ph name="BEGIN_LINK" />Indstillinger<ph name="END_LINK" /></translation>
+<translation id="7910405459297039092">Administrer MDR Browser-profiler</translation>
+<translation id="3018348487152426112">Brug dit tastatur til at navigere mellem Gemini i MDR Browser og din åbne fane.</translation>
+<translation id="5877903563528657501">MDR Browser fjerner AI-modeller fra denne enhed. Visse websites og MDR Browser-funktioner fungerer muligvis ikke.</translation>
+<translation id="9018218886431812662">Installationen er fuldført</translation>
+<translation id="349398458773184868">Log ind på MDR Browser</translation>
+<translation id="5248220586226899390">Vis søgning med MDR Browser på Mac-menulinjen, og aktivér tastaturgenvejen</translation>
+<translation id="6191293790399519785">MDR Browser har blokeret denne download, fordi arkivfilen indeholder andre filer, der muligvis skjuler malware</translation>
+<translation id="5552718908531824742">Hold dine adgangskoder, bogmærker og din historik perfekt synkroniseret på alle enheder. Få nem adgang til de funktioner, du kender og elsker, ved at opdatere din standardbrowser til MDR Browser. MDR Browser fastgøres til proceslinjen, så du hurtigt kan tilgå den.</translation>
+<translation id="5756564865895503303">Log ind i MDR Browser for at få adgang til dine adgangskoder m.m. fra <ph name="DEVICE" /></translation>
+<translation id="7685885458209637136">Log ind i MDR Browser, når du logger ind i andre Google-tjenester</translation>
+<translation id="6731586938795224195">MDR Browser blev automatisk lukket</translation>
+<translation id="3266787419781006418">MDR Browser er forældet</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser genstarter om en time}one{MDR Browser genstarter om # time}other{MDR Browser genstarter om # timer}}</translation>
+<translation id="9106236359747881194">Markér den tekst, du vil søge efter</translation>
+<translation id="7260170448058109008">Hvis du vil have fremtidige MDR Browser-opdateringer, skal du have Windows 10 eller nyere. Denne computer anvender Windows 8.1.</translation>
+<translation id="6902550128286929043">Åbn linket på en ny MDR Browser-&amp;fane</translation>
+<translation id="911206726377975832">Slet også dine browserdata</translation>
+<translation id="9118146721060781133">Knappen "Kontekstbaserede opgaver" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med kontekstbaserede opgaver.</translation>
+<translation id="9148058034647219655">Afslut</translation>
+<translation id="2639644736950441120">Fortsæt, hvor du slap: MDR Browser kan gendanne dine faner, hver gang du genstarter. For at aktivere dette skal du gå til</translation>
+<translation id="1319596100618508536">Din systemadministrator har konfigureret MDR Browser til at åbne en anden browser for at få adgang til <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="9165824416732784256">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med Søgning i Chrome</translation>
+<translation id="2206783927387257719">Genstart og opdater &amp;MDR Browser</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Tilpas MDR Browser</translation>
+<translation id="8422421721161951566">MDR Browser fungerer muligvis ikke korrekt på grund af manglende understøttelse i Windows XP og Windows Vista</translation>
+<translation id="945522503751344254">Send feedback</translation>
+<translation id="1287537360488082646">Hvem bruger MDR Browser?</translation>
+<translation id="3878333146968184065">Få MDR Browsers stærkeste beskyttelse</translation>
+<translation id="983803489796659991">Installationen mislykkedes, fordi opdateringsserveren ikke har nogen hash-data for appen.</translation>
+<translation id="2011887200709891219">Brug MDR Browser uden en konto</translation>
+<translation id="985602178874221306">Forfatterne til Chromium</translation>
+<translation id="989970834842471429">Vælg en tekst eller et billede for at søge med Billedsøgning</translation>
+<translation id="622709967264914410">Giv MDR Browser adgang i <ph name="BEGIN_LINK" />systemindstillingerne<ph name="END_LINK" /> for at bruge din lokation</translation>
+</translationbundle>

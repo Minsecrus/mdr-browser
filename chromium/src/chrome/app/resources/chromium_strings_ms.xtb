@@ -1,0 +1,823 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="ms">
+<translation id="1006344083777662909">Anda berkongsi tab ini dengan Search</translation>
+<translation id="1026101648481255140">Sambung Semula Pemasangan</translation>
+<translation id="1029669172902658969">Lancarkan semula untuk mengemas kini &amp;Chromium OS</translation>
+<translation id="1063173780212118828">MDR Browser mengesyorkan anda agar menyemak sambungan ini</translation>
+<translation id="1596641722865515418">Apabila laman meminta prapemuatan pautan secara peribadi pada halaman mereka, MDR Browser menggunakan pelayan Google. Tindakan ini akan menyembunyikan identiti anda daripada laman yang dipramuat tetapi Google mengetahui laman yang dipramuat.</translation>
+<translation id="1065672644894730302">Pilihan anda tidak dapat dibaca. Beberapa ciri mungkin tidak tersedia dan perubahan terhadap pilihan tidak akan disimpan.</translation>
+<translation id="2877681709302862523">Ibu/bapa anda telah mematikan "Kebenaran untuk laman, apl dan sambungan" untuk MDR Browser</translation>
+<translation id="4016751277292207133">MDR Browser memerlukan akses kepada rangkaian setempat anda untuk menemukan dan menggunakan peranti berdekatan</translation>
+<translation id="1974323784169736283">Untuk mencari ciri atau sambungan MDR Browser tertentu, taip pintasan carian dalam bar alamat, diikuti dengan kekunci papan kekunci pilihan anda</translation>
+<translation id="1600712790136839314">Tunjukkan carian dengan MDR Browser dalam dulang sistem dan hidupkan pintasan papan kekunci</translation>
+<translation id="810234784458531393">MDR Browser mahu mengeksport kata laluan anda. Taip kata laluan Windows anda untuk membenarkannya.</translation>
+<translation id="112640046208448578">Kenal pasti perkara atau tempat dan salin atau terjemahkan teks. Apabila anda menggunakan Carian Imej, tangkapan skrin halaman akan dihantar kepada pelayan. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Untuk menyemak sama ada kata laluan anda selamat daripada pelanggaran data dan isu keselamatan lain, <ph name="BEGIN_LINK" />log masuk ke MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemaskinian ini. Terdapat tetingkap Inkognito atau Terasing yang dibuka. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}other{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemaskinian ini. Terdapat # tetingkap Inkognito dan Terasing yang dibuka merentas profil. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}}</translation>
+<translation id="6205307903370775419">Klik menu MDR Browser</translation>
+<translation id="1157985233335035034">Bahasa baru-baru ini</translation>
+<translation id="1184145431117212167">Pemasangan gagal kerana versi Windows anda tidak disokong.</translation>
+<translation id="7967709235970107061">Mengenai MDR Browser</translation>
+<translation id="1305775601261705717">Dapatkan makluman penjejakan harga dengan MDR Browser pada telefon anda</translation>
+<translation id="1203500561924088507">Terima kasih kerana memasang. Anda perlu memulakan semula penyemak imbas anda sebelum menggunakan <ph name="BUNDLE_NAME" />.</translation>
+<translation id="1208896746806402915">Ikon baharu, pintasan yang sama: Klik untuk mengemukakan pertanyaan semasa menyemak imbas dengan Search dalam panel sisi.</translation>
+<translation id="1232234696885483911">Apabila anda membuka Carian Imej, tajuk halaman, URL dan kandungan, termasuk PDF, akan dihantar kepada pelayan secara automatik. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Semasa anda log masuk, anda boleh menggunakan kata laluan anda dan pelbagai lagi daripada Google Account anda dalam MDR Browser. Untuk menukar tetapan ini, akses “Akaun anda dalam MDR Browser”.</translation>
+<translation id="7375735945217439379">Tunjukkan Gemini dalam MDR Browser dalam bar menu Mac</translation>
+<translation id="4712681210068499688">Untuk memilih sebahagian daripada skrin dalam Gemini dalam MDR Browser, gunakan pintasan papan kekunci.</translation>
+<translation id="781541207589339192">Semasa tab ini tidak aktif, memori dikosongkan untuk mengekalkan kepantasan MDR Browser. Anda boleh memilih untuk sentiasa mengecualikan laman ini daripada menjadi tidak aktif.</translation>
+<translation id="1013140656982813513">MDR Browser menyekat muat turun ini kerana fail ini berbahaya</translation>
+<translation id="2590623741516022013">Apabila anda log masuk ke perkhidmatan Google seperti Gmail atau YouTube dengan <ph name="USER_EMAIL" />, anda boleh log masuk ke MDR Browser secara automatik dengan akaun yang sama</translation>
+<translation id="1290883685122687410">Ralat persediaan: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Butang "Search dalam Chrome" pada bar alat mengandungi ikon baharu. Klik ikon tersebut untuk mengemukakan pertanyaan semasa menyemak imbas dengan Search dalam Chrome.</translation>
+<translation id="8431721089536312616">Sediakan profil MDR Browser baharu anda</translation>
+<translation id="5073017331151013667">Cuba dengan Gemini dalam MDR Browser</translation>
+<translation id="4926371107468237585">MDR Browser memerlukan akses Bluetooth untuk meneroka 
+peranti Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Log masuk ke MDR Browser pada telefon anda</translation>
+<translation id="1330562121671411446">Kesan bahasa</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Terdapat tetingkap Inkognito atau Terasing yang dibuka. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}other{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Terdapat # tetingkap Inkognito dan Terasing yang dibuka merentas profil. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}}</translation>
+<translation id="1345251407431278948">Disematkan! Anda boleh mengakses Carian Imej lagi daripada butang baharu pada bar alat</translation>
+<translation id="1383876407941801731">Carian</translation>
+<translation id="141901961143729572">Kongsi pendapat anda</translation>
+<translation id="3014898883841035872">Untuk berkongsi tetingkap anda, benarkan rakaman skrin untuk MDR Browser dalam Tetapan Sistem.</translation>
+<translation id="1478370723027452770">Dapatkan bantuan tentang Chrome for Testing</translation>
+<translation id="1214977552553768679">Untuk mendapatkan maklumat anda yang disimpan dan pelbagai lagi daripada <ph name="DEVICE" />, log masuk ke MDR Browser</translation>
+<translation id="1497802159252041924">Ralat pemasangan: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Halaman ini dilindungi</translation>
+<translation id="6321021329965898183">Kongsi tab MDR Browser</translation>
+<translation id="1254839803698561600">Log masuk ke MDR Browser</translation>
+<translation id="1547469039832541117">Tamatkan tugasan yang diserlahkan.</translation>
+<translation id="8318946571528090914">Sematkan MDR Browser</translation>
+<translation id="1572572333538561328">Buka semula AI Mode Search</translation>
+<translation id="6879635540030952554">Alatan keselamatan MDR Browser</translation>
+<translation id="534804848199726380">MDR Browser mahu memadamkan data Password Manager anda. Taip kata laluan Windows anda untuk membenarkan tindakan ini.</translation>
+<translation id="3049554636540812050">Apabila dimatikan, MDR Browser mengalih keluar model AI pada peranti dan tidak akan memuat turun model tersebut lagi. Sesetengah laman dan ciri MDR Browser mungkin tidak berfungsi.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemas kini}=1{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemas kini. Tetingkap Inkognito anda tidak dapat dibuka semula.}other{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemas kini. # tetingkap Inkognito anda tidak dapat dibuka semula.}}</translation>
+<translation id="8456559974742426437">Semak privasi dan kawalan keselamatan utama dalam MDR Browser</translation>
+<translation id="1640672724030957280">Memuat turun...</translation>
+<translation id="1648201623125974721">Ikon baharu, pintasan yang sama: Klik untuk mengemukakan pertanyaan semasa anda menyemak imbas dengan Tugasan Kontekstual.</translation>
+<translation id="1665602916345474427">Dilog masuk sebagai <ph name="USER_NAME" />, <ph name="USER_EMAIL" />, keahlian. Buka menu akaun</translation>
+<translation id="2156277572695307885">Anda boleh menggunakan MDR Browser pada bila-bila masa anda mengklik pautan dalam mesej, dokumen dan apl lain. Apl juga akan disematkan pada bar tugas anda.</translation>
+<translation id="1709772298389099340">Menyediakan keistimewaan dipertingkat untuk <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Tindakan ini membenarkan anda memilih peranti yang sedia ada dan memaparkan kandungan pada peranti tersebut.</translation>
+<translation id="6618702351245128674">MDR Browser akan memadamkan data semakan imbas sebentar lagi</translation>
+<translation id="4343972904694521711">MDR Browser akan cuba meningkatkan navigasi kepada HTTPS</translation>
+<translation id="7839153580401444210">Data MDR Browser dikosongkan</translation>
+<translation id="7191277370258965214">MDR Browser akan dimulakan semula dalam masa <ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Apabila HTTPS tidak tersedia, MDR Browser akan menggunakan sambungan yang tidak selamat tanpa memberi anda amaran</translation>
+<translation id="5296366705444436189">Benarkan MDR Browser dijalankan dalam latar belakang</translation>
+<translation id="336344127903559756">Anda boleh mengalih keluar model tersebut pada bila-bila masa. MDR Browser mungkin memuat turun model AI tersebut secara automatik sekali lagi apabila laman atau ciri memerlukan model AI tersebut.</translation>
+<translation id="7811504829675422817">Klik <ph name="BEGIN_BOLD" />Ya<ph name="END_BOLD" /> dalam pemberitahuan Windows untuk menyematkan MDR Browser pada bar tugas anda untuk akses pantas.</translation>
+<translation id="3706673125080443653">Pasang semula MDR Browser</translation>
+<translation id="4124052492501408608">Dapatkan ciri keselamatan terbaik MDR Browser semasa dalam perjalanan, dengan apl MDR Browser pada telefon anda</translation>
+<translation id="5058295025337433805">MDR Browser cuba <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat sambungan anda dan pelbagai lagi daripada <ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">Apabila anda membuka MDR Browser pada <ph name="DEVICE_TYPE" /> anda selepas ini, anda akan melihat gesaan untuk menggunakan Google Password Manager.</translation>
+<translation id="4132438722349469292">Untuk sentiasa kembali kepada laman yang telah anda tandai halaman, imbas kod QR dengan kamera telefon anda untuk log masuk ke MDR Browser.</translation>
+<translation id="1838374766361614909">Kosongkan carian</translation>
+<translation id="3172024106507003472">Untuk memadamkan data semakan imbas daripada peranti ini dan menyimpan data semakan imbas tersebut dalam Google Account anda, <ph name="BEGIN_LINK" />log keluar dari MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Muat turun MDR Browser pada telefon anda untuk membuka atau membuat kumpulan tab baharu semasa dalam perjalanan.</translation>
+<translation id="1858576284142106424">Tutup AI Mode Search</translation>
+<translation id="1862852878885210965">Cari menggunakan Carian Imej</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat penanda halaman anda dan pelbagai lagi daripada <ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731"><ph name="DEVICE_TYPE" /> anda sudah dikemas kini</translation>
+<translation id="1880495786739455486">Anda boleh membuka semula Search dalam panel sisi untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="1880677175115548835">Pilih teks</translation>
+<translation id="188102464690227119">Butang "Search dalam panel sisi" pada bar alat mengandungi ikon baharu. Klik ikon tersebut untuk mengemukakan pertanyaan semasa menyemak imbas dengan Search dalam panel sisi.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> - Anda berkongsi tab ini dengan Search</translation>
+<translation id="1113868051057028281">MDR Browser menjimatkan kuasa bateri dengan mengehadkan aktiviti latar dan kesan visual, seperti penatalan lancar dan kadar bingkai video. <ph name="BEGIN_LINK" />Ketahui Penjimat Tenaga dengan lebih lanjut<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">Perkhidmatan Pengemas Kini MDR Browser</translation>
+<translation id="2262848671098199773">MDR Browser tidak responsif. Lancarkan semula sekarang?</translation>
+<translation id="7485451158455392742">Organisasi anda, <ph name="MANAGER" />, menghendaki anda untuk log masuk ke MDR Browser</translation>
+<translation id="193439633299369377">Chromium OS perlu dimulakan semula untuk melaksanakan kemas kini.</translation>
+<translation id="6367536086705237008">MDR Browser menyekat muat turun ini kerana jenis fail jarang dimuat turun dan mungkin berbahaya</translation>
+<translation id="2884488166854331609">MDR Browser tidak dapat menentukan atau menetapkan penyemak imbas lalai</translation>
+<translation id="197326043290947695">Semak imbas dengan lebih bijak menggunakan Carian Imej</translation>
+<translation id="3094253319369627107">Ketahui sebab MDR Browser menyekat sesetengah fail, dibuka dalam tab baharu</translation>
+<translation id="5895746405418044543">Memastikan perisian MDR Browser anda terkini. Jika perkhidmatan ini dilumpuhkan atau dihentikan, perisian MDR Browser anda tidak akan dikemaskinikan, bermaksud kerentanan keselamatan yang mungkin berlaku tidak dapat dibaiki dan ciri mungkin tidak berfungsi. Perkhidmatan ini dinyahpasang dengan sendirinya apabila tidak digunakan oleh perisian MDR Browser.</translation>
+<translation id="4791392711449420091">Tindakan ini akan memadamkan 1 item daripada peranti ini. Untuk mendapatkan kembali data anda kemudian, log masuk ke MDR Browser sebagai <ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Pemasangan gagal. Sila cuba lagi.</translation>
+<translation id="2039417478970545937">Tetapan.</translation>
+<translation id="1406342336096971962">Pilih sama ada untuk memasukkan sejarah MDR Browser untuk mendapatkan pengalaman yang lebih diperibadikan dalam Perkhidmatan Google</translation>
+<translation id="3587237530372479969">Dibina dalam MDR Browser untuk membantu anda membuat, menyimpan dan menggunakan autolengkap kata laluan kukuh. Tambahkan pintasan untuk akses mudah.</translation>
+<translation id="5604971670337499479">Klik butang Sesuaikan MDR Browser pada Halaman Tab Baharu untuk memberikan rupa baharu kepada MDR Browser</translation>
+<translation id="8712061473643243656">MDR Browser menyekat muat turun ini kerana fail mengelirukan dan mungkin membuat perubahan tidak dijangka pada peranti anda</translation>
+<translation id="7891900757353990257">Anda akan melihat gesaan untuk mencuba <ph name="FEATURE_NAME" /> apabila anda membuka MDR Browser iOS selepas ini.</translation>
+<translation id="8453706836856243190">Kata laluan anda dan data MDR Browser lain yang anda simpan dalam Google Account anda akan dialih keluar daripada peranti ini. Untuk menggunakan maklumat itu semula dalam MDR Browser, log masuk semula.</translation>
+<translation id="1479086495628902491">Anda boleh beralih kepada Gemini yang dikaitkan dengan Google Account anda pada asalnya dan tidak diurus oleh <ph name="DOMAIN" />. Penukaran memerlukan pelancaran semula MDR Browser.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Organisasi anda akan memadamkan data semakan imbas secara automatik apabila MDR Browser tidak digunakan selama 1 minit. Pemadaman ini termasuk sejarah, autolengkap dan muat turun. Tab anda akan kekal terbuka.}other{Organisasi anda akan memadamkan data semakan imbas secara automatik apabila MDR Browser tidak digunakan selama # minit. Pemadaman ini termasuk sejarah, autolengkap dan muat turun. Tab anda akan kekal terbuka.}}</translation>
+<translation id="2126108037660393668">Pengesahan fail yang dimuat turun gagal.</translation>
+<translation id="2135919691573380097">Laporkan laman ini</translation>
+<translation id="2137162749895930932">Tutup skrin terjemahan</translation>
+<translation id="2147218225094845757">Sembunyikan panel sisi</translation>
+<translation id="7069795413214541464">MDR Browser menyekat muat turun ini kerana laman tidak menggunakan sambungan selamat dan fail mungkin telah diubah</translation>
+<translation id="2170098639895543546">Pilih apa-apa sahaja pada halaman</translation>
+<translation id="2798992010001078315">Sesuaikan MDR Browser</translation>
+<translation id="2174917724755363426">Pemasangan belum selesai. Anda pasti ingin membatalkan?</translation>
+<translation id="4445530672692114849">MDR Browser - Log Masuk Rangkaian - <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Ralat semakan kemaskinian: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Apabila anda menggunakan akaun yang sama dalam MDR Browser pada semua peranti anda, anda boleh memanfaatkan data anda sepenuhnya dan menyambung semula dari tempat anda berhenti.</translation>
+<translation id="7752509623162897701">Alih keluar akaun daripada MDR Browser</translation>
+<translation id="2199625713624030299">Tutup Search dalam Chrome</translation>
+<translation id="5389366791365237308">Asingkan MDR Browser daripada apl lain</translation>
+<translation id="5263283278313969223">Kekal lebih selamat semasa dalam perjalanan dengan Penyemakan Imbas Selamat Dipertingkat pada MDR Browser untuk iOS</translation>
+<translation id="8893729931872411303">Laman berbahaya. MDR Browser mengalih keluar pemberitahuan.</translation>
+<translation id="2236949375853147973">Aktiviti Saya</translation>
+<translation id="3233885221498550047">Untuk mendapatkan alamat anda dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser. Alamat ini akan disimpan dalam Google Account anda selepas anda log masuk.</translation>
+<translation id="9129836169272196691">Kemahiran dalam MDR Browser</translation>
+<translation id="2283803047247799269">Cari tab ini dengan Carian Imej</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser mengesyorkan penjedaan tab yang memperlahankan penyemak imbas anda}other{MDR Browser mengesyorkan penjedaan tab yang memperlahankan penyemak imbas anda}}</translation>
+<translation id="2307973900865360088">Kekalkan dalam Dok</translation>
+<translation id="4118666591665214386">Semak URL melalui perbandingan dengan senarai laman tidak selamat yang disimpan dalam MDR Browser. Jika laman cuba mencuri kata laluan anda atau apabila anda memuat turun fail yang berbahaya, MDR Browser juga mungkin menghantar URL, termasuk sedikit kandungan halaman, kepada Penyemakan Imbas Selamat.</translation>
+<translation id="2356070529366658676">Tanya</translation>
+<translation id="2359808026110333948">Teruskan</translation>
+<translation id="1420061238327994722">Sambungan "<ph name="EXTENSION_NAME" />" mahu anda log masuk ke MDR Browser</translation>
+<translation id="865821618168389853">Lumpuhkan MDR Browser yang Berjalan pada Latar untuk Apl</translation>
+<translation id="6929378024717533467">Untuk menggunakan sambungan ini sebagai <ph name="USER_EMAIL_ADDRESS" />, log masuk ke MDR Browser.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{1 peranti HID telah diakses oleh satu atau beberapa sambungan MDR Browser}=1{1 peranti HID sedang diakses oleh satu atau beberapa sambungan MDR Browser}other{# peranti HID sedang diakses oleh satu atau beberapa sambungan MDR Browser}}</translation>
+<translation id="6368133008740859228">MDR Browser memerlukan kebenaran kamera dan mikrofon untuk laman ini</translation>
+<translation id="2403703063067034158">Ralat permulaan: terdapat tika persediaan lain sedang dijalankan pada masa ini, sila cuba sebentar lagi.</translation>
+<translation id="5149266497168443494">Manfaatkan keselamatan MDR Browser semasa dalam perjalanan dengan apl MDR Browser pada <ph name="DEVICE_TYPE" /> anda</translation>
+<translation id="8416334126710956851">Buka pautan dalam MDR Browser daripada mana-mana apl dan pastikan penyemak imbas boleh diakses pada bar tugas anda</translation>
+<translation id="6792147041319935247">Klik butang Ringkaskan untuk berkongsi dokumen ini dengan Gemini dalam MDR Browser untuk mendapatkan ikhtisar pantas dan mengemukakan pertanyaan susulan</translation>
+<translation id="4680746844161906720">Dengan <ph name="BEGIN_LINK" />alatan daripada MDR Browser<ph name="END_LINK" />, anda boleh menyemak imbas dengan selamat dan mengekalkan kawalan anda</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat kata laluan anda dan pelbagai lagi pada semua peranti anda.</translation>
+<translation id="5397814371816504161">Untuk menggunakan kata laluan anda yang disimpan merentas peranti, imbas kod QR dengan kamera telefon anda untuk log masuk ke MDR Browser.</translation>
+<translation id="2451727308784734061">Gunakan pintasan anda untuk mengakses Password Manager dengan pantas. Anda boleh mengalihkan pintasan anda kepada skrin utama atau pelancar apl komputer anda.</translation>
+<translation id="4867626464662518904">MDR Browser akan ditutup sebentar lagi</translation>
+<translation id="3050584701133639056">Dalam MDR Browser</translation>
+<translation id="2485422356828889247">Nyahpasang</translation>
+<translation id="2513154137948333830">But semula diperlukan: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">organisasi anda</translation>
+<translation id="2542968102051442371">Pilih imej menggunakan Carian Imej</translation>
+<translation id="2890017696982075891">MDR Browser cuba menggantikan kata laluan sedia ada. Taip kata laluan Windows anda untuk membenarkan tindakan ini.</translation>
+<translation id="6503572761154387431">Pembantu MDR Browser</translation>
+<translation id="2575822587468774919">Pilih apa-apa sahaja untuk dicari dengan Carian Imej</translation>
+<translation id="3992671939022346302">Untuk mendapatkan kata laluan anda dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser</translation>
+<translation id="1485235422131399968">Imbas kod QR dengan telefon anda untuk memuat turun MDR Browser dan log masuk ke Google Account anda.</translation>
+<translation id="692283369761767645">untuk membuat carian dengan MDR Browser.</translation>
+<translation id="1413805071692217288">Terus menggunakan MDR Browser</translation>
+<translation id="259935314519650377">Gagal mengcache pemasang yang dimuat turun. Ralat: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Sistem</translation>
+<translation id="3561677705735865333">Organisasi anda dapat melihat dan mengurus data penyemakan imbas, seperti penanda halaman, sejarah dan kata laluan anda. Organisasi anda tidak dapat melihat data semakan imbas dalam profil MDR Browser peribadi</translation>
+<translation id="6645886649203234621">Sahkan identiti anda untuk menggunakan dan menyimpan data MDR Browser dalam akaun anda, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian}=1{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Tetingkap Inkognito anda tidak dapat dibuka semula.}other{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. # tetingkap Inkognito anda tidak dapat dibuka semula.}}</translation>
+<translation id="6571394102541338463">Mulakan MDR Browser</translation>
+<translation id="8707953206743053999">Ralat sistem pengendalian berlaku semasa pemasangan. Sila muat turun MDR Browser semula.</translation>
+<translation id="7224910901473611090">Akses mudah untuk menggunakan Gemini dalam MDR Browser merentas peranti anda walaupun MDR Browser diminimumkan.</translation>
+<translation id="4663146279619056668">Tab MDR Browser</translation>
+<translation id="2905102002497789127">Untuk keselamatan tambahan, MDR Browser akan menyulitkan data anda.</translation>
+<translation id="3433689945358025278">Untuk mendapatkan kata laluan dan penanda halaman anda serta pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser</translation>
+<translation id="2738871930057338499">Tidak dapat disambungkan kepada Internet. HTTP 403 Dilarang. Sila semak konfigurasi proksi anda.</translation>
+<translation id="2753623023919742414">Klik untuk mencari</translation>
+<translation id="5649126791327332810">Tetapkan MDR Browser sebagai alat lihat PDF lalai anda</translation>
+<translation id="8849582027716345760">Sambungan ini mengandungi perisian hasad dan tidak selamat. Alih keluar sambungan ini daripada MDR Browser supaya sambungan ini tidak dapat melihat dan mengubah data anda pada laman yang anda lawati lagi, termasuk maklumat peribadi anda.</translation>
+<translation id="2799223571221894425">Lancarkan semula</translation>
+<translation id="4694375817868962056">MDR Browser anda</translation>
+<translation id="2816462166102338036">Cari video ini dengan Carian Imej</translation>
+<translation id="7012405357604721806">Amaran: MDR Browser tidak dapat menghalang sambungan daripada merakam sejarah penyemakan imbas anda. Untuk melumpuhkan sambungan ini dalam mod Inkognito, nyahpilih pilihan ini.</translation>
+<translation id="2841525013647267359">Terjemahkan daripada</translation>
+<translation id="2846251086934905009">Ralat pemasangan: Proses pemasang tidak selesai. Pemasangan telah dihenti paksa.</translation>
+<translation id="6209428693285460773">Memastikan anda selamat pada MDR Browser dan mungkin digunakan untuk meningkatkan keselamatan anda dalam apl Google yang lain apabila anda log masuk</translation>
+<translation id="2885378588091291677">Pengurus Tugas</translation>
+<translation id="731281995255631640">Mengenai &amp;MDR Browser</translation>
+<translation id="2915996080311180594">Mulakan Semula Kemudian</translation>
+<translation id="7197557718896338428">Data anda telah disulitkan dengan ungkapan laluan anda. Masukkan ungkapan laluan tersebut untuk menggunakan dan menyimpan data MDR Browser pada Google Account anda.</translation>
+<translation id="2945997411976714835">Ralat pemasangan: Proses pemasang gagal dimulakan.</translation>
+<translation id="3689365281557226329">Log masuk ke laman dengan lebih pantas menggunakan kata laluan yang disimpan untuk MDR Browser pada iOS</translation>
+<translation id="1284854116743124470">Organisasi anda mengurus MDR Browser</translation>
+<translation id="2630340172486892304">MDR Browser telah dikemas kini</translation>
+<translation id="5039321609912184708">Jika laman cuba mencuri kata laluan anda atau apabila anda memuat turun fail yang berbahaya, MDR Browser juga mungkin menghantar URL, termasuk sedikit kandungan halaman, kepada Penyemakan Imbas Selamat</translation>
+<translation id="2198585458398120469">Untuk kekal lebih selamat dalam talian dengan pilihan ibu/bapa anda, log masuk ke MDR Browser</translation>
+<translation id="9120056894895952067">Melindungi memori MDR Browser daripada aplikasi lain pada komputer anda.</translation>
+<translation id="3003694935412297923">Semua tugasan</translation>
+<translation id="8031159123173469205">{count,plural, =1{MDR Browser perlu mengesahkan identiti anda sebelum sesetengah data boleh disimpan dalam Google Account anda dan digunakan pada semua peranti anda. Jika anda log keluar sekarang, data ini (1 item) akan dipadamkan.}other{MDR Browser perlu mengesahkan identiti anda sebelum sesetengah data boleh disimpan dalam Google Account anda dan digunakan pada semua peranti anda. Jika anda log keluar sekarang, data ini ({count} item) akan dipadamkan.}}</translation>
+<translation id="3902776025902467862">Buka <ph name="URL" /> dalam tab baharu dalam MDR Browser.</translation>
+<translation id="8752627756707493907">Untuk mendapatkan sambungan anda dan pelbagai lagi alatan pada semua peranti anda, log masuk ke MDR Browser</translation>
+<translation id="474655906279130804">Menambah ke MDR Browser...</translation>
+<translation id="3038232873781883849">Menunggu untuk memasang...</translation>
+<translation id="3045032126857188731">Bahasa terjemahan: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Tutup dialog maklum balas</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat senarai bacaan anda dan pelbagai lagi daripada <ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Profil MDR Browser lain</translation>
+<translation id="2464420885801058130">Sambungan ialah alat tambah yang membolehkan anda menyesuaikan MDR Browser. Daripada kekal teratur kepada memudahkan tugasan harian, sambungan memberi MDR Browser anda sentuhan tersendiri.</translation>
+<translation id="6007550551556665862">Bantu jadikan MDR Browser lebih baik dengan menghantar laporan ranap dan <ph name="UMA_LINK" /> kepada Google.</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{1 peranti USB telah diakses oleh satu atau beberapa sambungan MDR Browser}=1{1 peranti USB sedang diakses oleh satu atau beberapa sambungan MDR Browser}other{# peranti USB sedang diakses oleh satu atau beberapa sambungan MDR Browser}}</translation>
+<translation id="656864492553740065">Untuk mendapatkan senarai bacaan anda dan pelbagai lagi daripada <ph name="DEVICE" />, log masuk ke MDR Browser</translation>
+<translation id="5337356016664705072">Sejarah MDR Browser</translation>
+<translation id="5301393738310796504">Pemasang gagal untuk menyahmampat arkib. Sila muat turun MDR Browser sekali lagi.</translation>
+<translation id="310459126943037700">Gagal menamatkan tugasan.</translation>
+<translation id="7444714569515977681">Pastikan kata laluan, penanda halaman dan sejarah anda disegerakkan dengan sempurna merentas peranti. Akses ciri yang anda ketahui dan sukai dengan mudah dengan mengemaskinikan penyemak imbas lalai anda kepada MDR Browser.</translation>
+<translation id="655491730723969740">MDR Browser menggunakan mikrofon anda.</translation>
+<translation id="3137969841538672700">Seret untuk mencari</translation>
+<translation id="515084003485441036">Tab ini menggunakan sumber tambahan. Untuk meningkatkan prestasi anda, benarkan MDR Browser menjadikan tab tersebut tidak aktif.</translation>
+<translation id="5623295609630032409">Untuk berkongsi skrin anda, benarkan rakaman skrin untuk MDR Browser dalam Tetapan Sistem</translation>
+<translation id="4670188058545312707">Lancarkan Semula MDR Browser</translation>
+<translation id="3161522574479303604">Semua bahasa</translation>
+<translation id="6806397034627088611">Buka Pautan dalam Tetingkap Inko&amp;gnito MDR Browser</translation>
+<translation id="3183555099201190073">Akses Search daripada mana-mana tab</translation>
+<translation id="8023215668761228298">Sesuaikan profil MDR Browser baharu anda</translation>
+<translation id="7262499536803365026">Anda boleh terus bersembang dengan AI Mode tanpa menukar tab. Untuk bermula, log masuk ke MDR Browser. Anda juga akan mendapat kata laluan anda dan pelbagai lagi pada semua peranti anda.</translation>
+<translation id="3379903171742060925">Kemudian, MDR Browser boleh bertanya sama ada anda mahu menggunakan maklumat yang disimpan bagi mengisi borang untuk anda secara automatik atau tidak</translation>
+<translation id="3973309655529494472">MDR Browser tidak dapat membaca atau menulis pada direktori datanya:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Untuk mendapatkan sambungan anda dan pelbagai lagi daripada <ph name="DEVICE" />, log masuk ke MDR Browser</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{Kemaskinian baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser. Tetingkap Terasing anda tidak akan dibuka semula.}other{Kemaskinian baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser. # tetingkap Terasing anda tidak akan dibuka semula.}}</translation>
+<translation id="3286538390144397061">Mulakan Semula Sekarang</translation>
+<translation id="6029927841294050172">Kunci API Google tiada. Sesetengah fungsi MDR Browser akan dilumpuhkan.</translation>
+<translation id="8365101736791205358">Terus menjalankan apl latar belakang apabila MDR Browser ditutup</translation>
+<translation id="3154978389047687165">MDR Browser akan memberi anda amaran sebelum memuatkan sebarang laman menggunakan sambungan yang tidak selamat</translation>
+<translation id="3352986031709923790">penjuru atas sebelah kanan kawasan carian: kanan <ph name="RIGHT" />%, atas <ph name="TOP" />%</translation>
+<translation id="6849163490687420204">Data MDR Browser pada akaun anda</translation>
+<translation id="2456438712786658624">Gunakan kata laluan anda dengan MDR Browser pada telefon anda</translation>
+<translation id="3387527074123400161">Chromium OS</translation>
+<translation id="1535298790988178149">Tukar kepada profil MDR Browser yang sedia ada?</translation>
+<translation id="3412460710772753638">Dalam Password Manager pada peranti ini</translation>
+<translation id="4174158660128257296">Untuk mendapatkan penanda halaman anda dan pelbagai lagi daripada <ph name="DEVICE" />, log masuk ke MDR Browser</translation>
+<translation id="3438772217992559640">Cari Tab Ini dengan Carian Imej</translation>
+<translation id="7209019370581845850">Lanjutkan Penyemakan Imbas Selamat Dipertingkat dengan MDR Browser pada telefon anda</translation>
+<translation id="8180822627899084651">Menyesuaikan MDR Browser anda...</translation>
+<translation id="2061704242949199267">Tindakan ini akan memadamkan <ph name="ITEMS_COUNT" /> item daripada peranti ini. Untuk mendapatkan kembali data anda kemudian, log masuk ke MDR Browser sebagai <ph name="USER_EMAIL" />.</translation>
+<translation id="6145005470318763610"><ph name="SHORTCUT" /> boleh digunakan untuk beralih antara profil MDR Browser</translation>
+<translation id="4292802680189097908">Sila tutup semua tetingkap MDR Browser dan cuba lagi.</translation>
+<translation id="4776455890940056665">Untuk berkongsi tetingkap anda, benarkan rakaman skrin untuk MDR Browser dalam Tetapan Sistem</translation>
+<translation id="7180124689052054715"><ph name="EXISTING_USER" /> sudah log masuk.  Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="1687901521066865822">Kod QR untuk memuat turun penyemak imbas MDR Browser pada peranti mudah alih</translation>
+<translation id="8673161739488428094">Untuk berkongsi skrin anda, benarkan rakaman skrin untuk MDR Browser dalam Tetapan Sistem.</translation>
+<translation id="3597003331831379823">Gagal untuk menjalankan persediaan dengan keistimewaan dipertingkat. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Log masuk ke MDR Browser</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Keahlian.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{Kemas kini baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser.}=1{Kemas kini baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser. Tetingkap Inkognito anda tidak dapat dibuka semula.}other{Kemas kini baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser. # tetingkap Inkognito anda tidak dapat dibuka semula.}}</translation>
+<translation id="3667616615096815454">Tidak dapat memasang, aplikasi tidak dikenali oleh pelayan.</translation>
+<translation id="859996714801708641">Gunakan <ph name="BEGIN_LINK" />ungkapan laluan anda sendiri<ph name="END_LINK" /> untuk menyulitkan data MDR Browser dalam Google Account anda. Kaedah pembayaran dan alamat daripada Google Pay tidak akan disulitkan. Sejarah penyemakan imbas daripada MDR Browser tidak akan disegerakkan.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemas kini ini}=1{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemas kini ini. Tetingkap Inkognito anda tidak dapat dibuka semula.}other{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemas kini ini. # tetingkap Inkognito anda tidak dapat dibuka semula.}}</translation>
+<translation id="7494440066974007215">Buka pautan dalam &amp;tab MDR Browser baharu</translation>
+<translation id="1142432405964005937">Pautkan MDR Browser dengan perkhidmatan Google lain untuk pemeribadian dan tujuan lain</translation>
+<translation id="3729187154190517324">Perincikan carian anda dengan menambahkan berbilang tab, fail dan alatan menggunakan butang "Tambahkan tab dan pelbagai lagi".</translation>
+<translation id="3751920144677881410">Daripada butang "Panel sisi Search" pada bar alat, anda boleh membuka semula panel sisi Search untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="1966673974663065668">Urus Profil MDR Browser</translation>
+<translation id="6138388086943962167">Ketahui sebab MDR Browser menghalang sesetengah muat turun</translation>
+<translation id="1771746530083306946">Menggunakan storan peranti. MDR Browser mengalih keluar model AI yang tidak digunakan selepas 45 hari atau apabila storan rendah</translation>
+<translation id="2618897748276260147">MDR Browser akan memaklumi anda jika terdapat apa-apa perkara yang memerlukan semakan anda</translation>
+<translation id="2064246880163605640">MDR Browser mempramuat halaman yang mungkin anda lawati supaya halaman tersebut dimuatkan dengan lebih pantas apabila dilawati</translation>
+<translation id="3810973564298564668">Urus</translation>
+<translation id="322671736171207869">Untuk menggunakan kata laluan anda yang disimpan, ikut kod QR, muat turun MDR Browser untuk iOS dan log masuk ke Google Account anda</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> - MDR Browser</translation>
+<translation id="846941845342688853">Untuk mendapatkan penanda halaman anda dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemaskinian ini. Tetingkap Terasing anda tidak akan dibuka semula.}other{Pentadbir anda meminta anda melancarkan semula MDR Browser untuk menggunakan kemaskinian ini. # tetingkap Terasing anda tidak akan dibuka semula.}}</translation>
+<translation id="3885770153807205175">Pemilih bahasa</translation>
+<translation id="1549240839292824457">Sesuaikan dan kawal MDR Browser. Perhatian anda diperlukan - klik untuk mendapatkan butiran.</translation>
+<translation id="3892148308691398805">Salin teks</translation>
+<translation id="6058090227653357262">Sambungan ini melanggar dasar Gedung Web Chrome dan mungkin tidak selamat. Alih keluar sambungan ini daripada MDR Browser supaya sambungan ini tidak dapat melihat dan mengubah data anda pada laman yang anda lawati lagi, termasuk maklumat peribadi anda.</translation>
+<translation id="3909954316701345612">Ikon baharu, pintasan yang sama: Klik untuk mengemukakan pertanyaan semasa menyemak imbas dengan panel Search.</translation>
+<translation id="3941890832296813527">Ralat pemasangan: Nama fail pemasang tidak sah atau tidak disokong.</translation>
+<translation id="8584764500664713471">MDR Browser cuba menyalin kata laluan. Taip kata laluan Windows anda untuk membenarkan penyalinan.</translation>
+<translation id="8416331904807454488">Untuk mendapatkan maklumat anda yang disimpan dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser</translation>
+<translation id="5394481518945856987">Penyemak imbas terurus ini boleh menggunakan Gemini yang disediakan untuk kerja oleh <ph name="DOMAIN" />. Gemini boleh menemukan maklumat dan memberikan jawapan berdasarkan fail dan perkhidmatan organisasi. Penukaran memerlukan pelancaran semula MDR Browser.</translation>
+<translation id="395904275706073188">Halaman yang dilindungi tidak dapat dibaca. Cuba halaman yang lain.</translation>
+<translation id="9197657550793246813">Ketahui tentang cara MDR Browser memastikan anda selamat</translation>
+<translation id="3967822245660637423">Muat turun selesai</translation>
+<translation id="5903393561386185025">Apabila anda menaip dalam bar alamat atau kotak carian, MDR Browser akan menghantar perkara yang anda taip kepada alatan carian, AI dan ejen organisasi anda untuk mendapatkan cadangan.</translation>
+<translation id="3975724895399328945">Perihal &amp;Google Chrome for Testing</translation>
+<translation id="399788104667917863">Semat pada bar alat</translation>
+<translation id="4016217212818346953">Kekal selamat dengan Password Manager</translation>
+<translation id="4022972681110646219">Terjemahkan skrin</translation>
+<translation id="4023601594785368013">Bahasa asal: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Buka pautan dalam MDR Browser daripada sebarang apl. Selain itu, untuk akses mudah, sematkan MDR Browser pada bar tugas anda.</translation>
+<translation id="2690749336038562525">Bantu jadikan MDR Browser lebih baik dengan melaporkan <ph name="BEGIN_LINK" />tetapan semasa<ph name="END_LINK" /></translation>
+<translation id="4055805654398742145">Password Manager</translation>
+<translation id="4062925381179797083">Butang "Panel Search" pada bar alat mengandungi ikon baharu. Klik ikon tersebut untuk mengemukakan pertanyaan semasa menyemak imbas dengan panel Search.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Organisasi anda akan menutup MDR Browser secara automatik apabila MDR Browser tidak digunakan selama 1 minit. Data semakan imbas dipadamkan. Pemadaman ini termasuk sejarah, autolengkap dan muat turun.}other{Organisasi anda akan menutup MDR Browser secara automatik apabila MDR Browser tidak digunakan selama # minit. Data semakan imbas dipadamkan. Pemadaman ini termasuk sejarah, autolengkap dan muat turun.}}</translation>
+<translation id="5069381938622488898">Inkognito MDR Browser</translation>
+<translation id="6315903673430525284">Akses halaman Perihal MDR Browser</translation>
+<translation id="5756699027694211259">Sesuaikan MDR Browser untuk memberikan penyemak imbas anda rupa baharu</translation>
+<translation id="7076739473598670131">Sesuaikan MDR Browser anda</translation>
+<translation id="4148957013307229264">Memasang...</translation>
+<translation id="201672634609022878">Kemas kinikan MDR Browser untuk kekal selamat</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> - Log Masuk Rangkaian - MDR Browser</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat senarai bacaan anda dan pelbagai lagi pada semua peranti anda.</translation>
+<translation id="6069926468739824214">Temui apl, permainan, sambungan dan tema yang hebat untuk MDR Browser.</translation>
+<translation id="8957046193922728382">Untuk mendapatkan sambungan ini dan pelbagai lagi pada semua komputer anda, log masuk ke MDR Browser</translation>
+<translation id="4488910921611093539">Untuk kekal lebih selamat dalam talian dengan pilihan ibu/bapa anda, beralih kepada profil MDR Browser anda yang sudah digunakan untuk log masuk sebagai <ph name="USER_EMAIL_ADDRESS" /></translation>
+<translation id="4222932583846282852">Membatalkan…</translation>
+<translation id="4224210481850767180">Pemasangan telah dibatalkan.</translation>
+<translation id="1334448238760841014">Memberikan amaran kepada anda tentang laman berbahaya, termasuk laman yang tidak diketahui oleh Google sebelum ini, dengan menganalisis lebih banyak data daripada laman berbanding dengan perlindungan standard. Anda boleh memilih untuk melangkau amaran MDR Browser.</translation>
+<translation id="2106283763935989209">Log Keluar dari MDR Browser</translation>
+<translation id="105379758786178132">Dapatkan bantuan berkenaan MDR Browser</translation>
+<translation id="4275788652681621337">Tutup panel sisi</translation>
+<translation id="4281844954008187215">Syarat Perkhidmatan</translation>
+<translation id="5021133987729193121">Pemasangan gagal disebabkan ralat yang tidak dinyatakan. Jika MDR Browser sedang dijalankan, sila tutup dan cuba semula.</translation>
+<translation id="3288435999126552884">Eksport Kata Laluan Daripada MDR Browser</translation>
+<translation id="4304713468139749426">Pengurus Kata Laluan</translation>
+<translation id="4334241893986177674">Cari pada tangkapan skrin ini</translation>
+<translation id="2100622604519138193">Lancarkan MDR Browser apabila Windows dimulakan</translation>
+<translation id="4400772909124543403">Tiada kemaskinian tersedia</translation>
+<translation id="7845259862053543963">Keluar daripada MDR Browser juga?</translation>
+<translation id="4413205837991854510">Pintasan Sentiasa Paparkan Carian Imej</translation>
+<translation id="1485369995412601905">Benarkan MDR Browser Dijalankan dalam Latar Belakang</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser mengesyorkan supaya anda mengalih keluar sambungan tersebut. <ph name="BEGIN_LINK" />Ketahui lebih lanjut tentang sambungan yang disokong<ph name="END_LINK" />}other{MDR Browser mengesyorkan supaya anda mengalih keluar sambungan tersebut. <ph name="BEGIN_LINK" />Ketahui lebih lanjut tentang sambungan yang disokong<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Sesuaikan dan kawal MDR Browser</translation>
+<translation id="4427306783828095590">Perlindungan yang dipertingkatkan melakukan pelbagai lagi perkara untuk menyekat pancingan data dan perisian hasad</translation>
+<translation id="4434353761996769206">Ralat pemasang: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> mengurus MDR Browser</translation>
+<translation id="2882173109344517905">Tambahkan profil MDR Browser</translation>
+<translation id="4447409407328223819">Perihal Chrome for Testing</translation>
+<translation id="3301434841985579173">Untuk menggunakan dan menyimpan data MDR Browser dalam Google Account anda, masukkan ungkapan laluan anda</translation>
+<translation id="4493028449971051158">Ralat permulaan: sila jalankan pemasang sebagai pentadbir.</translation>
+<translation id="4501471624619070934">Pemasangan gagal kerana akses disekat di negara ini.</translation>
+<translation id="503112054478658818">Sambungan ini belum menerbitkan amalan privasi, seperti cara sambungan ini mengumpulkan dan menggunakan data. MDR Browser mengesyorkan supaya anda mengalih keluar sambungan tersebut.</translation>
+<translation id="1757739158539396408">Selamat datang ke MDR Browser; tetingkap penyemak imbas baharu dibuka</translation>
+<translation id="322192317743646663">MDR Browser memerlukan kebenaran untuk memetakan persekitaran dan menjejaki peranti anda</translation>
+<translation id="3658814715607415342">Anda telah log masuk sebagai <ph name="USER_EMAIL_ADDRESS" /> dalam profil MDR Browser yang lain</translation>
+<translation id="6574428179951041348">MDR Browser mempramuatkan halaman yang menjadikan penyemakan imbas dan carian lebih pantas. <ph name="BEGIN_LINK" />Ketahui halaman pramuat dengan lebih lanjut<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Tingkatkan keselamatan dalam talian untuk semua orang apabila anda melaporkan laman yang anda fikir berbahaya.</translation>
+<translation id="8485859001201637411">MDR Browser menyekat muat turun ini kerana anda mematikan Penyemakan Imbas Selamat dan fail tidak dapat disahkan</translation>
+<translation id="102490036046070606">Cuba Google Lens dengan MDR Browser pada telefon anda</translation>
+<translation id="4594305310729380060">Pada Password Manager pada peranti ini</translation>
+<translation id="8280499656782147020">Apl MDR Browser</translation>
+<translation id="4598116752460667024">Cari sebarang proses daripada senarai.</translation>
+<translation id="4602691126289526388">Kemukakan pertanyaan dengan mudah semasa menyemak imbas dengan Search</translation>
+<translation id="1767893573208388575">Hampir terkini! Lancarkan semula MDR Browser untuk menyelesaikan kemas kini.</translation>
+<translation id="6897131831939630033">Mempercepat laman dengan enjin V8 MDR Browser tetapi MDR Browser menjadi kurang tahan terhadap serangan</translation>
+<translation id="1823081020718386632">Buka Carian dengan MDR Browser</translation>
+<translation id="6796948664203193990">Kongsi tangkapan skrin kandungan di luar MDR Browser, seperti apl atau fail lain</translation>
+<translation id="335555709419943217">Profil MDR Browser</translation>
+<translation id="7212283635739427532">Amaran: MDR Browser tidak dapat menghalang sambungan daripada merakam sejarah penyemakan imbas anda. Untuk melumpuhkan sambungan ini dalam mod Inkognito, nyahpilih pilihan ini.</translation>
+<translation id="7426475031302484643">Jika anda turut berkongsi laporan penggunaan MDR Browser, laporan tersebut menyertakan URL yang anda lawati</translation>
+<translation id="4673710618874938871">Log masuk sebagai <ph name="USER_NAME" />, keahlian. Buka menu akaun</translation>
+<translation id="3765435908332225348">Nampaknya profil digunakan oleh proses MDR Browser lain (<ph name="PROCESS_ID" />) pada komputer lain (<ph name="HOST_NAME" />). MDR Browser telah mengunci profil supaya profil tidak rosak. Jika anda pasti tiada proses lain yang menggunakan profil ini, anda boleh membuka profil dan melancarkan semula MDR Browser.</translation>
+<translation id="4680828127924988555">Batalkan Pemasangan</translation>
+<translation id="3381330762675307939">Sesetengah data MDR Browser anda belum disimpan dalam Google Account anda. Tunggu beberapa minit sebelum log keluar. Jika anda log keluar sekarang, data ini akan dipadamkan.</translation>
+<translation id="1687660168246777811">Semasa anda log masuk, anda boleh menggunakan kata laluan anda dan pelbagai lagi daripada Google Account anda dalam MDR Browser. <ph name="SHORTCUT" /> boleh menukar tetapan perkhidmatan Google anda.</translation>
+<translation id="6684821366215134420">Sebelum ini, seseorang telah log masuk ke MDR Browser pada komputer ini sebagai <ph name="ACCOUNT_EMAIL_LAST" />. Sila buat pengguna MDR Browser baharu untuk mengasingkan maklumat anda.</translation>
+<translation id="4724676981607797757">Pemasangan gagal akibat ralat protokol yang tidak disokong.</translation>
+<translation id="2065467587095833265">Keluar daripada MDR Browser juga?</translation>
+<translation id="6972919806696340123">Kemas kini keselamatan khas untuk MDR Browser baru sahaja dilakukan. Mulakan semula sekarang dan kami akan memulihkan tab anda.</translation>
+<translation id="3456317363952172806">Anda belum melawati laman web ini baru-baru ini. MDR Browser mengalih keluar <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> dan <ph name="COUNT" /> lagi.</translation>
+<translation id="546199343847913327">Manfaatkan maklumat MDR Browser anda yang disimpan sepenuhnya</translation>
+<translation id="6655337366131331908">Jika Gemini dalam MDR Browser dibuka, panel sisi akan kekal terbuka apabila anda membuat tab baharu</translation>
+<translation id="479167709087336770">Ini menggunakan penyemak ejaan yang sama seperti yang digunakan dalam carian Google. Teks yang anda taip dalam penyemak imbas akan dihantar kepada Google. Anda boleh menukar gelagat ini dalam tetapan pada bila-bila masa.</translation>
+<translation id="1074062470043687655">Gunakan MDR Browser tanpa akaun</translation>
+<translation id="4723346246352070488">Peraturan masuk bagi MDR Browser untuk membolehkan trafik mDNS.</translation>
+<translation id="882115700940315531">Lancarkan Semula untuk Mengemas Kini &amp;MDR Browser</translation>
+<translation id="4918086044614829423">Terima</translation>
+<translation id="4918844574251943176">Imej disalin</translation>
+<translation id="9028081038728158856">Untuk mendapatkan senarai bacaan anda dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser</translation>
+<translation id="6624170372726963896">MDR Browser dalam mod latar belakang.</translation>
+<translation id="3357712412121675994">Klik untuk menutup dialog log masuk MDR Browser</translation>
+<translation id="3163205996600552963">Dengan profil MDR Browser, anda dapat mengasingkan semua bahan MDR Browser anda. Buat profil untuk rakan dan keluarga atau asingkan pekerjaan daripada keseronokan.</translation>
+<translation id="2867563665791530360">Akaun Anda dalam MDR Browser</translation>
+<translation id="5088350632679445418">Mulakan Urutan Baharu dengan Search</translation>
+<translation id="7694469628235884236">MDR Browser memerlukan kebenaran untuk menjejaki tangan anda</translation>
+<translation id="4412837887439157634">Anda belum melawati laman web ini baru-baru ini. MDR Browser mengalih keluar <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />, <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Log Masuk ke MDR Browser</translation>
+<translation id="5174969993834422967">Anda biasanya menyekat pemberitahuan. Untuk membenarkan laman ini memaklumi anda, klik ikon pemberitahuan pada penjuru kanan bar lokasi anda.</translation>
+<translation id="5174983315706567306">Ruang cakera tidak mencukupi.</translation>
+<translation id="5184662919967270437">Mengemas kini peranti anda</translation>
+<translation id="4732881223548539328">Akaun MDR Browser memerlukan pengesahan semula</translation>
+<translation id="5902606251666248063">Log keluar daripada MDR Browser</translation>
+<translation id="5234764350956374838">Ketepikan</translation>
+<translation id="5248765037108226189">Anda boleh membuka semula Search dalam Chrome untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="1795718903437651329">Buka pautan dalam tetingkap Inko&amp;gnito MDR Browser</translation>
+<translation id="5251599664870628153">Butang "Panel sisi Search" pada bar alat mengandungi ikon baharu. Klik ikon tersebut untuk mengemukakan pertanyaan semasa menyemak imbas dengan panel sisi Search.</translation>
+<translation id="5254294706894496832">Anda boleh menyematkan panel Search untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="3776585911507848288">Untuk menggunakan perubahan anda, mulakan semula MDR Browser</translation>
+<translation id="5328530575321866681">Dapatkan apl MDR Browser</translation>
+<translation id="5794779315189846589">Apabila menyemak imbas dalam Mod Inkognito, MDR Browser akan memberi anda amaran sebelum memuatkan laman menggunakan sambungan yang tidak selamat</translation>
+<translation id="3759917131288367400">Buat carian dengan MDR Browser</translation>
+<translation id="4976530349758652279">Perkhidmatan Dalaman Pengemas Kini MDR Browser</translation>
+<translation id="8785702970435703454">Gunakan ciri ini bersama ciri Gemini yang lain dalam MDR Browser</translation>
+<translation id="5346389065299425353">Perincikan carian anda dengan menambahkan berbilang tab, fail dan alatan</translation>
+<translation id="3297943073712945203">MDR Browser menemukan beberapa syor keselamatan untuk semakan anda</translation>
+<translation id="6578666477434983265">Profil MDR Browser Lain</translation>
+<translation id="5368118228313795342">Kod tambahan: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Untuk mendapatkan pemeribadian, sertakan MDR Browser dalam Aktiviti Web &amp; Apl</translation>
+<translation id="3695535096270971764">Buka carian dengan MDR Browser</translation>
+<translation id="2204145301767973622">Ketahui sebab MDR Browser menyekat sesetengah fail</translation>
+<translation id="4003411774448482947">Mengemas kini MDR Browser (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat sambungan anda dan pelbagai lagi pada semua peranti anda.</translation>
+<translation id="4125335347095960128">Benarkan log masuk MDR Browser</translation>
+<translation id="8676776310883036707">Alih keluar daripada MDR Browser</translation>
+<translation id="4622639926532827347">Mengurangkan prestasi tetapi menjadikan MDR Browser lebih tahan kepada serangan</translation>
+<translation id="6702144393897379516">Tetapkan MDR Browser sebagai penyemak imbas lalai anda</translation>
+<translation id="6438541570702665986">Tunjukkan carian dengan MDR Browser dalam bar tugas Windows dan hidupkan pintasan papan kekunci</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> - MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser Mengesyorkan Penjedaan Tab yang Memperlahankan Penyemak Imbas Anda}other{MDR Browser Mengesyorkan Penjedaan Tab yang Memperlahankan Penyemak Imbas Anda}}</translation>
+<translation id="6536080860521889956">MDR Browser mungkin tidak akan berfungsi dengan betul kerana tidak disokong pada edaran Linux ini lagi</translation>
+<translation id="5447409524894069858">MDR Browser menyekat muat turun ini kerana fail tersebut boleh membahayakan akaun peribadi dan rangkaian sosial anda</translation>
+<translation id="5029881908017935689">MDR Browser cuba mengedit kata laluan. Taip kata laluan Windows anda untuk membenarkan tindakan ini.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Nyahkongsi tab dengan Search}other{Nyahkongsi # tab dengan Search}}</translation>
+<translation id="5524890928877629608">penjuru atas sebelah kiri kawasan carian: kiri <ph name="LEFT" />%, atas <ph name="TOP" />%</translation>
+<translation id="1021244590469317317">Buka PDF dalam MDR Browser</translation>
+<translation id="5557035028197464376">Search dalam Chrome disematkan pada bar alat!</translation>
+<translation id="4807424000515955653">Untuk keselamatan, MDR Browser mematikan pengoptimuman JavaScript apabila anda melawati laman untuk kali pertama.
+
+Jika halaman ini tidak berfungsi seperti yang dijangkakan, cuba benarkan pengoptimuman.</translation>
+<translation id="4637588204431169008">Tunjukkan Gemini dalam MDR Browser dalam bar menu Mac dan hidupkan pintasan papan kekunci</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat maklumat anda yang disimpan dan pelbagai lagi daripada <ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Ralat permulaan: sila jalankan pemasang sebagai pengguna biasa, bukan sebagai pentadbir.</translation>
+<translation id="8794410605212679232">Gunakan MDR Browser secara lalai dan sematkan MDR Browser</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Kongsi Tab dengan Search}other{Kongsi # Tab dengan Search}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Tetingkap Terasing anda tidak akan dibuka semula.}other{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. # tetingkap Terasing anda tidak akan dibuka semula.}}</translation>
+<translation id="5596627076506792578">Lagi pilihan</translation>
+<translation id="3887521020527023889">Anda terlepas ciri baharu dan pembetulan keselamatan. Untuk mengemaskinikan MDR Browser, gunakan pengurus pakej anda.</translation>
+<translation id="5608863008645990586">Beralih kepada Gemini Enterprise yang diurus oleh <ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524"><ph name="IMPORTANT_UPDATE" /> sudah sedia. Anda boleh melancarkan semula sekarang atau menetapkan MDR Browser untuk dikemaskinikan apabila skrin anda kekal dihidupkan dan tidak digunakan selepas ini selama <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Kemas kini MDR Browser tersedia}=1{Kemas kini MDR Browser tersedia}other{Kemas kini MDR Browser telah tersedia selama # hari}}</translation>
+<translation id="983760886331266267">Sentiasa padamkan data laman daripada peranti anda apabila anda menutup MDR Browser</translation>
+<translation id="8320686815188409410">Sila mulakan semula MDR Browser sekarang</translation>
+<translation id="4145036144870790810">Untuk mendapatkan kemaskinian MDR Browser yang akan datang, anda memerlukan Windows 10 versi 1809 atau yang lebih baharu. Komputer ini menggunakan versi Windows 10 yang lebih lama.</translation>
+<translation id="5669863904928111203">ChromeOS sudah lapuk</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Paparkan MDR Browser dalam bahasa ini</translation>
+<translation id="569897634095159764">Tidak dapat disambungkan kepada Internet. Pelayan proksi memerlukan pengesahan.</translation>
+<translation id="3611437007936303173">Laman dan MDR Browser boleh menggunakan AI yang dijalankan terus pada peranti anda untuk ciri seperti ringkasan, pembacaan pruf, sari kata dan pelbagai lagi. Ciri ini berasingan daripada Gemini dalam MDR Browser. <ph name="BEGIN_LINK" />Ketahui perihal AI pada peranti dengan lebih lanjut<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Daripada butang "Panel Search" pada bar alat, anda boleh membuka semula panel Search untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="8024214579254262509">MDR Browser mengosongkan memori daripada tab yang tidak aktif. Langkah ini memberi tab aktif dan apl lain lebih banyak sumber komputer dan memastikan MDR Browser pantas. Tab anda yang tidak aktif menjadi aktif semula secara automatik apabila anda kembali kepada tab tersebut. <ph name="BEGIN_LINK" />Ketahui Penjimat Memori dengan lebih lanjut<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Jika anda terlupa ungkapan laluan anda atau mahu menukar tetapan ini, <ph name="SETTINGS_LINK" /> data MDR Browser dalam akaun anda</translation>
+<translation id="5446592011018791035">Pastikan kata laluan, penanda halaman dan sejarah anda disegerakkan dengan sempurna merentas peranti dengan menetapkan MDR Browser sebagai penyemak imbas lalai anda.</translation>
+<translation id="5809516625706423866">Tidak dapat disambungkan kepada Internet. HTTP 401 Tidak Dibenarkan. Sila semak konfigurasi proksi anda.</translation>
+<translation id="6916518169255602599">Mempercepat laman dengan enjin V8 MDR Browser tetapi MDR Browser menjadi kurang tahan sedikit terhadap serangan. Tetapan ini dimatikan.</translation>
+<translation id="2755931993508597368">Untuk menggunakan dan menyimpan data MDR Browser dalam Google Account anda, kemas kinikan MDR Browser</translation>
+<translation id="5824893331272123205">Tidak dapat memuatkan panel ini, cuba lagi</translation>
+<translation id="5840880340010374616">Tutup panel Search</translation>
+<translation id="1285727082955518791">Selamat datang ke MDR Browser</translation>
+<translation id="5871205389137001634">Klik untuk keluar daripada Carian Imej</translation>
+<translation id="923644507698181077">MDR Browser mendapati bahawa item ini mengandungi perisian hasad:</translation>
+<translation id="8635087044761476091">MDR Browser sentiasa menyemak untuk memastikan penyemak imbas anda menawarkan tetapan paling selamat. Kami akan memaklumi anda jika ada apa-apa yang memerlukan semakan anda.</translation>
+<translation id="5895138241574237353">Mulakan Semula</translation>
+<translation id="3296543970393848202">Gemini Enterprise dalam MDR Browser</translation>
+<translation id="6036443005134451447">Untuk memperkasakan ciri seperti pengesanan komplot, MDR Browser boleh menggunakan model AI yang dijalankan terus pada peranti anda. Apabila tetapan ini dimatikan, ciri ini mungkin tidak berfungsi. <ph name="BEGIN_LINK" />Ketahui perihal AI pada peranti dengan lebih lanjut<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> - Log Masuk Rangkaian</translation>
+<translation id="5906655207909574370">Hampir terkini! Mulakan semula peranti anda untuk menyelesaikan kemas kini.</translation>
+<translation id="5924017743176219022">Menyambung ke Internet...</translation>
+<translation id="5941711191222866238">Minimumkan</translation>
+<translation id="7726557317006748594">Peribadikan MDR Browser Anda</translation>
+<translation id="3251536219516558689">Anda boleh mengurus akaun anda dalam MDR Browser pada bila-bila masa daripada menu ini.</translation>
+<translation id="5960071705175224773">Tetapan anda telah diubah oleh apl yang tidak diketahui</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Organisasi anda akan menutup MDR Browser secara automatik apabila MDR Browser tidak digunakan selama 1 minit.}other{Organisasi anda akan menutup MDR Browser secara automatik apabila MDR Browser tidak digunakan selama # minit.}}</translation>
+<translation id="5990360079535151574">Daripada butang "Tugasan Kontekstual" pada bar alat, anda boleh membuka semula Tugasan Kontekstual untuk mengemukakan pertanyaan semasa anda menyemak imbas</translation>
+<translation id="5996342273201332056">Anda boleh menyematkan panel sisi Search untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="6009821354356307391">Minta susulan</translation>
+<translation id="6040143037577758943">Tutup</translation>
+<translation id="2862392938164503900">Untuk melindungi data anda, benarkan MDR Browser mengalih keluar kebenaran daripada laman yang belum anda lawati baru-baru ini. Tidak menghentikan pemberitahuan.</translation>
+<translation id="1551638000447709078">&amp;Buka dalam MDR Browser</translation>
+<translation id="6069027071882229820">Salin sebagai imej</translation>
+<translation id="1298900054569122106"><ph name="EXTENSION_NAME" /> telah ditambahkan pada MDR Browser</translation>
+<translation id="6076631285161795690">Daripada butang "Search dalam Chrome" pada bar alat, anda boleh membuka semula Search dalam Chrome untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="6090632163254655665">Buka semula panel sisi Search</translation>
+<translation id="2957574633366841632">Sesuaikan dan kawal MDR Browser. Kemas kini tersedia.</translation>
+<translation id="9177226433421506717">Hidupkan • MDR Browser tidak dapat mengesahkan tempat asal sambungan ini</translation>
+<translation id="1499777371593925736">Akaun anda dalam MDR Browser</translation>
+<translation id="6114975763361458436">Tutup Carian pada panel sisi</translation>
+<translation id="3563855669210670892">Benarkan sambungan menunjukkan permintaan akses pada bar alat MDR Browser</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> berbahaya, jadi MDR Browser telah menyekat fail itu.</translation>
+<translation id="3382329128924824037">MDR Browser akan ditutup dan data akan dipadamkan sebentar lagi</translation>
+<translation id="4498447928743664554">Anda boleh beralih antara profil MDR Browser di sini</translation>
+<translation id="8542687028580250856">Jika anda membenarkan kuki, MDR Browser boleh menggunakan kuki tersebut semasa prapemuatan</translation>
+<translation id="6165508094623778733">Ketahui lebih lanjut</translation>
+<translation id="2495656044333814094">Kosongkan data MDR Browser dalam akaun anda</translation>
+<translation id="1134409530990669747">Fail ini mungkin berbahaya<ph name="LINE_BREAK" />MDR Browser boleh menyemak muat turun ini untuk anda jika anda memberikan kata laluan. Maklumat tentang fail itu akan dihantar kepada Penyemakan Imbas Selamat Google tetapi kandungan dan kata laluan fail akan kekal pada peranti anda.</translation>
+<translation id="6182736845697986886">Pemasangan gagal akibat ralat dalaman pelayan kemaskinian.</translation>
+<translation id="8470513115801560865">Pastikan anda telah log masuk ke MDR Browser pada <ph name="TARGET_DEVICE_NAME" /> anda, kemudian cuba hantar lagi.</translation>
+<translation id="1716912148125670157">Buat carian dan kemukakan pertanyaan dari mana-mana sahaja, walaupun MDR Browser diminimumkan. Membenarkan MDR Browser dijalankan pada latar.</translation>
+<translation id="6210269448287455102">Buka semula Carian dalam panel sisi</translation>
+<translation id="2208630301808872483">Komputer ini telah mempunyai versi MDR Browser yang lebih baharu. Jika perisian tidak berfungsi, sila nyahpasang MDR Browser dan cuba lagi.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser akan dilancarkan semula sekarang}=1{MDR Browser akan dilancarkan semula dalam masa sesaat}other{MDR Browser akan dilancarkan semula dalam masa # saat}}</translation>
+<translation id="7918499345820270755">MDR Browser akan dikemaskinikan apabila skrin anda tidak digunakan</translation>
+<translation id="9042200557682389945">Semak URL melalui perbandingan dengan senarai laman tidak selamat yang disimpan dalam MDR Browser</translation>
+<translation id="1857801635321867334">Jadikan MDR Browser penyemak imbas lalai</translation>
+<translation id="6248988683584659830">Tetapan carian</translation>
+<translation id="5768573369106274863">MDR Browser memuat turun dan mengemaskinikan model AI ini secara automatik</translation>
+<translation id="7202322024822237113">Log keluar daripada MDR Browser?</translation>
+<translation id="703907233149076370">Tab ini menggunakan sumber tambahan. Untuk meningkatkan prestasi anda, benarkan MDR Browser menjadikan tab tersebut tidak aktif.</translation>
+<translation id="1300170359476082780">Sesuaikan profil MDR Browser anda</translation>
+<translation id="2689165476398401510">Namakan profil MDR Browser anda</translation>
+<translation id="70244753876328373">Sambungan mahu anda log masuk ke MDR Browser</translation>
+<translation id="5051215950151668768"><ph name="FILE_NAME" /> mungkin berbahaya, jadi MDR Browser telah menyekat fail itu.</translation>
+<translation id="7016591061930994904">MDR Browser menggunakan kamera anda.</translation>
+<translation id="4376551080175541365">Terdapat operasi lain sedang dijalankan pada MDR Browser. Sila cuba sebentar lagi.</translation>
+<translation id="1352812802191143512">Dapatkan akses mudah kepada ciri yang anda ketahui, sukai dan percayai dengan menetapkan MDR Browser sebagai penyemak imbas lalai anda.</translation>
+<translation id="3626674256610131087">Pintasan MDR Browser</translation>
+<translation id="6980615641538401805">MDR Browser menyekat muat turun ini kerana fail jarang dimuat turun dan mungkin berbahaya</translation>
+<translation id="4834196391805871040">Adakah anda pasti mahu menyahpasang MDR Browser?</translation>
+<translation id="6375219077595103062">Tambahkan pintasan pada Password Manager</translation>
+<translation id="2904964033495792743">Untuk meneruskan, log masuk ke MDR Browser sebagai <ph name="EMAIL" />. Tindakan ini untuk memastikan bahawa anda memahami dasar organisasi anda.</translation>
+<translation id="4948733072560162079">Logo MDR Browser dalam skrin komputer.</translation>
+<translation id="5240687994479642691">MDR Browser merupakan penyemak imbas yang mengendalikan laman web dan aplikasi dengan kelajuan sepantas kilat. MDR Browser cepat, stabil dan mudah digunakan. Semak imbas web lebih selamat dengan perlindungan perisian hasad dan pancingan data terbina dalam MDR Browser.</translation>
+<translation id="5165949701568372277">MDR Browser berfungsi dengan lebih pantas dan ciri yang menggunakan JavaScript sepatutnya berfungsi seperti yang direka bentuk</translation>
+<translation id="6434631832954028336">Buka semula panel Search</translation>
+<translation id="6436260184216827876">Carian Imej tidak tersedia. Cuba sebentar lagi.</translation>
+<translation id="6436991218539695041">Ikon baharu, pintasan yang sama: Klik untuk mengemukakan pertanyaan semasa menyemak imbas dengan Search dalam Chrome.</translation>
+<translation id="6442900851116057561">Mulakan semula Chromium OS</translation>
+<translation id="1453515997716216224">MDR Browser mempramuat lebih banyak halaman yang mungkin anda lawati supaya halaman tersebut dimuatkan dengan lebih pantas apabila dilawati</translation>
+<translation id="6771314673300186309">Muat turun MDR Browser pada telefon anda untuk menjejaki harga dan mendapatkan makluman apabila terdapat penurunan harga pada mana-mana laman</translation>
+<translation id="7775116937250217541">Matikan • MDR Browser tidak dapat mengesahkan tempat asal sambungan ini</translation>
+<translation id="6496182030641285145">Selamat datang ke profil MDR Browser</translation>
+<translation id="7473903236736486137">Apabila anda membuka MDR Browser pada <ph name="DEVICE_TYPE" /> anda selepas ini, anda akan melihat gesaan untuk menggunakan kumpulan tab.</translation>
+<translation id="5005785708011800148">Alih keluar Akaun daripada MDR Browser</translation>
+<translation id="6475125381371849386">Mulakan urutan baharu dengan Search</translation>
+<translation id="8306683386966109843">Sambungan turut mengawal halaman yang ditunjukkan apabila anda memulakan MDR Browser.</translation>
+<translation id="7400108255514476582">Nyahpasang MDR Browser</translation>
+<translation id="8608421510168550599">Pintasan dibuka dalam MDR Browser</translation>
+<translation id="6534946732446042463">Anda boleh membuka semula panel sisi Search untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="5053026793939249807">Organisasi anda menutup MDR Browser apabila apl tersebut tidak digunakan selama <ph name="TIMEOUT_DURATION" />. Data semakan imbas telah dipadamkan. Pemadaman ini termasuk sejarah, autolengkap dan muat turun.</translation>
+<translation id="6556755379298048869">Buat carian dengan pintasan papan kekunci.</translation>
+<translation id="6021977453281506852">Ketahui lebih lanjut tentang <ph name="BEGIN_LINK" />cara MDR Browser mengekalkan data anda peribadi<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Perubahan pada tetapan ini akan digunakan setelah MDR Browser dimulakan semula.</translation>
+<translation id="4800269016600789006">Urus sambungan anda dengan mengklik Sambungan dalam menu utama MDR Browser.</translation>
+<translation id="6393793264476959215">Anda boleh menukar profil untuk melihat kata laluan daripada profil MDR Browser yang lain</translation>
+<translation id="9138346227200750912">Untuk membetulkan kesilapan ejaan, MDR Browser menghantar teks yang anda taip dalam medan teks kepada Google</translation>
+<translation id="2036889132506339635">Pergi ke tetapan pemberitahuan MDR Browser</translation>
+<translation id="6600016381025017075">Cari apa-apa item pada halaman ini</translation>
+<translation id="266420772504160836">Perubahan anda akan dilaksanakan apabila anda melancarkan semula MDR Browser pada masa hadapan.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Kongsi tab dengan Search}other{Kongsi # tab dengan Search}}</translation>
+<translation id="2565448142926846948">Apabila anda membuka MDR Browser pada <ph name="DEVICE_TYPE" /> anda selepas ini, anda akan melihat gesaan untuk mendapatkan ciri keselamatan terbaik MDR Browser.</translation>
+<translation id="41796698353533786">Kini MDR Browser dilancarkan apabila Windows dimulakan supaya anda boleh mula menyemak imbas dengan serta-merta. Anda boleh mematikan pilihan ini dalam tetapan.</translation>
+<translation id="6644846457769259194">Mengemas kini peranti anda (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser memerlukan kebenaran kamera untuk membuat peta 3D bagi persekitaran anda</translation>
+<translation id="3806775198983416868">Jika anda juga menyimpan penanda halaman dalam Google Account anda, anda boleh menjejak harga produk dalam MDR Browser dan mendapatkan pemberitahuan jika harga produk tersebut turun</translation>
+<translation id="6676384891291319759">Akses Internet</translation>
+<translation id="8825545059166857076">Alih keluar data apl ini daripada MDR Browser</translation>
+<translation id="4815583527890844184">MDR Browser memerlukan kebenaran mikrofon untuk laman ini</translation>
+<translation id="6712881677154121168">Ralat muat turun: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Profil anda tidak boleh digunakan kerana profil anda dihasilkan dari versi MDR Browser yang lebih baharu.
+
+Beberapa ciri mungkin tidak tersedia. Sila nyatakan direktori profil yang berbeza atau gunakan versi MDR Browser yang lebih baharu.</translation>
+<translation id="1384458942799108215">Untuk mendapatkan pemeribadian dan ciri lain, sertakan MDR Browser dalam Aktiviti Web &amp; Apl dan perkhidmatan Google terpaut</translation>
+<translation id="7152861318058416438">MDR Browser telah dipasang untuk semua pengguna pada komputer anda.</translation>
+<translation id="6737759643107005803">Beralih kembali kepada Gemini yang tidak diurus oleh <ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Untuk mendapatkan penanda halaman anda dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser. Penanda halaman ini akan disimpan dalam Google Account anda selepas anda log masuk.</translation>
+<translation id="674891594898436429">Ketepikan carian aktif dalam tab ini</translation>
+<translation id="3881878251676500087">Mempercepat laman dengan enjin V8 MDR Browser tetapi MDR Browser menjadi kurang tahan sedikit terhadap serangan. Tetapan ini dihidupkan.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Sesetengah data MDR Browser anda belum disimpan dalam Google Account anda. Tunggu beberapa minit sebelum log keluar. Jika anda log keluar sekarang, data ini (1 item) akan dipadamkan.}other{Sesetengah data MDR Browser anda belum disimpan dalam Google Account anda. Tunggu beberapa minit sebelum log keluar. Jika anda log keluar sekarang, data ini ({count} item) akan dipadamkan.}}</translation>
+<translation id="6804256634866838775">Ketepikan carian aktif</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Keahlian.</translation>
+<translation id="6831043979455480757">Terjemah</translation>
+<translation id="684888714667046800">Tidak dapat disambungkan kepada Internet. Jika anda menggunakan tembok api, sila pastikan bahawa <ph name="PRODUCT_EXE_NAME" /> terkandung dalam senarai putih.</translation>
+<translation id="8056203596858693871">MDR Browser - <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Tab untuk meneruskan proses</translation>
+<translation id="6862030660799253820">Cari imej ini dengan Carian Imej</translation>
+<translation id="6869568587896659271">Akses mudah kepada laman web di bawah bar alamat</translation>
+<translation id="3991455682254668458">MDR Browser mendapati bahawa "<ph name="EXTENSION_NAME" />" mengandungi perisian hasad</translation>
+<translation id="6877155553248388166">penjuru bawah sebelah kanan kawasan carian: kanan <ph name="RIGHT" />%, bawah <ph name="BOTTOM" />%</translation>
+<translation id="6896758677409633944">Salin</translation>
+<translation id="6898028264630240901">Anda boleh menyematkan Tugasan Kontekstual untuk mengemukakan pertanyaan semasa anda menyemak imbas</translation>
+<translation id="3374794718328124640">Tetapkan MDR Browser sebagai penyemak imbas lalai anda dan sematkan MDR Browser pada bar tugas anda</translation>
+<translation id="409983070043540694">&amp;Urus profil MDR Browser</translation>
+<translation id="3358242393260110339">Tindakan ini akan:
+          <ph name="LINE_BREAKS" />
+            • Menetapkan semula halaman permulaan, halaman tab baharu, enjin carian dan tab tersemat anda
+            <ph name="LINE_BREAK" />
+            • Melumpuhkan sambungan
+            <ph name="LINE_BREAK" />
+            • Memadamkan kuki dan data laman lain yang bersifat sementara
+            <ph name="LINE_BREAK" />
+            • Menetapkan semula pintasan MDR Browser
+            <ph name="LINE_BREAKS" />
+            Penanda halaman, sejarah dan kata laluan yang disimpan tidak akan terjejas.</translation>
+<translation id="6910835500531437823">Anda telah mencapai had <ph name="BOOKMARK_LIMIT" /> penanda halaman MDR Browser, maka sesetengah penanda halaman anda belum disimpan dalam Google Account anda.
+
+Penanda halaman baharu tidak boleh disimpan dalam akaun anda sehingga anda memadamkan beberapa penanda halaman. Jika anda log keluar sekarang, penanda halaman yang tidak disimpan akan dipadamkan.</translation>
+<translation id="3793848831832738082">Buka pautan dalam tetingkap inko&amp;gnito MDR Browser</translation>
+<translation id="6965382102122355670">OK</translation>
+<translation id="8815808393623266036">Masukkan ungkapan laluan anda untuk menggunakan dan menyimpan data MDR Browser dalam akaun anda, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7011190694940573312">Pemasangan gagal kerana versi sistem operasi ini tidak disokong.</translation>
+<translation id="7024536598735240744">Ralat penyahpadatan: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Tetingkap Terasing anda tidak akan dibuka semula.}other{Perlindungan Lanjutan memerlukan anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. # tetingkap Terasing anda tidak akan dibuka semula.}}</translation>
+<translation id="8763384018958982175">Peribadikan MDR Browser Anda</translation>
+<translation id="7047386856539490735">Adakah hasil carian ini berguna?</translation>
+<translation id="7056949952597412593">Daripada butang "Search dalam panel sisi" pada bar alat, anda boleh membuka semula Search dalam panel sisi untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="9120026431281615359">Kemas kini MDR Browser</translation>
+<translation id="6527345426867670744">Jika imej tiada perihalan yang berguna, MDR Browser akan cuba memberikan perihalan untuk anda. Untuk membuat perihalan, imej dihantar kepada Google.</translation>
+<translation id="7141270731789036260">Sesuaikan Chrome for Testing</translation>
+<translation id="6950046614049103707">Anda boleh menggunakan MDR Browser pada bila-bila masa anda mengklik pautan dalam mesej, dokumen dan apl lain</translation>
+<translation id="7201444137290641305">Alih keluar <ph name="EXTENSION_NAME" /> daripada MDR Browser</translation>
+<translation id="885121540385308500">Organisasi anda memadamkan data MDR Browser apabila data tersebut tidak digunakan selama <ph name="TIMEOUT_DURATION" />. Pemadaman ini termasuk sejarah, autolengkap dan muat turun.</translation>
+<translation id="4187119701618292487">MDR Browser memerlukan kebenaran kamera untuk laman ini</translation>
+<translation id="6711616102273631619">Tidak dapat melancarkan MDR Browser. Cuba lagi.</translation>
+<translation id="6912734644629098761">Tanya apa-apa sahaja, di tempat anda berada, dengan Gemini dalam MDR Browser</translation>
+<translation id="4398559469754379684">Kekalkan MDR Browser dalam Dok anda supaya dapat diakses dengan pantas pada bila-bila masa</translation>
+<translation id="4751865345409578806">Gunakan MDR Browser pada bila-bila masa anda mengklik pautan dalam mesej, dokumen dan apl lain</translation>
+<translation id="7216228761061470870">Apabila anda menggunakan Carian Imej pada desktop, tajuk halaman, URL dan kandungan, termasuk PDF, akan dihantar kepada pelayan</translation>
+<translation id="2014887417082704568">Pengurus Tugas - MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat maklumat anda yang disimpan dan pelbagai lagi pada semua peranti anda.</translation>
+<translation id="1667400521161666066">Mula menyemak imbas dengan serta-merta: Kini MDR Browser boleh dilancarkan apabila Windows dimulakan.</translation>
+<translation id="7274695763216404502">Disematkan! Gunakan Carian Imej lagi daripada bar alat</translation>
+<translation id="7288567540154601580">Tab &amp; sambungan</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser mengesyorkan supaya anda mengalih keluar sambungan tersebut}other{MDR Browser mengesyorkan supaya anda mengalih keluar sambungan tersebut}}</translation>
+<translation id="7746803690592806886">Untuk berkongsi audio sistem, buka Tetapan Sistem dan benarkan 'Rakaman Audio Sistem Sahaja' untuk MDR Browser. Kemudian, anda perlu memulakan semula MDR Browser.</translation>
+<translation id="7299899569525778554">Buat carian daripada desktop</translation>
+<translation id="4365389108252583299">Mengemas kini MDR Browser</translation>
+<translation id="2357749803247888217">Fail pilihan anda rosak atau tidak sah.
+
+MDR Browser tidak dapat mengembalikan tetapan anda.</translation>
+<translation id="7324051657739063017">Anda boleh membuka semula Tugasan Kontekstual untuk mengemukakan pertanyaan semasa anda menyemak imbas</translation>
+<translation id="7294797017530627416">Pengguna yang mengetahui ungkapan laluan anda sahaja yang dapat membaca data anda yang disulitkan. Ungkapan laluan tidak dihantar kepada atau disimpan oleh Google. Jika anda terlupa ungkapan laluan anda atau mahu menukar tetapan ini, anda perlu <ph name="BEGIN_LINK" />memadamkan data MDR Browser dalam akaun anda<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Pentadbir sistem anda telah mengkonfigurasikan MDR Browser agar membuka <ph name="ALTERNATIVE_BROWSER_NAME" /> untuk mengakses <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="7352651011704765696">Kesilapan telah berlaku</translation>
+<translation id="3822601242289330948">Untuk mendapatkan kemaskinian MDR Browser yang akan datang, anda memerlukan macOS 13 atau versi lebih baharu. Komputer ini menggunakan macOS 12.</translation>
+<translation id="4891801662909506178">Anda belum melawati laman web ini baru-baru ini. MDR Browser mengalih keluar <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Buka Gedung Web Chrome</translation>
+<translation id="5692263217831920926">Tunjukkan Gemini dalam MDR Browser dalam dulang sistem</translation>
+<translation id="7401687852903179959">Cari Video Ini dengan Carian Imej</translation>
+<translation id="4473785728078388521">Kini MDR Browser ialah penyemak imbas lalai anda</translation>
+<translation id="6750201704489432283">Teruskan dari tempat anda berhenti: MDR Browser memulihkan tab anda setiap kali anda memulakan semula apl. Untuk mematikan ciri ini, akses</translation>
+<translation id="7034163284602815540">Import Kata Laluan Kepada MDR Browser</translation>
+<translation id="4651745875476148695">1. Klik <ph name="BUTTON_LABEL" /> di bawah
+2. Klik <ph name="BUTTON_2" /> dalam tetapan Windows anda
+3. Klik <ph name="BUTTON_3" /> dalam pemberitahuan Windows untuk menyematkan MDR Browser pada bar tugas anda untuk akses pantas</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> - MDR Browser Dev</translation>
+<translation id="7450541714075000668">Teks disalin</translation>
+<translation id="2487167405026793260">Untuk menggunakan mikrofon anda, berikan akses kepada MDR Browser dalam <ph name="BEGIN_LINK" />tetapan sistem<ph name="END_LINK" /></translation>
+<translation id="7772223000937231493">Untuk mendapatkan kemaskinian MDR Browser yang akan datang, anda memerlukan Windows 10 atau yang lebih baharu. Komputer ini menggunakan Windows 7.</translation>
+<translation id="2621394554319476216">Lancarkan Semula MDR Browser?</translation>
+<translation id="4663504609759561980">Tidak boleh memasang versi MDR Browser yang sama dengan yang sedang dijalankan. Sila tutup MDR Browser dan cuba lagi.</translation>
+<translation id="6909377318769132928">Laman mungkin akan berfungsi seperti yang dijangkakan. Anda akan dilog keluar dari kebanyakan laman apabila anda menutup semua tetingkap MDR Browser kecuali Google Account anda, jika anda log masuk ke MDR Browser.</translation>
+<translation id="7527373353833064142">Anda boleh membuka semula panel Search untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser akan dilancarkan semula dalam masa seminit}other{MDR Browser akan dilancarkan semula dalam masa # minit}}</translation>
+<translation id="6105361195836492204">Untuk melindungi data anda, benarkan MDR Browser mengalih keluar kebenaran daripada laman yang belum anda lawati baru-baru ini.</translation>
+<translation id="7582826101081069259">Buka semula Search dalam Chrome</translation>
+<translation id="5677580192539590993">Lancarkan MDR Browser secara automatik untuk memulakan penyemakan imbas dengan serta-merta.</translation>
+<translation id="7583399374488819119">Pemasang <ph name="COMPANY_NAME" /></translation>
+<translation id="7583487342282700781">Ikon baharu, pintasan yang sama: Klik untuk mengemukakan pertanyaan semasa menyemak imbas dengan panel sisi Search.</translation>
+<translation id="7603292664535326725">Berjaya! Kini anda boleh mengemukakan pertanyaan dengan mudah semasa menyemak imbas dengan panel sisi Search</translation>
+<translation id="3679789249551543234">MDR Browser menggunakan kamera dan mikrofon anda.</translation>
+<translation id="3544387803568155123">Kini anda mempunyai lebih banyak ciri yang tersedia dalam MDR Browser</translation>
+<translation id="7624307931717240213">Kami menggunakan maklumat untuk meningkatkan perkhidmatan ini. Lihat Dasar Privasi dan Syarat Perkhidmatan.</translation>
+<translation id="7649070708921625228">Bantuan</translation>
+<translation id="3065918682458438728">Dapatkan Apl MDR Browser</translation>
+<translation id="7658239707568436148">Batal</translation>
+<translation id="8493323161032639585">MDR Browser bukan penyemak imbas lalai anda</translation>
+<translation id="8711148424413201760">Segerakkan dan peribadikan MDR Browser pada semua peranti anda</translation>
+<translation id="3601789857276847830">Kemaskinian MDR Browser</translation>
+<translation id="7041555827955833506">Kerja anda dilindungi pada MDR Browser</translation>
+<translation id="7716950018788545737">Tugasan tamat.</translation>
+<translation id="77283119132245232">Menyediakan perkhidmatan penyurihan sistem untuk <ph name="BROWSER_NAME" />. Jika perkhidmatan ini dilumpuhkan, penyurihan prestasi yang dibuat oleh penyemak imbas tidak akan menyertakan peristiwa seluruh sistem seperti peristiwa suis konteks dan urutan tersedia.</translation>
+<translation id="4039967630031092954">Tindakan ini akan memadamkan data semakan imbas anda daripada peranti ini. Untuk mendapatkan kembali data anda kemudian, log masuk ke MDR Browser sebagai <ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">Pemasang tidak dapat mencipta direktori sementara. Sila semak ruang cakera kosong dan kebenaran untuk memasang perisian.</translation>
+<translation id="7429838056144769672">Tetapkan semula kepada MDR Browser Lalai</translation>
+<translation id="8077296542467137492">Untuk melindungi kerja anda pada MDR Browser, organisasi anda akan dapat melihat atau mengurus maklumat tertentu apabila anda log masuk ke MDR Browser.</translation>
+<translation id="2299642642431535279">Tetapkan MDR Browser sebagai lalai dan sematkan pada bar tugas</translation>
+<translation id="218059025130615510">Jadikan MDR Browser lebih pantas</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> - MDR Browser Canary</translation>
+<translation id="8126615972119104465">Jadikan lebih sukar untuk pengguna dengan akses kepada trafik Internet anda untuk melihat laman yang anda lawati. MDR Browser menggunakan sambungan selamat untuk mencari alamat IP laman dalam DNS (Sistem Nama Domain).</translation>
+<translation id="7810005234485217901">Anda boleh menyematkan Carian Imej untuk akses mudah</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{Kemaskinian baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser. Terdapat tetingkap Inkognito atau Terasing yang dibuka. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}other{Kemaskinian baharu tersedia untuk MDR Browser dan akan digunakan sebaik sahaja anda melancarkan semula MDR Browser. Terdapat # tetingkap Inkognito dan Terasing yang dibuka merentas profil. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}}</translation>
+<translation id="2711815178929807079">Pilih perkara yang mahu dikongsi dengan MDR Browser</translation>
+<translation id="7042547299938468225">Profil MDR Browser dengan akaun ini telah pun wujud pada peranti ini</translation>
+<translation id="7845233973568007926">Terima kasih kerana memasang. Anda perlu memulakan semula komputer anda sebelum menggunakan <ph name="BUNDLE_NAME" />.</translation>
+<translation id="4474125376530970031">Enjin carian anda telah ditukar dari luar MDR Browser. Untuk melindungi anda, MDR Browser telah menetapkan semula tetapan tersebut kepada enjin carian lalai asal. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Sesuaikan MDR Browser untuk memberikan rupa baharu</translation>
+<translation id="887173923547940699">Apabila anda menaip dalam bar alamat atau kotak carian, MDR Browser menghantar perkara yang anda taip ke enjin carian lalai anda untuk mendapatkan cadangan yang lebih baik. Tetapan ini dimatikan dalam Inkognito.</translation>
+<translation id="6309706589701930303">MDR Browser tidak dapat mengemas kini kepada versi terkini, maka anda terlepas ciri baharu dan penyelesaian keselamatan.</translation>
+<translation id="7154970008175314888">Jika anda terlupa ungkapan laluan anda atau mahu menukar tetapan ini, <ph name="BEGIN_LINK" />padamkan data MDR Browser dalam akaun anda<ph name="END_LINK" /></translation>
+<translation id="5349171780545442367">Buka Gemini dalam MDR Browser dengan pantas pada bila-bila masa anda memerlukan Gemini</translation>
+<translation id="6787216941289152671">MDR Browser meningkatkan sambungan tidak selamat kepada HTTPS secara automatik jika boleh</translation>
+<translation id="173486121211570381">Anda telah log masuk ke MDR Browser sebagai <ph name="USER_EMAIL_ADDRESS" />. Sila gunakan akaun yang sama untuk log masuk lagi.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat penanda halaman anda dan pelbagai lagi pada semua peranti anda.</translation>
+<translation id="7947655529129620297">Anda boleh menyematkan Search dalam panel sisi untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="6466067279795015102">Ini adalah pemasangan kedua MDR Browser dan tidak boleh dijadikan penyemak imbas lalai anda.</translation>
+<translation id="6825461767064464026">Sambungan, apl dan tema daripada sumber yang tidak diketahui boleh membahayakan peranti anda. Chrome mengesyorkan agar memasang fail daripada <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /> sahaja</translation>
+<translation id="8004582292198964060">Penyemak Imbas</translation>
+<translation id="8008233848513969696">Tutup panel sisi Search</translation>
+<translation id="2923810244423700839">Sebaik sahaja MDR Browser mendapat akses, laman web akan dapat meminta akses daripada anda.</translation>
+<translation id="8014387184082426885">Berjaya! Kini anda boleh mengemukakan pertanyaan dengan mudah semasa menyemak imbas dengan panel Search</translation>
+<translation id="5563864125405153735">Sematkan MDR Browser pada bar tugas anda untuk menemukan MDR Browser dengan pantas pada bila-bila masa</translation>
+<translation id="80471789339884597">Terima kasih kerana memasang. Anda perlu memulakan semula semua penyemak imbas anda sebelum menggunakan <ph name="BUNDLE_NAME" />.</translation>
+<translation id="8054112667659782652">Pintasan Sentiasa paparkan Carian Imej</translation>
+<translation id="7038390827375361759">Lumpuhkan MDR Browser yang berjalan pada latar untuk apl</translation>
+<translation id="80790299200510644">Carian Imej</translation>
+<translation id="8086881907087796310">Pemasangan gagal kerana komputer anda tidak menepati keperluan perkakasan minimum.</translation>
+<translation id="8095439028686936591">ChromeOS telah dikemaskinikan</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> - Google Chrome for Testing</translation>
+<translation id="1553416481296587462">MDR Browser memerlukan kebenaran lokasi untuk laman ini</translation>
+<translation id="8878092982409633084">Apabila anda membuka MDR Browser pada <ph name="DEVICE_TYPE" /> anda selepas ini, anda akan melihat gesaan untuk mendayakan makluman penjejakan harga.</translation>
+<translation id="8118331347066725040">Hantar maklum balas untuk cari dengan Lens</translation>
+<translation id="1552613220356016930">Peribadikan MDR Browser anda</translation>
+<translation id="813913629614996137">Memulakan...</translation>
+<translation id="8158143604667288086">Anda boleh menyematkan Search dalam Chrome untuk mengemukakan pertanyaan semasa menyemak imbas</translation>
+<translation id="7908047018987419103">Buka Gemini dalam MDR Browser dengan pintasan papan kekunci.</translation>
+<translation id="6348771637869869957">Syarat Perkhidmatan Tambahan MDR Browser</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Terdapat tetingkap Inkognito atau Terasing yang dibuka. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}other{Pentadbir anda menghendaki anda melancarkan semula MDR Browser untuk menggunakan kemaskinian. Terdapat # tetingkap Inkognito dan Terasing yang dibuka merentas profil. Tetingkap tersebut tidak akan dibuka semula selepas anda melancarkan semula penyemak imbas.}}</translation>
+<translation id="1237511813905132100">Fail ini berbahaya, maka MDR Browser telah menyekatnya.</translation>
+<translation id="8177472873527554730">Tidak dapat menemukan kandungan dalam halaman</translation>
+<translation id="3599972261725377445">Masukkan ungkapan laluan anda untuk menggunakan dan menyimpan data MDR Browser dalam akaun anda, <ph name="USER_EMAIL" /></translation>
+<translation id="820759916613250543">Cari Imej Ini dengan Carian Imej</translation>
+<translation id="8221491193165283816">Anda biasanya menyekat pemberitahuan. Untuk membenarkan tapak ini memberitahu anda, klik di sini.</translation>
+<translation id="3440832554399680443">Untuk menggunakan kamera anda, berikan akses kepada MDR Browser dalam <ph name="BEGIN_LINK" />tetapan sistem<ph name="END_LINK" /></translation>
+<translation id="7951297055478539774">MDR Browser tidak dapat mengesahkan tempat asal sambungan ini, maka tindakan ini mungkin tidak selamat. Alih keluar sambungan ini daripada MDR Browser supaya sambungan ini tidak dapat melihat dan mengubah data anda pada laman yang anda lawati lagi, termasuk maklumat peribadi.</translation>
+<translation id="7333991270711747561">Jika imej tiada perihalan yang berguna, MDR Browser akan cuba memberikan perihalan untuk anda. Untuk membuat perihalan, imej dihantar kepada Google. Anda boleh mematikan pilihan ini dalam tetapan pada bila-bila masa.</translation>
+<translation id="4125899189859431324">Log masuk ke MDR Browser dalam profil baharu?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> sudah log masuk. Untuk memastikan penyemakan imbas anda terpisah, log masuk ke MDR Browser dalam profil anda sendiri sebagai <ph name="USER_EMAIL_ADDRESS" />. Anda juga akan mendapat kata laluan anda dan pelbagai lagi daripada <ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Tunjukkan Gemini dalam MDR Browser dalam dulang sistem dan hidupkan pintasan papan kekunci</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser memberi anda amaran<ph name="END_LINK" /> tentang laman dan muat turun tidak selamat</translation>
+<translation id="3863132796450960981">Anda belum melawati laman web ini baru-baru ini. MDR Browser mengalih keluar <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Beli-belah, terjemahkan dan kenal pasti perkara yang anda lihat menggunakan kamera anda pada apl MDR Browser iOS</translation>
+<translation id="8947378795159963634">Kod QR untuk log masuk ke MDR Browser sebagai <ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Ralat permulaan: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Organisasi anda menutup MDR Browser apabila apl tersebut tidak digunakan selama <ph name="TIMEOUT_DURATION" />.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> menggunakan MDR Browser sebelum ini</translation>
+<translation id="7064111455461742009">Dayakan Kemahiran dalam MDR Browser</translation>
+<translation id="6464876008415374025">Kemas kinikan MDR Browser untuk terus menggunakan data MDR Browser dalam Google Account anda, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7017563325084612354">Untuk mendapatkan kemaskinian MDR Browser yang akan datang, anda memerlukan Windows 10 atau yang lebih baharu. Komputer ini menggunakan Windows 8.</translation>
+<translation id="8362914115861174987">Terjemahkan kepada</translation>
+<translation id="8370517070665726704">Hak Cipta <ph name="YEAR" /> Google LLC. Hak cipta terpelihara.</translation>
+<translation id="225449948267550543">Untuk mendapatkan kata laluan anda dan pelbagai lagi pada semua peranti anda, log masuk ke MDR Browser. Kata laluan ini akan disimpan dalam Google Account anda selepas anda log masuk.</translation>
+<translation id="7958494144380612519">Kemudian, anda perlu memulakan semula MDR Browser.</translation>
+<translation id="271124670300149591">MDR Browser mengesyorkan supaya anda mengalih keluar sambungan tersebut. <ph name="BEGIN_LINK" />Ketahui lebih lanjut tentang sambungan yang disokong<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Sambungan ini telah dinyahterbitkan boleh pembangun dan mungkin tidak selamat. Alih keluar sambungan ini daripada MDR Browser supaya sambungan ini tidak dapat melihat dan mengubah data anda pada laman yang anda lawati lagi, termasuk maklumat peribadi anda.</translation>
+<translation id="771080512245588564">MDR Browser perlu mengesahkan identiti anda sebelum sesetengah data boleh disimpan dalam Google Account anda dan digunakan pada semua peranti anda. Jika anda log keluar sekarang, data ini akan dipadamkan.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Lancarkan semula MDR Browser dalam masa sehari}other{Lancarkan semula MDR Browser dalam masa # hari}}</translation>
+<translation id="8438543370129609977">Apabila anda menggunakan Carian Imej, tajuk halaman, URL dan kandungan, termasuk PDF, akan dihantar kepada pelayan. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Ketahui perihal pencarian menggunakan Carian Imej dalam MDR Browser dengan lebih lanjut</translation>
+<translation id="4978787386255679457">Arkib pemasang rosak atau tidak sah. Sila muat turun MDR Browser sekali lagi.</translation>
+<translation id="5378463125013952491">Untuk menggunakan dan menyimpan data MDR Browser dalam Google Account anda, sahkan identiti anda</translation>
+<translation id="8738413285522962871">Memaparkan gesaan untuk log masuk ke MDR Browser</translation>
+<translation id="4618144777066638659">MDR Browser sudah usang</translation>
+<translation id="6721877385433506872">Terima kasih kerana memilih MDR Browser sebagai penyemak imbas lalai anda!</translation>
+<translation id="7844707161641251594">MDR Browser boleh menyemak kata laluan anda yang disimpan</translation>
+<translation id="8525579356836940628">Pemasangan Dihentikan</translation>
+<translation id="8555465886620020932">Ralat perkhidmatan: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Sesetengah ciri dan sambungan MDR Browser disertakan dengan pintasan. Anda boleh memilih untuk menghidupkan semula tetapan tersebut.</translation>
+<translation id="8556420416730706394">Anda boleh menyematkan Carian Imej untuk akses mudah; klik butang Semat pada bahagian atas panel sisi</translation>
+<translation id="856656450041460113">Cari senarai bahasa</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Nyahkongsi Tab dengan Search}other{Nyahkongsi # Tab dengan Search}}</translation>
+<translation id="4244106580955441131">Berbilang organisasi mengurus MDR Browser</translation>
+<translation id="8586442755830160949">Hak Cipta <ph name="YEAR" /> Pengarang Chromium. Hak cipta terpelihara.</translation>
+<translation id="6068565345594004897">Melancarkan MDR Browser...</translation>
+<translation id="8624541899164515475">Tetapan, dibuka dalam tab baharu.</translation>
+<translation id="8647316383949836607">Berjaya! Kini anda boleh mengemukakan pertanyaan dengan mudah semasa menyemak imbas dengan Search dalam panel sisi</translation>
+<translation id="8648201657708811153">Google Chrome for Testing tidak boleh dijadikan penyemak imbas lalai anda.</translation>
+<translation id="1972372103392424183">Buat carian dengan MDR Browser dari mana-mana sahaja</translation>
+<translation id="1933269241094983930">Sambungan turut mengawal halaman yang ditunjukkan apabila anda memulakan MDR Browser atau membuat carian dari Kotak Omni.</translation>
+<translation id="2980667808817952765">Untuk menghantar tab ini kepada peranti lain, log masuk ke MDR Browser pada peranti tersebut</translation>
+<translation id="8712637175834984815">Faham</translation>
+<translation id="4248319187888492693">Log masuk ke MDR Browser?</translation>
+<translation id="8747073452963259673">penjuru bawah sebelah kiri kawasan carian: kiri <ph name="LEFT" />%, bawah <ph name="BOTTOM" />%</translation>
+<translation id="878572486461146056">Ralat pemasangan: Pentadbir rangkaian anda telah menggunakan Dasar Kumpulan yang menghalang pemasangan: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Ingatkan saya kemudian</translation>
+<translation id="3674652007550383894">Kongsi dokumen ini dengan Gemini dalam MDR Browser untuk mendapatkan ikhtisar pantas dan mengemukakan pertanyaan susulan</translation>
+<translation id="5969842258749871505">Log Masuk ke MDR Browser?</translation>
+<translation id="8826492472752484139">Klik “Password Manager”</translation>
+<translation id="2906751572619665054">Bahasa ini digunakan untuk memaparkan menu, tetapan, makluman dan teks lain dalam MDR Browser</translation>
+<translation id="8862326446509486874">Anda tidak mempunyai hak wajar untuk pemasangan peringkat sistem. Cuba jalankan pemasang semula sebagai Pentadbir.</translation>
+<translation id="6597656615718771171">Tambahkan Profil MDR Browser</translation>
+<translation id="7158150121834287713">Organisasi anda menghendaki anda untuk log masuk ke MDR Browser</translation>
+<translation id="8005471285199690251">MDR Browser memerlukan Windows 10 versi 1809 atau versi lebih baharu.</translation>
+<translation id="5275300997017481059">MDR Browser cuba menunjukkan kata laluan. Taip kata laluan Windows anda untuk membenarkannya.</translation>
+<translation id="8910309838319708610">Berjaya! Kini anda boleh mengemukakan pertanyaan dengan mudah semasa menyemak imbas dengan AI Mode Search</translation>
+<translation id="584716268658074392">MDR Browser bukan penyemak imbas lalai anda lagi. Jadikan MDR Browser penyemak imbas lalai?</translation>
+<translation id="5204627297514505979">Dapatkan ciri keselamatan terbaik MDR Browser semasa dalam perjalanan dengan MDR Browser</translation>
+<translation id="8992964100686160326">Tidak dapat mengemas kini MDR Browser</translation>
+<translation id="8944232836376404813">Tindakan ini akan:
+          <ph name="LINE_BREAKS" />
+            • Menetapkan semula halaman permulaan, halaman tab baharu, enjin carian dan tab tersemat anda
+            <ph name="LINE_BREAK" />
+            • Melumpuhkan sambungan
+            <ph name="LINE_BREAK" />
+            • Memadamkan kuki dan data laman lain yang bersifat sementara
+            <ph name="LINE_BREAKS" />
+            Penanda halaman, sejarah dan kata laluan yang disimpan tidak akan terjejas.</translation>
+<translation id="2252754842741314409">Tunjukkan pintasan laman MDR Browser</translation>
+<translation id="4901678967723454772">Logo MDR Browser Enterprise</translation>
+<translation id="5835587107155392454">Tidak dapat memulakan MDR Browser kerana terdapat masalah semasa membuka profil anda. Cuba mulakan semula MDR Browser.</translation>
+<translation id="2405163265479832196">untuk membuat carian dengan MDR Browser atau membuat penyesuaian dalam <ph name="BEGIN_LINK" />Tetapan<ph name="END_LINK" /></translation>
+<translation id="7910405459297039092">Urus profil MDR Browser</translation>
+<translation id="3018348487152426112">Gunakan papan kekunci anda untuk menavigasi antara Gemini dalam MDR Browser dengan tab terbuka anda.</translation>
+<translation id="5877903563528657501">MDR Browser akan mengalih keluar model AI daripada peranti ini. Sesetengah laman dan ciri MDR Browser mungkin tidak berfungsi.</translation>
+<translation id="9018218886431812662">Pemasangan selesai</translation>
+<translation id="349398458773184868">Log masuk ke MDR Browser</translation>
+<translation id="5248220586226899390">Tunjukkan carian dengan MDR Browser dalam bar menu Mac dan hidupkan pintasan papan kekunci</translation>
+<translation id="6191293790399519785">MDR Browser menyekat muat turun ini kerana fail arkib termasuk fail lain yang mungkin menyembunyikan perisian hasad</translation>
+<translation id="5552718908531824742">Pastikan kata laluan, penanda halaman dan sejarah anda disegerakkan dengan sempurna merentas peranti. Akses ciri yang anda ketahui dan sukai dengan mudah dengan mengemaskinikan penyemak imbas lalai anda kepada MDR Browser. MDR Browser akan disematkan pada bar tugas anda untuk akses pantas.</translation>
+<translation id="5756564865895503303">Untuk mendapatkan kata laluan anda dan pelbagai lagi daripada <ph name="DEVICE" />, log masuk ke MDR Browser</translation>
+<translation id="7685885458209637136">Log masuk ke MDR Browser apabila anda log masuk ke perkhidmatan Google yang lain</translation>
+<translation id="6731586938795224195">MDR Browser telah ditutup secara automatik</translation>
+<translation id="3266787419781006418">MDR Browser sudah usang</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser akan dilancarkan semula dalam masa sejam}other{MDR Browser akan dilancarkan semula dalam masa # jam}}</translation>
+<translation id="9106236359747881194">Pilih teks untuk dicari</translation>
+<translation id="7260170448058109008">Untuk mendapatkan kemaskinian MDR Browser yang akan datang, anda memerlukan Windows 10 atau yang lebih baharu. Komputer ini menggunakan Windows 8.1.</translation>
+<translation id="6902550128286929043">Buka Pautan dalam &amp;tab MDR Browser Baharu</translation>
+<translation id="911206726377975832">Padamkan juga data menyemak imbas anda?</translation>
+<translation id="9118146721060781133">Butang "Tugasan Kontekstual" pada bar alat mengandungi ikon baharu. Klik ikon tersebut untuk mengemukakan pertanyaan semasa anda menyemak imbas dengan Tugasan Kontekstual.</translation>
+<translation id="9148058034647219655">Keluar</translation>
+<translation id="2639644736950441120">Teruskan dari tempat anda berhenti: MDR Browser boleh memulihkan tab anda setiap kali anda memulakan semula apl. Untuk menghidupkan ciri ini, akses</translation>
+<translation id="1319596100618508536">Pentadbir sistem anda telah mengkonfigurasikan MDR Browser agar membuka penyemak imbas alternatif untuk mengakses <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="9165824416732784256">Berjaya! Kini anda boleh mengemukakan pertanyaan dengan mudah semasa menyemak imbas dengan Search dalam Chrome</translation>
+<translation id="2206783927387257719">Lancarkan semula untuk mengemas kini &amp;MDR Browser</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Peribadikan MDR Browser anda</translation>
+<translation id="8422421721161951566">MDR Browser mungkin tidak akan berfungsi dengan betul kerana tidak lagi disokong pada Windows XP atau Windows Vista</translation>
+<translation id="945522503751344254">Hantar maklum balas</translation>
+<translation id="1287537360488082646">Siapakah yang sedang menggunakan MDR Browser?</translation>
+<translation id="3878333146968184065">Dapatkan keselamatan MDR Browser yang paling kukuh</translation>
+<translation id="983803489796659991">Pemasangan gagal akibat pelayan kemaskinian tidak mengandungi sebarang data cincang untuk aplikasi.</translation>
+<translation id="2011887200709891219">Gunakan MDR Browser Tanpa Akaun</translation>
+<translation id="985602178874221306">Pengarang Chromium</translation>
+<translation id="989970834842471429">Pilih mana-mana teks atau imej untuk membuat carian dengan Carian Imej</translation>
+<translation id="622709967264914410">Untuk menggunakan lokasi anda, berikan akses kepada MDR Browser dalam <ph name="BEGIN_LINK" />tetapan sistem<ph name="END_LINK" /></translation>
+</translationbundle>

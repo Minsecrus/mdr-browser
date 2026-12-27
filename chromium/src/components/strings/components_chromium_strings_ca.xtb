@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="ca">
+<translation id="130631256467250065">Els canvis es faran efectius la propera vegada que reinicieu el dispositiu.</translation>
+<translation id="4510386375760545721">Consell de MDR Browser: desa les contrasenyes</translation>
+<translation id="3406301702272718267">Ves al menú de MDR Browser &gt; <ph name="SETTINGS_TITLE" /> &gt; <ph name="SYSTEM_TITLE" /> &gt; <ph name="PROXIES_TITLE" /> i assegura't que la configuració estigui definida sense servidor intermediari o com a directa.</translation>
+<translation id="100998174468990691">La creació d'informes de bloqueig no està disponible a MDR Browser.</translation>
+<translation id="1837347351914624083">Estàs visualitzant una pàgina segura de MDR Browser</translation>
+<translation id="3337265182819501558">MDR Browser està provant de modificar la configuració per emplenar les formes de pagament.</translation>
+<translation id="1532389757857838362">Logotip de MDR Browser</translation>
+<translation id="204792206127756647">Consell de MDR Browser: Navegació segura millorada</translation>
+<translation id="4217664567383622017">MDR Browser està provant d'editar les formes de pagament.</translation>
+<translation id="1424172518872979763">MDR Browser és possible gràcies al projecte de codi obert de <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> i a altre <ph name="BEGIN_LINK_OSS" />programari lliure<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">MDR Browser ha bloquejat aquesta pàgina</translation>
+<translation id="4338946081076619459">Configureu el tallafoc o l'antivirus per permetre que MDR Browser accedeixi
+          a la xarxa.</translation>
+<translation id="4949828774841497663">Ves a Aplicacions &gt; Configuració del sistema &gt; Xarxa, selecciona la xarxa activa, fes clic al botó Detalls... i desselecciona els servidors intermediaris que s'hagin seleccionat.</translation>
+<translation id="3539274324104543820">Recordatori: les millors funcions de seguretat de MDR Browser a la butxaca</translation>
+<translation id="6219641124884660544">Ves al menú de MDR Browser &gt; <ph name="SETTINGS_TITLE" /> &gt; <ph name="SYSTEM_TITLE" /> &gt; <ph name="PROXIES_TITLE" /> &gt; Xarxa i Internet &gt; Servidor intermediari i, tot seguit, desselecciona Detecta la configuració automàticament.</translation>
+<translation id="7867798721740330933">Aquestes pàgines estan pensades per a desenvolupadors de MDR Browser i és possible que no es mantinguin ni es provin activament. Per activar-les, navega fins a <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, fes clic al botó per activar les pàgines de depuració i, a continuació, torna a aquesta pàgina.</translation>
+<translation id="5536886810970174710">MDR Browser també és possible gràcies a un altre <ph name="BEGIN_LINK_OSS" />programari lliure<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Els canvis s'aplicaran la propera vegada que reinicieu MDR Browser.</translation>
+<translation id="2433193051349535249">MDR Browser necessita accedir al Bluetooth per continuar 
+ amb la vinculació. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Utilitza l'aplicació MDR Browser per gaudir de la seguretat de MDR Browser siguis on siguis</translation>
+<translation id="3445560605800983931">MDR Browser és possible gràcies al projecte de codi obert de <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Aneu al
+        menú de MDR Browser &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        i desmarqueu <ph name="NO_PREFETCH_DESCRIPTION" />.
+        Si això no resol el problema, us recomanem que torneu a seleccionar
+        aquesta opció per obtenir un rendiment millorat.</translation>
+<translation id="8597726643333341451">Estàs consultant una pàgina segura de Chrome for Testing</translation>
+<translation id="7649008147306903635">MDR Browser no s'ha tancat correctament.</translation>
+<translation id="48736535231418350">Consell de MDR Browser: cerca amb Lens</translation>
+</translationbundle>

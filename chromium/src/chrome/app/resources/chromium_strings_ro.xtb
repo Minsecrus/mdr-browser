@@ -1,0 +1,823 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="ro">
+<translation id="1006344083777662909">Permiți accesul la această filă pentru Căutare</translation>
+<translation id="1026101648481255140">Reia instalarea</translation>
+<translation id="1029669172902658969">Relansează pentru a actualiza sistemul de operare &amp;Chromium</translation>
+<translation id="1063173780212118828">MDR Browser îți recomandă să examinezi această extensie</translation>
+<translation id="1596641722865515418">Când un site îți solicită să preîncarci în mod privat linkurile pe pagină, MDR Browser folosește serverele Google. Astfel, identitatea ta este ascunsă pentru site-ul preîncărcat, dar Google află ce site-uri se preîncarcă.</translation>
+<translation id="1065672644894730302">Preferințele dvs. nu pot fi citite. Este posibil ca unele funcții să nu fie disponibile, iar modificările aduse preferințelor nu vor fi salvate.</translation>
+<translation id="2877681709302862523">Părintele tău a dezactivat opțiunea Permisiuni pentru site-uri, aplicații și extensii în MDR Browser</translation>
+<translation id="4016751277292207133">MDR Browser are nevoie de acces la rețeaua locală pentru a descoperi și a folosi dispozitivele din apropiere</translation>
+<translation id="1974323784169736283">Pentru a căuta o anumită funcție sau extensie MDR Browser, introdu comanda rapidă respectivă în bara de adrese, urmată de tasta de pe tastatură selectată</translation>
+<translation id="1600712790136839314">Afișează căutarea cu MDR Browser în bara de sistem și activează comanda rapidă de la tastatură</translation>
+<translation id="810234784458531393">MDR Browser vrea să îți exporte parolele. Pentru a permite asta, introdu parola pentru Windows.</translation>
+<translation id="112640046208448578">Identifică lucruri sau locuri și copiază sau tradu text. Când folosești Căutarea de imagini, se trimite la server o captură de ecran a paginii. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Ca să verifici dacă parolele sunt protejate împotriva încălcării securității datelor și a altor probleme de securitate, <ph name="BEGIN_LINK" />conectează-te la MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Există o fereastră incognito sau izolată deschisă. Nu se va redeschide după relansare.}few{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Există # ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}other{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Există # de ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}}</translation>
+<translation id="6205307903370775419">Dă clic pe meniul MDR Browser</translation>
+<translation id="1157985233335035034">Limbi recente</translation>
+<translation id="1184145431117212167">Instalarea nu a reușit, deoarece versiunea ta de Windows nu este acceptată.</translation>
+<translation id="7967709235970107061">Despre MDR Browser</translation>
+<translation id="1305775601261705717">Primește alerte de urmărire a prețurilor cu MDR Browser pe telefon</translation>
+<translation id="1203500561924088507">Mulțumim pentru instalare. Înainte să folosești <ph name="BUNDLE_NAME" /> trebuie să repornești browserul.</translation>
+<translation id="1208896746806402915">Pictogramă nouă, aceeași comandă rapidă: dă clic pentru a pune întrebări în timp ce navighezi cu Căutarea în panoul lateral.</translation>
+<translation id="1232234696885483911">Când deschizi Căutarea de imagini, titlul paginii, adresa URL și conținutul, inclusiv PDF-urile, vor fi trimise automat la server. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">După ce te conectezi, poți folosi parolele și alte date din Contul Google în MDR Browser. Pentru a modifica această setare, accesează Contul tău în MDR Browser.</translation>
+<translation id="7375735945217439379">Afișează Gemini în MDR Browser în bara de meniu Mac</translation>
+<translation id="4712681210068499688">Pentru a selecta o parte a ecranului în Gemini în MDR Browser, folosește comanda rapidă de la tastatură.</translation>
+<translation id="781541207589339192">Cât timp fila a fost inactivă, memoria a fost eliberată pentru a menține viteza ridicată a browserului MDR Browser. Poți alege ca acest site să nu fie mereu inactiv.</translation>
+<translation id="1013140656982813513">MDR Browser a blocat descărcarea, deoarece fișierul este periculos</translation>
+<translation id="2590623741516022013">Când te conectezi la Servicii Google, cum ar fi Gmail sau YouTube, cu <ph name="USER_EMAIL" />, te poți conecta automat la MDR Browser cu același cont</translation>
+<translation id="1290883685122687410">Eroare de configurare: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Butonul Caută în Chrome din bara de instrumente are o pictogramă nouă. Dă clic pe acesta pentru a pune întrebări în timp ce navighezi cu Căutarea în Chrome.</translation>
+<translation id="8431721089536312616">Configurează noul profil MDR Browser</translation>
+<translation id="5073017331151013667">Încearcă cu Gemini în MDR Browser</translation>
+<translation id="4926371107468237585">MDR Browser are nevoie de acces la Bluetooth pentru a explora 
+ Dispozitive Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Conectează-te la MDR Browser pe telefon</translation>
+<translation id="1330562121671411446">Identifică limba</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Există o fereastră incognito sau izolată deschisă. Nu se va redeschide după relansare.}few{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Există # ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}other{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Există # de ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}}</translation>
+<translation id="1345251407431278948">S-a fixat! Poți să accesezi din nou Căutarea de imagini folosind noul buton din bara de instrumente</translation>
+<translation id="1383876407941801731">Caută</translation>
+<translation id="141901961143729572">Spune-ți părerea</translation>
+<translation id="3014898883841035872">Pentru a permite accesul la fereastră, permite înregistrarea ecranului pentru MDR Browser din Setări de sistem.</translation>
+<translation id="1478370723027452770">Primește ajutor pentru Chrome for Testing</translation>
+<translation id="1214977552553768679">Pentru a accesa informațiile salvate și alte date de pe <ph name="DEVICE" />, conectează-te la MDR Browser</translation>
+<translation id="1497802159252041924">Eroare la instalare: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Această pagină este protejată</translation>
+<translation id="6321021329965898183">Distribuie o filă MDR Browser</translation>
+<translation id="1254839803698561600">Conectează-te la MDR Browser</translation>
+<translation id="1547469039832541117">Încheie activitatea evidențiată.</translation>
+<translation id="8318946571528090914">Fixează MDR Browser</translation>
+<translation id="1572572333538561328">Redeschide Modul AI în Căutare</translation>
+<translation id="6879635540030952554">Instrumentele de siguranță din MDR Browser</translation>
+<translation id="534804848199726380">MDR Browser dorește să șteargă datele din Managerul de parole. Introdu parola Windows pentru a permite acest lucru.</translation>
+<translation id="3049554636540812050">Când este dezactivată, MDR Browser elimină modelele AI de pe dispozitiv și nu le va descărca din nou. Este posibil ca unele site-uri și funcții MDR Browser să nu funcționeze.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare}=1{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Fereastra incognito nu se va mai deschide.}few{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Cele # ferestre incognito nu se vor mai deschide.}other{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Cele # de ferestre incognito nu se vor mai deschide.}}</translation>
+<translation id="8456559974742426437">Examinează cele mai importante opțiuni de confidențialitate și de securitate din MDR Browser</translation>
+<translation id="1640672724030957280">Se descarcă…</translation>
+<translation id="1648201623125974721">Pictogramă nouă, aceeași comandă rapidă: dă clic pentru a pune întrebări în timp ce navighezi cu Activități contextuale.</translation>
+<translation id="1665602916345474427">Te-ai conectat ca <ph name="USER_NAME" />, <ph name="USER_EMAIL" />, utilizatoare / utilizator cu abonament. Deschide meniul contului.</translation>
+<translation id="2156277572695307885">Poți folosi MDR Browser oricând dai clic pe linkuri în mesaje, documente și alte aplicații. Va fi fixat și în bara de activități.</translation>
+<translation id="1709772298389099340">Oferă privilegii de nivel superior pentru <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Astfel, vei putea să selectezi dintre dispozitivele disponibile și să afișezi conținut pe acestea.</translation>
+<translation id="6618702351245128674">În curând, MDR Browser va șterge datele de navigare</translation>
+<translation id="4343972904694521711">MDR Browser va încerca să facă upgrade navigărilor la HTTPS</translation>
+<translation id="7839153580401444210">Datele MDR Browser au fost șterse</translation>
+<translation id="7191277370258965214">MDR Browser va reporni în <ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Când protocolul HTTPS nu este disponibil, MDR Browser va folosi o conexiune nesecurizată fără să te avertizeze</translation>
+<translation id="5296366705444436189">Permiteți MDR Browser să ruleze în fundal</translation>
+<translation id="336344127903559756">Le poți elimina oricând. MDR Browser le poate descărca din nou automat când un site sau o funcție are nevoie de ele.</translation>
+<translation id="7811504829675422817">Dă clic pe <ph name="BEGIN_BOLD" />Da<ph name="END_BOLD" /> în notificarea Windows ca să fixezi MDR Browser în bara de activități pentru acces rapid.</translation>
+<translation id="3706673125080443653">Reinstalați MDR Browser</translation>
+<translation id="4124052492501408608">Beneficiază de cele mai bune funcții de siguranță de la MDR Browser din mers, cu aplicația MDR Browser pe telefon</translation>
+<translation id="5058295025337433805">MDR Browser încearcă să <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa extensiile și alte date de pe <ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">Data viitoare când deschizi MDR Browser pe <ph name="DEVICE_TYPE" />, vei vedea o solicitare de a folosi Managerul de parole Google.</translation>
+<translation id="4132438722349469292">Pentru a reveni oricând la site-urile pe care le-ai marcat, scanează codul QR folosind camera telefonului ca să te conectezi la MDR Browser.</translation>
+<translation id="1838374766361614909">Șterge căutarea</translation>
+<translation id="3172024106507003472">Pentru a șterge datele de navigare doar de pe acest dispozitiv, dar nu și din Contul Google, <ph name="BEGIN_LINK" />deconectează-te de la MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Descarcă MDR Browser pe telefon pentru a deschide sau a crea grupuri de file noi din mers.</translation>
+<translation id="1858576284142106424">Închide Modul AI în Căutare</translation>
+<translation id="1862852878885210965">Caută folosind Căutarea de imagini</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa marcajele și alte date de pe <ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731">Dispozitivul <ph name="DEVICE_TYPE" /> este actualizat</translation>
+<translation id="1880495786739455486">Poți să redeschizi Căutarea în panoul lateral pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="1880677175115548835">Selectează text</translation>
+<translation id="188102464690227119">Butonul Caută în panoul lateral din bara de instrumente are o pictogramă nouă. Dă clic pe acesta pentru a pune întrebări în timp ce navighezi cu Căutarea în panoul lateral.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> – permiți accesul la această filă pentru Căutare</translation>
+<translation id="1113868051057028281">MDR Browser economisește energia bateriei limitând activitatea de fundal și efectele vizuale, cum ar fi derularea lină și ratele de cadre video. <ph name="BEGIN_LINK" />Află mai multe despre Economisirea energiei<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">MDR Browser Updater Service</translation>
+<translation id="2262848671098199773">MDR Browser nu mai răspunde. Îl reporniți acum?</translation>
+<translation id="7485451158455392742">Organizația ta, <ph name="MANAGER" />, îți solicită să te conectezi la MDR Browser</translation>
+<translation id="193439633299369377">Pentru a se aplica actualizarea, sistemul de operare Chromium trebuie să fie repornit.</translation>
+<translation id="6367536086705237008">MDR Browser a blocat descărcarea, deoarece tipul de fișier nu este descărcat frecvent și ar putea fi periculos</translation>
+<translation id="2884488166854331609">MDR Browser nu poate determina sau seta browserul prestabilit</translation>
+<translation id="197326043290947695">Navigare inteligentă cu Căutarea de imagini</translation>
+<translation id="3094253319369627107">Află de ce MDR Browser blochează unele fișiere și se deschide într-o filă nouă</translation>
+<translation id="5895746405418044543">Menține software-ul MDR Browser actualizat. Dacă serviciul este dezactivat sau oprit, software-ul MDR Browser nu va fi actualizat, ceea ce înseamnă că vulnerabilitățile de securitate care pot apărea nu pot fi remediate și este posibil ca unele funcții să nu fie disponibile. Serviciul se dezinstalează singur când nu este folosit de software-ul MDR Browser.</translation>
+<translation id="4791392711449420091">Astfel, se va șterge un element de pe acest dispozitiv. Pentru a recupera datele mai târziu, conectează-te la MDR Browser ca <ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Nu s-a instalat. Încearcă din nou.</translation>
+<translation id="2039417478970545937">Setări.</translation>
+<translation id="1406342336096971962">Alege dacă se include istoricul MDR Browser pentru experiențe mai personalizate în serviciile Google</translation>
+<translation id="3587237530372479969">Încorporat în MDR Browser pentru a te ajuta să creezi, să salvezi și să completezi automat parole puternice. Adaugă comanda rapidă pentru acces ușor.</translation>
+<translation id="5604971670337499479">Dă clic pe butonul Personalizează MDR Browser din pagina Filă nouă pentru a-i oferi browserului MDR Browser un nou aspect</translation>
+<translation id="8712061473643243656">MDR Browser a blocat descărcarea, deoarece fișierul este înșelător și poate face modificări neașteptate pe dispozitiv</translation>
+<translation id="7891900757353990257">Vei vedea o solicitare de a încerca <ph name="FEATURE_NAME" /> data viitoare când deschizi MDR Browser iOS.</translation>
+<translation id="8453706836856243190">Parolele și alte date MDR Browser pe care le-ai salvat în Contul Google se vor elimina de pe acest dispozitiv. Pentru a le folosi din nou în MDR Browser, conectează-te din nou.</translation>
+<translation id="1479086495628902491">Poți să comuți la serviciul Gemini asociat inițial Contului tău Google și care nu este gestionat de <ph name="DOMAIN" />. Pentru a comuta, trebuie să relansezi MDR Browser.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Organizația ta șterge automat datele de navigare când MDR Browser nu este folosit timp de un minut. Aici pot fi incluse istoricul, completările automate și descărcările. Filele vor rămâne deschise.}few{Organizația ta șterge automat datele de navigare când MDR Browser nu este folosit timp de # minute. Aici pot fi incluse istoricul, completările automate și descărcările. Filele vor rămâne deschise.}other{Organizația ta șterge automat datele de navigare când MDR Browser nu este folosit timp de # de minute. Aici pot fi incluse istoricul, completările automate și descărcările. Filele vor rămâne deschise.}}</translation>
+<translation id="2126108037660393668">Fișierul descărcat nu a putut fi verificat.</translation>
+<translation id="2135919691573380097">Raportează acest site</translation>
+<translation id="2137162749895930932">Închide ecranul de traducere</translation>
+<translation id="2147218225094845757">Ascunde panoul lateral</translation>
+<translation id="7069795413214541464">MDR Browser a blocat descărcarea, deoarece site-ul nu folosește o conexiune securizată și este posibil ca fișierul să fi fost modificat</translation>
+<translation id="2170098639895543546">Selectează orice din pagină</translation>
+<translation id="2798992010001078315">Personalizează MDR Browser</translation>
+<translation id="2174917724755363426">Instalarea nu este finalizată. Sigur anulezi?</translation>
+<translation id="4445530672692114849">MDR Browser – conectare la rețea – <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Eroare de verificare a actualizării: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Când folosești același cont în MDR Browser pe toate dispozitivele, poți să accesezi mai multe date și să reiei activitatea de unde ai rămas.</translation>
+<translation id="7752509623162897701">Elimină contul din MDR Browser</translation>
+<translation id="2199625713624030299">Închide Căutarea în Chrome</translation>
+<translation id="5389366791365237308">Izolează MDR Browser de alte aplicații</translation>
+<translation id="5263283278313969223">Protejează-te mai bine în mișcare cu Navigarea sigură îmbunătățită în MDR Browser pentru iOS</translation>
+<translation id="8893729931872411303">Site periculos. MDR Browser a eliminat notificările.</translation>
+<translation id="2236949375853147973">Activitatea mea</translation>
+<translation id="3233885221498550047">Pentru a accesa adresele și alte date pe toate dispozitivele, conectează-te la MDR Browser. Adresa se va salva în Contul Google după ce te conectezi.</translation>
+<translation id="9129836169272196691">Abilități în MDR Browser</translation>
+<translation id="2283803047247799269">Caută această filă cu Căutarea de imagini</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser recomandă să întrerupi fila care încetinește browserul}few{MDR Browser recomandă să întrerupi filele care încetinesc browserul}other{MDR Browser recomandă să întrerupi filele care încetinesc browserul}}</translation>
+<translation id="2307973900865360088">Păstrează în bara de andocare</translation>
+<translation id="4118666591665214386">Verifică adresele URL folosind o listă de site-uri nesigure, stocată în MDR Browser. Dacă un site încearcă să îți fure parola sau descarci un fișier dăunător, MDR Browser poate să trimită adresele URL, inclusiv fragmente din conținutul paginilor, către funcția Navigare sigură.</translation>
+<translation id="2356070529366658676">Întreabă-mă</translation>
+<translation id="2359808026110333948">Continuă</translation>
+<translation id="1420061238327994722">Extensia <ph name="EXTENSION_NAME" /> solicită să te conectezi la MDR Browser</translation>
+<translation id="865821618168389853">Dezactivează rularea MDR Browser în fundal pentru aplicații</translation>
+<translation id="6929378024717533467">Pentru a folosi această extensie ca <ph name="USER_EMAIL_ADDRESS" />, conectează-te la MDR Browser.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{Un dispozitiv HID a fost accesat de una sau mai multe extensii MDR Browser}=1{Un dispozitiv HID este accesat de una sau mai multe extensii MDR Browser}few{# dispozitive HID sunt accesate de una sau mai multe extensii MDR Browser}other{# de dispozitive HID sunt accesate de una sau mai multe extensii MDR Browser}}</translation>
+<translation id="6368133008740859228">MDR Browser are nevoie de acces la cameră și microfon pentru acest site</translation>
+<translation id="2403703063067034158">Eroare la pornire: se execută o altă instanță de configurare. Încearcă din nou mai târziu.</translation>
+<translation id="5149266497168443494">Profită de siguranța oferită de MDR Browser din mers, cu aplicația MDR Browser pe <ph name="DEVICE_TYPE" /></translation>
+<translation id="8416334126710956851">Deschide linkuri în MDR Browser din orice aplicație și menține browserul accesibil în bara de activități</translation>
+<translation id="6792147041319935247">Dă clic pe butonul Rezumă pentru a trimite acest document la Gemini în MDR Browser pentru a obține o prezentare generală rapidă și a pune întrebări suplimentare</translation>
+<translation id="4680746844161906720">Cu <ph name="BEGIN_LINK" />instrumentele din MDR Browser<ph name="END_LINK" />, navighezi în siguranță și deții controlul</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa parolele și alte date pe toate dispozitivele.</translation>
+<translation id="5397814371816504161">Pentru a folosi parolele salvate pe toate dispozitivele, scanează codul QR folosind camera telefonului ca să te conectezi la MDR Browser.</translation>
+<translation id="2451727308784734061">Folosește comanda rapidă pentru a accesa rapid Managerul de parole. Poți muta comanda rapidă pe ecranul de pornire sau în lansatorul de aplicații al computerului.</translation>
+<translation id="4867626464662518904">MDR Browser se va închide în curând</translation>
+<translation id="3050584701133639056">În MDR Browser</translation>
+<translation id="2485422356828889247">Dezinstalează</translation>
+<translation id="2513154137948333830">Este necesară repornirea: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">organizația ta</translation>
+<translation id="2542968102051442371">Selectează text cu Căutarea de imagini</translation>
+<translation id="2890017696982075891">MDR Browser încearcă să înlocuiască parolele existente. Introdu parola Windows pentru a permite acest lucru.</translation>
+<translation id="6503572761154387431">MDR Browser Helper</translation>
+<translation id="2575822587468774919">Selectează orice vrei să cauți cu Căutarea de imagini</translation>
+<translation id="3992671939022346302">Pentru a accesa parolele și alte date pe toate dispozitivele, conectează-te la MDR Browser</translation>
+<translation id="1485235422131399968">Scanează codul QR cu telefonul pentru a descărca MDR Browser și a te conecta la Contul Google.</translation>
+<translation id="692283369761767645">pentru a căuta cu MDR Browser.</translation>
+<translation id="1413805071692217288">Continuă să folosești MDR Browser</translation>
+<translation id="259935314519650377">Programul de instalare descărcat nu a putut fi stocat în memoria cache. Eroare: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Sistem</translation>
+<translation id="3561677705735865333">Organizația ta poate să vadă și să gestioneze datele de navigare, cum ar fi marcajele, istoricul și parolele. Nu poate să vadă datele de navigare din alte profiluri MDR Browser</translation>
+<translation id="6645886649203234621">Confirmă-ți identitatea pentru a folosi și a salva datele MDR Browser în contul <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare}=1{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Fereastra incognito nu se va mai deschide.}few{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Cele # ferestre incognito nu se vor mai deschide.}other{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Cele # de ferestre incognito nu se vor mai deschide.}}</translation>
+<translation id="6571394102541338463">Porniți MDR Browser</translation>
+<translation id="8707953206743053999">S-a produs o eroare de sistem de operare în timpul instalării. Descărcați din nou MDR Browser.</translation>
+<translation id="7224910901473611090">Acces ușor pentru a folosi Gemini în MDR Browser pe dispozitiv, chiar dacă MDR Browser este minimizat.</translation>
+<translation id="4663146279619056668">Fila MDR Browser</translation>
+<translation id="2905102002497789127">Pentru un plus de securitate, MDR Browser îți va cripta datele.</translation>
+<translation id="3433689945358025278">Pentru a accesa parolele, marcajele și alte date pe toate dispozitivele, conectează-te la MDR Browser</translation>
+<translation id="2738871930057338499">Nu se poate realiza conexiunea la internet. HTTP Eroare 403 – Acces interzis. Verifică-ți configurația de proxy.</translation>
+<translation id="2753623023919742414">Dă clic pentru a căuta</translation>
+<translation id="5649126791327332810">Setează MDR Browser ca vizualizator PDF prestabilit</translation>
+<translation id="8849582027716345760">Această extensie conține programe malware și este nesigură. Elimin-o din MDR Browser ca să nu mai poată vedea și modifica datele tale de pe site-urile pe care le accesezi, inclusiv informațiile cu caracter personal.</translation>
+<translation id="2799223571221894425">Repornește</translation>
+<translation id="4694375817868962056">MDR Browser</translation>
+<translation id="2816462166102338036">Caută acest videoclip cu Căutarea de imagini</translation>
+<translation id="7012405357604721806">Avertisment: MDR Browser nu poate împiedica extensiile să înregistreze istoricul de navigare. Pentru a dezactiva această extensie în modul izolat, debifează această opțiune.</translation>
+<translation id="2841525013647267359">Tradu din</translation>
+<translation id="2846251086934905009">Eroare la instalare: programul de instalare nu a finalizat procesul. Instalarea a fost anulată.</translation>
+<translation id="6209428693285460773">Te protejează în MDR Browser și poate fi folosită pentru a spori securitatea în alte aplicații Google dacă te-ai conectat.</translation>
+<translation id="2885378588091291677">Manager de activități</translation>
+<translation id="731281995255631640">Despre &amp;MDR Browser</translation>
+<translation id="2915996080311180594">Repornește mai târziu</translation>
+<translation id="7197557718896338428">Datele tale sunt criptate cu expresia de acces. Introdu-o pentru a folosi și a salva datele MDR Browser în Contul Google.</translation>
+<translation id="2945997411976714835">Eroare la instalare: procesul programului de instalare nu a început.</translation>
+<translation id="3689365281557226329">Conectează-te mai rapid la site-uri folosind parolele salvate pentru MDR Browser pe iOS</translation>
+<translation id="1284854116743124470">Organizația ta gestionează MDR Browser</translation>
+<translation id="2630340172486892304">MDR Browser este actualizat</translation>
+<translation id="5039321609912184708">Dacă un site încearcă să îți fure parola sau descarci un fișier dăunător, MDR Browser poate să trimită adresele URL, inclusiv fragmente din conținutul paginilor, către funcția Navigare sigură</translation>
+<translation id="2198585458398120469">Pentru a fi mai în siguranță online cu alegerile părintelui, conectează-te la MDR Browser</translation>
+<translation id="9120056894895952067">Protejează memoria MDR Browser de alte aplicații de pe computer.</translation>
+<translation id="3003694935412297923">Toate activitățile</translation>
+<translation id="8031159123173469205">{count,plural, =1{MDR Browser trebuie să-ți verifice identitatea pentru ca unele date să poată fi salvate în Contul Google și folosite pe toate dispozitivele. Dacă te deconectezi acum, aceste date (un articol) vor fi șterse.}few{MDR Browser trebuie să-ți verifice identitatea pentru ca unele date să poată fi salvate în Contul Google și folosite pe toate dispozitivele. Dacă te deconectezi acum, aceste date ({count} articole) vor fi șterse.}other{MDR Browser trebuie să-ți verifice identitatea pentru ca unele date să poată fi salvate în Contul Google și folosite pe toate dispozitivele. Dacă te deconectezi acum, aceste date ({count} de articole) vor fi șterse.}}</translation>
+<translation id="3902776025902467862">Deschide <ph name="URL" /> într-o filă nouă în MDR Browser.</translation>
+<translation id="8752627756707493907">Pentru a accesa extensiile și alte date pe toate dispozitivele, conectează-te la MDR Browser</translation>
+<translation id="474655906279130804">Se adaugă la MDR Browser...</translation>
+<translation id="3038232873781883849">Se așteaptă instalarea…</translation>
+<translation id="3045032126857188731">Limba traducerii: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Închide dialogul de feedback</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa lista de lecturi și alte date de pe <ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Alte profiluri MDR Browser</translation>
+<translation id="2464420885801058130">Extensiile sunt suplimente cu care poți personaliza MDR Browser. De la organizare la simplificarea activităților de zi cu zi, extensiile te ajută să adaptezi browserul MDR Browser.</translation>
+<translation id="6007550551556665862">Contribuie la îmbunătățirea proiectului MDR Browser trimițând la Google rapoarte de blocare și <ph name="UMA_LINK" /></translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{Un dispozitiv USB a fost accesat de una sau mai multe extensii MDR Browser}=1{Un dispozitiv USB este accesat de una sau mai multe extensii MDR Browser}few{# dispozitive USB sunt accesate de una sau mai multe extensii MDR Browser}other{# de dispozitive USB sunt accesate de una sau mai multe extensii MDR Browser}}</translation>
+<translation id="656864492553740065">Pentru a accesa lista de lecturi și alte date de pe <ph name="DEVICE" />, conectează-te la MDR Browser</translation>
+<translation id="5337356016664705072">Istoricul MDR Browser</translation>
+<translation id="5301393738310796504">Programul de instalare nu a putut decomprima arhiva. Descărcați din nou MDR Browser.</translation>
+<translation id="310459126943037700">Nu s-au putut încheia sarcinile.</translation>
+<translation id="7444714569515977681">Păstrează parolele, marcajele și istoricul perfect sincronizate pe toate dispozitivele. Accesează cu ușurință funcțiile pe care le cunoști și apreciezi actualizând browserul prestabilit la MDR Browser.</translation>
+<translation id="655491730723969740">MDR Browser utilizează microfonul.</translation>
+<translation id="3137969841538672700">Trage pentru a căuta</translation>
+<translation id="515084003485441036">Această filă folosește resurse suplimentare. Pentru a îmbunătăți performanța, permite-i browserului MDR Browser să le dezactiveze.</translation>
+<translation id="5623295609630032409">Pentru a permite accesul la ecran, permite înregistrarea ecranului pentru MDR Browser din Setări de sistem</translation>
+<translation id="4670188058545312707">Reporniți MDR Browser</translation>
+<translation id="3161522574479303604">Toate limbile</translation>
+<translation id="6806397034627088611">Deschide linkul într-o fereastră MDR Browser inco&amp;gnito</translation>
+<translation id="3183555099201190073">Accesează Căutarea din orice filă</translation>
+<translation id="8023215668761228298">Personalizează noul profil MDR Browser</translation>
+<translation id="7262499536803365026">Poți să conversezi în continuare prin chat cu Modul AI fără să schimbi filele. Pentru a începe, conectează-te la MDR Browser. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele.</translation>
+<translation id="3379903171742060925">Ulterior, MDR Browser te poate întreba dacă vrei să folosești informațiile salvate pentru a completa automat formulare</translation>
+<translation id="3973309655529494472">MDR Browser nu poate citi și scrie în directorul propriu de date:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Pentru a accesa extensiile și alte date de pe <ph name="DEVICE" />, conectează-te la MDR Browser</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Fereastra izolată nu se va mai deschide.}few{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Cele # ferestre izolate nu se vor mai deschide.}other{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Cele # de ferestre izolate nu se vor mai deschide.}}</translation>
+<translation id="3286538390144397061">Repornește acum</translation>
+<translation id="6029927841294050172">Lipsesc chei pentru API-ul Google. Unele funcționalități MDR Browser vor fi dezactivate.</translation>
+<translation id="8365101736791205358">Rulați în continuare aplicații de fundal când MDR Browser este închis</translation>
+<translation id="3154978389047687165">MDR Browser te va avertiza înainte de a încărca un site folosind o conexiune nesecurizată</translation>
+<translation id="3352986031709923790">colțul din dreapta sus al zonei de căutare: dreapta <ph name="RIGHT" /> %, sus <ph name="TOP" /> %</translation>
+<translation id="6849163490687420204">Datele MDR Browser din cont</translation>
+<translation id="2456438712786658624">Folosește-ți parolele cu MDR Browser pe telefon</translation>
+<translation id="3387527074123400161">Sistemul de operare Chromium</translation>
+<translation id="1535298790988178149">Schimbi la profilul MDR Browser existent?</translation>
+<translation id="3412460710772753638">În Managerul de parole, pe acest dispozitiv</translation>
+<translation id="4174158660128257296">Pentru a accesa marcajele și alte date de pe <ph name="DEVICE" />, conectează-te la MDR Browser</translation>
+<translation id="3438772217992559640">Caută în această filă cu Căutarea de imagini</translation>
+<translation id="7209019370581845850">Extinde Navigarea sigură îmbunătățită cu MDR Browser pe telefon</translation>
+<translation id="8180822627899084651">Se personalizează MDR Browser...</translation>
+<translation id="2061704242949199267">Astfel, se vor șterge <ph name="ITEMS_COUNT" /> elemente de pe acest dispozitiv. Pentru a recupera datele mai târziu, conectează-te la MDR Browser ca <ph name="USER_EMAIL" />.</translation>
+<translation id="6145005470318763610"><ph name="SHORTCUT" /> poate comuta între profilurile MDR Browser</translation>
+<translation id="4292802680189097908">Închideți toate ferestrele MDR Browser și încercați din nou.</translation>
+<translation id="4776455890940056665">Pentru a permite accesul la fereastră, permite înregistrarea ecranului pentru MDR Browser din Setări de sistem</translation>
+<translation id="7180124689052054715"><ph name="EXISTING_USER" /> s-a conectat deja.  Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="1687901521066865822">Cod QR pentru descărcarea browserului MDR Browser pe dispozitive mobile</translation>
+<translation id="8673161739488428094">Pentru a permite accesul la ecran, permite înregistrarea ecranului pentru MDR Browser din Setări de sistem.</translation>
+<translation id="3597003331831379823">Nu s-a putut rula configurarea cu privilegii de nivel superior. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Conectează-te la MDR Browser</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Abonament.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi.}=1{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Fereastra incognito nu se va mai deschide.}few{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Cele # ferestre incognito nu se vor mai deschide.}other{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Cele # de ferestre incognito nu se vor mai deschide.}}</translation>
+<translation id="3667616615096815454">Nu se poate instala. Aplicația nu este cunoscută de server.</translation>
+<translation id="859996714801708641">Folosește <ph name="BEGIN_LINK" />propria expresie de acces<ph name="END_LINK" /> pentru a cripta toate datele MDR Browser din Contul Google. Metodele de plată și adresele din Google Pay nu vor fi criptate. Istoricul de navigare din MDR Browser nu se va sincroniza.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare}=1{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Fereastra incognito nu se va mai deschide.}few{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Cele # ferestre incognito nu se vor mai deschide.}other{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Cele # de ferestre incognito nu se vor mai deschide.}}</translation>
+<translation id="7494440066974007215">Deschide linkul într-o &amp;filă MDR Browser nouă</translation>
+<translation id="1142432405964005937">Conectează MDR Browser și alte servicii Google pentru personalizare și alte scopuri</translation>
+<translation id="3729187154190517324">Aprofundează căutarea adăugând mai multe file, fișiere și instrumente folosind butonul Adaugă o filă și altele.</translation>
+<translation id="3751920144677881410">Folosind butonul Panoul lateral de căutare din bara de instrumente, poți să redeschizi panoul lateral de căutare pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="1966673974663065668">Gestionează profilurile MDR Browser</translation>
+<translation id="6138388086943962167">Află de ce MDR Browser blochează unele descărcări</translation>
+<translation id="1771746530083306946">Folosește spațiul de stocare al dispozitivului. MDR Browser elimină modelele AI nefolosite după 45 de zile sau când spațiul de stocare este redus</translation>
+<translation id="2618897748276260147">MDR Browser te va anunța dacă trebuie să examinezi ceva</translation>
+<translation id="2064246880163605640">MDR Browser preîncarcă paginile pe care este posibil să le accesezi, astfel încât să se încarce mai rapid când le accesezi</translation>
+<translation id="3810973564298564668">Gestionează</translation>
+<translation id="322671736171207869">Ca să folosești parolele salvate, urmează codul QR, descarcă browserul MDR Browser pentru iOS și conectează-te la Contul Google.</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> - MDR Browser</translation>
+<translation id="846941845342688853">Pentru a accesa marcajele și alte date pe toate dispozitivele, conectează-te la MDR Browser</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Fereastra izolată nu se va mai deschide.}few{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Cele # ferestre izolate nu se vor mai deschide.}other{Administratorul solicită să relansezi MDR Browser pentru a aplica această actualizare. Cele # de ferestre izolate nu se vor mai deschide.}}</translation>
+<translation id="3885770153807205175">Selector de limbă</translation>
+<translation id="1549240839292824457">Personalizează și controlează MDR Browser. Ceva are nevoie de atenția ta – dă clic pentru detalii.</translation>
+<translation id="3892148308691398805">Copiază textul</translation>
+<translation id="6058090227653357262">Această extensie încalcă politica Magazinului web Chrome și ar putea fi nesigură. Elimin-o din MDR Browser ca să nu mai poată vedea și modifica datele tale de pe site-urile pe care le accesezi, inclusiv informațiile cu caracter personal.</translation>
+<translation id="3909954316701345612">Pictogramă nouă, aceeași comandă rapidă: dă clic pentru a pune întrebări în timp ce navighezi cu panoul Căutare.</translation>
+<translation id="3941890832296813527">Eroare la instalare: numele de fișier al programului de instalare nu este valid sau acceptat.</translation>
+<translation id="8584764500664713471">MDR Browser încearcă să copieze parolele. Pentru a permite acest lucru, introdu parola pentru Windows.</translation>
+<translation id="8416331904807454488">Pentru a accesa informațiile salvate și altele pe toate dispozitivele, conectează-te la MDR Browser</translation>
+<translation id="5394481518945856987">Acest browser gestionat poate folosi serviciul Gemini configurat pentru lucru de <ph name="DOMAIN" />. Poate să găsească informații și să ofere răspunsuri bazate pe fișierele și serviciile organizației. Pentru a comuta, trebuie să relansezi MDR Browser.</translation>
+<translation id="395904275706073188">Paginile protejate nu pot fi citite. Încearcă altă pagină.</translation>
+<translation id="9197657550793246813">Află cum te protejează MDR Browser</translation>
+<translation id="3967822245660637423">Descărcare finalizată</translation>
+<translation id="5903393561386185025">Când introduci text în bara de adrese sau în caseta de căutare, MDR Browser trimite ceea ce introduci către instrumentele de căutare, AI și de agent ale organizației tale pentru a primi sugestii.</translation>
+<translation id="3975724895399328945">Despre Google Chrome for Testing</translation>
+<translation id="399788104667917863">Fixează în bara de instrumente</translation>
+<translation id="4016217212818346953">Rămâi în siguranță cu Managerul de parole</translation>
+<translation id="4022972681110646219">Tradu ecranul</translation>
+<translation id="4023601594785368013">Limba originală: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Deschide linkuri în MDR Browser din orice aplicație. În plus, pentru acces ușor, browserul se fixează în bara de activități.</translation>
+<translation id="2690749336038562525">Contribuie la îmbunătățirea browserului MDR Browser raportând <ph name="BEGIN_LINK" />setările actuale<ph name="END_LINK" /></translation>
+<translation id="4055805654398742145">M&amp;anager de parole</translation>
+<translation id="4062925381179797083">Butonul Panoul de căutare din bara de instrumente are o pictogramă nouă. Dă clic pe acesta pentru a pune întrebări în timp ce navighezi cu panoul Căutare.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Organizația ta închide automat MDR Browser dacă nu este folosit timp de un minut. Datele de navigare sunt șterse. Aici pot fi incluse istoricul, completările automate și descărcările.}few{Organizația ta închide automat MDR Browser dacă nu este folosit timp de # minute. Datele de navigare sunt șterse. Aici pot fi incluse istoricul, completările automate și descărcările.}other{Organizația ta închide automat MDR Browser dacă nu este folosit timp de # de minute. Datele de navigare sunt șterse. Aici pot fi incluse istoricul, completările automate și descărcările.}}</translation>
+<translation id="5069381938622488898">Modul incognito din MDR Browser</translation>
+<translation id="6315903673430525284">Accesează pagina Despre MDR Browser</translation>
+<translation id="5756699027694211259">Personalizează MDR Browser pentru a-i oferi browserului un aspect nou.</translation>
+<translation id="7076739473598670131">P&amp;ersonalizează MDR Browser</translation>
+<translation id="4148957013307229264">Se instalează...</translation>
+<translation id="201672634609022878">Actualizează MDR Browser ca să rămâi în siguranță</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> – conectare la rețea – MDR Browser</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele.</translation>
+<translation id="6069926468739824214">Descoperă aplicații, jocuri, extensii și teme extraordinare pentru MDR Browser.</translation>
+<translation id="8957046193922728382">Pentru a accesa această extensie și altele pe toate computerele, conectează-te la MDR Browser</translation>
+<translation id="4488910921611093539">Pentru a fi mai în siguranță online cu alegerile părintelui tău, treci la profilul MDR Browser în care te-ai conectat deja ca <ph name="USER_EMAIL_ADDRESS" /></translation>
+<translation id="4222932583846282852">Se anulează…</translation>
+<translation id="4224210481850767180">Instalarea a fost anulată.</translation>
+<translation id="1334448238760841014">Te avertizează cu privire la site-uri periculoase, chiar și cele pe care Google nu le cunoștea înainte, analizând mai multe date din site-uri decât Protecția standard. Poți alege să omiți avertismentele din MDR Browser.</translation>
+<translation id="2106283763935989209">Deconectează-te de la MDR Browser</translation>
+<translation id="105379758786178132">Obține ajutor privind MDR Browser</translation>
+<translation id="4275788652681621337">Închide panoul lateral</translation>
+<translation id="4281844954008187215">Condiții de furnizare a serviciilor</translation>
+<translation id="5021133987729193121">Instalarea a eșuat din cauza unei erori necunoscute. Dacă MDR Browser rulează în acest moment, închideți-l și încercați din nou.</translation>
+<translation id="3288435999126552884">Exportă parolele din MDR Browser</translation>
+<translation id="4304713468139749426">Manager de parole</translation>
+<translation id="4334241893986177674">Caută în această captură de ecran</translation>
+<translation id="2100622604519138193">Lansează MDR Browser când pornește Windows</translation>
+<translation id="4400772909124543403">Nu este disponibilă nicio actualizare</translation>
+<translation id="7845259862053543963">Ieși din MDR Browser oricum?</translation>
+<translation id="4413205837991854510">Afișează întotdeauna comanda rapidă pentru Căutarea de imagini</translation>
+<translation id="1485369995412601905">Permite MDR Browser să ruleze în fundal</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser recomandă să o elimini. <ph name="BEGIN_LINK" />Află mai multe despre extensiile acceptate<ph name="END_LINK" />}few{MDR Browser recomandă să le elimini. <ph name="BEGIN_LINK" />Află mai multe despre extensiile acceptate<ph name="END_LINK" />}other{MDR Browser recomandă să le elimini. <ph name="BEGIN_LINK" />Află mai multe despre extensiile acceptate<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Personalizați și controlați MDR Browser</translation>
+<translation id="4427306783828095590">Protecția îmbunătățită face mai multe pentru blocarea phishingului și a programelor malware</translation>
+<translation id="4434353761996769206">Eroare în programul de instalare: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> gestionează MDR Browser</translation>
+<translation id="2882173109344517905">Adaugă un profil MDR Browser</translation>
+<translation id="4447409407328223819">Despre Chrome for Testing</translation>
+<translation id="3301434841985579173">Pentru a folosi și a salva datele MDR Browser în Contul Google, introdu expresia de acces</translation>
+<translation id="4493028449971051158">Eroare la pornire: rulează programul de instalare ca administrator.</translation>
+<translation id="4501471624619070934">Instalarea nu a reușit deoarece accesul este restricționat în această țară.</translation>
+<translation id="503112054478658818">Extensia nu a publicat practici de confidențialitate, cum ar fi modul în care colectează și folosește date. MDR Browser recomandă să o elimini.</translation>
+<translation id="1757739158539396408">Bun venit la MDR Browser; fereastră de browser nouă deschisă</translation>
+<translation id="322192317743646663">MDR Browser are nevoie de permisiune pentru a mapa împrejurimile și a-ți urmări mâinile</translation>
+<translation id="3658814715607415342">Te-ai conectat deja ca <ph name="USER_EMAIL_ADDRESS" /> în alt profil MDR Browser</translation>
+<translation id="6574428179951041348">MDR Browser preîncarcă paginile, astfel încât navigarea și căutarea să fie mai rapide. <ph name="BEGIN_LINK" />Află mai multe despre preîncărcarea paginilor<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Îmbunătățește siguranța online pentru toată lumea raportând un site pe care îl consideri dăunător.</translation>
+<translation id="8485859001201637411">MDR Browser a blocat descărcarea, deoarece ai dezactivat Navigarea sigură, iar fișierul nu poate fi confirmat</translation>
+<translation id="102490036046070606">Încearcă Google Lens cu MDR Browser pe telefon</translation>
+<translation id="4594305310729380060">Către Managerul de parole, pe acest dispozitiv</translation>
+<translation id="8280499656782147020">Aplicații MDR Browser</translation>
+<translation id="4598116752460667024">Caută orice proces din listă.</translation>
+<translation id="4602691126289526388">Pune cu ușurință întrebări în timp ce navighezi cu Căutarea</translation>
+<translation id="1767893573208388575">Aproape actualizat! Repornește MDR Browser pentru a finaliza actualizarea.</translation>
+<translation id="6897131831939630033">Accelerează site-urile cu motorul V8 din MDR Browser, dar reduce ușor rezistența MDR Browser la atacuri</translation>
+<translation id="1823081020718386632">Deschide Căutarea cu MDR Browser</translation>
+<translation id="6796948664203193990">Trimite o captură de ecran cu conținut din afara MDR Browser, cum ar fi alte aplicații sau fișiere</translation>
+<translation id="335555709419943217">Profil MDR Browser</translation>
+<translation id="7212283635739427532">Avertisment: MDR Browser nu poate împiedica extensiile să înregistreze istoricul de navigare. Pentru a dezactiva această extensie în modul incognito, debifează această opțiune.</translation>
+<translation id="7426475031302484643">Dacă trimiți rapoarte privind folosirea MDR Browser, acestea includ adresele URL pe care le accesezi</translation>
+<translation id="4673710618874938871">Te-ai conectat ca <ph name="USER_NAME" />, utilizatoare / utilizator cu abonament. Deschide meniul contului.</translation>
+<translation id="3765435908332225348">Profilul pare să fie utilizat de alt proces MDR Browser (<ph name="PROCESS_ID" />), pe alt computer (<ph name="HOST_NAME" />). MDR Browser a blocat profilul pentru a nu se deteriora. Dacă știi sigur că profilul nu este utilizat de alte procese, poți să îl deblochezi și să relansezi MDR Browser.</translation>
+<translation id="4680828127924988555">Anulează instalarea</translation>
+<translation id="3381330762675307939">Unele date MDR Browser nu au fost salvate încă în Contul Google. Așteaptă câteva minute înainte să te deconectezi. Dacă te deconectezi acum, aceste date vor fi șterse.</translation>
+<translation id="1687660168246777811">După ce te conectezi, poți folosi parolele și alte date din Contul Google în MDR Browser. <ph name="SHORTCUT" /> îți poate modifica setările pentru serviciile Google.</translation>
+<translation id="6684821366215134420">Un alt utilizator s-a conectat anterior la MDR Browser pe acest computer ca <ph name="ACCOUNT_EMAIL_LAST" />. Creează un nou utilizator MDR Browser pentru a-ți păstra separat datele.</translation>
+<translation id="4724676981607797757">Nu s-a instalat, din cauza unei erori de protocol neacceptat.</translation>
+<translation id="2065467587095833265">Ieși din MDR Browser oricum?</translation>
+<translation id="6972919806696340123">Tocmai a fost aplicată o actualizare de securitate specială pentru MDR Browser. Repornește acum, iar filele vor fi restabilite.</translation>
+<translation id="3456317363952172806">Nu ai accesat recent site-ul. MDR Browser a eliminat <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> și încă <ph name="COUNT" />.</translation>
+<translation id="546199343847913327">Accesează mai multe informații MDR Browser salvate</translation>
+<translation id="6655337366131331908">Dacă Gemini în MDR Browser este deschis, panoul lateral rămâne deschis când creezi file noi</translation>
+<translation id="479167709087336770">Folosește același verificator ortografic folosit în Căutarea Google. Textul pe care îl introduci în browser este trimis la Google. Poți schimba acest comportament în setări.</translation>
+<translation id="1074062470043687655">Folosește MDR Browser fără un cont</translation>
+<translation id="4723346246352070488">Regula de intrare pentru MDR Browser pentru a permite traficul mDNS.</translation>
+<translation id="882115700940315531">Relansează pentru a actualiza &amp;MDR Browser</translation>
+<translation id="4918086044614829423">Acceptă</translation>
+<translation id="4918844574251943176">Imaginea a fost copiată</translation>
+<translation id="9028081038728158856">Pentru a accesa lista de lecturi și alte date pe toate dispozitivele, conectează-te la MDR Browser</translation>
+<translation id="6624170372726963896">MDR Browser este în modul fundal.</translation>
+<translation id="3357712412121675994">Dă clic pentru a închide dialogul de conectare la MDR Browser</translation>
+<translation id="3163205996600552963">Cu ajutorul profilurilor MDR Browser, poți separa toate informațiile din MDR Browser. Creează profiluri pentru prieteni și familie sau pentru muncă și timp liber.</translation>
+<translation id="2867563665791530360">Contul tău în MDR Browser</translation>
+<translation id="5088350632679445418">Începe un fir nou cu Căutare</translation>
+<translation id="7694469628235884236">MDR Browser are nevoie de permisiune pentru a-ți urmări mâinile</translation>
+<translation id="4412837887439157634">Nu ai accesat recent site-ul. MDR Browser a eliminat <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />, <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Conectează-te la MDR Browser</translation>
+<translation id="5174969993834422967">De obicei blochezi notificările. Ca să-i permiți acestui site să-ți trimită notificări, dă clic pe pictograma de notificare din colțul din dreapta al barei de locație.</translation>
+<translation id="5174983315706567306">Nu există suficient spațiu pe disc.</translation>
+<translation id="5184662919967270437">Se actualizează dispozitivul</translation>
+<translation id="4732881223548539328">Este necesară reautentificarea în contul MDR Browser</translation>
+<translation id="5902606251666248063">Deconectează-te de la MDR Browser</translation>
+<translation id="5234764350956374838">Închide</translation>
+<translation id="5248765037108226189">Poți să redeschizi Căutarea în Chrome pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="1795718903437651329">Deschide linkul într-o fereastră MDR Browser inco&amp;gnito</translation>
+<translation id="5251599664870628153">Butonul Panoul lateral de căutare din bara de instrumente are o pictogramă nouă. Dă clic pe el pentru a pune întrebări în timp ce navighezi cu panoul lateral Căutare.</translation>
+<translation id="5254294706894496832">Poți să fixezi panoul Căutare pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="3776585911507848288">Pentru a aplica modificările, relansează MDR Browser</translation>
+<translation id="5328530575321866681">Descarcă browserul MDR Browser.</translation>
+<translation id="5794779315189846589">Atunci când navighezi în modul incognito, MDR Browser te va avertiza înainte de a încărca un site folosind o conexiune nesecurizată</translation>
+<translation id="3759917131288367400">Caută cu MDR Browser</translation>
+<translation id="4976530349758652279">MDR Browser Updater Internal Service</translation>
+<translation id="8785702970435703454">Folosește-le împreună cu alte funcții Gemini în MDR Browser</translation>
+<translation id="5346389065299425353">Aprofundează căutarea adăugând mai multe file, fișiere și instrumente</translation>
+<translation id="3297943073712945203">MDR Browser a găsit câteva recomandări privind siguranța pe care să le examinezi</translation>
+<translation id="6578666477434983265">Alte profiluri MDR Browser</translation>
+<translation id="5368118228313795342">Cod suplimentar: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Pentru a beneficia de personalizare, include MDR Browser în Activitatea de pe web și din aplicații</translation>
+<translation id="3695535096270971764">Deschide căutarea cu MDR Browser</translation>
+<translation id="2204145301767973622">Află de ce MDR Browser blochează unele fișiere</translation>
+<translation id="4003411774448482947">MDR Browser se actualizează (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele.</translation>
+<translation id="4125335347095960128">Permite conectarea la MDR Browser</translation>
+<translation id="8676776310883036707">Eliminați din MDR Browser</translation>
+<translation id="4622639926532827347">Reduce performanța, dar face MDR Browser mai rezistent la atacuri</translation>
+<translation id="6702144393897379516">Setați MDR Browser ca browser prestabilit</translation>
+<translation id="6438541570702665986">Afișează căutarea cu MDR Browser în bara de activități Windows și activează comanda rapidă de la tastatură</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> – MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser recomandă să întrerupi fila care încetinește browserul}few{MDR Browser recomandă să întrerupi filele care încetinesc browserul}other{MDR Browser recomandă să întrerupi filele care încetinesc browserul}}</translation>
+<translation id="6536080860521889956">Este posibil ca MDR Browser să nu funcționeze corespunzător, deoarece nu mai este acceptat pe această versiune Linux</translation>
+<translation id="5447409524894069858">MDR Browser a blocat descărcarea deoarece fișierul poate dăuna conturilor tale personale și din rețelele sociale</translation>
+<translation id="5029881908017935689">MDR Browser încearcă să modifice parolele. Pentru a permite acest lucru, introdu parola pentru Windows.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Nu mai permite accesul la filă pentru Căutare}few{Nu mai permite accesul la # file pentru Căutare}other{Nu mai permite accesul la # de file pentru Căutare}}</translation>
+<translation id="5524890928877629608">colțul din stânga sus al zonei de căutare: stânga <ph name="LEFT" /> %, sus <ph name="TOP" /> %</translation>
+<translation id="1021244590469317317">Deschide fișierele PDF în MDR Browser</translation>
+<translation id="5557035028197464376">Funcția Căutare în Chrome a fost fixată în bara de instrumente!</translation>
+<translation id="4807424000515955653">Din motive de securitate, MDR Browser dezactivează optimizarea JavaScript când accesezi un site pentru prima dată.
+
+Dacă această pagină nu funcționează conform așteptărilor, încearcă să permiți optimizarea.</translation>
+<translation id="4637588204431169008">Afișează Gemini în MDR Browser în bara de meniu Mac și activează comanda rapidă de la tastatură</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa informațiile salvate și alte date de pe <ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Eroare la pornire: rulează programul de instalare ca utilizator obișnuit, nu ca administrator.</translation>
+<translation id="8794410605212679232">Folosește MDR Browser în mod prestabilit și fixează-l</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Permite accesul la filă pentru Căutare}few{Permite accesul la # file pentru Căutare}other{Permite accesul la # de file pentru Căutare}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Fereastra izolată nu se va mai deschide.}few{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Cele # ferestre izolate nu se vor mai deschide.}other{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Cele # de ferestre izolate nu se vor mai deschide.}}</translation>
+<translation id="5596627076506792578">Mai multe opțiuni</translation>
+<translation id="3887521020527023889">Ratezi funcții noi și remedieri de securitate. Pentru a actualiza MDR Browser, folosește managerul de pachete.</translation>
+<translation id="5608863008645990586">Comută la Gemini Enterprise gestionat de <ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524">O actualizare <ph name="IMPORTANT_UPDATE" /> este gata. Poți să relansezi acum sau să setezi MDR Browser să se actualizeze data viitoare când ecranul rămâne aprins și nefolosit timp de <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Este disponibilă o actualizare MDR Browser}=1{Este disponibilă o actualizare MDR Browser}few{O actualizare MDR Browser este disponibilă de # zile}other{O actualizare MDR Browser este disponibilă de # de zile}}</translation>
+<translation id="983760886331266267">Șterge întotdeauna datele privind site-urile de pe dispozitiv când închizi MDR Browser</translation>
+<translation id="8320686815188409410">Repornește MDR Browser acum</translation>
+<translation id="4145036144870790810">Pentru a primi actualizările MDR Browser viitoare, vei avea nevoie de Windows 10 versiunea 1809 sau o versiune ulterioară. Acest computer folosește o versiune mai veche de Windows 10.</translation>
+<translation id="5669863904928111203">ChromeOS este învechit</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Afișează MDR Browser în această limbă</translation>
+<translation id="569897634095159764">Nu se poate realiza conexiunea la internet. Pentru serverul proxy este necesară autentificarea.</translation>
+<translation id="3611437007936303173">Site-urile și MDR Browser pot folosi AI care rulează direct pe dispozitivul tău pentru funcții precum rezumate, verificare, subtitrări și altele. Aceasta este o funcție separată de Gemini în MDR Browser. <ph name="BEGIN_LINK" />Află mai multe despre AI pe dispozitiv<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Folosind butonul Panoul de căutare din bara de instrumente, poți să redeschizi panoul de căutare pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="8024214579254262509">MDR Browser eliberează memoria din filele inactive. Astfel, filele active și alte aplicații beneficiază de mai multe resurse ale computerului și MDR Browser funcționează rapid. Filele inactive se reactivează automat când revii la ele. <ph name="BEGIN_LINK" />Află mai multe despre Economisirea memoriei<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Dacă uiți expresia de acces sau dorești să modifici această setare, <ph name="SETTINGS_LINK" /> datele MDR Browser din cont</translation>
+<translation id="5446592011018791035">Păstrează parolele, marcajele și istoricul perfect sincronizate pe toate dispozitivele setând MDR Browser ca browser prestabilit.</translation>
+<translation id="5809516625706423866">Nu se poate realiza conexiunea la internet. HTTP Eroare 401 – Acces neautorizat. Verifică-ți configurația de proxy.</translation>
+<translation id="6916518169255602599">Accelerează site-urile cu motorul V8 din MDR Browser, dar reduce ușor rezistența MDR Browser la atacuri. Setarea este dezactivată.</translation>
+<translation id="2755931993508597368">Pentru a folosi și a salva datele MDR Browser în Contul Google, actualizează MDR Browser</translation>
+<translation id="5824893331272123205">Nu s-a putut încărca panoul. Încearcă din nou.</translation>
+<translation id="5840880340010374616">Închide panoul de căutare</translation>
+<translation id="1285727082955518791">Bun venit la MDR Browser</translation>
+<translation id="5871205389137001634">Dă clic pentru a ieși din Căutarea de imagini</translation>
+<translation id="923644507698181077">MDR Browser a descoperit că următoarele elemente conțin programe malware:</translation>
+<translation id="8635087044761476091">MDR Browser verifică periodic dacă browserul are cele mai sigure setări. Te vom anunța dacă trebuie să examinezi ceva.</translation>
+<translation id="5895138241574237353">Reîncepe</translation>
+<translation id="3296543970393848202">Gemini Enterprise în MDR Browser</translation>
+<translation id="6036443005134451447">Ca să ofere funcții precum detectarea escrocheriilor, MDR Browser poate să folosească modele AI care rulează direct pe dispozitivul tău. Când opțiunea este dezactivată, este posibil ca aceste funcții să nu fie disponibile. <ph name="BEGIN_LINK" />Află mai multe despre AI pe dispozitiv<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> – conectare la rețea</translation>
+<translation id="5906655207909574370">Aproape actualizat! Repornește dispozitivul pentru a finaliza actualizarea.</translation>
+<translation id="5924017743176219022">Se conectează la internet…</translation>
+<translation id="5941711191222866238">Minimizează</translation>
+<translation id="7726557317006748594">Personalizează MDR Browser</translation>
+<translation id="3251536219516558689">Poți gestiona oricând contul în MDR Browser din acest meniu.</translation>
+<translation id="5960071705175224773">Setările au fost modificate de o aplicație necunoscută</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Organizația ta închide automat MDR Browser dacă nu este folosit timp de un minut.}few{Organizația ta închide automat MDR Browser dacă nu este folosit timp de # minute.}other{Organizația ta închide automat MDR Browser dacă nu este folosit timp de # de minute.}}</translation>
+<translation id="5990360079535151574">Folosind butonul Activități contextuale din bara de instrumente, poți să redeschizi Activitățile contextuale pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="5996342273201332056">Poți să fixezi panoul lateral Căutare pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="6009821354356307391">Pune altă întrebare</translation>
+<translation id="6040143037577758943">Închide</translation>
+<translation id="2862392938164503900">Pentru a-ți proteja datele, permite browserului MDR Browser să elimine permisiunile de pe site-urile pe care nu le-ai accesat recent. Nu oprește notificările.</translation>
+<translation id="1551638000447709078">&amp;Deschide în MDR Browser</translation>
+<translation id="6069027071882229820">Copiază ca imagine</translation>
+<translation id="1298900054569122106">Extensia <ph name="EXTENSION_NAME" /> a fost adăugată la MDR Browser</translation>
+<translation id="6076631285161795690">Folosind butonul Căutare în Chrome din bara de instrumente, poți să redeschizi Căutarea în Chrome pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="6090632163254655665">Redeschide panoul lateral de căutare</translation>
+<translation id="2957574633366841632">Personalizează și controlează MDR Browser. Este disponibilă o actualizare.</translation>
+<translation id="9177226433421506717">Activată • MDR Browser nu poate verifica de unde provine această extensie</translation>
+<translation id="1499777371593925736">Contul tău în MDR Browser</translation>
+<translation id="6114975763361458436">Închide căutarea în panoul lateral</translation>
+<translation id="3563855669210670892">Permite extensiei să afișeze solicitări de acces în bara de instrumente MDR Browser</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> este periculos, așadar MDR Browser l-a blocat.</translation>
+<translation id="3382329128924824037">În curând, MDR Browser se va închide și va șterge datele</translation>
+<translation id="4498447928743664554">Aici poți comuta între profilurile MDR Browser</translation>
+<translation id="8542687028580250856">Dacă permiți cookie-uri, MDR Browser le poate folosi pentru preîncărcare</translation>
+<translation id="6165508094623778733">Află mai multe</translation>
+<translation id="2495656044333814094">Șterge datele MDR Browser din cont</translation>
+<translation id="1134409530990669747">Fișierul poate fi periculos<ph name="LINE_BREAK" />MDR Browser poate verifica descărcarea dacă introduci parola. Informațiile despre fișier sunt trimise la Navigarea sigură Google, dar conținutul și parola fișierului rămân pe dispozitiv.</translation>
+<translation id="6182736845697986886">Nu s-a instalat, din cauza unei erori interne a serverului de actualizare.</translation>
+<translation id="8470513115801560865">Asigură-te că te-ai conectat la MDR Browser pe <ph name="TARGET_DEVICE_NAME" /> și încearcă din nou să trimiți.</translation>
+<translation id="1716912148125670157">Caută și pune întrebări de oriunde, chiar dacă MDR Browser este minimizat. Permite ca MDR Browser să ruleze în fundal.</translation>
+<translation id="6210269448287455102">Redeschide Căutarea în panoul lateral</translation>
+<translation id="2208630301808872483">Acest computer are deja o versiune mai recentă de MDR Browser. Dacă software-ul nu funcționează, dezinstalați MDR Browser și încercați din nou.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser se va relansa acum}=1{MDR Browser se va relansa într-o secundă}few{MDR Browser se va relansa în # secunde}other{MDR Browser se va relansa în # de secunde}}</translation>
+<translation id="7918499345820270755">MDR Browser se va actualiza când ecranul nu este folosit</translation>
+<translation id="9042200557682389945">Verifică adresele URL folosind o listă de site-uri nesigure, stocată în MDR Browser</translation>
+<translation id="1857801635321867334">Setați MDR Browser ca browser prestabilit</translation>
+<translation id="6248988683584659830">Setări de căutare</translation>
+<translation id="5768573369106274863">MDR Browser descarcă și actualizează automat aceste modele AI</translation>
+<translation id="7202322024822237113">Te deconectezi de la MDR Browser?</translation>
+<translation id="703907233149076370">Aceste file folosesc resurse suplimentare. Pentru a îmbunătăți performanța, permite-i browserului MDR Browser să le dezactiveze.</translation>
+<translation id="1300170359476082780">Personalizează-ți profilul MDR Browser</translation>
+<translation id="2689165476398401510">Denumește profilul MDR Browser</translation>
+<translation id="70244753876328373">O extensie solicită să te conectezi la MDR Browser</translation>
+<translation id="5051215950151668768">Este posibil ca <ph name="FILE_NAME" /> să fie periculos, așadar MDR Browser l-a blocat.</translation>
+<translation id="7016591061930994904">MDR Browser utilizează camera foto.</translation>
+<translation id="4376551080175541365">O altă operație din MDR Browser este în curs de desfășurare. Încearcă din nou mai târziu.</translation>
+<translation id="1352812802191143512">Accesează cu ușurință funcțiile pe care le cunoști, le apreciezi și în care ai încredere setând MDR Browser ca browser prestabilit.</translation>
+<translation id="3626674256610131087">Comandă rapidă pentru MDR Browser</translation>
+<translation id="6980615641538401805">MDR Browser a blocat descărcarea, deoarece fișierul nu este descărcat frecvent și ar putea fi periculos</translation>
+<translation id="4834196391805871040">Sigur doriți să dezinstalați MDR Browser?</translation>
+<translation id="6375219077595103062">Adaugă o comandă rapidă către Managerul de parole</translation>
+<translation id="2904964033495792743">Pentru a continua, conectează-te la MDR Browser ca <ph name="EMAIL" />. Astfel, te asiguri că ai politicile organizației.</translation>
+<translation id="4948733072560162079">Sigla MDR Browser pe un ecran de computer.</translation>
+<translation id="5240687994479642691">MDR Browser este un browser web care rulează pagini web și aplicații cu viteza fulgerului. Este rapid, stabil și ușor de utilizat. Navigați pe web în condiții de mai multă siguranță, beneficiind de o protecție sporită, încorporată în MDR Browser, împotriva programelor malware și a tentativelor de phishing.</translation>
+<translation id="5165949701568372277">MDR Browser rulează mai rapid și funcțiile care folosesc JavaScript ar trebui să ruleze corespunzător</translation>
+<translation id="6434631832954028336">Redeschide panoul de căutare</translation>
+<translation id="6436260184216827876">Căutarea de imagini nu este disponibilă. Încearcă din nou mai târziu.</translation>
+<translation id="6436991218539695041">Pictogramă nouă, aceeași comandă rapidă: dă clic pentru a pune întrebări în timp ce navighezi cu Căutarea în Chrome.</translation>
+<translation id="6442900851116057561">Repornește sistemul de operare Chromium</translation>
+<translation id="1453515997716216224">MDR Browser preîncarcă și mai multe pagini pe care este posibil să le accesezi, astfel încât să se încarce mai rapid când le accesezi.</translation>
+<translation id="6771314673300186309">Descarcă MDR Browser pe telefon pentru a urmări prețurile și a primi alerte atunci când scade prețul pe orice site</translation>
+<translation id="7775116937250217541">Dezactivată • MDR Browser nu poate verifica de unde provine această extensie</translation>
+<translation id="6496182030641285145">Bun venit la profilurile MDR Browser</translation>
+<translation id="7473903236736486137">Când vei deschide din nou MDR Browser pe <ph name="DEVICE_TYPE" />, vei vedea o solicitare de a folosi grupuri de file.</translation>
+<translation id="5005785708011800148">Elimină contul din MDR Browser</translation>
+<translation id="6475125381371849386">Începe un fir nou cu Căutare</translation>
+<translation id="8306683386966109843">Stabilește și ce pagină se afișează când porniți MDR Browser.</translation>
+<translation id="7400108255514476582">Dezinstalați MDR Browser</translation>
+<translation id="8608421510168550599">Comenzile rapide se deschid în MDR Browser</translation>
+<translation id="6534946732446042463">Poți să redeschizi panoul lateral Căutare pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="5053026793939249807">Organizația ta închide MDR Browser dacă nu este folosit timp de <ph name="TIMEOUT_DURATION" />. Datele de navigare au fost șterse. Aici pot fi incluse istoricul, completările automate și descărcările.</translation>
+<translation id="6556755379298048869">Caută folosind o comandă rapidă de la tastatură.</translation>
+<translation id="6021977453281506852">Află mai multe despre <ph name="BEGIN_LINK" />cum îți păstrează MDR Browser datele private<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Modificările acestei setări se vor aplica după ce MDR Browser repornește.</translation>
+<translation id="4800269016600789006">Gestionează extensiile dând clic pe Extensii în meniul principal MDR Browser.</translation>
+<translation id="6393793264476959215">Poți schimba pentru a vedea parolele din alt profil MDR Browser</translation>
+<translation id="9138346227200750912">Pentru a corecta erorile de scriere, MDR Browser trimite la Google textul pe care îl introduci în câmpurile de text</translation>
+<translation id="2036889132506339635">Accesează setările pentru notificări MDR Browser</translation>
+<translation id="6600016381025017075">Caută orice în această pagină</translation>
+<translation id="266420772504160836">Modificările dvs. vor intra în vigoare următoarea dată când reporniți MDR Browser.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Permite accesul la filă pentru Căutare}few{Permite accesul la # file pentru Căutare}other{Permite accesul la # de file pentru Căutare}}</translation>
+<translation id="2565448142926846948">Când vei deschide din nou MDR Browser pe <ph name="DEVICE_TYPE" />, vei vedea o solicitare de a obține cele mai bune funcții de siguranță din MDR Browser.</translation>
+<translation id="41796698353533786">MDR Browser se lansează acum când pornește Windows, astfel că poți începe să navighezi instantaneu. Poți dezactiva această opțiune din setări.</translation>
+<translation id="6644846457769259194">Se actualizează dispozitivul (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser are nevoie de acces la cameră pentru a crea o hartă 3D a lucrurilor din jurul tău</translation>
+<translation id="3806775198983416868">Dacă salvezi marcajele și în Contul Google, poți să urmărești prețurile produselor în MDR Browser și să primești notificări când scad</translation>
+<translation id="6676384891291319759">Accesează internetul</translation>
+<translation id="8825545059166857076">Elimină datele aplicației din MDR Browser</translation>
+<translation id="4815583527890844184">MDR Browser are nevoie de acces la microfon pentru acest site</translation>
+<translation id="6712881677154121168">Eroare la descărcare: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Profilul dvs. nu poate fi utilizat, deoarece provine de la o versiune mai nouă a sistemului de operare MDR Browser.
+
+Este posibil ca unele funcții să nu fie disponibile. Specificați un director de profil diferit sau utilizați o versiune mai nouă de MDR Browser.</translation>
+<translation id="1384458942799108215">Pentru a beneficia de personalizare și alte funcții, include MDR Browser în Activitatea de pe web și din aplicații și în serviciile Google conectate</translation>
+<translation id="7152861318058416438">MDR Browser este instalat deja pentru toți utilizatorii de pe computerul tău.</translation>
+<translation id="6737759643107005803">Revino la serviciul Gemini care nu este gestionat de <ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Pentru a accesa marcajele și alte date pe toate dispozitivele, conectează-te la MDR Browser. Marcajul se va salva în Contul Google după ce te conectezi.</translation>
+<translation id="674891594898436429">Închide căutarea activă în această filă</translation>
+<translation id="3881878251676500087">Accelerează site-urile cu motorul V8 din MDR Browser, dar reduce ușor rezistența MDR Browser la atacuri. Setarea este activată.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Unele date MDR Browser nu au fost salvate încă în Contul Google. Așteaptă câteva minute înainte să te deconectezi. Dacă te deconectezi acum, aceste date (un articol) vor fi șterse.}few{Unele date MDR Browser nu au fost salvate încă în Contul Google. Așteaptă câteva minute înainte să te deconectezi. Dacă te deconectezi acum, aceste date ({count} articole) vor fi șterse.}other{Unele date MDR Browser nu au fost salvate încă în Contul Google. Așteaptă câteva minute înainte să te deconectezi. Dacă te deconectezi acum, aceste date ({count} de articole) vor fi șterse.}}</translation>
+<translation id="6804256634866838775">Închide căutarea activă</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Abonament.</translation>
+<translation id="6831043979455480757">Tradu</translation>
+<translation id="684888714667046800">Nu se poate realiza conexiunea la internet. Dacă folosești un firewall, verifică dacă <ph name="PRODUCT_EXE_NAME" /> se află în lista cu acces permis.</translation>
+<translation id="8056203596858693871">MDR Browser – <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Atinge pentru a continua</translation>
+<translation id="6862030660799253820">Caută această imagine cu Căutarea de imagini</translation>
+<translation id="6869568587896659271">Acces ușor la site-uri sub bara de adrese</translation>
+<translation id="3991455682254668458">MDR Browser a descoperit că <ph name="EXTENSION_NAME" /> conține programe malware</translation>
+<translation id="6877155553248388166">colțul din dreapta jos al zonei de căutare: dreapta <ph name="RIGHT" /> %, jos <ph name="BOTTOM" /> %</translation>
+<translation id="6896758677409633944">Copiază</translation>
+<translation id="6898028264630240901">Poți să fixezi Activități contextuale pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="3374794718328124640">Setează MDR Browser ca browser prestabilit și fixează-l în bara de activități</translation>
+<translation id="409983070043540694">&amp;Gestionează profilurile MDR Browser</translation>
+<translation id="3358242393260110339">Această acțiune:
+          <ph name="LINE_BREAKS" />
+            • va reinițializa pagina de pornire, pagina Filă nouă, motorul de căutare și filele fixate;
+            <ph name="LINE_BREAK" />
+            • va dezactiva extensiile;
+            <ph name="LINE_BREAK" />
+            • va șterge cookie-urile și alte date temporare privind site-urile;
+            <ph name="LINE_BREAK" />
+            • va reinițializa comenzile rapide MDR Browser.
+            <ph name="LINE_BREAKS" />
+            Marcajele, istoricul și parolele salvate nu vor fi afectate.</translation>
+<translation id="6910835500531437823">Ai atins limita de <ph name="BOOKMARK_LIMIT" /> marcaje pentru MDR Browser, așadar unele dintre marcaje nu au fost salvate încă în Contul Google.
+
+Nu poți salva marcaje noi în cont până când nu ștergi câteva. Dacă te deconectezi acum, marcajele nesalvate vor fi șterse.</translation>
+<translation id="3793848831832738082">Deschide linkul într-o fereastră MDR Browser inco&amp;gnito</translation>
+<translation id="6965382102122355670">OK</translation>
+<translation id="8815808393623266036">Introdu expresia de acces pentru a folosi și a salva datele MDR Browser în contul <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7011190694940573312">Nu s-a instalat deoarece această versiune a sistemului de operare nu este acceptată.</translation>
+<translation id="7024536598735240744">Eroare la despachetare: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Fereastra izolată nu se va mai deschide.}few{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Cele # ferestre izolate nu se vor mai deschide.}other{Protecția avansată necesită relansarea MDR Browser pentru a aplica o actualizare. Cele # de ferestre izolate nu se vor mai deschide.}}</translation>
+<translation id="8763384018958982175">Personalizează MDR Browser</translation>
+<translation id="7047386856539490735">Sunt utile aceste rezultate?</translation>
+<translation id="7056949952597412593">Folosind butonul Caută în panoul lateral din bara de instrumente, poți să redeschizi funcția Caută în panoul lateral pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="9120026431281615359">Actualizează MDR Browser</translation>
+<translation id="6527345426867670744">Dacă o imagine nu are o descriere utilă, MDR Browser va încerca să o completeze. Pentru a crea descrieri, imaginile sunt trimise la Google.</translation>
+<translation id="7141270731789036260">Personalizează Chrome for Testing</translation>
+<translation id="6950046614049103707">Poți folosi MDR Browser oricând dai clic pe linkuri în mesaje, documente și alte aplicații</translation>
+<translation id="7201444137290641305">Elimină <ph name="EXTENSION_NAME" /> din MDR Browser</translation>
+<translation id="885121540385308500">Organizația ta șterge datele MDR Browser dacă nu sunt folosite timp de <ph name="TIMEOUT_DURATION" />. Aici pot fi incluse istoricul, completările automate și descărcările.</translation>
+<translation id="4187119701618292487">MDR Browser are nevoie de acces la cameră pentru acest site</translation>
+<translation id="6711616102273631619">MDR Browser nu a putut fi lansat. Încearcă din nou.</translation>
+<translation id="6912734644629098761">Întreabă orice în locul în care te afli, cu Gemini în MDR Browser</translation>
+<translation id="4398559469754379684">Păstrează MDR Browser în bara de andocare pentru a-l accesa rapid oricând</translation>
+<translation id="4751865345409578806">Folosește MDR Browser când dai clic pe linkuri în mesaje, documente și alte aplicații</translation>
+<translation id="7216228761061470870">Când folosești Căutarea de imagini pe computer, titlul paginii, adresa URL și conținutul, inclusiv PDF-urile, sunt trimise la server</translation>
+<translation id="2014887417082704568">Manager de activități - MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele.</translation>
+<translation id="1667400521161666066">Începe să navighezi instantaneu: MDR Browser se poate lansa acum când pornește Windows.</translation>
+<translation id="7274695763216404502">S-a fixat! Folosește din nou Căutarea de imagini din bara de instrumente</translation>
+<translation id="7288567540154601580">File și extensii</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser recomandă să o elimini}few{MDR Browser recomandă să le elimini.}other{MDR Browser recomandă să le elimini.}}</translation>
+<translation id="7746803690592806886">Pentru a permite accesul la conținutul audio de pe sistem, deschide Setările de sistem și permite Înregistrarea audio numai de pe sistem pentru MDR Browser. Apoi va trebui să repornești MDR Browser.</translation>
+<translation id="7299899569525778554">Caută de pe computer</translation>
+<translation id="4365389108252583299">MDR Browser se actualizează</translation>
+<translation id="2357749803247888217">Fișierul de preferințe este fie deteriorat, fie nevalid.
+
+MDR Browser nu poate recupera setările.</translation>
+<translation id="7324051657739063017">Poți să redeschizi Activitățile contextuale pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="7294797017530627416">Numai un utilizator care știe expresia ta de acces îți poate citi datele criptate. Expresia de acces nu este trimisă la sau stocată de Google. Dacă uiți expresia de acces sau dorești să modifici această setare, va trebui să <ph name="BEGIN_LINK" />ștergi datele MDR Browser din cont<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Administratorul sistemului a configurat MDR Browser să deschidă <ph name="ALTERNATIVE_BROWSER_NAME" /> pentru a accesa <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="7352651011704765696">A apărut o eroare</translation>
+<translation id="3822601242289330948">Pentru a primi actualizările MDR Browser viitoare, vei avea nevoie de macOS 13 sau o versiune ulterioară. Acest computer folosește macOS 12.</translation>
+<translation id="4891801662909506178">Nu ai accesat recent site-ul. MDR Browser a eliminat <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Deschide Magazinul web Chrome</translation>
+<translation id="5692263217831920926">Afișează Gemini în MDR Browser în bara de sistem</translation>
+<translation id="7401687852903179959">Caută în acest videoclip cu Căutarea de imagini</translation>
+<translation id="4473785728078388521">MDR Browser este acum browserul tău prestabilit</translation>
+<translation id="6750201704489432283">Continuă de unde ai rămas: MDR Browser restabilește filele de fiecare dată când repornești. Pentru a dezactiva opțiunea, accesează</translation>
+<translation id="7034163284602815540">Importă parolele în MDR Browser</translation>
+<translation id="4651745875476148695">1. Dă clic pe <ph name="BUTTON_LABEL" /> mai jos.
+2. Dă clic pe <ph name="BUTTON_2" /> în setările Windows.
+3. Dă clic pe <ph name="BUTTON_3" /> în notificarea Windows ca să fixezi MDR Browser în bara de activități pentru acces rapid.</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> – MDR Browser pentru dezvoltatori</translation>
+<translation id="7450541714075000668">Text copiat</translation>
+<translation id="2487167405026793260">Pentru a folosi microfonul, permite accesul MDR Browser în <ph name="BEGIN_LINK" />setările de sistem<ph name="END_LINK" /></translation>
+<translation id="7772223000937231493">Pentru a primi actualizările MDR Browser viitoare, vei avea nevoie de Windows 10 sau o versiune ulterioară. Acest computer folosește Windows 7.</translation>
+<translation id="2621394554319476216">Repornești MDR Browser?</translation>
+<translation id="4663504609759561980">Nu se poate instala aceeași versiune de MDR Browser care rulează în prezent. Închideți MDR Browser și încercați din nou.</translation>
+<translation id="6909377318769132928">Probabil că site-urile vor funcționa conform așteptărilor. Dacă te-ai conectat la MDR Browser, când închizi toate ferestrele MDR Browser fără să te deconectezi de la Contul Google, te vei deconecta de pe majoritatea site-urilor.</translation>
+<translation id="7527373353833064142">Poți să redeschizi panoul Căutare pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser se va relansa într-un minut}few{MDR Browser se va relansa în # minute}other{MDR Browser se va relansa în # de minute}}</translation>
+<translation id="6105361195836492204">Pentru a-ți proteja datele, permite browserului MDR Browser să elimine permisiunile de pe site-urile pe care nu le-ai accesat recent.</translation>
+<translation id="7582826101081069259">Redeschide Căutarea în Chrome</translation>
+<translation id="5677580192539590993">Lansează automat MDR Browser pentru a începe să navighezi instantaneu.</translation>
+<translation id="7583399374488819119">Program de instalare <ph name="COMPANY_NAME" /></translation>
+<translation id="7583487342282700781">Pictogramă nouă, aceeași comandă rapidă: dă clic pentru a pune întrebări în timp ce navighezi cu panoul lateral Căutare.</translation>
+<translation id="7603292664535326725">Succes! Acum poți să pui cu ușurință întrebări în timp ce navighezi cu panoul lateral Căutare</translation>
+<translation id="3679789249551543234">MDR Browser utilizează camera foto și microfonul.</translation>
+<translation id="3544387803568155123">Acum ai mai multe funcții disponibile în MDR Browser</translation>
+<translation id="7624307931717240213">Folosim informații ca să îmbunătățim acest serviciu. Consultă Politica de confidențialitate și Termenii și condițiile.</translation>
+<translation id="7649070708921625228">Ajutor</translation>
+<translation id="3065918682458438728">Descarcă aplicația MDR Browser</translation>
+<translation id="7658239707568436148">Anulează</translation>
+<translation id="8493323161032639585">MDR Browser nu este browserul prestabilit</translation>
+<translation id="8711148424413201760">Sincronizează și personalizează MDR Browser pe toate dispozitivele</translation>
+<translation id="3601789857276847830">Actualizare MDR Browser</translation>
+<translation id="7041555827955833506">Lucrul tău este în siguranță în MDR Browser</translation>
+<translation id="7716950018788545737">Sarcinile s-au încheiat.</translation>
+<translation id="77283119132245232">Oferă servicii de urmărire a sistemului pentru <ph name="BROWSER_NAME" />. Dacă acest serviciu este dezactivat, monitorizările performanței create de browser nu vor include evenimente la nivel de sistem, cum ar fi evenimentele de schimbare a contextului și de fire pregătite.</translation>
+<translation id="4039967630031092954">Astfel, se vor șterge datele de navigare de pe acest dispozitiv. Pentru a recupera datele mai târziu, conectează-te la MDR Browser ca <ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">Programul de instalare nu a putut crea un director temporar. Verifică dacă există suficient spațiu liber și dacă ai drepturile necesare pentru a instala software-ul.</translation>
+<translation id="7429838056144769672">Revino la tema MDR Browser prestabilită</translation>
+<translation id="8077296542467137492">Pentru a-ți proteja activitatea în MDR Browser, organizația ta va putea să vadă sau să gestioneze anumite informații când te conectezi la MDR Browser.</translation>
+<translation id="2299642642431535279">Setează MDR Browser ca browser prestabilit și fixează-l în bara de activități</translation>
+<translation id="218059025130615510">Crește eficiența în MDR Browser</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> – MDR Browser Canary</translation>
+<translation id="8126615972119104465">Împiedică persoanele care au acces la traficul tău de internet să vadă ce site-uri accesezi. MDR Browser folosește o conexiune securizată pentru a căuta adresa IP a unui site în DNS (Sistemul denumirilor de domenii).</translation>
+<translation id="7810005234485217901">Poți să fixezi Căutarea de imagini pentru acces ușor</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Există o fereastră incognito sau izolată deschisă. Nu se va redeschide după relansare.}few{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Există # ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}other{Este disponibilă o nouă actualizare pentru MDR Browser, iar aceasta va fi aplicată după ce îl relansezi. Există # de ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}}</translation>
+<translation id="2711815178929807079">Alege la ce date permiți accesul serviciului MDR Browser</translation>
+<translation id="7042547299938468225">Există deja un profil MDR Browser asociat acestui cont pe dispozitiv</translation>
+<translation id="7845233973568007926">Mulțumim pentru instalare. Înainte să folosești <ph name="BUNDLE_NAME" /> trebuie să repornești computerul.</translation>
+<translation id="4474125376530970031">Motorul de căutare a fost schimbat din afara browserului MDR Browser. Pentru a te proteja, MDR Browser l-a resetat la opțiunea prestabilită inițială. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Personalizează MDR Browser pentru a-i oferi un nou aspect</translation>
+<translation id="887173923547940699">Când introduci text în bara de adrese sau în caseta de căutare, MDR Browser trimite ceea ce introduci la motorul de căutare prestabilit, pentru a primi sugestii mai bune. Această opțiune este dezactivată în modul incognito.</translation>
+<translation id="6309706589701930303">MDR Browser nu s-a putut actualiza la cea mai recentă versiune. Astfel, pierzi noi funcții și remedieri de securitate.</translation>
+<translation id="7154970008175314888">Dacă uiți expresia de acces sau dorești să modifici această setare, <ph name="BEGIN_LINK" />șterge datele MDR Browser din cont<ph name="END_LINK" /></translation>
+<translation id="5349171780545442367">Deschide rapid Gemini în MDR Browser oricând ai nevoie</translation>
+<translation id="6787216941289152671">MDR Browser face automat upgrade conexiunilor nesecurizate la HTTPS, dacă este posibil</translation>
+<translation id="173486121211570381">Ai fost conectat(ă) la MDR Browser ca <ph name="USER_EMAIL_ADDRESS" />. Folosește același cont pentru a te conecta din nou.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele.</translation>
+<translation id="7947655529129620297">Poți să fixezi Căutarea în panoul lateral pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="6466067279795015102">Aceasta este o instalare secundară a browserului MDR Browser și nu poate fi setat ca browser prestabilit.</translation>
+<translation id="6825461767064464026">Extensiile, aplicațiile și temele din surse necunoscute pot să dăuneze dispozitivului. MDR Browser recomandă să le instalezi numai din <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /></translation>
+<translation id="8004582292198964060">Browser</translation>
+<translation id="8008233848513969696">Închide panoul lateral de căutare</translation>
+<translation id="2923810244423700839">Odată ce MDR Browser are acces, site-urile web îți vor putea solicita accesul.</translation>
+<translation id="8014387184082426885">Succes! Acum poți să pui cu ușurință întrebări în timp ce navighezi cu panoul Căutare</translation>
+<translation id="5563864125405153735">Fixează MDR Browser în bara de activități pentru a-l accesa rapid oricând</translation>
+<translation id="80471789339884597">Mulțumim pentru instalare. Înainte să folosești <ph name="BUNDLE_NAME" /> trebuie să repornești toate browserele.</translation>
+<translation id="8054112667659782652">Afișează întotdeauna comanda rapidă pentru Căutarea de imagini</translation>
+<translation id="7038390827375361759">Dezactivează rularea MDR Browser în fundal pentru aplicații</translation>
+<translation id="80790299200510644">Căutare de imagini</translation>
+<translation id="8086881907087796310">Nu s-a instalat deoarece computerul nu îndeplinește cerințele minime de hardware.</translation>
+<translation id="8095439028686936591">ChromeOS este actualizat</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> – Google Chrome for Testing</translation>
+<translation id="1553416481296587462">MDR Browser necesită permisiuni pentru locație pentru acest site</translation>
+<translation id="8878092982409633084">Când vei deschide din nou MDR Browser pe <ph name="DEVICE_TYPE" />, vei vedea o solicitare de a activa alertele de urmărire a prețurilor.</translation>
+<translation id="8118331347066725040">Trimite feedback pentru căutare cu Lens</translation>
+<translation id="1552613220356016930">Personalizează MDR Browser</translation>
+<translation id="813913629614996137">Se inițializează...</translation>
+<translation id="8158143604667288086">Poți să fixezi Căutarea în Chrome pentru a pune întrebări în timp ce navighezi</translation>
+<translation id="7908047018987419103">Deschide Gemini în MDR Browser cu o comandă rapidă de la tastatură.</translation>
+<translation id="6348771637869869957">Termenii și condițiile suplimentare pentru MDR Browser</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Există o fereastră incognito sau izolată deschisă. Nu se va redeschide după relansare.}few{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Există # ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}other{Administratorul solicită să relansezi MDR Browser pentru a aplica o actualizare. Există # de ferestre incognito și izolate deschise în toate profilurile. Nu se vor redeschide după relansare.}}</translation>
+<translation id="1237511813905132100">Fișierul este periculos, așadar MDR Browser l-a blocat.</translation>
+<translation id="8177472873527554730">Nu se găsește conținut în pagină</translation>
+<translation id="3599972261725377445">Introdu expresia de acces pentru a folosi și a salva datele MDR Browser în contul <ph name="USER_EMAIL" /></translation>
+<translation id="820759916613250543">Caută în această imagine cu Căutarea de imagini</translation>
+<translation id="8221491193165283816">De obicei blochezi notificările. Ca să-i permiți acestui site să îți trimită notificări, dă clic aici.</translation>
+<translation id="3440832554399680443">Pentru a folosi camera foto, permite accesul MDR Browser în <ph name="BEGIN_LINK" />setările de sistem<ph name="END_LINK" /></translation>
+<translation id="7951297055478539774">MDR Browser nu poate verifica de unde provine această extensie. Ar putea fi nesigură. Elimin-o din MDR Browser ca să nu mai poată vedea și modifica datele tale de pe site-urile pe care le accesezi, inclusiv informațiile cu caracter personal.</translation>
+<translation id="7333991270711747561">Dacă o imagine nu are o descriere utilă, MDR Browser va încerca să o completeze. Pentru a crea descrieri, imaginile sunt trimise la Google. Poți dezactiva această opțiune oricând din setări.</translation>
+<translation id="4125899189859431324">Te conectezi la MDR Browser cu un profil nou?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> s-a conectat deja. Pentru a separa navigarea, conectează-te la MDR Browser în propriul profil ca <ph name="USER_EMAIL_ADDRESS" />. În plus, vei putea accesa parolele și alte date de pe <ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Afișează Gemini în MDR Browser în bara de sistem și activează comanda rapidă de la tastatură</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser te avertizează<ph name="END_LINK" /> cu privire la site-urile și descărcările nesigure</translation>
+<translation id="3863132796450960981">Nu ai accesat recent site-ul. MDR Browser a eliminat <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Cumpără, tradu și identifică ceea ce vezi cu camera foto în MDR Browser pentru iOS</translation>
+<translation id="8947378795159963634">Cod QR pentru conectarea la MDR Browser ca <ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Eroare la pornire: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Organizația ta închide MDR Browser dacă nu este folosit timp de <ph name="TIMEOUT_DURATION" />.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> a folosit MDR Browser anterior</translation>
+<translation id="7064111455461742009">Activează funcția Abilități în MDR Browser</translation>
+<translation id="6464876008415374025">Actualizează MDR Browser pentru a folosi în continuare datele MDR Browser din Contul Google <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7017563325084612354">Pentru a primi actualizările MDR Browser viitoare, vei avea nevoie de Windows 10 sau o versiune ulterioară. Acest computer folosește Windows 8.</translation>
+<translation id="8362914115861174987">Tradu în</translation>
+<translation id="8370517070665726704">Drept de autor <ph name="YEAR" /> Google LLC. Toate drepturile rezervate.</translation>
+<translation id="225449948267550543">Pentru a accesa parolele și multe altele pe toate dispozitivele, conectează-te la MDR Browser. Parola se va salva în Contul Google după ce te conectezi.</translation>
+<translation id="7958494144380612519">Apoi va trebui să repornești MDR Browser.</translation>
+<translation id="271124670300149591">MDR Browser recomandă să o elimini. <ph name="BEGIN_LINK" />Află mai multe despre extensiile acceptate<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Dezvoltatorul a anulat publicarea acestei extensii și ar putea fi nesigură. Elimin-o din MDR Browser ca să nu mai poată vedea și modifica datele tale de pe site-urile pe care le accesezi, inclusiv informațiile cu caracter personal.</translation>
+<translation id="771080512245588564">MDR Browser trebuie să-ți confirme identitatea pentru ca unele date să poată fi salvate în Contul Google și folosite pe toate dispozitivele. Dacă te deconectezi acum, aceste date vor fi șterse.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Relansează MDR Browser în cel mult o zi}few{Relansează MDR Browser în cel mult # zile}other{Relansează MDR Browser în cel mult # de zile}}</translation>
+<translation id="8438543370129609977">Când folosești Căutarea de imagini, titlul paginii, adresa URL și conținutul, inclusiv PDF-urile, sunt trimise la server. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Află mai multe despre Căutarea de imagini din MDR Browser</translation>
+<translation id="4978787386255679457">Arhiva programului de instalare este deteriorată sau nevalidă. Descărcați din nou MDR Browser.</translation>
+<translation id="5378463125013952491">Pentru a folosi și a salva datele MDR Browser în Contul Google, confirmă-ți identitatea</translation>
+<translation id="8738413285522962871">Afișează solicitări pentru conectarea la MDR Browser</translation>
+<translation id="4618144777066638659">MDR Browser nu este actualizat</translation>
+<translation id="6721877385433506872">Mulțumim că ai ales MDR Browser ca browser prestabilit!</translation>
+<translation id="7844707161641251594">MDR Browser îți poate verifica parolele dacă le salvezi</translation>
+<translation id="8525579356836940628">Instalare oprită</translation>
+<translation id="8555465886620020932">Eroare de serviciu: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Unele funcții și extensii MDR Browser au comenzi rapide. Poți alege să le reactivezi.</translation>
+<translation id="8556420416730706394">Poți să fixezi Căutarea de imagini pentru acces ușor. Dă clic pe butonul Fixează din partea de sus a panoului lateral.</translation>
+<translation id="856656450041460113">Caută lista de limbi</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Nu mai permite accesul la filă pentru Căutare}few{Nu mai permite accesul la # file pentru Căutare}other{Nu mai permite accesul la # de file pentru Căutare}}</translation>
+<translation id="4244106580955441131">Mai multe organizații gestionează MDR Browser</translation>
+<translation id="8586442755830160949">Copyright <ph name="YEAR" /> The Chromium Authors. Toate drepturile rezervate.</translation>
+<translation id="6068565345594004897">Se lansează MDR Browser...</translation>
+<translation id="8624541899164515475">Setări, se deschide într-o filă nouă.</translation>
+<translation id="8647316383949836607">Succes! Acum poți să pui cu ușurință întrebări în timp ce navighezi cu Căutarea în panoul lateral</translation>
+<translation id="8648201657708811153">Google Chrome for Testing nu poate fi setat ca browser prestabilit.</translation>
+<translation id="1972372103392424183">Caută cu MDR Browser de oriunde</translation>
+<translation id="1933269241094983930">Stabilește și ce pagină se afișează când porniți MDR Browser sau când căutați din caseta polivalentă.</translation>
+<translation id="2980667808817952765">Pentru a trimite această filă pe alt dispozitiv, conectează-te la MDR Browser pe dispozitivul respectiv</translation>
+<translation id="8712637175834984815">Am înțeles</translation>
+<translation id="4248319187888492693">Te conectezi la MDR Browser?</translation>
+<translation id="8747073452963259673">colțul din stânga jos al zonei de căutare: stânga <ph name="LEFT" /> %, jos <ph name="BOTTOM" /> %</translation>
+<translation id="878572486461146056">Eroare la instalare: administratorul de rețea a aplicat o Politică de grup care împiedică instalarea: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Amintește-mi mai târziu</translation>
+<translation id="3674652007550383894">Trimite acest document la Gemini în MDR Browser pentru a obține o prezentare generală rapidă și a pune întrebări suplimentare</translation>
+<translation id="5969842258749871505">Te conectezi la MDR Browser?</translation>
+<translation id="8826492472752484139">Dă clic pe Manager de parole</translation>
+<translation id="2906751572619665054">Această limbă se folosește pentru a afișa meniuri, setări, alerte și alte texte în MDR Browser</translation>
+<translation id="8862326446509486874">Nu ai drepturile adecvate pentru instalarea la nivel de sistem. Încearcă să rulezi din nou programul de instalare ca Administrator.</translation>
+<translation id="6597656615718771171">Adaugă un profil MDR Browser</translation>
+<translation id="7158150121834287713">Organizația îți solicită să te conectezi la MDR Browser</translation>
+<translation id="8005471285199690251">MDR Browser necesită Windows 10 versiunea 1809 sau o versiune ulterioară.</translation>
+<translation id="5275300997017481059">MDR Browser încearcă să afișeze parolele. Pentru a permite acest lucru, introduceți parola pentru Windows.</translation>
+<translation id="8910309838319708610">Succes! Acum poți să pui cu ușurință întrebări în timp ce navighezi cu Modul AI în Căutare</translation>
+<translation id="584716268658074392">MDR Browser nu mai este browserul prestabilit. Setezi MDR Browser ca browser prestabilit?</translation>
+<translation id="5204627297514505979">Beneficiază de cele mai bune funcții de siguranță de la MDR Browser din mers cu MDR Browser</translation>
+<translation id="8992964100686160326">MDR Browser nu se poate actualiza</translation>
+<translation id="8944232836376404813">Această acțiune:
+          <ph name="LINE_BREAKS" />
+            • va reinițializa pagina de pornire, pagina Filă nouă, motorul de căutare și filele fixate;
+            <ph name="LINE_BREAK" />
+            • va dezactiva extensiile;
+            <ph name="LINE_BREAK" />
+            • va șterge cookie-urile și alte date temporare privind site-urile.
+            <ph name="LINE_BREAKS" />
+            Marcajele, istoricul și parolele salvate nu vor fi afectate.</translation>
+<translation id="2252754842741314409">Afișează comenzile rapide pentru site-uri din MDR Browser</translation>
+<translation id="4901678967723454772">Sigla MDR Browser Enterprise</translation>
+<translation id="5835587107155392454">Nu se poate porni MDR Browser, deoarece a apărut o eroare la deschiderea profilului. Repornește MDR Browser.</translation>
+<translation id="2405163265479832196">pentru a căuta cu MDR Browser sau a personaliza în <ph name="BEGIN_LINK" />Setări<ph name="END_LINK" /></translation>
+<translation id="7910405459297039092">Gestionează profilurile MDR Browser</translation>
+<translation id="3018348487152426112">Folosește tastatura pentru a naviga între Gemini în MDR Browser și fila deschisă.</translation>
+<translation id="5877903563528657501">MDR Browser va elimina modelele AI de pe acest dispozitiv. Este posibil ca unele site-uri și funcții MDR Browser să nu funcționeze.</translation>
+<translation id="9018218886431812662">Instalare finalizată</translation>
+<translation id="349398458773184868">Conectați-vă la MDR Browser</translation>
+<translation id="5248220586226899390">Afișează căutarea cu MDR Browser în bara de meniu Mac și activează comanda rapidă de la tastatură</translation>
+<translation id="6191293790399519785">MDR Browser a blocat descărcarea deoarece fișierul arhivă include alte fișiere care pot ascunde programe malware</translation>
+<translation id="5552718908531824742">Păstrează parolele, marcajele și istoricul perfect sincronizate pe toate dispozitivele. Accesează cu ușurință funcțiile pe care le cunoști și apreciezi actualizând browserul prestabilit la MDR Browser. MDR Browser va fi fixat în bara de activități pentru acces rapid.</translation>
+<translation id="5756564865895503303">Pentru a accesa parolele și alte date de pe <ph name="DEVICE" />, conectează-te la MDR Browser</translation>
+<translation id="7685885458209637136">Conectează-te la MDR Browser când te conectezi la alte servicii Google</translation>
+<translation id="6731586938795224195">MDR Browser s-a închis automat</translation>
+<translation id="3266787419781006418">MDR Browser nu este actualizat</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser se va relansa într-o oră}few{MDR Browser se va relansa în # ore}other{MDR Browser se va relansa în # de ore}}</translation>
+<translation id="9106236359747881194">Selectează text pentru a căuta</translation>
+<translation id="7260170448058109008">Pentru a primi actualizările MDR Browser viitoare, vei avea nevoie de Windows 10 sau o versiune ulterioară. Acest computer folosește Windows 8.1.</translation>
+<translation id="6902550128286929043">Deschide linkul într-o &amp;filă MDR Browser nouă</translation>
+<translation id="911206726377975832">Ștergi și datele de navigare?</translation>
+<translation id="9118146721060781133">Butonul Activități contextuale din bara de instrumente are o pictogramă nouă. Dă clic pe el pentru a pune întrebări în timp ce navighezi cu Activități contextuale.</translation>
+<translation id="9148058034647219655">Ieși</translation>
+<translation id="2639644736950441120">Continuă de unde ai rămas: MDR Browser poate restabili filele de fiecare dată când repornești. Pentru a activa opțiunea, accesează</translation>
+<translation id="1319596100618508536">Administratorul de sistem a configurat MDR Browser să deschidă un browser secundar pentru a accesa <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="9165824416732784256">Succes! Acum poți să pui cu ușurință întrebări în timp ce navighezi cu Căutarea în Chrome</translation>
+<translation id="2206783927387257719">Relansează pentru a actualiza &amp;MDR Browser</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Personalizează MDR Browser</translation>
+<translation id="8422421721161951566">Este posibil ca MDR Browser să nu funcționeze corespunzător, deoarece nu mai este acceptat pe Windows XP sau Windows Vista</translation>
+<translation id="945522503751344254">Trimite feedback</translation>
+<translation id="1287537360488082646">Cine folosește MDR Browser?</translation>
+<translation id="3878333146968184065">Beneficiază de cel mai înalt nivel de securitate de la MDR Browser</translation>
+<translation id="983803489796659991">Nu s-a instalat deoarece serverul de actualizare nu are date hash pentru aplicație.</translation>
+<translation id="2011887200709891219">Folosește MDR Browser fără cont</translation>
+<translation id="985602178874221306">The Chromium Authors</translation>
+<translation id="989970834842471429">Selectează orice text sau imagine pentru a căuta folosind Căutarea de imagini</translation>
+<translation id="622709967264914410">Pentru a folosi locația, permite accesul MDR Browser în <ph name="BEGIN_LINK" />setările de sistem<ph name="END_LINK" /></translation>
+</translationbundle>

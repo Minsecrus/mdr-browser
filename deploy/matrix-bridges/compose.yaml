@@ -1,0 +1,203 @@
+# Adapted from Rave's deploy/stack/docker-compose.yml (MIT, see LICENSE.rave).
+name: mdr-matrix
+x-bridge: &bridge
+  restart: unless-stopped
+  depends_on:
+    chat-init:
+      condition: service_completed_successfully
+    matrix:
+      condition: service_started
+  entrypoint: ["sh", "/stack/bridge-start.sh"]
+x-telegram: &telegram
+  TELEGRAM_API_ID: "${TELEGRAM_API_ID:-}"
+  TELEGRAM_API_HASH: "${TELEGRAM_API_HASH:-}"
+
+services:
+  chat-init:
+    image: alpine:3.22
+    network_mode: none
+    restart: "no"
+    command: ["sh", "/stack/init.sh"]
+    environment:
+      <<: *telegram
+      CHAT_BRIDGES: "${CHAT_BRIDGES:-none}"
+      MATRIX_PORT: "${MATRIX_PORT:-18080}"
+    volumes:
+      - ./init.sh:/stack/init.sh:ro
+      - chat-config:/chat-config
+      - matrix-data:/hs-data:ro
+      - whatsapp-config:/bridges/whatsapp
+      - signal-config:/bridges/signal
+      - telegram-config:/bridges/telegram
+      - gmessages-config:/bridges/gmessages
+      - slack-config:/bridges/slack
+      - facebook-config:/bridges/facebook
+      - instagram-config:/bridges/instagram
+      - linkedin-config:/bridges/linkedin
+      - bluesky-config:/bridges/bluesky
+      - twitter-config:/bridges/twitter
+
+  matrix-admin:
+    image: &homeserver forgejo.ellis.link/continuwuation/continuwuity:v26.11.1
+    network_mode: none
+    restart: "no"
+    depends_on:
+      chat-init:
+        condition: service_completed_successfully
+    environment:
+      CONTINUWUITY_CONFIG: /chat-config/continuwuity-admin.toml
+    volumes: &homeserver-volumes
+      - chat-config:/chat-config:ro
+      - matrix-data:/var/lib/continuwuity
+    tmpfs:
+      - /noop
+    # The admin CLI echoes the initial passwords.
+    logging:
+      driver: none
+
+  matrix:
+    image: *homeserver
+    restart: unless-stopped
+    depends_on:
+      matrix-admin:
+        condition: service_completed_successfully
+    environment:
+      CONTINUWUITY_CONFIG: /chat-config/continuwuity.toml
+    volumes: *homeserver-volumes
+    ports:
+      - "127.0.0.1:${MATRIX_PORT:-18080}:8008"
+
+  mautrix-whatsapp:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/whatsapp:v0.2612.0
+    profiles: ["whatsapp"]
+    environment:
+      BRIDGE: whatsapp
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - whatsapp-config:/config:ro
+      - whatsapp-data:/data
+
+  mautrix-signal:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/signal:v0.2612.0
+    profiles: ["signal"]
+    environment:
+      BRIDGE: signal
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - signal-config:/config:ro
+      - signal-data:/data
+
+  mautrix-telegram:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/telegram:v0.2612.0
+    profiles: ["telegram"]
+    environment:
+      <<: *telegram
+      BRIDGE: telegram
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - telegram-config:/config:ro
+      - telegram-data:/data
+
+  mautrix-gmessages:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/gmessages:v0.2612.0
+    profiles: ["gmessages"]
+    environment:
+      BRIDGE: gmessages
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - gmessages-config:/config:ro
+      - gmessages-data:/data
+
+  mautrix-slack:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/slack:v0.2612.0
+    profiles: ["slack"]
+    environment:
+      BRIDGE: slack
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - slack-config:/config:ro
+      - slack-data:/data
+
+  mautrix-facebook:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/meta:v0.2612.0
+    profiles: ["facebook"]
+    environment:
+      BRIDGE: facebook
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - facebook-config:/config:ro
+      - facebook-data:/data
+
+  mautrix-instagram:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/meta:ig-v0.2612.0
+    profiles: ["instagram"]
+    environment:
+      BRIDGE: instagram
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - instagram-config:/config:ro
+      - instagram-data:/data
+
+  mautrix-linkedin:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/linkedin:v0.2611.0
+    profiles: ["linkedin"]
+    environment:
+      BRIDGE: linkedin
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - linkedin-config:/config:ro
+      - linkedin-data:/data
+
+  mautrix-bluesky:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/bluesky:v0.2510.0
+    profiles: ["bluesky"]
+    environment:
+      BRIDGE: bluesky
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - bluesky-config:/config:ro
+      - bluesky-data:/data
+
+  mautrix-twitter:
+    <<: *bridge
+    image: dock.mau.dev/mautrix/twitter:v0.2612.0
+    profiles: ["twitter"]
+    environment:
+      BRIDGE: twitter
+    volumes:
+      - ./bridge-start.sh:/stack/bridge-start.sh:ro
+      - twitter-config:/config:ro
+      - twitter-data:/data
+
+volumes:
+  chat-config:
+  matrix-data:
+  whatsapp-config:
+  whatsapp-data:
+  signal-config:
+  signal-data:
+  telegram-config:
+  telegram-data:
+  gmessages-config:
+  gmessages-data:
+  slack-config:
+  slack-data:
+  facebook-config:
+  facebook-data:
+  instagram-config:
+  instagram-data:
+  linkedin-config:
+  linkedin-data:
+  bluesky-config:
+  bluesky-data:
+  twitter-config:
+  twitter-data:

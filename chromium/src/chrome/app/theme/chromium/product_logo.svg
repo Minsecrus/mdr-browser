@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="16" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C1F66"/>
+      <stop offset="52%" stop-color="#1A56F0"/>
+      <stop offset="100%" stop-color="#0BB8D9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72" cy="54" r="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CC4FF" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#091542" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="36" y1="12" x2="220" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="leftWing" x1="56" y1="68" x2="132" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DDF4FF"/>
+      <stop offset="100%" stop-color="#9BD4FF"/>
+    </linearGradient>
+    <linearGradient id="rightWing" x1="126" y1="68" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF6FF"/>
+    </linearGradient>
+    <linearGradient id="foldShade" x1="118" y1="126" x2="156" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B226B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0B226B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="128" y1="54" x2="128" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#7EE8FA"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#07133B" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Material 3 Squircle Vessel -->
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#glow)"/>
+  <rect x="13.5" y="13.5" width="229" height="229" rx="54.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+
+  <!-- Sculptural Origami Prism "M" Mark (exact mirror-symmetric folded ribbons) -->
+  <g filter="url(#softShadow)">
+    <!-- Left Pillar + Center-Descending Prism Facet -->
+    <path d="M 56 184 V 82 C 56 69.5 70.8 63.4 79.4 72.4 L 141.5 137.4 L 128 159.5 L 86 115.6 V 184 C 86 191.5 80 197 71 197 C 62 197 56 191.5 56 184 Z" fill="url(#leftWing)"/>
+
+    <!-- Subtle Origami Crease Shadow at Center Fold -->
+    <polygon points="107.5,138.1 141.5,137.4 128,159.5" fill="url(#foldShade)"/>
+
+    <!-- Right Pillar + Overlapping Ascending Luminous Facet (mirror-symmetric slope) -->
+    <path d="M 170 184 V 115.6 L 136.4 150.7 C 131.8 155.5 124.2 155.5 119.6 150.7 L 114.5 145.4 L 176.6 72.4 C 185.2 63.4 200 69.5 200 82 V 184 C 200 191.5 194 197 185 197 C 176 197 170 191.5 170 184 Z" fill="url(#rightWing)"/>
+
+    <!-- Optical Prism Aperture Diamond Accent -->
+    <path d="M 128 54 L 140.5 70.5 L 128 87 L 115.5 70.5 Z" fill="url(#spark)"/>
+  </g>
+</svg>

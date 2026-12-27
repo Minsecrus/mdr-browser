@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="en-GB">
+<translation id="130631256467250065">Your changes will take effect the next time that you restart your device.</translation>
+<translation id="4510386375760545721">MDR Browser tip: Save passwords</translation>
+<translation id="3406301702272718267">Go to
+          the MDR Browser menu &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          and make sure that your configuration is set to 'no proxy' or 'direct'.</translation>
+<translation id="100998174468990691">Crash reporting is not available in MDR Browser.</translation>
+<translation id="1837347351914624083">You're viewing a secure MDR Browser page</translation>
+<translation id="3337265182819501558">MDR Browser is trying to modify settings for filling payment methods.</translation>
+<translation id="1532389757857838362">MDR Browser logo</translation>
+<translation id="204792206127756647">MDR Browser tip: Enhanced Safe Browsing</translation>
+<translation id="4217664567383622017">MDR Browser is trying to edit payment methods.</translation>
+<translation id="1424172518872979763">MDR Browser is made possible by the <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> open source project and other <ph name="BEGIN_LINK_OSS" />open source software<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">This page has been blocked by MDR Browser</translation>
+<translation id="4338946081076619459">Allow MDR Browser to access the network in your firewall or antivirus
+          settings.</translation>
+<translation id="4949828774841497663">Go to Applications &gt; System Settings &gt; Network, select the
+          active network, click the Details... button and deselect any proxies
+          that may have been selected.</translation>
+<translation id="3539274324104543820">Reminder: MDR Browser’s best safety features in your pocket</translation>
+<translation id="6219641124884660544">Go to
+          the MDR Browser menu &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Network and Internet &gt; Proxy
+          and deselect 'Automatically detect settings'.</translation>
+<translation id="7867798721740330933">These pages are intended for use by MDR Browser developers, and may not be actively maintained or tested. To enable them, navigate to <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, click the button to enable debug pages and then navigate to this page again.</translation>
+<translation id="5536886810970174710">MDR Browser is also made possible by other <ph name="BEGIN_LINK_OSS" />open-source software<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Your changes will take effect the next time you relaunch MDR Browser.</translation>
+<translation id="2433193051349535249">MDR Browser needs Bluetooth access to continue pairing. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Use the MDR Browser app to take the safety of MDR Browser on the go</translation>
+<translation id="3445560605800983931">MDR Browser is made possible by the <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> open-source project.</translation>
+<translation id="8898696938778252876">Go to
+          the MDR Browser menu &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          and deselect "<ph name="NO_PREFETCH_DESCRIPTION" />".
+          If this does not resolve the issue, we recommend selecting this option
+          again for improved performance.</translation>
+<translation id="8597726643333341451">You're viewing a secure Chrome for testing page</translation>
+<translation id="7649008147306903635">MDR Browser didn't shut down correctly.</translation>
+<translation id="48736535231418350">MDR Browser tip: Search with Lens</translation>
+</translationbundle>

@@ -1,0 +1,298 @@
+/* mdr://scripts — UserScripts, Writable Web & Site Controls Hub */
+
+.scr-shell {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 52px);
+}
+
+.scr-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--mdr-chrome-toolbar-bg, var(--md-sys-color-surface));
+  border-bottom: 0;
+  flex-wrap: wrap;
+}
+
+/* Split UserScripts Workbench */
+.scr-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: calc(100vh - 96px);
+}
+
+@media (max-width: 860px) {
+  .scr-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scr-sidebar {
+  background: var(--md-sys-color-surface);
+  border-right: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 8px;
+  min-height: 0;
+}
+
+.scr-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scr-item {
+  border-radius: var(--md-sys-shape-corner-md);
+  background: transparent;
+  border: 0;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.scr-item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+}
+
+.scr-item.active {
+  background: var(--md-sys-color-secondary-container);
+}
+
+.scr-item.disabled {
+  opacity: 0.6;
+}
+
+.scr-drop-hint {
+  border: 1.5px dashed var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-md);
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.scr-drop-hint.dragover {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Editor Pane */
+.scr-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 18px 24px;
+  gap: 12px;
+}
+
+.scr-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.scr-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.scr-tag.start {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-success);
+}
+
+.scr-tag.grant {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* Monospace Editor + Line Numbers + Optional Syntax Split */
+.scr-editor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.scr-editor-grid.with-preview {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 1080px) {
+  .scr-editor-grid.with-preview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scr-code-shell {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  height: 390px;
+  border-radius: var(--md-sys-shape-corner-md);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  overflow: hidden;
+}
+
+.scr-code-shell:focus-within {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+}
+
+.scr-gutter {
+  margin: 0;
+  padding: 10px 8px 10px 4px;
+  text-align: right;
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  user-select: none;
+  overflow: hidden;
+}
+
+.scr-textarea {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  padding: 10px 12px;
+  margin: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+}
+
+.scr-preview {
+  height: 390px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--md-sys-shape-corner-md);
+  border: 0;
+  background: var(--md-sys-color-surface-container-low);
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow: auto;
+  white-space: pre;
+}
+
+/* M3 Syntax Highlight Tokens */
+.syn-meta { color: var(--md-sys-color-primary); font-weight: 600; }
+.syn-cmt { color: var(--md-sys-color-outline); font-style: italic; }
+.syn-kw { color: var(--md-sys-color-tertiary); font-weight: 600; }
+.syn-gm { color: var(--md-sys-color-success); font-weight: 600; }
+.syn-str { color: var(--md-sys-color-warning); }
+.syn-num { color: var(--md-sys-color-primary); }
+
+/* Writable Web & Site Prefs Page Container */
+.scr-page-pad {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.scr-page-pad .mdr-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 0;
+}
+
+.scr-patch-form {
+  display: grid;
+  grid-template-columns: 180px 130px 1fr 1.2fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .scr-patch-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Containers Cards */
+.scr-container-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.scr-container-card {
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scr-color-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.scr-kv-add {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scr-site-table-wrap {
+  overflow-x: auto;
+}
+
+.scr-site-table select,
+.scr-site-table input[type='number'] {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+}

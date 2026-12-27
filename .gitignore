@@ -1,0 +1,25 @@
+# Complete upstream checkout and build directories. Only the files listed
+# in scripts/chromium-overlay.txt are tracked under chromium/src.
+/chromium/*
+!/chromium/.gclient
+/depot_tools/
+/downloads/
+/dist/
+/profile/
+/profile-*/
+/.matrix-test/
+/.matrix-server/
+node_modules/
+/mdr-ui/dist/
+.test-tools/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

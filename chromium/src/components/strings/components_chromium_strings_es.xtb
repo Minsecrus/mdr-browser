@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="es">
+<translation id="130631256467250065">Los cambios se aplicarán la próxima vez que reinicies el dispositivo.</translation>
+<translation id="4510386375760545721">Consejo de MDR Browser: guarda contraseñas</translation>
+<translation id="3406301702272718267">Accede al menú de MDR Browser, haz clic en <ph name="SETTINGS_TITLE" /> &gt; <ph name="SYSTEM_TITLE" /> &gt; <ph name="PROXIES_TITLE" /> y asegúrate de que esté seleccionada la opción de configuración sin proxy o directa.</translation>
+<translation id="100998174468990691">Los informes de errores no se encuentran disponibles en MDR Browser.</translation>
+<translation id="1837347351914624083">Estás viendo una página de MDR Browser segura</translation>
+<translation id="3337265182819501558">MDR Browser está intentando modificar la configuración para completar los métodos de pago.</translation>
+<translation id="1532389757857838362">Logotipo de MDR Browser</translation>
+<translation id="204792206127756647">Consejo de MDR Browser: Navegación segura mejorada</translation>
+<translation id="4217664567383622017">MDR Browser está intentando editar los métodos de pago.</translation>
+<translation id="1424172518872979763">MDR Browser se ha creado gracias al proyecto de software libre <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> y a otro <ph name="BEGIN_LINK_OSS" />software libre<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">MDR Browser ha bloqueado esta página</translation>
+<translation id="4338946081076619459">Configura tu cortafuegos o tu antivirus para permitir el acceso de MDR Browser
+          a la red.</translation>
+<translation id="4949828774841497663">Ve a Aplicaciones &gt; Ajustes del sistema &gt; Red, selecciona la red activa, haz clic en el botón Detalles... y desmarca los proxies que puedan estar seleccionados.</translation>
+<translation id="3539274324104543820">Recordatorio: Las mejores funciones de seguridad de MDR Browser en tu bolsillo</translation>
+<translation id="6219641124884660544">Ve al menú de MDR Browser &gt; <ph name="SETTINGS_TITLE" /> &gt; <ph name="SYSTEM_TITLE" /> &gt; <ph name="PROXIES_TITLE" /> &gt; Red e Internet &gt; Proxy y desmarca la opción Detectar configuración automáticamente.</translation>
+<translation id="7867798721740330933">Estas páginas están pensadas para que las usen los desarrolladores de MDR Browser y es posible que no se mantengan ni se prueben activamente. Para habilitarlas, ve a <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, haz clic en el botón para habilitar las páginas de depuración y vuelve a esta página.</translation>
+<translation id="5536886810970174710">MDR Browser también se ha podido crear gracias a otro <ph name="BEGIN_LINK_OSS" />software libre<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Los cambios se aplicarán la próxima vez que reinicies MDR Browser.</translation>
+<translation id="2433193051349535249">MDR Browser necesita acceso al Bluetooth para continuar 
+ con la vinculación. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Usa la aplicación MDR Browser para contar con la seguridad de MDR Browser en cualquier lugar</translation>
+<translation id="3445560605800983931">MDR Browser se ha podido crear gracias al proyecto de software libre <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Accede al
+          menú de MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          y desactiva la opción "<ph name="NO_PREFETCH_DESCRIPTION" />".
+          Si esto no soluciona el problema, te recomendamos que vuelvas a seleccionar esta opción
+          para conseguir un mejor rendimiento.</translation>
+<translation id="8597726643333341451">Estás viendo una página segura de Chrome for Testing</translation>
+<translation id="7649008147306903635">MDR Browser no se ha cerrado correctamente.</translation>
+<translation id="48736535231418350">Consejo de MDR Browser: busca con Lens</translation>
+</translationbundle>

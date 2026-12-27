@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="da">
+<translation id="130631256467250065">Dine ændringer træder i kraft, næste gang du genstarter din enhed.</translation>
+<translation id="4510386375760545721">Tip til MDR Browser: Gem adgangskoder</translation>
+<translation id="3406301702272718267">Gå til
+          MDR Browser-menuen &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          , og sørg for, at din konfiguration er indstillet til "ingen proxy" eller "direkte".</translation>
+<translation id="100998174468990691">Nedbrudsrapportering er ikke tilgængeligt i MDR Browser.</translation>
+<translation id="1837347351914624083">Du ser en sikker MDR Browser-side</translation>
+<translation id="3337265182819501558">MDR Browser forsøger at ændre indstillinger for udfyldning af betalingsmetoder.</translation>
+<translation id="1532389757857838362">MDR Browser-logo</translation>
+<translation id="204792206127756647">Tip til MDR Browser: Udvidet beskyttet browsing</translation>
+<translation id="4217664567383622017">MDR Browser forsøger at redigere betalingsmetoder.</translation>
+<translation id="1424172518872979763">MDR Browser er realiseret ved hjælp af <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />-open source-projektet og anden <ph name="BEGIN_LINK_OSS" />open source-software<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">MDR Browser har blokeret denne side</translation>
+<translation id="4338946081076619459">Tillad, at MDR Browser får adgang til netværket i dine indstillinger for firewall eller
+        antivirus.</translation>
+<translation id="4949828774841497663">Gå til Apps &gt; Systemindstillinger &gt; Netværk, vælg det aktive netværk, klik på knappen Oplysninger…, og fravælg eventuelle proxyer, der måtte være valgt.</translation>
+<translation id="3539274324104543820">Påmindelse: Få MDR Browsers bedste sikkerhedsfunktioner med i lommen</translation>
+<translation id="6219641124884660544">Gå til
+          MDR Browser-menuen &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Netværk og internet &gt; Proxy,
+          og fravælg "Registrer indstillinger automatisk".</translation>
+<translation id="7867798721740330933">Disse sider er beregnet til brug af MDR Browser-udviklere og vedligeholdes eller testes muligvis ikke aktivt. Hvis du vil aktivere dem, skal du gå til <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, klikke på knappen for at aktivere fejlretningssider og derefter gå til denne side igen.</translation>
+<translation id="5536886810970174710">MDR Browser leveres også ved hjælp af andet <ph name="BEGIN_LINK_OSS" />open source-software<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Dine ændringer træder i kraft, næste gang du genstarter MDR Browser.</translation>
+<translation id="2433193051349535249">MDR Browser skal have adgang til Bluetooth for at fortsætte 
+ parringen. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Brug MDR Browser-appen til at få MDR Browsers sikkerhedsfunktioner med på farten</translation>
+<translation id="3445560605800983931">MDR Browser leveres ved hjælp af open source-projektet <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Gå til
+          MDR Browser-menuen &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          og fjern markeringen af "<ph name="NO_PREFETCH_DESCRIPTION" />".
+          Hvis det ikke løser problemet, bør du markere dette afkrydsningsfelt
+          igen for at forbedre effektiviteten.</translation>
+<translation id="8597726643333341451">Du ser en sikker Chrome for Testing-side</translation>
+<translation id="7649008147306903635">MDR Browser blev ikke afsluttet korrekt.</translation>
+<translation id="48736535231418350">Tip til MDR Browser: Søg med Lens</translation>
+</translationbundle>

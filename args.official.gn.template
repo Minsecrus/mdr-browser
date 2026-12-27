@@ -1,0 +1,27 @@
+# Chromium 160.x 正式发版 Official 构建模板（ThinLTO + PGO）
+# 复制到 d:\Projects\mdr-browser\chromium\src\out\Official\args.gn 使用
+# 仅用于正式发版 / 打包 mini_installer；日常开发请继续使用 out/Release（~6.6s 增量链接）
+
+target_cpu = "x64"
+
+# 正式发布优化：自动启用 ThinLTO + PGO（chrome_pgo_phase = 2）+ 链接期折叠（ICF）
+is_debug = false
+dcheck_always_on = false
+is_official_build = true
+is_component_build = false
+
+# 使用上游 Chromium 160 win64 官方 PGO profile（位于 chrome/build/pgo_profiles/）
+# 若离线且无本地 .profdata，可临时改为 0
+chrome_pgo_phase = 2
+
+# 32 GB RAM 机器必备：显式关闭调试符号（Official 默认会开启高符号级别，会导致磁盘与链接内存暴涨）
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+
+# 如果 32 GB 内存下 ThinLTO 链接 OOM，可取消下一行注释，退回“Official + PGO（无 ThinLTO）”折中方案：
+# use_thin_lto = false
+
+# 开启常见音视频解码（H.264 / AAC / MP4，个人自用强烈建议开启；注意商业分发专利授权限制）
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"

@@ -1,0 +1,1371 @@
+/* ==========================================================================
+   mdr://home — Swiss Editorial × Ambient Kinetic Minimalism
+   Blockless architecture · HCT Dynamic Atmosphere · Refined Typography
+   ========================================================================== */
+
+/* Unified seamless canvas: top edge matches live Chromium toolbar color exactly */
+html,
+body {
+  background-color: var(--mdr-chrome-toolbar-bg, var(--md-sys-color-surface));
+}
+
+/* Living Full-Viewport Stage */
+.home-stage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: clip;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* ── Layer 1: Seamless Atmospheric Base, Feathered Dot Grid & Diffused Aura ─ */
+
+.home-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+  /* Diffuse smoothly from exact toolbar color at y=0 into page surface below */
+  background: linear-gradient(
+    to bottom,
+    var(--mdr-chrome-toolbar-bg, var(--md-sys-color-surface)) 0%,
+    color-mix(
+        in srgb,
+        var(--mdr-chrome-toolbar-bg, var(--md-sys-color-surface)) 62%,
+        var(--md-sys-color-surface) 38%
+      )
+      120px,
+    var(--md-sys-color-surface) 280px,
+    var(--md-sys-color-surface) 100%
+  );
+}
+
+.home-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--md-sys-color-on-surface) 10.5%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  background-position: center top;
+  /* Feathered top edge + wide radial falloff so dots emerge gently below top chrome */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.38) 12%, #000 28%),
+    radial-gradient(ellipse 84% 76% at 50% 42%, #000 18%, transparent 82%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.38) 12%, #000 28%),
+    radial-gradient(ellipse 84% 76% at 50% 42%, #000 18%, transparent 82%);
+  mask-composite: intersect;
+}
+
+:root[data-theme='dark'] .home-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent) 1px,
+    transparent 1px
+  );
+}
+
+:root[data-theme='paper'] .home-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent) 1px,
+    transparent 1px
+  );
+}
+
+.home-aura {
+  position: absolute;
+  inset: 0;
+  opacity: 0.96;
+  contain: layout paint style;
+  /* Softly feather top edge so ambient glow diffuses naturally instead of hard-clipping */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 6%,
+    rgba(0, 0, 0, 0.68) 18%,
+    #000 34%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 6%,
+    rgba(0, 0, 0, 0.68) 18%,
+    #000 34%
+  );
+}
+
+.home-aura::before,
+.home-aura::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.home-aura::before {
+  width: min(1080px, 92vw);
+  height: min(760px, 86vh);
+  top: -2vh;
+  left: 6%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--md-sys-color-primary) 15%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-primary) 8.5%, transparent) 34%,
+    color-mix(in srgb, var(--md-sys-color-primary) 3%, transparent) 64%,
+    transparent 100%
+  );
+}
+
+.home-aura::after {
+  width: min(1020px, 88vw);
+  height: min(740px, 84vh);
+  top: 4vh;
+  right: 4%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 12.5%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 6.5%, transparent) 36%,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 2%, transparent) 68%,
+    transparent 100%
+  );
+}
+
+/* Defer continuous GPU drift animation until after initial frame composite */
+.home-stage.home-ready .home-aura::before {
+  will-change: transform;
+  animation: home-aura-drift-a 24s ease-in-out infinite alternate;
+}
+
+.home-stage.home-ready .home-aura::after {
+  will-change: transform;
+  animation: home-aura-drift-b 28s ease-in-out infinite alternate;
+}
+
+:root[data-theme='dark'] .home-aura::before {
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--md-sys-color-primary) 17%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-primary) 9.5%, transparent) 36%,
+    color-mix(in srgb, var(--md-sys-color-primary) 3%, transparent) 66%,
+    transparent 100%
+  );
+}
+
+:root[data-theme='dark'] .home-aura::after {
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 14%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 7.5%, transparent) 38%,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 2.2%, transparent) 68%,
+    transparent 100%
+  );
+}
+
+:root[data-theme='paper'] .home-aura::before {
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--md-sys-color-primary) 8.5%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-primary) 4%, transparent) 40%,
+    color-mix(in srgb, var(--md-sys-color-primary) 1.2%, transparent) 72%,
+    transparent 100%
+  );
+}
+
+:root[data-theme='paper'] .home-aura::after {
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 6.5%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 3%, transparent) 42%,
+    color-mix(in srgb, var(--md-sys-color-tertiary) 1%, transparent) 74%,
+    transparent 100%
+  );
+}
+
+@keyframes home-aura-drift-a {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes home-aura-drift-b {
+  0% {
+    transform: translate3d(2%, 2%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-5%, -3%, 0) scale(0.96);
+  }
+}
+
+/* ── Quiet Top-Right Floating Micro-Controls ─────────────────────────────── */
+
+.home-corner {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.54;
+  transition: opacity 200ms var(--md-sys-motion-standard-easing);
+}
+
+.home-corner:hover,
+.home-corner:focus-within {
+  opacity: 1;
+}
+
+.home-corner-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 180ms var(--md-sys-motion-enter-easing);
+}
+
+.home-corner-btn:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.home-corner-btn:active {
+  transform: scale(0.94);
+}
+
+/* ── Main Architectural Shell (Zero Scroll at 1440×900) ──────────────────── */
+
+.home-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1008px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vh, 48px) 24px clamp(18px, 3vh, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 4vh, 40px);
+}
+
+.home-center-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4.6vh, 48px);
+  padding-top: clamp(8px, 2.2vh, 24px);
+}
+
+/* ── Layer 2: Sculptural Clock + Floating Glass Command Core ─────────────── */
+
+.home-hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 3vh, 28px);
+}
+
+.home-horology {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.home-clock {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Outfit', 'Inter', var(--mdr-font-ui), 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(56px, 6.4vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+}
+
+#clock-hh,
+#clock-mm {
+  display: inline-block;
+  padding: 0.06em 0.08em;
+  margin: -0.06em -0.08em;
+  background: linear-gradient(
+    180deg,
+    var(--md-sys-color-on-surface) 20%,
+    color-mix(in srgb, var(--md-sys-color-on-surface) 76%, var(--md-sys-color-primary)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-clock-colon {
+  display: inline-block;
+  margin: 0 0.045em;
+  transform: translateY(-0.06em);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 64%, var(--md-sys-color-primary));
+  animation: home-colon-breath 2.4s ease-in-out infinite;
+}
+
+@keyframes home-colon-breath {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 0.34;
+  }
+}
+
+.home-date-line {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mdr-font-mono);
+  font-size: 11px;
+  font-weight: 450;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.82;
+}
+
+/* Floating Glass Command Capsule */
+.home-omnibox-wrap {
+  position: relative;
+  width: min(620px, 100%);
+}
+
+.home-omnibox {
+  position: relative;
+  height: 52px;
+  padding: 0 10px 0 18px;
+  border-radius: var(--md-sys-shape-corner-full);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 76%, transparent);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 55%, transparent),
+    0 6px 24px -14px color-mix(in srgb, var(--md-sys-color-on-surface) 18%, transparent);
+  transition:
+    border-color 200ms var(--md-sys-motion-standard-easing),
+    background-color 200ms var(--md-sys-motion-standard-easing),
+    box-shadow 220ms var(--md-sys-motion-standard-easing);
+}
+
+:root[data-theme='dark'] .home-omnibox {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container) 74%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 48%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 8%, transparent),
+    0 12px 32px -16px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme='paper'] .home-omnibox {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 84%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 60%, transparent),
+    0 8px 24px -16px rgba(48, 38, 22, 0.14);
+}
+
+/* Pointer-tracking subtle radial sheen */
+.home-omnibox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent),
+    transparent 70%
+  );
+  transition: opacity 240ms ease;
+}
+
+.home-omnibox:hover::before {
+  opacity: 1;
+}
+
+.home-omnibox:focus-within {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 92%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 65%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent),
+    0 14px 36px -14px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+}
+
+:root[data-theme='dark'] .home-omnibox:focus-within {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 84%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 46%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 10%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent),
+    0 16px 40px -14px rgba(0, 0, 0, 0.64);
+}
+
+.home-search-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.72;
+  flex: none;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.home-omnibox:focus-within .home-search-icon {
+  color: var(--md-sys-color-primary);
+  opacity: 1;
+}
+
+.home-prefix-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: color-mix(in srgb, var(--md-sys-color-primary) 13%, transparent);
+  color: var(--md-sys-color-primary);
+  font-size: 11.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  flex: none;
+}
+
+.home-prefix-badge[hidden] {
+  display: none;
+}
+
+.home-omnibox input {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 420;
+  letter-spacing: -0.005em;
+  outline: none;
+}
+
+.home-omnibox input::placeholder {
+  color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 68%, transparent);
+}
+
+/* Interactive Prefix Hints inside Capsule */
+.home-omnibox-right {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.home-prefix-hints {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.home-omnibox:focus-within .home-prefix-hints,
+.home-omnibox:hover .home-prefix-hints {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.home-prefix-hint {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.56;
+  font-family: var(--mdr-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    opacity 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms var(--md-sys-motion-enter-easing);
+}
+
+.home-prefix-hint:hover {
+  opacity: 1;
+  color: var(--md-sys-color-on-surface);
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+}
+
+.home-prefix-hint.active {
+  opacity: 1;
+  color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary) 13%, transparent);
+}
+
+.home-omnibox-sep {
+  width: 1px;
+  height: 14px;
+  background: color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.home-omnibox:focus-within .home-omnibox-sep,
+.home-omnibox:hover .home-omnibox-sep {
+  opacity: 1;
+}
+
+.home-palette-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.68;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.home-palette-btn:hover {
+  opacity: 1;
+  color: var(--md-sys-color-on-surface);
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+}
+
+/* Floating Frosted Autocomplete Popover */
+.home-omnibox-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 88%, transparent);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  box-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: home-pop-in 150ms var(--md-sys-motion-enter-easing);
+}
+
+:root[data-theme='dark'] .home-omnibox-dropdown {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-low) 90%, transparent);
+  box-shadow: 0 22px 52px -12px rgba(0, 0, 0, 0.62);
+}
+
+@keyframes home-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-omnibox-dropdown[hidden] {
+  display: none;
+}
+
+.home-suggest-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  border-radius: 12px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.home-suggest-item:hover,
+.home-suggest-item.selected {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 11%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.home-suggest-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.home-suggest-title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-suggest-sub {
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-suggest-badge {
+  font-family: var(--mdr-font-mono);
+  font-size: 10.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.78;
+  flex: none;
+}
+
+/* ── Layer 3: Kinetic Floating Dock (Grouped Icon Rail) ──────────────────── */
+
+.home-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: 960px;
+  contain: layout style;
+}
+
+.home-dock-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.home-dock-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 14px 15px;
+  background: color-mix(in srgb, var(--md-sys-color-outline-variant) 46%, transparent);
+  flex: none;
+}
+
+.home-dock-item {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px 4px;
+  min-width: 52px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.home-dock-glyph {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 74%, transparent);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1),
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.home-dock-glyph svg {
+  stroke-width: 1.65;
+}
+
+.home-dock-label {
+  font-size: 10.5px;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.64;
+  white-space: nowrap;
+  transition: opacity 180ms ease, color 180ms ease, transform 220ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.home-dock-item:hover .home-dock-glyph,
+.home-dock-item:focus-visible .home-dock-glyph {
+  transform: translateY(-4px) scale(1.12);
+  color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+}
+
+.home-dock-item:hover .home-dock-label,
+.home-dock-item:focus-visible .home-dock-label {
+  opacity: 1;
+  color: var(--md-sys-color-on-surface);
+  transform: translateY(-1px);
+}
+
+.home-dock-item:active .home-dock-glyph {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Neighbor kinetic resonance (pure CSS :has, zero layout shift) */
+.home-dock-item:has(+ .home-dock-item:hover) .home-dock-glyph,
+.home-dock-item:hover + .home-dock-item .home-dock-glyph {
+  transform: translateY(-1.5px) scale(1.04);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 88%, var(--md-sys-color-primary));
+}
+
+/* ── Layer 4: Swiss Editorial Index ──────────────────────────────────────── */
+
+.home-index {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.home-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 148px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+  padding: 16px 26px 8px;
+  contain: layout style;
+}
+
+.home-col:first-child {
+  padding-left: 0;
+}
+
+.home-col:last-child {
+  padding-right: 0;
+}
+
+.home-col + .home-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--md-sys-color-outline-variant) 34%, transparent) 0%,
+    color-mix(in srgb, var(--md-sys-color-outline-variant) 14%, transparent) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Kinetic primary hairline accent across top edge on hover/focus */
+.home-col::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--md-sys-color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0.78;
+  transition: transform 280ms var(--md-sys-motion-enter-easing);
+  pointer-events: none;
+}
+
+.home-col:hover::before,
+.home-col:focus-within::before {
+  transform: scaleX(1);
+}
+
+.home-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.home-col-heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.home-col-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+}
+
+.home-col-count {
+  font-family: var(--mdr-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.68;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-col-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.home-col-icon,
+.home-col-add {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    transform 200ms var(--md-sys-motion-enter-easing);
+}
+
+.home-col-icon:hover,
+.home-col-add:hover {
+  color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary) 9%, transparent);
+}
+
+.home-col-add.open {
+  color: var(--md-sys-color-primary);
+  transform: rotate(45deg);
+}
+
+.home-col-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Serene Editorial Empty State (Zero grey boxes, shared Swiss baseline) */
+.home-empty-editorial {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 4px 0 8px;
+}
+
+.home-empty-trigger {
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.home-empty-primary {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.54;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.home-empty-trigger:hover .home-empty-primary,
+.home-empty-trigger:focus-visible .home-empty-primary {
+  color: var(--md-sys-color-primary);
+  opacity: 1;
+}
+
+/* Continue Reading Rows */
+.home-book-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  border-radius: 8px;
+  padding: 7px 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 180ms var(--md-sys-motion-enter-easing);
+}
+
+.home-book-row:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 4.5%, transparent);
+}
+
+.home-book-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.home-book-title {
+  font-size: 13px;
+  font-weight: 480;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-book-stats {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  flex: none;
+}
+
+.home-book-fmt {
+  font-family: var(--mdr-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.65;
+}
+
+.home-book-pct {
+  font-family: var(--mdr-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.home-progress {
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--md-sys-color-outline-variant) 34%, transparent);
+  overflow: hidden;
+}
+
+.home-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--md-sys-color-primary);
+  transition: width 260ms var(--md-sys-motion-enter-easing);
+}
+
+/* Today's Review (Tactile Minimal Flashcard) */
+.home-anki-card {
+  position: relative;
+  flex: 1;
+  border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 38%, transparent);
+  background: transparent;
+  padding: 4px 0 6px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 180ms ease;
+}
+
+.home-anki-card:hover,
+.home-anki-card.flipped {
+  border-left-color: var(--md-sys-color-primary);
+}
+
+.home-anki-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.home-anki-deck {
+  font-family: var(--mdr-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--md-sys-color-primary);
+  opacity: 0.85;
+}
+
+.home-anki-front {
+  font-size: 13px;
+  font-weight: 480;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface);
+}
+
+.home-anki-back {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  animation: home-pop-in 140ms var(--md-sys-motion-enter-easing);
+}
+
+.home-anki-grades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.home-anki-grades button {
+  height: 26px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.home-anki-grades button .home-grade-key {
+  font-family: var(--mdr-font-mono);
+  font-size: 10px;
+  opacity: 0.56;
+}
+
+.home-anki-grades button[data-grade='1']:hover {
+  background: color-mix(in srgb, var(--md-sys-color-error) 12%, transparent);
+  color: var(--md-sys-color-error);
+}
+
+.home-anki-grades button[data-grade='2']:hover {
+  background: color-mix(in srgb, var(--md-sys-color-warning) 14%, transparent);
+  color: var(--md-sys-color-warning);
+}
+
+.home-anki-grades button[data-grade='3']:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+  color: var(--md-sys-color-primary);
+}
+
+.home-anki-grades button[data-grade='4']:hover {
+  background: color-mix(in srgb, var(--md-sys-color-success) 13%, transparent);
+  color: var(--md-sys-color-success);
+}
+
+/* Course Workspaces */
+.home-ws-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.home-ws-row:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 4.5%, transparent);
+}
+
+.home-ws-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.home-ws-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  transition: transform 160ms var(--md-sys-motion-enter-easing);
+}
+
+.home-ws-row:hover .home-ws-dot {
+  transform: scale(1.25);
+}
+
+.home-ws-name {
+  font-size: 13px;
+  font-weight: 480;
+  color: var(--md-sys-color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-ws-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.home-ws-meta {
+  font-family: var(--mdr-font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.7;
+}
+
+.home-ws-del {
+  opacity: 0;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.home-ws-row:hover .home-ws-del,
+.home-ws-row:focus-within .home-ws-del {
+  opacity: 0.85;
+}
+
+.home-ws-del:hover {
+  opacity: 1;
+  color: var(--md-sys-color-error);
+  background: color-mix(in srgb, var(--md-sys-color-error) 10%, transparent);
+}
+
+/* Inline Minimal Form inside Columns */
+.home-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 0;
+  background: transparent;
+}
+
+.home-inline-form .mdr-input,
+.home-inline-form .mdr-textarea {
+  height: 30px;
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+}
+
+:root[data-theme='dark'] .home-inline-form .mdr-input,
+:root[data-theme='dark'] .home-inline-form .mdr-textarea {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container) 78%, transparent);
+}
+
+.home-inline-form .mdr-textarea {
+  height: 48px;
+  resize: none;
+}
+
+.home-color-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-color-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.home-color-dot:hover {
+  transform: scale(1.12);
+}
+
+.home-color-dot.selected {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+/* ── Layer 5: Serene Hitokoto Footer ─────────────────────────────────────── */
+
+.home-footer {
+  margin-top: 0;
+  opacity: 0.78;
+  transition: opacity 200ms ease;
+}
+
+.home-footer:hover,
+.home-footer:focus-within {
+  opacity: 1;
+}
+
+/* ── Whole-Page Luminous Drag-Drop Frame ─────────────────────────────────── */
+
+.home-drop-veil {
+  position: fixed;
+  inset: 16px;
+  z-index: 80;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 72%, transparent);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--md-sys-color-primary) 6%, transparent),
+    color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent)
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms var(--md-sys-motion-enter-easing);
+}
+
+.home-stage.dragover .home-drop-veil {
+  opacity: 1;
+}
+
+.home-drop-pill {
+  padding: 10px 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  color: var(--md-sys-color-primary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+}
+
+:root[data-theme='dark'] .home-drop-pill {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 92%, transparent);
+}
+
+/* ── Responsive Fluid Refinements ────────────────────────────────────────── */
+
+@media (max-width: 880px) {
+  .home-dock-divider {
+    display: none;
+  }
+
+  .home-index {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-col {
+    min-height: 112px;
+    padding: 14px 0 4px;
+  }
+
+  .home-col + .home-col::after {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .home-prefix-hints,
+  .home-omnibox-sep {
+    display: none;
+  }
+
+  .home-dock-item {
+    min-width: 46px;
+    padding: 5px 5px 3px;
+  }
+}

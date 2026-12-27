@@ -1,0 +1,400 @@
+/* mdr://bench — Minimal Material 3 Human Benchmark */
+
+.bench-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .bench-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bench-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+}
+
+.bench-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bench-nav-btn:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+}
+
+.bench-nav-btn.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.bench-nav-best {
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+
+.bench-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bench-stage {
+  position: relative;
+  min-height: 410px;
+  border-radius: var(--md-sys-shape-corner-xl);
+  background: var(--md-sys-color-surface-container-low);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  user-select: none;
+  transition: background-color 120ms ease;
+}
+
+.bench-stage-hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.bench-stage-hud > * {
+  pointer-events: auto;
+}
+
+.bench-big {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.bench-med {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bench-sub {
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.bench-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Reaction states */
+.bench-stage.rx-wait {
+  background: color-mix(in srgb, var(--md-sys-color-error) 18%, var(--md-sys-color-surface-container));
+  cursor: pointer;
+}
+
+.bench-stage.rx-go {
+  background: color-mix(in srgb, var(--md-sys-color-success) 24%, var(--md-sys-color-surface-container));
+  cursor: pointer;
+}
+
+.bench-stage.rx-early {
+  background: color-mix(in srgb, var(--md-sys-color-warning) 20%, var(--md-sys-color-surface-container));
+  cursor: pointer;
+}
+
+/* Progress bar */
+.bench-bar {
+  width: min(360px, 85%);
+  height: 5px;
+  border-radius: 99px;
+  background: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.bench-bar-fill {
+  height: 100%;
+  background: var(--md-sys-color-primary);
+  border-radius: 99px;
+  transition: width 50ms linear;
+}
+
+/* Tile grids (Visual & Sequence) */
+.bench-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.bench-tile {
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-highest);
+  cursor: pointer;
+  transition: transform 90ms ease, background-color 110ms ease;
+}
+
+.bench-tile:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 16%, var(--md-sys-color-surface-container-highest));
+}
+
+.bench-tile.lit {
+  background: var(--md-sys-color-primary);
+  transform: scale(0.97);
+}
+
+.bench-tile.ok {
+  background: var(--md-sys-color-success);
+}
+
+.bench-tile.bad {
+  background: var(--md-sys-color-error);
+}
+
+/* Chimp grid */
+.chimp-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 56px);
+  grid-template-rows: repeat(5, 56px);
+  gap: 8px;
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .chimp-grid {
+    grid-template-columns: repeat(8, 38px);
+    grid-template-rows: repeat(5, 38px);
+    gap: 5px;
+  }
+}
+
+.chimp-cell {
+  border-radius: var(--md-sys-shape-corner-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.chimp-cell.active {
+  border: 2px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition: transform 80ms ease, background-color 100ms ease;
+}
+
+.chimp-cell.active:hover {
+  border-color: var(--md-sys-color-primary);
+}
+
+.chimp-cell.masked {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: transparent;
+}
+
+/* Aim arena */
+.aim-arena {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  margin-top: 28px;
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container);
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.aim-target {
+  position: absolute;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: crosshair;
+  background: radial-gradient(
+    circle,
+    var(--md-sys-color-primary) 0 26%,
+    var(--md-sys-color-on-primary) 26% 52%,
+    var(--md-sys-color-primary) 52% 76%,
+    var(--md-sys-color-on-primary) 76% 100%
+  );
+  box-shadow: var(--md-sys-elevation-1);
+  transform: translate(-50%, -50%);
+}
+
+/* Typing */
+.typing-wrap {
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.typing-prompt {
+  padding: 16px 18px;
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: none;
+}
+
+.typing-prompt.mode-code {
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.typing-prompt.mode-zh {
+  font-family: var(--mdr-font-reading);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.t-ok {
+  color: var(--md-sys-color-success);
+}
+
+.t-err {
+  color: var(--md-sys-color-on-error);
+  background: var(--md-sys-color-error);
+  border-radius: 3px;
+}
+
+.t-cur {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: 3px;
+}
+
+.t-rem {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.72;
+}
+
+.typing-input {
+  width: 100%;
+  min-height: 76px;
+  font-size: 15px;
+  resize: none;
+}
+
+/* Stats & Chart */
+.bench-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .bench-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bench-stat-card {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 30%, transparent);
+  padding: 12px 4px;
+}
+
+.bench-stat-label {
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.bench-stat-val {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.bench-chart-card {
+  position: relative;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 30%, transparent);
+  padding: 14px 4px;
+}
+
+.bench-chart-canvas {
+  display: block;
+  width: 100%;
+  height: 170px;
+}
+
+.bench-chart-tip {
+  position: absolute;
+  pointer-events: none;
+  padding: 5px 9px;
+  border-radius: var(--md-sys-shape-corner-sm);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font-size: 11.5px;
+  white-space: nowrap;
+  display: none;
+  z-index: 5;
+}
+
+.num-diff {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.num-diff .ok {
+  color: var(--md-sys-color-success);
+}
+
+.num-diff .err {
+  color: var(--md-sys-color-error);
+  text-decoration: line-through;
+}

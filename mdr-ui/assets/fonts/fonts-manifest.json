@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "totalBytes": 50197088,
+  "slots": {
+    "ui": {
+      "en": "inter",
+      "zh": "source-han-sans"
+    },
+    "numeric": {
+      "en": "inter"
+    },
+    "reading": {
+      "en": "inter",
+      "zh": "lxgw-wenkai"
+    },
+    "mono": {
+      "en": "maple-mono",
+      "ligatures": true
+    }
+  },
+  "fonts": [
+    {
+      "id": "inter",
+      "label": "Inter",
+      "labelZh": "Inter",
+      "category": "sans-en",
+      "file": "Inter-Variable.ttf",
+      "path": "assets/fonts/Inter-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "Inter",
+      "winFamily": "Inter",
+      "legacyWinFamily": "Inter",
+      "fullName": "Inter Regular",
+      "aliases": [
+        "Inter"
+      ],
+      "variable": true,
+      "weightRange": [
+        100,
+        900
+      ],
+      "ligatures": false,
+      "glyphs": 2933,
+      "sizeBytes": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+    },
+    {
+      "id": "quicksand",
+      "label": "Quicksand",
+      "labelZh": "Quicksand",
+      "category": "sans-en",
+      "file": "Quicksand-Variable.ttf",
+      "path": "assets/fonts/Quicksand-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "Quicksand",
+      "winFamily": "Quicksand",
+      "legacyWinFamily": "Quicksand Light",
+      "fullName": "Quicksand Light",
+      "aliases": [
+        "Quicksand",
+        "Quicksand Light"
+      ],
+      "variable": true,
+      "weightRange": [
+        300,
+        700
+      ],
+      "ligatures": false,
+      "glyphs": 812,
+      "sizeBytes": 124824,
+      "sha256": "39c9b64223561f56aaff6062a6f04063c4fc86809ad6768722c06614d977e1cc"
+    },
+    {
+      "id": "outfit",
+      "label": "Outfit",
+      "labelZh": "Outfit",
+      "category": "sans-en",
+      "file": "Outfit-Variable.ttf",
+      "path": "assets/fonts/Outfit-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "Outfit",
+      "winFamily": "Outfit",
+      "legacyWinFamily": "Outfit Thin",
+      "fullName": "Outfit Thin",
+      "aliases": [
+        "Outfit",
+        "Outfit Thin"
+      ],
+      "variable": true,
+      "weightRange": [
+        100,
+        900
+      ],
+      "ligatures": false,
+      "glyphs": 416,
+      "sizeBytes": 110884,
+      "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade"
+    },
+    {
+      "id": "maple-mono",
+      "label": "Maple Mono",
+      "labelZh": "Maple Mono",
+      "category": "mono",
+      "file": "MapleMono-Variable.ttf",
+      "path": "assets/fonts/MapleMono-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "Maple Mono",
+      "winFamily": "Maple Mono",
+      "legacyWinFamily": "Maple Mono",
+      "fullName": "Maple Mono Regular",
+      "aliases": [
+        "Maple Mono"
+      ],
+      "variable": true,
+      "weightRange": [
+        100,
+        800
+      ],
+      "ligatures": true,
+      "glyphs": 1937,
+      "sizeBytes": 426076,
+      "sha256": "55c21f6733c7fa93403c7acccb9d15d87c98fec20723b875e4fdd6db1619388c"
+    },
+    {
+      "id": "fira-code",
+      "label": "Fira Code",
+      "labelZh": "Fira Code",
+      "category": "mono",
+      "file": "FiraCode-Variable.ttf",
+      "path": "assets/fonts/FiraCode-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "Fira Code",
+      "winFamily": "Fira Code",
+      "legacyWinFamily": "Fira Code Light",
+      "fullName": "Fira Code Light",
+      "aliases": [
+        "Fira Code",
+        "Fira Code Light"
+      ],
+      "variable": true,
+      "weightRange": [
+        300,
+        700
+      ],
+      "ligatures": true,
+      "glyphs": 1857,
+      "sizeBytes": 260364,
+      "sha256": "9335b082b3c7850d98a64b584f3417f65355f3471278bb5eeb8c6c0e8657aeeb"
+    },
+    {
+      "id": "jetbrains-mono",
+      "label": "JetBrains Mono",
+      "labelZh": "JetBrains Mono",
+      "category": "mono",
+      "file": "JetBrainsMono-Variable.ttf",
+      "path": "assets/fonts/JetBrainsMono-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "JetBrains Mono",
+      "winFamily": "JetBrains Mono",
+      "legacyWinFamily": "JetBrains Mono",
+      "fullName": "JetBrains Mono Regular",
+      "aliases": [
+        "JetBrains Mono"
+      ],
+      "variable": true,
+      "weightRange": [
+        100,
+        800
+      ],
+      "ligatures": true,
+      "glyphs": 1179,
+      "sizeBytes": 187208,
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    },
+    {
+      "id": "source-han-sans",
+      "label": "Source Han Sans SC",
+      "labelZh": "思源黑体",
+      "category": "cjk",
+      "file": "NotoSansSC-Variable.ttf",
+      "path": "assets/fonts/NotoSansSC-Variable.ttf",
+      "format": "truetype",
+      "cssFamily": "Source Han Sans SC",
+      "winFamily": "Noto Sans SC",
+      "legacyWinFamily": "Noto Sans SC",
+      "fullName": "Noto Sans SC",
+      "aliases": [
+        "Noto Sans SC",
+        "Source Han Sans SC",
+        "思源黑体"
+      ],
+      "variable": true,
+      "weightRange": [
+        100,
+        900
+      ],
+      "ligatures": false,
+      "glyphs": 31036,
+      "sizeBytes": 17773244,
+      "sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a"
+    },
+    {
+      "id": "harmonyos-sans",
+      "label": "HarmonyOS Sans SC",
+      "labelZh": "鸿蒙黑体",
+      "category": "cjk",
+      "file": "HarmonyOSSansSC-Regular.ttf",
+      "path": "assets/fonts/HarmonyOSSansSC-Regular.ttf",
+      "format": "truetype",
+      "cssFamily": "HarmonyOS Sans SC",
+      "winFamily": "HarmonyOS Sans SC",
+      "legacyWinFamily": "HarmonyOS Sans SC",
+      "fullName": "HarmonyOS Sans SC",
+      "aliases": [
+        "HarmonyOS Sans SC",
+        "鸿蒙黑体"
+      ],
+      "variable": false,
+      "weightRange": [
+        400,
+        600
+      ],
+      "ligatures": false,
+      "glyphs": 29221,
+      "sizeBytes": 8261128,
+      "sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+      "variants": [
+        {
+          "weight": "500 600",
+          "file": "HarmonyOSSansSC-Medium.ttf",
+          "path": "assets/fonts/HarmonyOSSansSC-Medium.ttf",
+          "fullName": "HarmonyOS Sans SC Medium",
+          "glyphs": 29221,
+          "sizeBytes": 8227312,
+          "sha256": "6ed1553edccddc48eb27ff25d134a4a715cf54211238d4840b3038576cba1944"
+        }
+      ]
+    },
+    {
+      "id": "lxgw-wenkai",
+      "label": "LXGW WenKai",
+      "labelZh": "霞鹜文楷",
+      "category": "cjk",
+      "file": "LXGWWenKai-Regular.ttf",
+      "path": "assets/fonts/LXGWWenKai-Regular.ttf",
+      "format": "truetype",
+      "cssFamily": "LXGW WenKai",
+      "winFamily": "LXGW WenKai Lite",
+      "legacyWinFamily": "LXGW WenKai Lite",
+      "fullName": "LXGW WenKai Lite",
+      "aliases": [
+        "LXGW WenKai",
+        "LXGW WenKai Lite",
+        "霞鹜文楷"
+      ],
+      "variable": false,
+      "weightRange": [
+        400,
+        400
+      ],
+      "ligatures": false,
+      "glyphs": 26115,
+      "sizeBytes": 13949472,
+      "sha256": "f799a538a3355877e597a0ae04050e897932c9ae7689eb9227c2953c5dd549ea"
+    }
+  ]
+}

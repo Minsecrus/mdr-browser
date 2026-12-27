@@ -1,0 +1,603 @@
+/* ==========================================================================
+   mdr://overlay/?mode=hub — MDR Floating Hub Panel
+   4-column tactile circular grid + row-aware spring variant drawers
+   Clean Light, Tonal Dark, and Warm Paper support via Material 3 tokens
+   ========================================================================== */
+
+html[data-mdr-mode='hub'],
+html[data-mdr-mode='hub'] body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: auto;
+  min-height: 240px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+html[data-mdr-mode='hub'] #app {
+  width: 100%;
+  height: auto;
+  min-height: 240px;
+  background: transparent;
+}
+
+.hub-shell {
+  position: relative;
+  width: 100%;
+  min-width: 356px;
+  max-width: 376px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
+}
+
+/* ── Compact Top Bar (44px) ──────────────────────────────────────────────── */
+
+.hub-topbar {
+  height: 44px;
+  padding: 12px 16px 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hub-mark {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-primary);
+  flex: none;
+}
+
+.hub-wordmark {
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--md-sys-color-on-surface);
+}
+
+.hub-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+  opacity: 0;
+  transform: scale(0.35);
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hub-live-dot.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.hub-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hub-top-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-top-btn:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  color: var(--md-sys-color-on-surface);
+  transform: scale(1.06);
+}
+
+.hub-top-btn:active {
+  transform: scale(0.93);
+}
+
+.hub-top-btn:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+
+/* ── 4-Column Grid of Large Circular Buttons (3 Explicit Rows) ───────────── */
+
+.hub-grid {
+  padding: 8px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hub-row-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.hub-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.hub-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-circle-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-circle {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  will-change: transform;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 180ms ease,
+    box-shadow 240ms ease;
+}
+
+.hub-circle svg {
+  display: block;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-circle:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: color-mix(in srgb, var(--md-sys-color-surface-container) 78%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 38%, var(--md-sys-color-outline-variant));
+  box-shadow: 0 5px 14px -8px color-mix(in srgb, var(--md-sys-color-shadow) 85%, transparent);
+}
+
+.hub-circle:active {
+  transform: translateY(0) scale(0.95);
+  transition-duration: 110ms;
+}
+
+.hub-circle:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Active / Enabled Feature State */
+.hub-cell.is-active .hub-circle {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent),
+    0 6px 16px -8px color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+}
+
+.hub-cell.is-active .hub-circle:hover {
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 62%, transparent);
+  box-shadow:
+    0 0 0 3.5px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent),
+    0 8px 18px -8px color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+}
+
+/* Expanded Variant Parent State */
+.hub-cell.is-expanded .hub-circle {
+  transform: translateY(-2px) scale(1.06);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+  box-shadow:
+    0 0 0 3.5px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent),
+    0 8px 20px -8px color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+}
+
+/* Receded Non-Selected Siblings When Any Drawer Is Open */
+.hub-grid.has-expanded .hub-cell:not(.is-expanded) {
+  opacity: 0.48;
+  transform: scale(0.95);
+}
+
+.hub-grid.has-expanded .hub-cell:not(.is-expanded):hover,
+.hub-grid.has-expanded .hub-cell:not(.is-expanded):focus-within {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hub-grid.has-expanded .hub-cell:not(.is-expanded):hover .hub-circle {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Label Beneath Each 56px Circle */
+.hub-label {
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1.25;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.hub-cell:hover .hub-label,
+.hub-cell.is-active .hub-label,
+.hub-cell.is-expanded .hub-label {
+  color: var(--md-sys-color-on-surface);
+}
+
+.hub-cell.is-expanded .hub-label,
+.hub-cell.is-active .hub-label {
+  font-weight: 550;
+}
+
+/* Corner Variant Chevron Badge (14px mini circle at bottom-right) */
+.hub-chevron-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--md-sys-color-shadow) 45%, transparent);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-chevron-badge svg {
+  width: 11px;
+  height: 11px;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-cell.is-expanded .hub-chevron-badge {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: scale(1.08);
+}
+
+.hub-cell.is-expanded .hub-chevron-badge svg {
+  transform: rotate(180deg);
+}
+
+/* Live Value Micro-Badge (top-right, e.g. "2×" / "400%") */
+.hub-value-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4.5px;
+  border-radius: 999px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: 2px solid var(--md-sys-color-surface);
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-value-badge.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Row-Aware Collapsible Variant Drawer (0fr <-> 1fr Spring Morph) ─────── */
+
+.hub-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    margin-top 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hub-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 10px;
+  pointer-events: auto;
+}
+
+.hub-drawer-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.hub-drawer-stage {
+  position: relative;
+  padding-top: 7px;
+}
+
+/* Dynamic Top Notch Aligned to Active Column Center: calc((var(--col) + 0.5) * 25%) */
+.hub-drawer-notch {
+  position: absolute;
+  top: 1px;
+  left: calc((var(--col, 0) + 0.5) * 25%);
+  width: 16px;
+  height: 7px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+  transition: left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-drawer-notch svg {
+  display: block;
+  width: 16px;
+  height: 7px;
+}
+
+.hub-drawer-notch-fill {
+  fill: color-mix(in srgb, var(--md-sys-color-surface-container-high) 62%, transparent);
+}
+
+.hub-drawer-notch-stroke {
+  fill: none;
+  stroke: color-mix(in srgb, var(--md-sys-color-outline-variant) 48%, transparent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hub-drawer-surface {
+  position: relative;
+  border-radius: 18px;
+  padding: 10px 12px 12px;
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.hub-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 9px;
+}
+
+.hub-drawer-title {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--md-sys-color-on-surface);
+  letter-spacing: 0.01em;
+}
+
+.hub-drawer-meta {
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Inner 44px Circular Variant Buttons + Stagger Entrance */
+.hub-variants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px 14px;
+}
+
+.hub-variants[data-count='4'] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 6px;
+}
+
+.hub-variants[data-count='5'] {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 2px;
+}
+
+.hub-variants[data-count='6'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 10px;
+}
+
+.hub-var-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.82);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 32ms),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 32ms);
+}
+
+.hub-drawer.is-open .hub-variants:not(.is-entering) .hub-var-item {
+  opacity: 1;
+  transform: none;
+}
+
+.hub-drawer:not(.is-open) .hub-var-item {
+  transition-delay: 0ms;
+  transition-duration: 140ms;
+}
+
+.hub-var-circle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 160ms ease,
+    box-shadow 200ms ease;
+}
+
+.hub-var-circle:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 52%, transparent);
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 36%, var(--md-sys-color-surface-container-lowest));
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
+}
+
+.hub-var-circle:active {
+  transform: scale(0.93);
+  transition-duration: 100ms;
+}
+
+.hub-var-circle:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.hub-var-item.is-active .hub-var-circle {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+}
+
+.hub-var-label {
+  font-size: 10.5px;
+  font-weight: 450;
+  line-height: 1.2;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+  max-width: 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.hub-var-item:hover .hub-var-label,
+.hub-var-item.is-active .hub-var-label {
+  color: var(--md-sys-color-on-surface);
+}
+
+.hub-var-item.is-active .hub-var-label {
+  font-weight: 550;
+}
+
+/* Subtle Tonal Dark Refinements */
+:root[data-theme='dark'] .hub-circle {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);
+}
+
+:root[data-theme='dark'] .hub-drawer-surface {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 76%, transparent);
+}
+
+:root[data-theme='dark'] .hub-drawer-notch-fill {
+  fill: color-mix(in srgb, var(--md-sys-color-surface-container-high) 76%, transparent);
+}
+
+:root[data-theme='dark'] .hub-var-circle {
+  background: var(--md-sys-color-surface-container-low);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hub-drawer,
+  .hub-drawer-notch,
+  .hub-var-item,
+  .hub-circle,
+  .hub-cell,
+  .hub-chevron-badge,
+  .hub-chevron-badge svg,
+  .hub-value-badge,
+  .hub-live-dot {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,824 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="sk">
+<translation id="1006344083777662909">Túto kartu zdieľate s Vyhľadávaním</translation>
+<translation id="1026101648481255140">Pokračovať v inštalácii</translation>
+<translation id="1029669172902658969">Znova spustiť a aktualizovať &amp;Chromium OS</translation>
+<translation id="1063173780212118828">MDR Browser odporúča, aby ste toto rozšírenie skontrolovali</translation>
+<translation id="1596641722865515418">Keď nejaký web požiada o súkromné prednačítanie odkazov na svojej stránke, MDR Browser použije servery Googlu. Týmto sa pred predinštalovaným webom skryje vaša identita, ale Google sa naučí, ktoré weby sa prednačítavajú.</translation>
+<translation id="1065672644894730302">Vaše predvoľby sa nedajú načítať.
+
+Niektoré funkcie nemusia byť k dispozícii a zmeny vykonané v predvoľbách sa neuložia.</translation>
+<translation id="2877681709302862523">Váš nadradený účet vypol Povolenia pre weby, aplikácie a rozšírenia v prehliadači MDR Browser</translation>
+<translation id="4016751277292207133">MDR Browser potrebuje prístup k vašej miestnej sieti, aby mohol vyhľadávať a používať zariadenia v okolí</translation>
+<translation id="1974323784169736283">Ak chcete vyhľadať konkrétnu funkciu alebo rozšírenie prehliadača MDR Browser, zadajte jeho skratku do panela s adresou a potom stlačte vybraný kláves klávesnice</translation>
+<translation id="1600712790136839314">Zobrazovať vyhľadávanie pomocou prehliadača MDR Browser v oblasti oznámení a zapnúť klávesovú skratku</translation>
+<translation id="810234784458531393">Prehliadač MDR Browser sa pokúša exportovať vaše heslá. Ak to chcete povoliť, zadajte heslo systému Windows.</translation>
+<translation id="112640046208448578">Identifikujte veci alebo miesta a skopírujte či preložte text. Pri používaní vyhľadávania podľa obrázkov sa snímka obrazovky stránky sa odošle na server. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Ak chcete skontrolovať, či sú vaše heslá chránené pred porušením ochrany údajov a inými bezpečnostnými hrozbami, <ph name="BEGIN_LINK" />prihláste sa do prehliadača MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Správca vás žiada, aby ste na použitie tejto aktualizácie znova spustili MDR Browser. Je otvorené okno inkognito alebo izolované okno. Po opätovnom spustení sa znova neotvorí.}few{Správca vás žiada, aby ste na použitie tejto aktualizácie znova spustili MDR Browser. V rámci profilov sú otvorené # okná inkognito a izolované okná. Po opätovnom spustení sa znova neotvoria.}many{Your administrator asks that you relaunch MDR Browser to apply this update. There are # Incognito and Isolated windows open across profiles. They won't reopen after you relaunch.}other{Správca vás žiada, aby ste na použitie tejto aktualizácie znova spustili MDR Browser. V rámci profilov je otvorených # okien inkognito a izolovaných okien. Po opätovnom spustení sa znova neotvoria.}}</translation>
+<translation id="6205307903370775419">Kliknite na ponuku prehliadača MDR Browser</translation>
+<translation id="1157985233335035034">Nedávne jazyky</translation>
+<translation id="1184145431117212167">Nepodarilo sa nainštalovať, pretože vaša verzia systému Windows nie je podporovaná.</translation>
+<translation id="7967709235970107061">Informácie o prehliadači MDR Browser</translation>
+<translation id="1305775601261705717">Dostávajte upozornenia sledovania cien v prehliadači MDR Browser v telefóne</translation>
+<translation id="1203500561924088507">Ďakujeme za inštaláciu. Než začnete aplikáciu <ph name="BUNDLE_NAME" /> používať, musíte reštartovať prehliadač.</translation>
+<translation id="1208896746806402915">Nová ikona, rovnaký odkaz: kliknutím naň môžete pri prehliadaní pomocou bočného panela Vyhľadávania klásť otázky.</translation>
+<translation id="1232234696885483911">Keď otvoríte vyhľadávanie podľa obrázkov, názov stránky, webová adresa a obsah vrátane súborov PDF sa automaticky odošlú na server. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Kým máte aktívne prihlásenie, môžete v prehliadači MDR Browser používať svoje heslá a ďalší obsah zo svojho účtu Google. Ak to chcete zmeniť, prejdite do sekcie Váš účet v prehliadači MDR Browser.</translation>
+<translation id="7375735945217439379">Zobrazovať Gemini v prehliadači MDR Browser na paneli s ponukami Macu</translation>
+<translation id="4712681210068499688">Na výber časti obrazovky na paneli Gemini v prehliadači MDR Browser môžete používať klávesovú skratku.</translation>
+<translation id="781541207589339192">Keď bola táto karta neaktívna, bola uvoľnená pamäť, aby MDR Browser zostal rýchly. Môžete nastaviť, aby bol tento web vždy vylúčený z nečinnosti.</translation>
+<translation id="1013140656982813513">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože daný súbor je nebezpečný</translation>
+<translation id="2590623741516022013">Keď sa budete účtom <ph name="USER_EMAIL" /> prihlasovať do služieb Googlu, ako je Gmail alebo YouTube, môžete sa ním automaticky prihlásiť aj do prehliadača MDR Browser</translation>
+<translation id="1290883685122687410">Chyba nastavenia: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Tlačidlo Vyhľadávanie v Chrome na paneli s nástrojmi má novú ikonu. Kliknutím naň môžete pri prehliadaní pomocou Vyhľadávania v Chrome klásť otázky.</translation>
+<translation id="8431721089536312616">Nastavte si nový profil prehliadača MDR Browser</translation>
+<translation id="5073017331151013667">Vyskúšať s Gemini v prehliadači MDR Browser</translation>
+<translation id="4926371107468237585">MDR Browser potrebuje na preskúmanie zariadení s rozhraním Bluetooth prístup k rozhraniu Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Prihláste sa do prehliadača MDR Browser v telefóne</translation>
+<translation id="1330562121671411446">Rozpoznať jazyk</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Rozšírená ochrana vyžaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Je otvorené okno inkognito alebo izolované okno. Po opätovnom spustení sa znova neotvorí.}few{Rozšírená ochrana vyžaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. V rámci profilov sú otvorené # okná inkognito a izolované okná. Po opätovnom spustení sa znova neotvoria.}many{Advanced Protection requires that you relaunch MDR Browser to apply an update. There are # Incognito and Isolated windows open across profiles. They won't reopen after you relaunch.}other{Rozšírená ochrana vyžaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. V rámci profilov je otvorených # okien inkognito a izolovaných okien. Po opätovnom spustení sa znova neotvoria.}}</translation>
+<translation id="1345251407431278948">Pripnuté! K vyhľadávaniu podľa obrázkov máte opäť prístup pomocou nového tlačidla na paneli s nástrojmi.</translation>
+<translation id="1383876407941801731">Vyhľadávanie</translation>
+<translation id="141901961143729572">Zdieľajte svoje názory</translation>
+<translation id="3014898883841035872">Ak chcete zdieľať okno, povoľte prehliadaču MDR Browser nahrávať obrazovku v nastaveniach systému.</translation>
+<translation id="1478370723027452770">Získať pomoc s verziou Chrome for Testing</translation>
+<translation id="1214977552553768679">Ak chcete mať k dispozícii svoje uložené informácie a ďalší obsah zo zariadenia <ph name="DEVICE" />, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="1497802159252041924">Chyba inštalácie: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Táto stránka je chránená</translation>
+<translation id="6321021329965898183">Zdieľajte kartu prehliadača MDR Browser</translation>
+<translation id="1254839803698561600">Prihlásiť sa do prehliadača MDR Browser</translation>
+<translation id="1547469039832541117">Ukončí zvýraznenú úlohu.</translation>
+<translation id="8318946571528090914">Pripnúť MDR Browser</translation>
+<translation id="1572572333538561328">Znova otvoriť režim AI vo Vyhľadávaní</translation>
+<translation id="6879635540030952554">Bezpečnostné nástroje prehliadača MDR Browser</translation>
+<translation id="534804848199726380">MDR Browser chce odstrániť vaše údaje Správcu hesiel. Ak to chcete povoliť, zadajte heslo systému Windows.</translation>
+<translation id="3049554636540812050">Keď je toto nastavenie vypnuté, MDR Browser odstráni modely umelej inteligencie v zariadení a už ich znova nestiahne. Niektoré weby a funkcie prehliadača MDR Browser nemusia fungovať.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Správca požaduje nové spustenie prehliadača MDR Browser, aby sa použila aktualizácia}=1{Správca požaduje nové spustenie prehliadača MDR Browser, aby sa použila aktualizácia. Vaše okno inkognito sa neotvorí.}few{Správca požaduje nové spustenie prehliadača MDR Browser, aby sa použila aktualizácia. Vaše # okná inkognito sa neotvoria.}many{Správca požaduje nové spustenie prehliadača MDR Browser, aby sa použila aktualizácia. Your # Incognito windows won't reopen.}other{Správca požaduje nové spustenie prehliadača MDR Browser, aby sa použila aktualizácia. Vašich # okien inkognito sa neotvorí.}}</translation>
+<translation id="8456559974742426437">Pozrite si hlavné ovládacie prvky ochrany súkromia a zabezpečenia v prehliadači MDR Browser</translation>
+<translation id="1640672724030957280">Sťahuje sa…</translation>
+<translation id="1648201623125974721">Nová ikona, rovnaký odkaz: Kliknutím môžete klásť otázky pri prehliadaní pomocou kontextových úloh.</translation>
+<translation id="1665602916345474427">Prihlásili ste sa ako <ph name="USER_NAME" />, <ph name="USER_EMAIL" />, členstvo. Otvoriť ponuku účtu</translation>
+<translation id="2156277572695307885">MDR Browser môžete kedykoľvek použiť kliknutím na odkazy v správach, dokumentoch a ďalších aplikáciách. Bude pripnutý aj na paneli aplikácií.</translation>
+<translation id="1709772298389099340">Poskytuje vyššie oprávnenia pre <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Budete si môcť vybrať z dostupných zariadení a zobraziť v nich obsah.</translation>
+<translation id="6618702351245128674">MDR Browser čoskoro odstráni dáta prehliadania</translation>
+<translation id="4343972904694521711">MDR Browser sa pokúsi inovovať navigácie na HTTPS</translation>
+<translation id="7839153580401444210">Vymazanie údajov prehliadača MDR Browser</translation>
+<translation id="7191277370258965214">MDR Browser sa reštartuje o <ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Keď HTTPS nie je k dispozícii, MDR Browser bude bez upozornenia používať nezabezpečené pripojenie</translation>
+<translation id="5296366705444436189">Povoliť prehliadaču MDR Browser spustenie na pozadí</translation>
+<translation id="336344127903559756">Môžete ich kedykoľvek odstrániť. MDR Browser ich môže automaticky znova stiahnuť, keď ich bude potrebovať nejaký web alebo funkcia.</translation>
+<translation id="7811504829675422817">Kliknutím na <ph name="BEGIN_BOLD" />Áno<ph name="END_BOLD" /> v upozornení systému Windows pripnite MDR Browser na panel aplikácií, aby ste k nemu mali rýchly prístup.</translation>
+<translation id="3706673125080443653">Preinštalovať prehliadač MDR Browser</translation>
+<translation id="4124052492501408608">Získajte najlepšie bezpečnostné funkcie prehliadača MDR Browser aj na cestách vďaka aplikácii MDR Browser v telefóne</translation>
+<translation id="5058295025337433805">MDR Browser sa pokúša <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Získate aj rozšírenia a ďalšie položky zo zariadenia <ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">Pri ďalšom otvorení prehliadača MDR Browser v zariadení <ph name="DEVICE_TYPE" /> sa zobrazí výzva na používanie Správcu hesiel Google.</translation>
+<translation id="4132438722349469292">Ak sa chcete vždy vrátiť na weby, ktoré ste si uložili do záložiek, naskenujte QR kód kamerou telefónu a prihláste sa do prehliadača MDR Browser.</translation>
+<translation id="1838374766361614909">Vymazať vyhľadávanie</translation>
+<translation id="3172024106507003472">Ak chcete odstrániť dáta prehliadania iba z tohto zariadenia a vo svojom účte Google ich ponechať, <ph name="BEGIN_LINK" />odhláste sa z prehliadača MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Stiahnite si MDR Browser do telefónu a otvárajte alebo vytvárajte nové skupiny kariet, nech ste kdekoľvek.</translation>
+<translation id="1858576284142106424">Zavrieť režim AI vo Vyhľadávaní</translation>
+<translation id="1862852878885210965">Vyhľadávanie podľa obrázkov</translation>
+<translation id="3381398029624784051">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Získate aj záložky a ďalšie položky zo zariadenia <ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731">Vaše zariadenie <ph name="DEVICE_TYPE" /> je aktuálne</translation>
+<translation id="1880495786739455486">Vyhľadávanie môžete znova otvoriť na bočnom paneli a klásť otázky počas prehliadania</translation>
+<translation id="1880677175115548835">Vybrať text</translation>
+<translation id="188102464690227119">Tlačidlo pre Vyhľadávanie Google na bočnom paneli má novú ikonu. Kliknutím naň môžete pri prehliadaní pomocou Vyhľadávania na bočnom paneli klásť otázky.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> – túto kartu zdieľate s Vyhľadávaním</translation>
+<translation id="1113868051057028281">MDR Browser šetrí batériu tým, že obmedzí aktivitu na pozadí a vizuálne efekty, napríklad plynulé posúvanie a snímkové frekvencie videa. <ph name="BEGIN_LINK" />Ďalšie informácie o šetriči energie<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">Služba MDR Browser Updater</translation>
+<translation id="2262848671098199773">MDR Browser nereaguje. Chcete ho spustiť znova?</translation>
+<translation id="7485451158455392742">Vaša organizácia (<ph name="MANAGER" />) vyžaduje, aby ste sa prihlásili do prehliadača MDR Browser</translation>
+<translation id="193439633299369377">Aktualizácia sa použije po reštartovaní systému Chromium OS.</translation>
+<translation id="6367536086705237008">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože používatelia tento typ súboru bežne nesťahujú a môže byť nebezpečný</translation>
+<translation id="2884488166854331609">MDR Browser nedokáže určiť alebo nastaviť predvolený prehliadač</translation>
+<translation id="197326043290947695">Prehliadajte s vyhľad. podľa obrázkov</translation>
+<translation id="3094253319369627107">Prečo MDR Browser blokuje niektoré súbory, otvorí sa na novej karte</translation>
+<translation id="5895746405418044543">Udržiava softvér prehliadača MDR Browser aktuálny. Ak je táto služba deaktivovaná alebo zastavená, softvér prehliadača MDR Browser sa nebude aktualizovať, čo znamená, že nedostatky zabezpečenia, ktoré sa vyskytnú, sa nebudú dať opraviť a funkcie nemusia fungovať. Táto služba sa sama odinštaluje, keď ju nebude používať žiadny softvér prehliadača MDR Browser.</translation>
+<translation id="4791392711449420091">Táto akcia odstráni zo zariadenia jednu položku. Ak budete chcieť svoje údaje neskôr opäť načítať, prihláste sa do prehliadača MDR Browser ako <ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Inštalácia bola neúspešná. Skúste to znova.</translation>
+<translation id="2039417478970545937">Nastavenia</translation>
+<translation id="1406342336096971962">Vyberte, či sa má zahrnúť história prehliadača MDR Browser na zaistenie prispôsobenejšieho prostredia v službách Googlu</translation>
+<translation id="3587237530372479969">Je integrovaný v prehliadači MDR Browser, aby vám pomáhal vytvárať, ukladať a automaticky dopĺňať silné heslá. Pridajte si odkaz na jednoduchý prístup.</translation>
+<translation id="5604971670337499479">Kliknite na tlačidlo Prispôsobiť MDR Browser na stránke na novej karte a dajte prehliadaču MDR Browser nový vzhľad</translation>
+<translation id="8712061473643243656">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože daný súbor je klamlivý a môže vo vašom zariadení vykonať neočakávané zmeny</translation>
+<translation id="7891900757353990257">Pri ďalšom otvorení prehliadača MDR Browser pre iOS sa zobrazí výzva na vyskúšanie funkcie <ph name="FEATURE_NAME" />.</translation>
+<translation id="8453706836856243190">Heslá a ďalšie údaje prehliadača MDR Browser, ktoré ste si uložili do účtu Google, budú z tohto zariadenia odstránené. Ak ich chcete opäť používať v prehliadači MDR Browser, znova sa prihláste.</translation>
+<translation id="1479086495628902491">Môžete prejsť na Gemini, ktorý bol pôvodne spojený s vaším účtom Google a nespravuje ho doména <ph name="DOMAIN" />. Na prepnutie je potrebné znova spustiť MDR Browser.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Vaša organizácia automaticky odstráni dáta prehliadania, keď sa MDR Browser nebude používať jednu minútu. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory. Vaše karty zostanú otvorené.}few{Vaša organizácia automaticky odstráni dáta prehliadania, keď sa MDR Browser nebude používať # minúty. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory. Vaše karty zostanú otvorené.}many{Vaša organizácia automaticky odstráni dáta prehliadania, keď sa MDR Browser nebude používať # minúty. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory. Vaše karty zostanú otvorené.}other{Vaša organizácia automaticky odstráni dáta prehliadania, keď sa MDR Browser nebude používať # minút. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory. Vaše karty zostanú otvorené.}}</translation>
+<translation id="2126108037660393668">Stiahnutý súbor sa nepodarilo overiť.</translation>
+<translation id="2135919691573380097">Nahlásenie tohto webu</translation>
+<translation id="2137162749895930932">Zavrieť obrazovku prekladu</translation>
+<translation id="2147218225094845757">Skryť bočný panel</translation>
+<translation id="7069795413214541464">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože daný web nepoužíva zabezpečené pripojenie a v súbore mohol niekto vykonať zmeny</translation>
+<translation id="2170098639895543546">Vyberte čokoľvek na stránke</translation>
+<translation id="2798992010001078315">Prispôsobiť MDR Browser</translation>
+<translation id="2174917724755363426">Inštalácia nie je dokončená. Naozaj ju chcete zrušiť?</translation>
+<translation id="4445530672692114849">MDR Browser – prihlásenie do siete – <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Chyba kontroly aktualizácií: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Keď budete vo všetkých svojich zariadeniach používať v prehliadači MDR Browser rovnaký účet, budete mať k dispozícii viac svojich údajov a budete môcť pokračovať tam, kde ste prestali.</translation>
+<translation id="7752509623162897701">Odstrániť účet z prehliadača MDR Browser</translation>
+<translation id="2199625713624030299">Zavrieť vyhľadávanie v Chrome</translation>
+<translation id="5389366791365237308">Izolovať MDR Browser od iných aplikácií</translation>
+<translation id="5263283278313969223">Zlepšené bezpečné prehliadanie v prehliadači MDR Browser pre systém iOS vám zaistí väčšiu bezpečnosť na cestách</translation>
+<translation id="8893729931872411303">Nebezpečný web. Prehliadač MDR Browser odstránil upozornenia.</translation>
+<translation id="2236949375853147973">Moja aktivita</translation>
+<translation id="3233885221498550047">Ak chcete mať adresy a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser. Táto adresa bude uložená do vášho účtu Google, keď sa prihlásite.</translation>
+<translation id="9129836169272196691">Zručnosti v prehliadači MDR Browser</translation>
+<translation id="2283803047247799269">Prehľadať túto kartu pomocou vyhľadávania podľa obrázkov</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser odporúča pozastaviť kartu, ktorá spomaľuje váš prehliadač}few{MDR Browser odporúča pozastaviť karty, ktoré spomaľujú váš prehliadač}many{MDR Browser recommends pausing the tabs slowing your browser}other{MDR Browser odporúča pozastaviť karty, ktoré spomaľujú váš prehliadač}}</translation>
+<translation id="2307973900865360088">Ponechať v doku</translation>
+<translation id="4118666591665214386">Kontroluje webové adresy podľa zoznamu nebezpečných webov uloženého v prehliadači MDR Browser. Ak sa vám určitý web pokúsi ukradnúť heslo alebo stiahnete škodlivý súbor, MDR Browser môže tiež odoslať webové adresy vrátane častí obsahu stránky Bezpečnému prehliadaniu.</translation>
+<translation id="2356070529366658676">Opýtať sa</translation>
+<translation id="2359808026110333948">Pokračovať</translation>
+<translation id="1420061238327994722">Rozšírenie <ph name="EXTENSION_NAME" /> žiada, aby ste sa prihlásili do prehliadača MDR Browser</translation>
+<translation id="865821618168389853">Deaktivovať spustenie prehliadača MDR Browser na pozadí pre aplikácie</translation>
+<translation id="6929378024717533467">Ak chcete používať toto rozšírenie ako <ph name="USER_EMAIL_ADDRESS" />, prihláste sa do prehliadača MDR Browser.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{K 1 zariadeniu s ľudským rozhraním malo prístup jedno alebo viac rozšírení pre prehliadač MDR Browser}=1{K 1 zariadeniu s ľudským rozhraním má prístup jedno alebo viac rozšírení pre prehliadač MDR Browser}few{K # zariadeniam s ľudským rozhraním má prístup jedno alebo viac rozšírení pre prehliadač MDR Browser}many{# HID devices are being accessed by one or more MDR Browser extensions}other{K # zariadeniam s ľudským rozhraním má prístup jedno alebo viac rozšírení pre prehliadač MDR Browser}}</translation>
+<translation id="6368133008740859228">MDR Browser vyžaduje pre tento web povolený prístup ku kamere aj mikrofónu</translation>
+<translation id="2403703063067034158">Chyba pri spustení: momentálne je spustená iná inštancia nastavenia. Skúste to neskôr.</translation>
+<translation id="5149266497168443494">Majte bezpečnosť prehliadača MDR Browser so sebou aj na cestách vďaka aplikácii MDR Browser v zariadení <ph name="DEVICE_TYPE" /></translation>
+<translation id="8416334126710956851">Otvárajte odkazy v prehliadači MDR Browser z ľubovoľnej aplikácie a majte prehliadač k dispozícii na paneli aplikácií</translation>
+<translation id="6792147041319935247">Kliknutím na tlačidlo Zhrnúť zdieľajte tento dokument s Gemini v prehliadači MDR Browser, získajte rýchly prehľad a položte ďalšie otázky</translation>
+<translation id="4680746844161906720">Pomocou <ph name="BEGIN_LINK" />nástrojov prehliadača MDR Browser<ph name="END_LINK" /> môžete bezpečne prehliadať a mať všetko pod kontrolou</translation>
+<translation id="2143023177308025704">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Navyše budete mať k dispozícii heslá a ďalší obsah vo všetkých svojich zariadeniach.</translation>
+<translation id="5397814371816504161">Ak chcete používať uložené heslá v rôznych zariadeniach, naskenujte QR kód kamerou telefónu a prihláste sa do prehliadača MDR Browser.</translation>
+<translation id="2451727308784734061">Pomocou odkazu rýchlo prejdete do Správcu hesiel. Odkaz môžete v počítači presunúť na plochu alebo do Spúšťača aplikácií.</translation>
+<translation id="4867626464662518904">MDR Browser sa čoskoro zavrie</translation>
+<translation id="3050584701133639056">V prehliadači MDR Browser</translation>
+<translation id="2485422356828889247">Odinštalovať</translation>
+<translation id="2513154137948333830">Vyžaduje sa reštart: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">vaša organizácia</translation>
+<translation id="2542968102051442371">Vyberte text pomocou funkcie vyhľadávanie podľa obrázkov</translation>
+<translation id="2890017696982075891">MDR Browser sa pokúša nahradiť existujúce heslá. Ak to chcete povoliť, zadajte heslo systému Windows.</translation>
+<translation id="6503572761154387431">MDR Browser Helper</translation>
+<translation id="2575822587468774919">Vyberte niečo na vyhľadávanie podľa obrázkov</translation>
+<translation id="3992671939022346302">Ak chcete mať heslá a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="1485235422131399968">Naskenujte QR kód telefónom, stiahnite si MDR Browser a prihláste sa do svojho účtu Google.</translation>
+<translation id="692283369761767645">na vyhľadávanie pomocou prehliadača MDR Browser.</translation>
+<translation id="1413805071692217288">Pokračovať v používaní prehliadača MDR Browser</translation>
+<translation id="259935314519650377">Stiahnutý inštalátor sa nepodarilo uložiť do vyrovnávacej pamäte. Chyba: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Systém</translation>
+<translation id="3561677705735865333">Vaša organizácia si môže zobraziť a spravovať dáta prehliadania, napríklad záložky, históriu a heslá. Nemôže si zobraziť dáta prehliadania v profiloch prehliadača MDR Browser.</translation>
+<translation id="6645886649203234621">Ak chcete používať a ukladať údaje prehliadača MDR Browser vo svojom účte <ph name="ACCOUNT_EMAIL" />, overte svoju totožnosť</translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Rozšírená ochrana vyžaduje na použitie aktualizácie, aby ste znova spustili MDR Browser}=1{Rozšírená ochrana vyžaduje na použitie aktualizácie, aby ste znova spustili MDR Browser. Okno inkognito sa znova neotvorí.}few{Rozšírená ochrana vyžaduje na použitie aktualizácie, aby ste znova spustili MDR Browser. # okná inkognito sa znova neotvoria.}many{Advanced Protection requires that you relaunch MDR Browser to apply an update. Your # Incognito windows won't reopen.}other{Rozšírená ochrana vyžaduje na použitie aktualizácie, aby ste znova spustili MDR Browser. # okien inkognito sa znova neotvorí.}}</translation>
+<translation id="6571394102541338463">Spustiť prehliadač MDR Browser</translation>
+<translation id="8707953206743053999">V priebehu inštalácie sa vyskytla chyba operačného systému. Stiahnite prehliadač MDR Browser znova.</translation>
+<translation id="7224910901473611090">Jednoducho otvárajte Gemini v prehliadači MDR Browser v celom zariadení, a to aj vtedy, keď je MDR Browser minimalizovaný.</translation>
+<translation id="4663146279619056668">Karta MDR Browser</translation>
+<translation id="2905102002497789127">V záujme vyššej miery zabezpečenia budú dáta v prehliadači MDR Browser šifrované.</translation>
+<translation id="3433689945358025278">Ak chcete mať heslá, záložky a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="2738871930057338499">Nepodarilo sa pripojiť k internetu. Chyba odmietnutia prístupu HTTP 403. Skontrolujte konfiguráciu servera proxy.</translation>
+<translation id="2753623023919742414">Vyhľadávanie spustíte kliknutím</translation>
+<translation id="5649126791327332810">Nastavte si MDR Browser ako predvolený zobrazovač súborov PDF</translation>
+<translation id="8849582027716345760">Toto rozšírenie obsahuje malvér a je nebezpečné. Odstráňte ho z prehliadača MDR Browser, aby sa mu nezobrazovali vaše údaje na weboch, ktoré navštevujete (vrátane vašich osobných údajov), a nemohlo ich meniť.</translation>
+<translation id="2799223571221894425">Znova spustiť</translation>
+<translation id="4694375817868962056">Váš prehliadač MDR Browser</translation>
+<translation id="2816462166102338036">Vyhľadať toto video pomocou vyhľadávania podľa obrázkov</translation>
+<translation id="7012405357604721806">Upozornenie: MDR Browser nemôže zabrániť rozšíreniam v zaznamenávaní vašej histórie prehliadania. Ak chcete rozšírenie v izolovanom režime zakázať, zrušte výber tejto možnosti.</translation>
+<translation id="2841525013647267359">Preložiť z jazyka</translation>
+<translation id="2846251086934905009">Chyba inštalácie: inštalátor nebol dokončený. Inštalácia bola prerušená.</translation>
+<translation id="6209428693285460773">Chráni vás v prehliadači MDR Browser a môže zlepšiť zabezpečenie v ďalších aplikáciách Googlu, keď sa prihlásite.</translation>
+<translation id="2885378588091291677">Správca úloh</translation>
+<translation id="731281995255631640">Informácie o prehliadači &amp;MDR Browser</translation>
+<translation id="2915996080311180594">Reštartovať neskôr</translation>
+<translation id="7197557718896338428">Údaje sú šifrované pomocou vašej prístupovej frázy. Zadajte ju, keď chcete používať a ukladať údaje prehliadača MDR Browser vo svojom účte Google.</translation>
+<translation id="2945997411976714835">Chyba inštalácie: proces inštalátora sa nespustil.</translation>
+<translation id="3689365281557226329">Prihlasujte sa rýchlejšie na weboch pomocou uložených hesiel pre MDR Browser v systéme iOS</translation>
+<translation id="1284854116743124470">MDR Browser spravuje vaša organizácia</translation>
+<translation id="2630340172486892304">Prehliadač MDR Browser bol aktualizovaný</translation>
+<translation id="5039321609912184708">Ak sa vám určitý web pokúsi ukradnúť heslo alebo stiahnete škodlivý súbor, MDR Browser môže odoslať Bezpečnému prehliadaniu aj webové adresy vrátane častí obsahu stránok</translation>
+<translation id="2198585458398120469">Ak chceš zvýšiť svoju bezpečnosť na internete pomocou vybraných možností tvojho rodiča, prihlás sa do prehliadača MDR Browser</translation>
+<translation id="9120056894895952067">Chráni pamäť prehliadača MDR Browser pred inými aplikáciami v počítači.</translation>
+<translation id="3003694935412297923">Všetky úlohy</translation>
+<translation id="8031159123173469205">{count,plural, =1{Než sa niektoré údaje uložia do vášho účtu Google a začnú používať vo všetkých zariadeniach, musí MDR Browser overiť vašu totožnosť. Ak sa odhlásite teraz, tieto údaje (1 položka) budú odstránené.}few{Než sa niektoré údaje uložia do vášho účtu Google a začnú používať vo všetkých zariadeniach, musí MDR Browser overiť vašu totožnosť. Ak sa odhlásite teraz, tieto údaje ({count} položky) budú odstránené.}many{MDR Browser needs to verify it’s you before some data can be saved in your Google Account and used on all your devices. If you sign out now, this data ({count} items) will be deleted.}other{Než sa niektoré údaje uložia do vášho účtu Google a začnú používať vo všetkých zariadeniach, musí MDR Browser overiť vašu totožnosť. Ak sa odhlásite teraz, tieto údaje ({count} položiek) budú odstránené.}}</translation>
+<translation id="3902776025902467862">Otvorte <ph name="URL" /> na novej karte v prehliadači MDR Browser.</translation>
+<translation id="8752627756707493907">Ak chcete mať rozšírenia a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="474655906279130804">Pridáva sa do prehliadača MDR Browser...</translation>
+<translation id="3038232873781883849">Čaká sa na inštaláciu…</translation>
+<translation id="3045032126857188731">Preložený jazyk: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Zavrieť dialógové okno spätnej väzby</translation>
+<translation id="5447397335277700168">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Získate aj čitateľský zoznam a ďalšie položky zo zariadenia <ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Ďalšie profily prehliadača MDR Browser</translation>
+<translation id="2464420885801058130">Rozšírenia sú doplnky, ktorými si môžete prispôsobiť MDR Browser. Rozšírenia vám pomôžu prispôsobiť si MDR Browser, či už chcete mať lepší prehľad alebo si zjednodušiť každodenné úlohy.</translation>
+<translation id="6007550551556665862">Pomôcť zlepšiť prehliadač MDR Browser odosielaním správ o zlyhaní a <ph name="UMA_LINK" /> spoločnosti Google</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{K 1 zariadeniu USB malo prístup jedno alebo viac rozšírení pre prehliadač MDR Browser}=1{K 1 zariadeniu USB má prístup jedno alebo viac rozšírení pre prehliadač MDR Browser}few{K # zariadeniam USB má prístup jedno alebo viacero rozšírení pre prehliadač MDR Browser}many{# USB devices are being accessed by one or more MDR Browser extensions}other{K # zariadeniam USB má prístup jedno alebo viacero rozšírení pre prehliadač MDR Browser}}</translation>
+<translation id="656864492553740065">Ak chcete mať k dispozícii čitateľský zoznam a ďalší obsah zo zariadenia <ph name="DEVICE" />, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="5337356016664705072">História prehliadača MDR Browser</translation>
+<translation id="5301393738310796504">Inštalačný program pri dekomprimácii archívu zlyhal. Stiahnite prehliadač MDR Browser znova.</translation>
+<translation id="310459126943037700">Úlohy sa nepodarilo dokončiť.</translation>
+<translation id="7444714569515977681">Majte svoje heslá, záložky a históriu stále dokonale synchronizované v rôznych zariadeniach. Aktualizujte si predvolený prehliadač na MDR Browser, aby ste mali jednoduchý prístup k funkciám, ktoré poznáte a obľubujete.</translation>
+<translation id="655491730723969740">MDR Browser používa váš mikrofón.</translation>
+<translation id="3137969841538672700">Vyhľadávanie spustíte presunutím</translation>
+<translation id="515084003485441036">Táto karta používa dodatočné zdroje. Prehliadač MDR Browser ju môže deaktivovať, aby zlepšil výkon.</translation>
+<translation id="5623295609630032409">Ak chcete zdieľať obrazovku, povoľte prehliadaču MDR Browser nahrávať obrazovku v nastaveniach systému</translation>
+<translation id="4670188058545312707">Znova spustiť prehliadač MDR Browser</translation>
+<translation id="3161522574479303604">Všetky jazyky</translation>
+<translation id="6806397034627088611">Otvoriť odkaz v okne inko&amp;gnito prehliadača MDR Browser</translation>
+<translation id="3183555099201190073">Prístup k Vyhľadávaniu z ľubovoľnej karty</translation>
+<translation id="8023215668761228298">Prispôsobte svoj nový profil prehliadača MDR Browser</translation>
+<translation id="7262499536803365026">Môžete pokračovať v čete s režimom AI bez prepínania kariet. Ak chcete začať, prihláste sa do prehliadača MDR Browser. Navyše budete mať k dispozícii heslá a ďalší obsah vo všetkých svojich zariadeniach.</translation>
+<translation id="3379903171742060925">Neskôr sa vás MDR Browser môže opýtať, či chcete automaticky dopĺňať formuláre pomocou uložených informácií</translation>
+<translation id="3973309655529494472">Prehliadač MDR Browser nemôže čítať ani zapisovať do adresára s údajmi:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Ak chcete mať k dispozícii svoje rozšírenia a ďalší obsah zo zariadenia <ph name="DEVICE" />, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{K dispozícii je nová aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom opätovnom spustení. Izolované okno sa znova neotvorí.}few{K dispozícii je nová aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom opätovnom spustení. Vaše # izolované okná sa znova neotvoria.}many{A new update for MDR Browser is available and will be applied as soon as you relaunch. Your # Isolated windows won't reopen.}other{K dispozícii je nová aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom opätovnom spustení. Vašich # izolovaných okien sa znova neotvorí.}}</translation>
+<translation id="3286538390144397061">Reštartovať</translation>
+<translation id="6029927841294050172">Chýbajú kľúče rozhrania Google API. Niektoré funkcie prehliadača Google MDR Browser budú zakázané.</translation>
+<translation id="8365101736791205358">Po zatvorení prehliadača MDR Browser ponechať spustené aplikácie na pozadí</translation>
+<translation id="3154978389047687165">MDR Browser vás bude pred načítaním webu používajúceho nezabezpečené pripojenie upozorňovať</translation>
+<translation id="3352986031709923790">pravý horný roh oblasti vyhľadávania: vpravo <ph name="RIGHT" /> %, hore <ph name="TOP" /> %</translation>
+<translation id="6849163490687420204">Údaje prehliadača MDR Browser vo vašom účte</translation>
+<translation id="2456438712786658624">Používajte heslá v prehliadači MDR Browser v telefóne</translation>
+<translation id="3387527074123400161">Chromium OS</translation>
+<translation id="1535298790988178149">Chcete prepnúť na existujúci profil prehliadača MDR Browser?</translation>
+<translation id="3412460710772753638">V Správcovi hesiel v tomto zariadení</translation>
+<translation id="4174158660128257296">Ak chcete mať k dispozícii záložky a ďalší obsah zo zariadenia <ph name="DEVICE" />, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="3438772217992559640">Prehľadať túto kartu pomocou vyhľadávania podľa obrázkov</translation>
+<translation id="7209019370581845850">Rozšírte používanie Zlepšeného bezpečného prehliadania v prehliadači MDR Browser v telefóne</translation>
+<translation id="8180822627899084651">MDR Browser sa prispôsobuje…</translation>
+<translation id="2061704242949199267">Táto akcia odstráni zo zariadenia niekoľko položiek (počet: <ph name="ITEMS_COUNT" />). Ak budete chcieť svoje údaje neskôr opäť načítať, prihláste sa do prehliadača MDR Browser ako <ph name="USER_EMAIL" />.</translation>
+<translation id="6145005470318763610">Skratkou <ph name="SHORTCUT" /> môžete prepínať profily prehliadača MDR Browser</translation>
+<translation id="4292802680189097908">Zatvorte všetky okná prehliadača MDR Browser a skúste to znova.</translation>
+<translation id="4776455890940056665">Ak chcete zdieľať okno, povoľte prehliadaču MDR Browser nahrávať obrazovku v nastaveniach systému.</translation>
+<translation id="7180124689052054715">Používateľ <ph name="EXISTING_USER" /> je už prihlásený.  Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="1687901521066865822">QR kód na stiahnutie prehliadača MDR Browser v mobilných zariadeniach</translation>
+<translation id="8673161739488428094">Ak chcete zdieľať obrazovku, povoľte prehliadaču MDR Browser nahrávať obrazovku v nastaveniach systému.</translation>
+<translation id="3597003331831379823">Nastavenie s vyššími oprávneniami sa nepodarilo spustiť. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Prihláste sa do prehliadača MDR Browser</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Členstvo.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{K dispozícii je aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom novom spustení.}=1{K dispozícii je aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom novom spustení. Vaše okno inkognito sa neotvorí.}few{K dispozícii je aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom novom spustení. Vaše # okná inkognito sa neotvoria.}many{K dispozícii je aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom novom spustení. Your # Incognito windows won't reopen.}other{K dispozícii je aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom novom spustení. Vašich # okien inkognito sa neotvorí.}}</translation>
+<translation id="3667616615096815454">Nepodarilo sa nainštalovať, pretože server aplikáciu nepozná.</translation>
+<translation id="859996714801708641">Šifrujte všetky údaje prehliadača MDR Browser vo svojom účte Google pomocou <ph name="BEGIN_LINK" />vlastnej prístupovej frázy<ph name="END_LINK" />. Spôsoby platby a adresy v službe Google Pay nebudú šifrované. História prehliadania z prehliadača MDR Browser sa nebude synchronizovať.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Správca vás žiada o nové spustenie prehliadača MDR Browser, aby sa použila táto aktualizácia}=1{Správca vás žiada o nové spustenie prehliadača MDR Browser, aby sa použila táto aktualizácia. Vaše okno inkognito sa neotvorí.}few{Správca vás žiada o nové spustenie prehliadača MDR Browser, aby sa použila táto aktualizácia. Vaše # okná inkognito sa neotvoria.}many{Správca vás žiada o nové spustenie prehliadača MDR Browser, aby sa použila táto aktualizácia. Your # Incognito windows won't reopen.}other{Správca vás žiada o nové spustenie prehliadača MDR Browser, aby sa použila táto aktualizácia. Vašich # okien inkognito sa neotvorí.}}</translation>
+<translation id="7494440066974007215">Otvoriť odkaz na novej &amp;karte prehliadača MDR Browser</translation>
+<translation id="1142432405964005937">Prepojte MDR Browser a ďalšie služby Googlu na prispôsobenie a ďalšie účely</translation>
+<translation id="3729187154190517324">Pridajte viac kariet, súborov a nástrojov pomocou tlačidla „Pridať kartu a ďalšie položky“ a spresnite si tak vyhľadávanie.</translation>
+<translation id="3751920144677881410">Tlačidlom Vyhľadávanie na bočnom paneli môžete z panela s nástrojmi znova otvoriť Vyhľadávanie na bočnom paneli a klásť otázky počas prehliadania</translation>
+<translation id="1966673974663065668">Spravovať profily prehliadača MDR Browser</translation>
+<translation id="6138388086943962167">Prečo MDR Browser blokuje niektoré stiahnuté súbory</translation>
+<translation id="1771746530083306946">Využíva priestor zariadenia. MDR Browser odstraňuje nepoužívané modely umelej inteligencie po 45 dňoch alebo keď je málo priestoru</translation>
+<translation id="2618897748276260147">Ak bude potrebné niečo skontrolovať, MDR Browser vás upozorní</translation>
+<translation id="2064246880163605640">MDR Browser prednačítava stránky, ktoré pravdepodobne navštívite, aby sa načítali rýchlejšie, keď na ne prejdete</translation>
+<translation id="3810973564298564668">Spravovať</translation>
+<translation id="322671736171207869">Ak chcete používať uložené heslá, naskenujte QR kód, stiahnite si MDR Browser pre iOS a prihláste sa do účtu Google</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> – MDR Browser</translation>
+<translation id="846941845342688853">Ak chcete mať záložky a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Správca vás žiada, aby ste na použitie tejto aktualizácie znova spustili MDR Browser. Izolované okno sa znova neotvorí.}few{Správca vás žiada, aby ste na použitie tejto aktualizácie znova spustili MDR Browser. Vaše # izolované okná sa znova neotvoria.}many{Your administrator asks that you relaunch MDR Browser to apply this update. Your # Isolated windows won't reopen.}other{Správca vás žiada, aby ste na použitie tejto aktualizácie znova spustili MDR Browser. Vašich # izolovaných okien sa znova neotvorí.}}</translation>
+<translation id="3885770153807205175">Výber jazyka</translation>
+<translation id="1549240839292824457">Prispôsobte a ovládajte MDR Browser. Vyžaduje sa vaša pozornosť. Podrobnosti získate kliknutím.</translation>
+<translation id="3892148308691398805">Kopírovať text</translation>
+<translation id="6058090227653357262">Toto rozšírenie porušuje pravidlá Internetového obchodu Chrome a môže byť nebezpečné. Odstráňte ho z prehliadača MDR Browser, aby sa mu nezobrazovali vaše údaje na weboch, ktoré navštevujete (vrátane vašich osobných údajov), a nemohlo ich meniť.</translation>
+<translation id="3909954316701345612">Nová ikona, rovnaký odkaz: kliknutím naň môžete klásť otázky pri prehliadaní pomocou panela Vyhľadávania.</translation>
+<translation id="3941890832296813527">Chyba inštalácie: názov súboru inštalátora je neplatný alebo nie je podporovaný.</translation>
+<translation id="8584764500664713471">MDR Browser sa pokúša kopírovať heslá. Ak to chcete povoliť, zadajte heslo systému Windows.</translation>
+<translation id="8416331904807454488">Ak chcete mať uložené informácie a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="5394481518945856987">Tento spravovaný prehliadač môže používať Gemini nastavený na pracovné účely doménou <ph name="DOMAIN" />. Dokáže nájsť informácie a poskytnúť odpovede napojené na fakty zo súborov a služieb organizácie. Na prepnutie je potrebné znova spustiť MDR Browser.</translation>
+<translation id="395904275706073188">Chránené stránky sa nedajú čítať. Skúste inú stránku.</translation>
+<translation id="9197657550793246813">Ako vás MDR Browser chráni</translation>
+<translation id="3967822245660637423">Sťahovanie dokončené</translation>
+<translation id="5903393561386185025">Keď píšete do panela s adresou alebo vyhľadávacieho poľa, prehliadač MDR Browser odosiela zadávaný text vyhľadávaniu, nástrojom umelej inteligencie a nástrojom agentov vašej organizácie, aby získal návrhy.</translation>
+<translation id="3975724895399328945">Google Chrome for Testing</translation>
+<translation id="399788104667917863">Pripnúť na panel s nástrojmi</translation>
+<translation id="4016217212818346953">Zostaňte v bezpečí so Správcom hesiel</translation>
+<translation id="4022972681110646219">Preložiť obrazovku</translation>
+<translation id="4023601594785368013">Pôvodný jazyk: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Otvárajte v prehliadači MDR Browser odkazy z ľubovoľnej aplikácie. Môžete si ho pripnúť na panel aplikácií, aby ste k nemu mali ľahší prístup.</translation>
+<translation id="2690749336038562525">Nahláste <ph name="BEGIN_LINK" />aktuálne nastavenia<ph name="END_LINK" /> a pomôžte tak zlepšiť prehliadač MDR Browser</translation>
+<translation id="4055805654398742145">Správca hesiel</translation>
+<translation id="4062925381179797083">Tlačidlo Panel Vyhľadávania na paneli s nástrojmi má novú ikonu. Kliknutím naň môžete pri prehliadaní pomocou panela Vyhľadávania klásť otázky.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať jednu minútu. Dáta prehliadania budú odstránené. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory.}few{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať # minúty. Dáta prehliadania budú odstránené. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory.}many{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať # minúty. Dáta prehliadania budú odstránené. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory.}other{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať # minút. Dáta prehliadania budú odstránené. Môže v nich byť zahrnutá história, automatické dopĺňanie a stiahnuté súbory.}}</translation>
+<translation id="5069381938622488898">Režim Inkognito prehliadača MDR Browser</translation>
+<translation id="6315903673430525284">Prejsť na stránku informácií o prehliadači MDR Browser</translation>
+<translation id="5756699027694211259">Prispôsobte si Chrome a dajte mu nový vzhľad</translation>
+<translation id="7076739473598670131">Prispôsobte si MDR Browser</translation>
+<translation id="4148957013307229264">Inštaluje sa...</translation>
+<translation id="201672634609022878">Aktualizujte si MDR Browser kvôli zachovaniu zabezpečenia</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> – prihlásenie do siete – MDR Browser</translation>
+<translation id="2822045625666043406">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Vo všetkých svojich zariadeniach získate aj čitateľský zoznam a ďalšie položky.</translation>
+<translation id="6069926468739824214">Objavte skvelé aplikácie, hry, rozšírenia a motívy pre prehliadač MDR Browser.</translation>
+<translation id="8957046193922728382">Ak chcete mať toto rozšírenie a ďalší obsah k dispozícii vo všetkých svojich počítačoch, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="4488910921611093539">Ak chceš zvýšiť svoju bezpečnosť na internete pomocou vybraných možností tvojho rodiča, prepni na profil MDR Browser, v ktorom máš už prihlásený účet <ph name="USER_EMAIL_ADDRESS" /></translation>
+<translation id="4222932583846282852">Ruší sa...</translation>
+<translation id="4224210481850767180">Inštalácia bola zrušená.</translation>
+<translation id="1334448238760841014">Analyzuje viac údajov z webov než štandardná ochrana a upozorňuje vás na nebezpečné weby, dokonca aj také, o ktorých Google predtým nevedel. Upozornenia z prehliadača MDR Browser môžete preskočiť.</translation>
+<translation id="2106283763935989209">Odhlásiť sa z prehliadača MDR Browser</translation>
+<translation id="105379758786178132">Pomoc s prehliadačom MDR Browser</translation>
+<translation id="4275788652681621337">Zavrieť bočný panel</translation>
+<translation id="4281844954008187215">Zmluvné podmienky</translation>
+<translation id="5021133987729193121">Inštalácia zlyhala kvôli neurčenej chybe. Ak je prehliadač MDR Browser momentálne spustený, zatvorte ho a skúste znova.</translation>
+<translation id="3288435999126552884">Exportovať heslá z prehliadača MDR Browser</translation>
+<translation id="4304713468139749426">Správca hesiel</translation>
+<translation id="4334241893986177674">Nájsť túto snímku obrazovky</translation>
+<translation id="2100622604519138193">Spúšťať MDR Browser pri spustení systému Windows</translation>
+<translation id="4400772909124543403">K dispozícii nie je žiadna aktualizácia</translation>
+<translation id="7845259862053543963">Chcete MDR Browser napriek tomu ukončiť?</translation>
+<translation id="4413205837991854510">Vždy zobrazovať odkaz na vyhľadávanie podľa obrázkov</translation>
+<translation id="1485369995412601905">Povoliť prehliadaču MDR Browser spustenie na pozadí</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser odporúča, aby ste ho odstránili. <ph name="BEGIN_LINK" />Ďalšie informácie o podporovaných rozšíreniach<ph name="END_LINK" />}few{MDR Browser odporúča, aby ste ich odstránili. <ph name="BEGIN_LINK" />Ďalšie informácie o podporovaných rozšíreniach<ph name="END_LINK" />}many{MDR Browser recommends that you remove them. <ph name="BEGIN_LINK" />Learn more about supported extensions<ph name="END_LINK" />}other{MDR Browser odporúča, aby ste ich odstránili. <ph name="BEGIN_LINK" />Ďalšie informácie o podporovaných rozšíreniach<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Prispôsobiť a spravovať MDR Browser</translation>
+<translation id="4427306783828095590">Rozšírená ochrana efektívnejšie blokuje phishing aj malvér</translation>
+<translation id="4434353761996769206">Chyba inštalátora: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596">MDR Browser spravuje <ph name="MANAGER" /></translation>
+<translation id="2882173109344517905">Pridať profil prehliadača MDR Browser</translation>
+<translation id="4447409407328223819">Chrome for Testing</translation>
+<translation id="3301434841985579173">Ak chcete vo svojom účte Google používať a ukladať údaje prehliadača MDR Browser, zadajte prístupovú frázu</translation>
+<translation id="4493028449971051158">Chyba pri spustení: spustite inštalátor ako správca.</translation>
+<translation id="4501471624619070934">Nepodarilo sa nainštalovať, pretože v tejto krajine je obmedzený prístup.</translation>
+<translation id="503112054478658818">Toto rozšírenie nemá zverejnené spôsoby ochrany súkromia, napríklad to, ako zhromažďuje a používa údaje. MDR Browser odporúča, aby ste ho odstránili.</translation>
+<translation id="1757739158539396408">Vitajte v prehliadači MDR Browser, otvorilo sa nové okno prehliadača</translation>
+<translation id="322192317743646663">MDR Browser potrebuje povolenie mapovať vaše okolie a sledovať vaše ruky</translation>
+<translation id="3658814715607415342">Ako <ph name="USER_EMAIL_ADDRESS" /> ste sa už prihlásili v inom profile prehliadača MDR Browser</translation>
+<translation id="6574428179951041348">MDR Browser prednačítava stránky, takže prehliadanie a vyhľadávanie sú rýchlejšie. <ph name="BEGIN_LINK" />Ďalšie informácie o prednačítavaní stránok<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Nahláste web, ktorý považujete za škodlivý, a pomôžte tak zlepšiť bezpečnosť na internete pre všetkých.</translation>
+<translation id="8485859001201637411">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože ste vypli Bezpečné prehliadanie a súbor sa nedá overiť</translation>
+<translation id="102490036046070606">Vyskúšajte Google Lens s prehliadačom MDR Browser v telefóne</translation>
+<translation id="4594305310729380060">Do Správcu hesiel v tomto zariadení</translation>
+<translation id="8280499656782147020">Aplikácie MDR Browser</translation>
+<translation id="4598116752460667024">Vyhľadajte v zozname ľubovoľný postup.</translation>
+<translation id="4602691126289526388">Pri prehliadaní pomocou Vyhľadávania môžete jednoducho klásť otázky</translation>
+<translation id="1767893573208388575">Aktualizácia je takmer hotová! Dokončite ju reštartovaním prehliadača MDR Browser.</translation>
+<translation id="6897131831939630033">Zrýchľuje weby pomocou nástroja V8 prehliadača MDR Browser, ale mierne zníži odolnosť prehliadača voči útokom</translation>
+<translation id="1823081020718386632">Otvoriť vyhľadávanie v prehliadači MDR Browser</translation>
+<translation id="6796948664203193990">Zdieľajte snímku obrazovky s obsahom mimo prehliadača MDR Browser, napríklad s inými aplikáciami či súbormi</translation>
+<translation id="335555709419943217">Profil prehliadača MDR Browser</translation>
+<translation id="7212283635739427532">Upozornenie: MDR Browser nemôže zabrániť rozšíreniam v zaznamenávaní vašej histórie prehliadania. Ak chcete rozšírenie v režime inkognito zakázať, zrušte výber tejto možnosti.</translation>
+<translation id="7426475031302484643">Ak zdieľate aj prehľady používania prehliadača MDR Browser, nachádzajú sa v nich webové adresy, ktoré navštívite</translation>
+<translation id="4673710618874938871">Prihlásili ste sa ako <ph name="USER_NAME" />, členstvo. Otvoriť ponuku účtu</translation>
+<translation id="3765435908332225348">Zdá sa, že profil používa ďalší proces prehliadača MDR Browser (<ph name="PROCESS_ID" />) na inom počítači (<ph name="HOST_NAME" />). Prehliadač MDR Browser daný profil uzamkol, aby sa nepoškodil. Ak s istotou viete, že tento profil nepoužívajú žiadne iné procesy, môžete ho odomknúť a prehliadač MDR Browser znova spustiť.</translation>
+<translation id="4680828127924988555">Zrušiť inštaláciu</translation>
+<translation id="3381330762675307939">Niektoré údaje prehliadača MDR Browser zatiaľ neboli vo vašom účte Google uložené. Pred odhlásením skúste počkať niekoľko minút. Ak sa odhlásite teraz, tieto údaje budú odstránené.</translation>
+<translation id="1687660168246777811">Kým máte aktívne prihlásenie, môžete v prehliadači MDR Browser používať svoje heslá a ďalší obsah zo svojho účtu Google. Pomocou skratky <ph name="SHORTCUT" /> môžete zmeniť nastavenia svojich služieb Googlu.</translation>
+<translation id="6684821366215134420">Do prehliadača MDR Browser sa už na tomto počítači niekto prihlásil pomocou účtu <ph name="ACCOUNT_EMAIL_LAST" />. Ak chcete ponechať svoje informácie oddelené, vytvorte v prehliadači MDR Browser nového používateľa.</translation>
+<translation id="4724676981607797757">Nepodarilo sa nainštalovať pre chybu nepodporovaného protokolu.</translation>
+<translation id="2065467587095833265">Chcete MDR Browser napriek tomu ukončiť?</translation>
+<translation id="6972919806696340123">Práve bola použitá mimoriadna bezpečnostná aktualizácia pre prehliadač MDR Browser. Zmeny sa prejavia až po jeho reštartovaní (vaše karty sa automaticky obnovia).</translation>
+<translation id="3456317363952172806">Tento web ste v poslednom čase nenavštívili. MDR Browser odstránil povolenia <ph name="PERMISSION_1" /> a <ph name="PERMISSION_2" /> a ďalšie (<ph name="COUNT" />).</translation>
+<translation id="546199343847913327">Získajte viac uložených informácií z prehliadača MDR Browser</translation>
+<translation id="6655337366131331908">Ak je Gemini v prehliadači MDR Browser otvorený, bočný panel zostane otvorený aj pri vytváraní nových kariet</translation>
+<translation id="479167709087336770">Využíva rovnaký nástroj na kontrolu pravopisu, aký sa používa vo Vyhľadávaní Google. Text zadaný do prehliadača sa odošle Googlu. Toto správanie môžete zmeniť v nastaveniach.</translation>
+<translation id="1074062470043687655">Použiť MDR Browser bez účtu</translation>
+<translation id="4723346246352070488">Pravidlo pre prichádzajúce prenosy pre prehliadač MDR Browser, ktoré povoľuje prenos dát mDNS.</translation>
+<translation id="882115700940315531">Znova spustiť a aktualizovať MDR Browser</translation>
+<translation id="4918086044614829423">Prijať</translation>
+<translation id="4918844574251943176">Obrázok bol skopírovaný</translation>
+<translation id="9028081038728158856">Ak chcete mať čitateľský zoznam a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="6624170372726963896">MDR Browser je v režime na pozadí.</translation>
+<translation id="3357712412121675994">Kliknutím zavriete dialógové okno prihlásenia do prehliadača MDR Browser</translation>
+<translation id="3163205996600552963">Profilmi prehliadača MDR Browser môžete oddeliť všetok svoj obsah v prehliadači MDR Browser. Vytvorte profily pre rodinu aj priateľov alebo si rozdeľte obsah na prácu a zábavu.</translation>
+<translation id="2867563665791530360">Váš účet v prehliadači MDR Browser</translation>
+<translation id="5088350632679445418">Začať nové vlákno s Vyhľadávaním</translation>
+<translation id="7694469628235884236">MDR Browser vyžaduje povolenie sledovať vaše ruky</translation>
+<translation id="4412837887439157634">Tento web ste v poslednom čase nenavštívili. MDR Browser odstránil povolenia <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />, <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Prihláste sa do prehliadača MDR Browser</translation>
+<translation id="5174969993834422967">Upozornenia zvyčajne blokujete. Ak chcete tomuto webu povoliť odosielanie upozornení, kliknite na ikonu upozornení v pravom rohu panela s polohou.</translation>
+<translation id="5174983315706567306">Na disku nie je dostatok miesta.</translation>
+<translation id="5184662919967270437">Zariadenie sa aktualizuje</translation>
+<translation id="4732881223548539328">Účet MDR Browser vyžaduje opätovné overenie</translation>
+<translation id="5902606251666248063">Odhlásenie sa z prehliadača MDR Browser</translation>
+<translation id="5234764350956374838">Ignorovať</translation>
+<translation id="5248765037108226189">Vyhľadávanie môžete znova otvoriť v Chrome a klásť otázky počas prehliadania</translation>
+<translation id="1795718903437651329">Otvoriť odkaz v okne inko&amp;gnito prehliadača MDR Browser</translation>
+<translation id="5251599664870628153">Tlačidlo Vyhľadávanie na bočnom paneli, ktoré sa nachádza na paneli s nástrojmi, má novú ikonu. Kliknutím naň môžete pri prehliadaní pomocou bočného panela Vyhľadávania klásť otázky.</translation>
+<translation id="5254294706894496832">Panel Vyhľadávania si môžete pripnúť, aby ste mohli pri prehliadaní klásť otázky</translation>
+<translation id="3776585911507848288">Ak chcete zmeny použiť, spustite MDR Browser znova</translation>
+<translation id="5328530575321866681">Získať aplikáciu MDR Browser</translation>
+<translation id="5794779315189846589">Pri prehliadaní v režime inkognito vás bude MDR Browser pred načítaním webu používajúceho nezabezpečené pripojenie upozorňovať</translation>
+<translation id="3759917131288367400">Vyhľadávanie pomocou prehliadača MDR Browser</translation>
+<translation id="4976530349758652279">Interná služba MDR Browser Updater</translation>
+<translation id="8785702970435703454">Používajte ich spolu s ďalšími funkciami Gemini v prehliadači MDR Browser</translation>
+<translation id="5346389065299425353">Pridajte viac kariet, súborov a nástrojov a spresnite si tak vyhľadávanie</translation>
+<translation id="3297943073712945203">Prehliadač MDR Browser našiel niekoľko bezpečnostných odporúčaní, ktoré by ste si mali pozrieť</translation>
+<translation id="6578666477434983265">Ďalšie profily prehliadača MDR Browser</translation>
+<translation id="5368118228313795342">Ďalší kód: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Ak chcete mať k dispozícii prispôsobenie, zahrňte MDR Browser do aktivity na internete a v aplikáciách</translation>
+<translation id="3695535096270971764">Otvoriť vyhľadávanie v prehliadači MDR Browser</translation>
+<translation id="2204145301767973622">Prečo MDR Browser blokuje niektoré súbory</translation>
+<translation id="4003411774448482947">Aktualizuje sa MDR Browser (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Vo všetkých svojich zariadeniach získate aj rozšírenia a ďalšie položky.</translation>
+<translation id="4125335347095960128">Povoliť prihlásenie do prehliadača MDR Browser</translation>
+<translation id="8676776310883036707">Odstrániť z prehliadača MDR Browser</translation>
+<translation id="4622639926532827347">Zníži výkonnosť, ale prehliadač MDR Browser bude odolnejší voči útokom</translation>
+<translation id="6702144393897379516">Nastaviť MDR Browser ako predvolený prehliadač</translation>
+<translation id="6438541570702665986">Zobrazovať vyhľadávanie pomocou prehliadača MDR Browser na paneli aplikácií systému Windows a zapnúť klávesovú skratku</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> – MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser odporúča pozastaviť kartu, ktorá spomaľuje váš prehliadač}few{MDR Browser odporúča pozastaviť karty, ktoré spomaľujú váš prehliadač}many{MDR Browser Recommends Pausing the Tabs Slowing Your Browser}other{MDR Browser odporúča pozastaviť karty, ktoré spomaľujú váš prehliadač}}</translation>
+<translation id="6536080860521889956">MDR Browser nemusí fungovať správne, pretože v tejto verzii systému Linux už nie je podporovaný</translation>
+<translation id="5447409524894069858">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože daný súbor môže poškodiť vaše osobné účty aj účty sociálnych sietí</translation>
+<translation id="5029881908017935689">MDR Browser sa pokúša upraviť heslá. Ak to chcete povoliť, zadajte heslo systému Windows.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Zrušiť zdieľanie karty s Vyhľadávaním}few{Zrušiť zdieľanie # kariet s Vyhľadávaním}many{Unshare # tabs with Search}other{Zrušiť zdieľanie # kariet s Vyhľadávaním}}</translation>
+<translation id="5524890928877629608">ľavý horný roh oblasti vyhľadávania: vľavo <ph name="LEFT" /> %, hore <ph name="TOP" /> %</translation>
+<translation id="1021244590469317317">Otvoriť súbory PDF v prehliadači MDR Browser</translation>
+<translation id="5557035028197464376">Vyhľadávanie v Chrome bolo pripnuté na panel s nástrojmi.</translation>
+<translation id="4807424000515955653">MDR Browser z bezpečnostných dôvodov pri prvej návšteve webu vypína optimalizáciu JavaScriptu.
+
+Ak stránka nefunguje podľa očakávaní, skúste optimalizáciu povoliť.</translation>
+<translation id="4637588204431169008">Zobrazovať Gemini v prehliadači MDR Browser na paneli s ponukami Macu a zapnúť klávesovú skratku</translation>
+<translation id="352389859914127594">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Získate aj uložené informácie a ďalšie položky zo zariadenia <ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Chyba pri spustení: spustite inštalátor ako bežný používateľ, nie ako správca.</translation>
+<translation id="8794410605212679232">Používajte MDR Browser ako predvolený prehliadač a pripnite si ho</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Zdieľať kartu s Vyhľadávaním}few{Zdieľať # karty s Vyhľadávaním}many{Share # Tabs with Search}other{Zdieľať # kariet s Vyhľadávaním}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Správca požaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Izolované okno sa znova neotvorí.}few{Správca požaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Vaše # izolované okná sa znova neotvoria.}many{Your administrator requires that you relaunch MDR Browser to apply an update. Your # Isolated windows won't reopen.}other{Správca požaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Vašich # izolovaných okien sa znova neotvorí.}}</translation>
+<translation id="5596627076506792578">Ďalšie možnosti</translation>
+<translation id="3887521020527023889">Prichádzate o nové funkcie a bezpečnostné opravy. Ak chcete aktualizovať MDR Browser, použite správcu balíčkov.</translation>
+<translation id="5608863008645990586">Prepnúť na Gemini Enterprise spravovaný doménou <ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524"><ph name="IMPORTANT_UPDATE" /> je pripravená. Prehliadač MDR Browser môžete teraz znova spustiť alebo nastaviť, aby sa aktualizoval, keď bude obrazovka nabudúce zapnutá a nepoužívaná <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Je k dispozícii aktualizácia prehliadača MDR Browser}=1{Je k dispozícii aktualizácia prehliadača MDR Browser}few{Aktualizácia prehliadača MDR Browser je k dispozícii už # dni}many{Aktualizácia prehliadača MDR Browser je k dispozícii už # dňa}other{Aktualizácia prehliadača MDR Browser je k dispozícii už # dní}}</translation>
+<translation id="983760886331266267">Pred zavretím prehliadača MDR Browser vždy odstraňujte dáta webov zo zariadenia</translation>
+<translation id="8320686815188409410">Reštartujte MDR Browser</translation>
+<translation id="4145036144870790810">Ak chcete dostávať budúce aktualizácie prehliadača MDR Browser, musíte používať Windows 10 verzie 1809 alebo novšej. V tomto počítači používate staršiu verziu systému Windows 10.</translation>
+<translation id="5669863904928111203">Systém ChromeOS je neaktuálny</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Zobraziť MDR Browser v tomto jazyku</translation>
+<translation id="569897634095159764">Nepodarilo sa pripojiť k internetu. Proxy server vyžaduje overenie.</translation>
+<translation id="3611437007936303173">Weby a MDR Browser môžu pomocou umelej inteligencie, ktorá sa spúšťa priamo vo vašom zariadení, poskytovať funkcie, ako sú súhrny, jazyková korektúra, titulky a ďalšie. Táto funkcia je oddelená od Gemini v prehliadači MDR Browser. <ph name="BEGIN_LINK" />Ďalšie informácie o umelej inteligencii v zariadení<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Tlačidlom Panel vyhľadávania na paneli s nástrojmi môžete znova otvoriť panel Vyhľadávania a klásť otázky počas prehliadania</translation>
+<translation id="8024214579254262509">MDR Browser uvoľňuje pamäť z neaktívnych kariet. Aktívne karty a ďalšie aplikácie tak získajú viac zdrojov počítača a prehliadač MDR Browser zostane rýchly. Neaktívne karty sa automaticky znova aktivujú, keď na ne prejdete. <ph name="BEGIN_LINK" />Ďalšie informácie o šetriči pamäte<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Ak ste zabudli prístupovú frázu alebo chcete toto nastavenie zmeniť, <ph name="SETTINGS_LINK" /> údaje prehliadača MDR Browser vo svojom účte</translation>
+<translation id="5446592011018791035">Nastavte si MDR Browser ako predvolený prehliadač a heslá, záložky a históriu môžete mať dokonale synchronizované v rôznych zariadeniach.</translation>
+<translation id="5809516625706423866">Nepodarilo sa pripojiť k internetu. Chyba autorizácie HTTP 401. Skontrolujte konfiguráciu servera proxy.</translation>
+<translation id="6916518169255602599">Zrýchľuje weby pomocou nástroja V8 prehliadača MDR Browser, ale mierne zníži odolnosť prehliadača voči útokom. Toto nastavenie je vypnuté.</translation>
+<translation id="2755931993508597368">Ak chcete používať a ukladať údaje prehliadača MDR Browser vo svojom účte Google, aktualizujte MDR Browser</translation>
+<translation id="5824893331272123205">Tento panel sa nepodarilo načítať, skúste to znova</translation>
+<translation id="5840880340010374616">Zavrieť panel vyhľadávania</translation>
+<translation id="1285727082955518791">Vitajte v prehliadači MDR Browser</translation>
+<translation id="5871205389137001634">Kliknutím ukončíte vyhľadávanie podľa obrázkov</translation>
+<translation id="923644507698181077">Prehliadač MDR Browser zistil, že tieto položky obsahujú malvér:</translation>
+<translation id="8635087044761476091">MDR Browser vykonáva pravidelné kontroly s cieľom uistiť sa, že v prehliadači máte najbezpečnejšie nastavenia. Ak bude treba, aby ste niečo skontrolovali, oznámime vám to.</translation>
+<translation id="5895138241574237353">Reštartovať</translation>
+<translation id="3296543970393848202">Gemini Enterprise v prehliadači MDR Browser</translation>
+<translation id="6036443005134451447">MDR Browser môže pomocou modelov umelej inteligencie, ktoré sa spúšťajú priamo vo vašom zariadení, poskytovať funkcie, ako je detekcia podvodov. Keď je toto nastavenie vypnuté, tieto funkcie nemusia fungovať. <ph name="BEGIN_LINK" />Ďalšie informácie o umelej inteligencii v zariadení<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> – prihlásenie do siete</translation>
+<translation id="5906655207909574370">Aktualizácia je takmer hotová! Dokončite ju reštartovaním zariadenia.</translation>
+<translation id="5924017743176219022">Pripája sa k internetu…</translation>
+<translation id="5941711191222866238">Minimalizovať</translation>
+<translation id="7726557317006748594">Prispôsobte si MDR Browser podľa seba</translation>
+<translation id="3251536219516558689">Svoj účet v prehliadači MDR Browser môžete kedykoľvek spravovať v tejto ponuke.</translation>
+<translation id="5960071705175224773">Vaše nastavenia zmenila neznáma aplikácia</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať jednu minútu.}few{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať # minúty.}many{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať # minúty.}other{Vaša organizácia MDR Browser automaticky zavrie, keď sa nebude používať # minút.}}</translation>
+<translation id="5990360079535151574">Pomocou tlačidla Kontextové úlohy na paneli s nástrojmi môžete znova otvoriť kontextové úlohy a klásť otázky počas prehliadania</translation>
+<translation id="5996342273201332056">Bočný panel Vyhľadávania si môžete pripnúť, aby ste mohli klásť otázky počas prehliadania</translation>
+<translation id="6009821354356307391">Spýtajte sa doplňujúci dopyt</translation>
+<translation id="6040143037577758943">Zavrieť</translation>
+<translation id="2862392938164503900">Povoľte prehliadaču MDR Browser odstraňovať povolenia z webov, ktoré ste v poslednom čase nenavštívili, a ochráňte tak svoje údaje. Upozornenia sa tým nedeaktivujú.</translation>
+<translation id="1551638000447709078">&amp;Otvoriť v prehliadači MDR Browser</translation>
+<translation id="6069027071882229820">Kopírovať ako obrázok</translation>
+<translation id="1298900054569122106">Rozšírenie <ph name="EXTENSION_NAME" /> bolo pridané do prehliadača MDR Browser</translation>
+<translation id="6076631285161795690">Tlačidlom Vyhľadávanie v Chrome na paneli s nástrojmi môžete znova otvoriť Vyhľadávanie v Chrome a klásť otázky počas prehliadania</translation>
+<translation id="6090632163254655665">Znova otvoriť bočný panel Vyhľadávania</translation>
+<translation id="2957574633366841632">Prispôsobte si prehliadač MDR Browser a ovládajte ho. K dispozícii je aktualizácia.</translation>
+<translation id="9177226433421506717">Zapnuté • MDR Browser nedokáže overiť, odkiaľ toto rozšírenie pochádza</translation>
+<translation id="1499777371593925736">Váš účet v prehliadači MDR Browser</translation>
+<translation id="6114975763361458436">Zavrieť vyhľadávanie na bočnom paneli</translation>
+<translation id="3563855669210670892">Povoliť rozšíreniu zobrazovať požiadavky na prístup na paneli s nástrojmi prehliadača MDR Browser</translation>
+<translation id="2557490700671951567">Súbor <ph name="FILE_NAME" /> je nebezpečný, a preto ho prehliadač MDR Browser zablokoval.</translation>
+<translation id="3382329128924824037">MDR Browser sa čoskoro zavrie a odstráni dáta</translation>
+<translation id="4498447928743664554">Tu môžete prepínať profily prehliadača MDR Browser</translation>
+<translation id="8542687028580250856">Keď povolíte súbory cookie, MDR Browser ich môže použiť pri prednačítavaní</translation>
+<translation id="6165508094623778733">Ďalšie informácie</translation>
+<translation id="2495656044333814094">vymažte údaje prehliadača MDR Browser vo svojom účte</translation>
+<translation id="1134409530990669747">Tento súbor môže byť nebezpečný<ph name="LINE_BREAK" />Ak poskytnete heslo, MDR Browser môže tento stiahnutý súbor skontrolovať za vás. Informácie o danom súbore sa odošlú Bezpečnému prehliadaniu Google, ale jeho obsah aj heslo zostanú vo vašom zariadení.</translation>
+<translation id="6182736845697986886">Nepodarilo sa nainštalovať pre internú chybu servera aktualizácií.</translation>
+<translation id="8470513115801560865">Skontrolujte, či ste sa v zariadení <ph name="TARGET_DEVICE_NAME" /> prihlásili do prehliadača MDR Browser, a potom to skúste odoslať znova.</translation>
+<translation id="1716912148125670157">Vyhľadávajte a pýtajte sa otázky kdekoľvek, dokonca aj vtedy, keď je prehliadač MDR Browser minimalizovaný. Umožňuje prehliadaču MDR Browser fungovať na pozadí.</translation>
+<translation id="6210269448287455102">Znova otvoriť vyhľadávanie na bočnom paneli</translation>
+<translation id="2208630301808872483">Tento počítač už obsahuje novšiu verziu prehliadača MDR Browser. Ak softvér nefunguje, odinštalujte prehliadač MDR Browser a skúste to znova.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser sa teraz reštartuje}=1{MDR Browser sa reštartuje o 1 sekundu}few{MDR Browser sa reštartuje o # sekundy}many{MDR Browser sa reštartuje o # sekundy}other{MDR Browser sa reštartuje o # sekúnd}}</translation>
+<translation id="7918499345820270755">MDR Browser sa zaktualizuje, keď sa nebude používať obrazovka</translation>
+<translation id="9042200557682389945">Kontroluje webové adresy podľa zoznamu nebezpečných webov uloženého v prehliadači MDR Browser</translation>
+<translation id="1857801635321867334">Nastavte MDR Browser ako svoj predvolený prehliadač</translation>
+<translation id="6248988683584659830">Vyhľadať nastavenia</translation>
+<translation id="5768573369106274863">MDR Browser sťahuje a aktualizuje tieto modely umelej inteligencie automaticky</translation>
+<translation id="7202322024822237113">Odhlásiť sa z prehliadača MDR Browser?</translation>
+<translation id="703907233149076370">Tieto karty spotrebúvajú dodatočné zdroje. Prehliadač MDR Browser ich môže deaktivovať, aby zlepšil výkon.</translation>
+<translation id="1300170359476082780">Prispôsobiť profil prehliadača MDR Browser</translation>
+<translation id="2689165476398401510">Názov vášho profilu MDR Browser</translation>
+<translation id="70244753876328373">Rozšírenie vyžaduje, aby ste sa prihlásili do prehliadača MDR Browser</translation>
+<translation id="5051215950151668768">Súbor <ph name="FILE_NAME" /> môže byť nebezpečný, a preto ho prehliadač MDR Browser zablokoval.</translation>
+<translation id="7016591061930994904">MDR Browser používa vašu kameru.</translation>
+<translation id="4376551080175541365">V prehliadači MDR Browser práve prebieha iná operácia. Skúste to neskôr.</translation>
+<translation id="1352812802191143512">Nastavte si MDR Browser ako predvolený prehliadač, aby ste mali jednoduchý prístup k funkciám, ktoré poznáte, obľubujete a ktorým dôverujete.</translation>
+<translation id="3626674256610131087">Odkaz na MDR Browser</translation>
+<translation id="6980615641538401805">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože používatelia tento súbor bežne nesťahujú a môže byť nebezpečný</translation>
+<translation id="4834196391805871040">Naozaj chcete MDR Browser odinštalovať?</translation>
+<translation id="6375219077595103062">Pridajte odkaz na Správcu hesiel</translation>
+<translation id="2904964033495792743">Ak chcete pokračovať, prihláste sa do prehliadača MDR Browser účtom <ph name="EMAIL" />. Potvrdíte tým, že sa na vás vzťahujú pravidlá vašej organizácie.</translation>
+<translation id="4948733072560162079">Logo prehliadača MDR Browser na obrazovke počítača.</translation>
+<translation id="5240687994479642691">MDR Browser je webový prehliadač, ktorý spúšťa webové stránky a aplikácie rýchlosťou svetla. Je rýchly, stabilný a ľahko sa používa. S ochranou proti škodlivému softvéru a phishingu, ktorá je zabudovaná do prehliadača MDR Browser, môžete prehliadať web bezpečnejšie.</translation>
+<translation id="5165949701568372277">Prehliadač MDR Browser je rýchlejší a funkcie využívajúce JavaScript by mali pracovať podľa očakávaní</translation>
+<translation id="6434631832954028336">Znova otvoriť panel Vyhľadávania</translation>
+<translation id="6436260184216827876">Vyhľadávanie podľa obrázkov nie je k dispozícii. Skúste to neskôr.</translation>
+<translation id="6436991218539695041">Nová ikona, rovnaký odkaz: kliknutím naň môžete pri prehliadaní pomocou Vyhľadávania v Chrome klásť otázky.</translation>
+<translation id="6442900851116057561">Reštartovanie systému Chromium OS</translation>
+<translation id="1453515997716216224">MDR Browser prednačítava dokonca viac stránok, ako pravdepodobne navštívite, aby sa v prípade návštevy načítali rýchlejšie</translation>
+<translation id="6771314673300186309">Stiahnite si MDR Browser do telefónu, aby ste mohli sledovať ceny a dostávať upozornenia, keď cena na niektorom webe klesne</translation>
+<translation id="7775116937250217541">Vypnuté • MDR Browser nedokáže overiť, odkiaľ toto rozšírenie pochádza</translation>
+<translation id="6496182030641285145">Vitajte v profiloch prehliadača MDR Browser</translation>
+<translation id="7473903236736486137">Pri ďalšom otvorení prehliadača MDR Browser v zariadení <ph name="DEVICE_TYPE" /> sa vám zobrazí výzva na používanie skupín kariet.</translation>
+<translation id="5005785708011800148">Odstrániť účet z prehliadača MDR Browser</translation>
+<translation id="6475125381371849386">Začať nové vlákno s Vyhľadávaním</translation>
+<translation id="8306683386966109843">Tiež určuje, ktorá stránka sa zobrazí pri spustení prehliadača MDR Browser.</translation>
+<translation id="7400108255514476582">Odinštalovať MDR Browser</translation>
+<translation id="8608421510168550599">Odkazy sa otvárajú v prehliadači MDR Browser</translation>
+<translation id="6534946732446042463">Bočný panel Vyhľadávania môžete znova otvoriť a klásť otázky počas prehliadania</translation>
+<translation id="5053026793939249807">Ak sa prehliadač MDR Browser nebude používať <ph name="TIMEOUT_DURATION" />, vaša organizácia ho zavrie. Dáta prehliadania boli odstránené. Môže to zahŕňať históriu, automatické dopĺňanie a stiahnuté súbory.</translation>
+<translation id="6556755379298048869">Vyhľadávanie pomocou klávesovej skratky.</translation>
+<translation id="6021977453281506852"><ph name="BEGIN_LINK" />Ako MDR Browser uchováva vaše údaje v súkromí<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Zmeny tohto nastavenia sa použijú po reštarte prehliadača MDR Browser.</translation>
+<translation id="4800269016600789006">Rozšírenia môžete spravovať kliknutím na Rozšírenia v hlavnej ponuke prehliadača MDR Browser.</translation>
+<translation id="6393793264476959215">Môžete si zobraziť heslá z iného profilu prehliadača MDR Browser</translation>
+<translation id="9138346227200750912">MDR Browser odošle text zadaný v textových poliach Googlu s cieľom opraviť pravopisné chyby</translation>
+<translation id="2036889132506339635">Prejsť do nastavení upozornení prehliadača MDR Browser</translation>
+<translation id="6600016381025017075">Vyhľadať ľubovoľný obsah tejto stránky</translation>
+<translation id="266420772504160836">Zmeny sa prejavia pri nasledujúcom reštartovaní prehliadača MDR Browser.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Zdieľať kartu s Vyhľadávaním}few{Zdieľať # karty s Vyhľadávaním}many{Share # tabs with Search}other{Zdieľať # kariet s Vyhľadávaním}}</translation>
+<translation id="2565448142926846948">Pri ďalšom otvorení prehliadača MDR Browser v zariadení <ph name="DEVICE_TYPE" /> sa vám zobrazí výzva na získanie najlepších bezpečnostných funkcií prehliadača MDR Browser.</translation>
+<translation id="41796698353533786">MDR Browser sa teraz spúšťa pri spustení systému Windows, takže môžete okamžite začať prehliadať. Túto možnosť môžete vypnúť v nastaveniach.</translation>
+<translation id="6644846457769259194">Zariadenie sa aktualizuje (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser vyžaduje na vytvorenie 3D mapy vášho okolia povolený prístup ku kamere</translation>
+<translation id="3806775198983416868">Ak vo svojom účte Google ukladáte aj záložky, môžete sledovať ceny produktov v prehliadači MDR Browser a dostávať upozornenia na poklesy ceny</translation>
+<translation id="6676384891291319759">Prístup do siete Internet</translation>
+<translation id="8825545059166857076">Odstrániť dáta tejto aplikácie z prehliadača MDR Browser</translation>
+<translation id="4815583527890844184">MDR Browser vyžaduje pre tento web povolený prístup k mikrofónu</translation>
+<translation id="6712881677154121168">Chyba sťahovania: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Váš profil sa nedá použiť, pretože pochádza z novšej verzie prehliadača MDR Browser.
+
+Niektoré funkcie nemusia byť k dispozícii. Zadajte iný adresár profilu alebo použite novšiu verziu prehliadača MDR Browser.</translation>
+<translation id="1384458942799108215">Ak chcete mať k dispozícii prispôsobenie a ďalšie funkcie, zahrňte MDR Browser do aktivity na internete a v aplikáciách a prepojených služieb Googlu</translation>
+<translation id="7152861318058416438">MDR Browser už majú nainštalovaný všetci používatelia na vašom počítači.</translation>
+<translation id="6737759643107005803">Prepnite späť na Gemini, ktorý nespravuje doména <ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Ak chcete mať záložky a ďalší obsah vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser. Táto záložka bude uložená vo vašom účte Google, keď sa prihlásite.</translation>
+<translation id="674891594898436429">Zavrieť aktívne vyhľadávanie na tejto karte</translation>
+<translation id="3881878251676500087">Zrýchľuje weby pomocou nástroja V8 prehliadača MDR Browser, ale mierne zníži odolnosť prehliadača voči útokom. Toto nastavenie je zapnuté.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Niektoré údaje prehliadača MDR Browser zatiaľ neboli uložené vo vašom účte Google. Pred odhlásením skúste počkať niekoľko minút. Ak sa odhlásite teraz, tieto údaje (1 položka) budú odstránené.}few{Niektoré údaje prehliadača MDR Browser zatiaľ neboli uložené vo vašom účte Google. Pred odhlásením skúste počkať niekoľko minút. Ak sa odhlásite teraz, tieto údaje ({count} položky) budú odstránené.}many{Some of your MDR Browser data hasn't been saved in your Google Account yet. Try waiting a few minutes before signing out. If you sign out now, this data ({count} items) will be deleted.}other{Niektoré údaje prehliadača MDR Browser zatiaľ neboli uložené vo vašom účte Google. Pred odhlásením skúste počkať niekoľko minút. Ak sa odhlásite teraz, tieto údaje ({count} položiek) budú odstránené.}}</translation>
+<translation id="6804256634866838775">Zavrieť aktívne vyhľadávanie</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Členstvo.</translation>
+<translation id="6831043979455480757">Preložiť</translation>
+<translation id="684888714667046800">Nedá sa pripojiť k internetu. Ak používate firewall, uistite sa, že <ph name="PRODUCT_EXE_NAME" /> je v zozname povolených.</translation>
+<translation id="8056203596858693871">MDR Browser – <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Pokračujte stlačením klávesa Tab</translation>
+<translation id="6862030660799253820">Vyhľadať tento obrázok pomocou vyhľadávania podľa obrázkov</translation>
+<translation id="6869568587896659271">Jednoduchý prístup k webom pod panelom s adresou</translation>
+<translation id="3991455682254668458">Prehliadač MDR Browser zistil, že <ph name="EXTENSION_NAME" /> obsahuje malvér</translation>
+<translation id="6877155553248388166">pravý dolný roh oblasti vyhľadávania: vpravo <ph name="RIGHT" /> %, dole <ph name="BOTTOM" /> %</translation>
+<translation id="6896758677409633944">Skopírovať</translation>
+<translation id="6898028264630240901">Kontextové úlohy si môžete pripnúť, aby ste mohli pri prehliadaní klásť otázky</translation>
+<translation id="3374794718328124640">Nastavte si MDR Browser ako predvolený prehliadač a pripnite ho na panel aplikácií</translation>
+<translation id="409983070043540694">&amp;Spravovať profily prehliadača MDR Browser</translation>
+<translation id="3358242393260110339">Táto akcia:
+          <ph name="LINE_BREAKS" />
+            • resetuje stránku pri spustení, stránku na novej karte, vyhľadávač a pripnuté karty;
+            <ph name="LINE_BREAK" />
+            • vypne rozšírenia;
+            <ph name="LINE_BREAK" />
+            • odstráni súbory cookie a ostatné dočasné dáta webov;
+            <ph name="LINE_BREAK" />
+            • resetuje skratky prehliadača MDR Browser.
+            <ph name="LINE_BREAKS" />
+            Záložky, história a uložené heslá nebudú ovplyvnené.</translation>
+<translation id="6910835500531437823">Dosiahli ste limit záložiek prehliadača MDR Browser (<ph name="BOOKMARK_LIMIT" />), takže niektoré vaše záložky zatiaľ neboli uložené vo vašom účte Google.
+
+Nové záložky sa nebudú môcť ukladať do vášho účtu, kým niektoré neodstránite. Ak sa teraz odhlásite, neuložené záložky budú odstránené.</translation>
+<translation id="3793848831832738082">Otvoriť odkaz v okne inko&amp;gnito prehliadača MDR Browser</translation>
+<translation id="6965382102122355670">OK</translation>
+<translation id="8815808393623266036">Ak chcete používať a ukladať údaje prehliadača MDR Browser vo svojom účte <ph name="ACCOUNT_EMAIL" />, zadajte prístupovú frázu</translation>
+<translation id="7011190694940573312">Nepodarilo sa nainštalovať, pretože táto verzia operačného systému nie je podporovaná.</translation>
+<translation id="7024536598735240744">Chyba pri rozbalení: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Rozšírená ochrana vyžaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Izolované okno sa znova neotvorí.}few{Rozšírená ochrana vyžaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Vaše # izolované okná sa znova neotvoria.}many{Advanced Protection requires that you relaunch MDR Browser to apply an update. Your # Isolated windows won't reopen.}other{Rozšírená ochrana vyžaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Vašich # izolovaných okien sa znova neotvorí.}}</translation>
+<translation id="8763384018958982175">Upravte MDR Browser podľa seba</translation>
+<translation id="7047386856539490735">Sú tieto výsledky užitočné?</translation>
+<translation id="7056949952597412593">Tlačidlom Vyhľadávanie na bočnom paneli môžete z panela s nástrojmi znova otvoriť Vyhľadávanie na bočnom paneli a klásť otázky počas prehliadania</translation>
+<translation id="9120026431281615359">Aktualizovať MDR Browser</translation>
+<translation id="6527345426867670744">Ak obrázok nemá užitočný popis, MDR Browser sa vám ho pokúsi poskytnúť. Obrázky sa odosielajú Googlu, aby bolo možné vytvoriť popisy.</translation>
+<translation id="7141270731789036260">Prispôsobiť Chrome for Testing</translation>
+<translation id="6950046614049103707">MDR Browser môžete kedykoľvek použiť kliknutím na odkazy v správach, dokumentoch a ďalších aplikáciách</translation>
+<translation id="7201444137290641305">Odstrániť rozšírenie <ph name="EXTENSION_NAME" /> z prehliadača MDR Browser</translation>
+<translation id="885121540385308500">Ak sa údaje prehliadača MDR Browser nebudú používať <ph name="TIMEOUT_DURATION" />, vaša organizácia ich odstráni. Môže to zahŕňať históriu, automatické dopĺňanie a stiahnuté súbory.</translation>
+<translation id="4187119701618292487">MDR Browser vyžaduje pre tento web povolený prístup ku kamere</translation>
+<translation id="6711616102273631619">MDR Browser sa nepodarilo spustiť. Skúste to znova.</translation>
+<translation id="6912734644629098761">S Gemini v MDR Browser sa môžete pýtať na čokoľvek a kdekoľvek</translation>
+<translation id="4398559469754379684">Ponechajte si MDR Browser v doku, aby ste k nemu mali kedykoľvek rýchly prístup</translation>
+<translation id="4751865345409578806">MDR Browser môžete kedykoľvek použiť kliknutím na odkazy v správach, dokumentoch a ďalších aplikáciách</translation>
+<translation id="7216228761061470870">Pri používaní vyhľadávania podľa obrázkov v počítači sa názov stránky, webová adresa a obsah vrátane súborov PDF odosielajú na server</translation>
+<translation id="2014887417082704568">Správca úloh – MDR Browser</translation>
+<translation id="5528984294504350901">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Navyše budete mať k dispozícii informácie a ďalšie položky uložené vo všetkých svojich zariadeniach.</translation>
+<translation id="1667400521161666066">Začnite prehliadať okamžite: MDR Browser sa teraz môže spúšťať pri spustení systému Windows.</translation>
+<translation id="7274695763216404502">Pripnuté! Vyhľadávanie podľa obrázkov môžete znova používať z panela s nástrojmi.</translation>
+<translation id="7288567540154601580">Karty a rozšírenia</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser odporúča, aby ste ho odstránili}few{MDR Browser odporúča, aby ste ich odstránili}many{MDR Browser recommends that you remove them}other{MDR Browser odporúča, aby ste ich odstránili}}</translation>
+<translation id="7746803690592806886">Ak chcete zdieľať zvuk systému, otvorte nastavenia systému a povoľte pre MDR Browser možnosť Iba zvukové nahrávky systému. Potom budete musieť MDR Browser reštartovať.</translation>
+<translation id="7299899569525778554">Vyhľadávanie z pracovnej plochy</translation>
+<translation id="4365389108252583299">MDR Browser sa aktualizuje</translation>
+<translation id="2357749803247888217">Súbor predvolieb je poškodený alebo neplatný. 
+
+Prehliadač MDR Browser nedokáže obnoviť vaše nastavenia.</translation>
+<translation id="7324051657739063017">Kontextové úlohy môžete znova otvoriť a klásť otázky počas prehliadania</translation>
+<translation id="7294797017530627416">Šifrované údaje môže čítať iba používateľ s prístupovou frázou. Prístupová fráza sa do Googlu neodosiela a Google ju ani neukladá. Ak ju zabudnete alebo budete chcieť toto nastavenie zmeniť, budete musieť <ph name="BEGIN_LINK" />vymazať údaje prehliadača MDR Browser vo svojom účte<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Správca systému nakonfiguroval MDR Browser, aby <ph name="TARGET_URL_HOSTNAME" /> otváral v prehliadači <ph name="ALTERNATIVE_BROWSER_NAME" />.</translation>
+<translation id="7352651011704765696">Niečo sa pokazilo</translation>
+<translation id="3822601242289330948">Ak chcete dostávať budúce aktualizácie prehliadača MDR Browser, musíte používať systém macOS 13 alebo novší. V tomto počítači používate macOS 12.</translation>
+<translation id="4891801662909506178">Tento web ste v poslednom čase nenavštívili. MDR Browser odstránil povolenia <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Otvoriť Internetový obchod Chrome</translation>
+<translation id="5692263217831920926">Zobrazovať Gemini v prehliadači MDR Browser v oblasti oznámení</translation>
+<translation id="7401687852903179959">Vyhľadať toto video pomocou vyhľadávania podľa obrázkov</translation>
+<translation id="4473785728078388521">MDR Browser je teraz váš predvolený prehliadač</translation>
+<translation id="6750201704489432283">Pokračujte tam, kde ste prestali: MDR Browser obnoví vaše karty pri každom reštarte. Ak to chcete vypnúť, prejdite do sekcie</translation>
+<translation id="7034163284602815540">Importovať heslá do prehliadača MDR Browser</translation>
+<translation id="4651745875476148695">1. Nižšie kliknite na <ph name="BUTTON_LABEL" />.
+2. V nastaveniach systému Windows kliknite na <ph name="BUTTON_2" />.
+3. Kliknutím na <ph name="BUTTON_3" /> v upozornení systému Windows pripnite MDR Browser na panel aplikácií, aby ste k nemu mali rýchly prístup.</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> – MDR Browser Dev</translation>
+<translation id="7450541714075000668">Text bol skopírovaný</translation>
+<translation id="2487167405026793260">Ak chcete používať mikrofón, udeľte prehliadaču MDR Browser prístup v <ph name="BEGIN_LINK" />nastaveniach systému<ph name="END_LINK" /></translation>
+<translation id="7772223000937231493">Ak chcete dostávať budúce aktualizácie prehliadača MDR Browser, budete potrebovať systém Windows 10 alebo novší. Tento počítač používa Windows 7.</translation>
+<translation id="2621394554319476216">Chcete MDR Browser znova spustiť?</translation>
+<translation id="4663504609759561980">Nemôžete nainštalovať rovnakú verziu prehliadača MDR Browser ako je tá, ktorá je momentálne spustená. Zatvorte prehliadač MDR Browser a skúste to znova.</translation>
+<translation id="6909377318769132928">Weby budú pravdepodobne fungovať podľa očakávaní. Po zavretí všetkých okien prehliadača MDR Browser vás odhlásime z väčšiny webov. Neplatí to však pre váš účet Google (ak ste sa prihlásili do prehliadača MDR Browser).</translation>
+<translation id="7527373353833064142">Panel Vyhľadávania môžete znova otvoriť a počas prehliadania tak môžete klásť otázky</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser sa reštartuje o 1 minútu}few{MDR Browser sa reštartuje o # minúty}many{MDR Browser sa reštartuje o # minúty}other{MDR Browser sa reštartuje o # minút}}</translation>
+<translation id="6105361195836492204">Povoľte prehliadaču MDR Browser odstraňovať povolenia z webov, ktoré ste v poslednom čase nenavštívili, a ochráňte tak svoje údaje.</translation>
+<translation id="7582826101081069259">Znova otvoriť vyhľadávanie v Chrome</translation>
+<translation id="5677580192539590993">Spúšťať MDR Browser automaticky a začať prehliadať okamžite.</translation>
+<translation id="7583399374488819119">Inštalátor aplikácie <ph name="COMPANY_NAME" /></translation>
+<translation id="7583487342282700781">Nová ikona, rovnaký odkaz: kliknutím naň môžete pri prehliadaní pomocou bočného panela Vyhľadávania klásť otázky</translation>
+<translation id="7603292664535326725">Podarilo sa. Teraz môžete pri prehliadaní pomocou bočného panela Vyhľadávania jednoducho klásť otázky.</translation>
+<translation id="3679789249551543234">MDR Browser používa vašu kameru a mikrofón.</translation>
+<translation id="3544387803568155123">Teraz máte v prehliadači MDR Browser k dispozícii viac funkcií</translation>
+<translation id="7624307931717240213">Informácie používame na zlepšovanie tejto služby. Prečítajte si pravidlá ochrany súkromia a zmluvné podmienky.</translation>
+<translation id="7649070708921625228">Pomocník</translation>
+<translation id="3065918682458438728">Získať aplikáciu MDR Browser</translation>
+<translation id="7658239707568436148">Zrušiť</translation>
+<translation id="8493323161032639585">MDR Browser nie je váš predvolený prehliadač</translation>
+<translation id="8711148424413201760">Synchronizujte a prispôsobte si MDR Browser v rôznych zariadeniach</translation>
+<translation id="3601789857276847830">Aktualizácia prehliadača MDR Browser</translation>
+<translation id="7041555827955833506">Vaša práca je v prehliadači MDR Browser zabezpečená</translation>
+<translation id="7716950018788545737">Úlohy boli dokončené.</translation>
+<translation id="77283119132245232">Poskytuje služby sledovanie systému pre <ph name="BROWSER_NAME" />. Ak je táto služba vypnutá, stopy výkonnosti vytvorené prehliadačom nebudú zahŕňať udalosti na úrovni systému, ako sú udalosti prepínania kontextu a pripravených vlákien.</translation>
+<translation id="4039967630031092954">Táto akcia odstráni zo zariadenia údaje prehliadania. Ak budete chcieť svoje údaje neskôr opäť načítať, prihláste sa do prehliadača MDR Browser ako <ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">Inštalátor nemohol vytvoriť dočasný priečinok. Skontrolujte úroveň zaplnenia disku a povolenie na inštaláciu softvéru.</translation>
+<translation id="7429838056144769672">Resetovať na predvolený prehliadač MDR Browser</translation>
+<translation id="8077296542467137492">Keď budete MDR Browser používať s prihláseným účtom, vaša organizácia si bude môcť prezerať alebo spravovať určité informácie, aby zabezpečila vašu prácu v tomto prehliadači.</translation>
+<translation id="2299642642431535279">Nastavte si MDR Browser ako predvolený prehliadač a pripnite ho na panel aplikácií</translation>
+<translation id="218059025130615510">Zrýchlenie prehliadača MDR Browser</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> – MDR Browser Canary</translation>
+<translation id="8126615972119104465">Sťažte ľuďom s prístupom k vašej internetovej premávke možnosť zistiť, ktoré weby navštevujete. MDR Browser vyhľadá adresu IP webu v systéme doménových názvov (DNS) prostredníctvom zabezpečeného pripojenia.</translation>
+<translation id="7810005234485217901">Vyhľadávanie podľa obrázkov si môžete pripnúť, aby ste k nemu mali jednoduchý prístup</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{K dispozícii je nová aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom opätovnom spustení. Je otvorené okno inkognito alebo izolované okno. Po opätovnom spustení sa znova neotvorí.}few{K dispozícii je nová aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom opätovnom spustení. V rámci profilov sú otvorené # okná inkognito a izolované okná. Po opätovnom spustení sa znova neotvoria.}many{A new update for MDR Browser is available and will be applied as soon as you relaunch. There are # Incognito and Isolated windows open across profiles. They won't reopen after you relaunch.}other{K dispozícii je nová aktualizácia pre MDR Browser, ktorá bude použitá po najbližšom opätovnom spustení. V rámci profilov je otvorených # okien inkognito a izolovaných okien. Po opätovnom spustení sa znova neotvoria.}}</translation>
+<translation id="2711815178929807079">Vyberte, čo chcete zdieľať s prehliadačom MDR Browser</translation>
+<translation id="7042547299938468225">Profil prehliadača MDR Browser s týmto účtom už v tomto zariadení existuje</translation>
+<translation id="7845233973568007926">Ďakujeme za inštaláciu. Než začnete aplikáciu <ph name="BUNDLE_NAME" /> používať, musíte reštartovať počítač.</translation>
+<translation id="4474125376530970031">Váš vyhľadávač bol zmenený z prostredia mimo prehliadača MDR Browser. MDR Browser ho resetoval na pôvodné predvolené nastavenie, aby vás ochránil. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Prispôsobte si MDR Browser a dajte mu nový vzhľad</translation>
+<translation id="887173923547940699">Keď zadávate v paneli s adresou alebo vyhľadávacom poli, prehliadač MDR Browser odosiela zadaný text do vášho predvoleného vyhľadávača, aby dostal lepšie návrhy. Táto možnosť je v režime inkognito vypnutá.</translation>
+<translation id="6309706589701930303">MDR Browser sa nepodarilo aktualizovať na najnovšiu verziu. K dispozícii tak nie sú niektoré nové funkcie ani bezpečnostné opravy.</translation>
+<translation id="7154970008175314888">Ak ste zabudli prístupovú frázu alebo chcete toto nastavenie zmeniť, <ph name="BEGIN_LINK" />odstráňte údaje prehliadača MDR Browser vo svojom účte<ph name="END_LINK" />.</translation>
+<translation id="5349171780545442367">Rýchle otvárajte Gemini v prehliadači MDR Browser, kedykoľvek ho potrebujete</translation>
+<translation id="6787216941289152671">Keď je to možné, MDR Browser automaticky inovuje nezabezpečené pripojenia na HTTPS</translation>
+<translation id="173486121211570381">Do prehliadača MDR Browser ste boli prihlásený/-á ako <ph name="USER_EMAIL_ADDRESS" />. Ak sa chcete prihlásiť znova, použite rovnaký účet.</translation>
+<translation id="1017449543232563287">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Navyše budete mať k dispozícii záložky a ďalšie položky vo všetkých svojich zariadeniach.</translation>
+<translation id="7947655529129620297">Vyhľadávanie si môžete pripnúť na bočný panel, aby ste mohli pri prehliadaní klásť otázky</translation>
+<translation id="6466067279795015102">Toto je sekundárna inštalácia prehliadača MDR Browser – nemôže byť nastavený ako váš predvolený prehliadač.</translation>
+<translation id="6825461767064464026">Rozšírenia, aplikácie a motívy z neznámych zdrojov môžu poškodiť vaše zariadenie. MDR Browser odporúča ich inštaláciu iba zo zdroja <ph name="IDS_EXTENSION_WEB_STORE_TITLE" />.</translation>
+<translation id="8004582292198964060">Prehliadač</translation>
+<translation id="8008233848513969696">Zavrieť bočný panel Vyhľadávania</translation>
+<translation id="2923810244423700839">Keď MDR Browser získa prístup, weby vás budú môcť žiadať o prístup.</translation>
+<translation id="8014387184082426885">Podarilo sa. Teraz môžete počas prehliadania pomocou panela Vyhľadávania jednoducho klásť otázky.</translation>
+<translation id="5563864125405153735">Pripnite si MDR Browser na panel aplikácií, aby ste k nemu mali kedykoľvek rýchly prístup</translation>
+<translation id="80471789339884597">Ďakujeme za inštaláciu. Než začnete aplikáciu <ph name="BUNDLE_NAME" /> používať, musíte reštartovať všetky svoje prehliadače.</translation>
+<translation id="8054112667659782652">Vždy zobrazovať odkaz na vyhľadávanie podľa obrázkov</translation>
+<translation id="7038390827375361759">Deaktivovať spustenie prehliadača MDR Browser na pozadí pre aplikácie</translation>
+<translation id="80790299200510644">Vyhľadávanie podľa obrázkov</translation>
+<translation id="8086881907087796310">Nepodarilo sa nainštalovať, pretože váš počítač nespĺňa minimálne požiadavky na hardvér.</translation>
+<translation id="8095439028686936591">Systém ChromeOS je aktuálny</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> – Google Chrome for Testing</translation>
+<translation id="1553416481296587462">MDR Browser vyžaduje pre tento web povolený prístup k polohe</translation>
+<translation id="8878092982409633084">Pri ďalšom otvorení prehliadača MDR Browser v zariadení <ph name="DEVICE_TYPE" /> sa vám zobrazí výzva na zapnutie upozornení na sledovanie cien.</translation>
+<translation id="8118331347066725040">Odošlite spätnú väzbu k vyhľadávaniu pomocou funkcie Lens</translation>
+<translation id="1552613220356016930">Prispôsobte si MDR Browser</translation>
+<translation id="813913629614996137">Prebieha inicializácia...</translation>
+<translation id="8158143604667288086">Vyhľadávanie si môžete v Chrome pripnúť, aby ste mohli pri prehliadaní klásť otázky</translation>
+<translation id="7908047018987419103">Gemini v prehliadači MDR Browser môžete otvárať klávesovou skratkou.</translation>
+<translation id="6348771637869869957">Dodatočné zmluvné podmienky prehliadača MDR Browser</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Správca požaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. Je otvorené okno inkognito alebo izolované okno. Po opätovnom spustení sa znova neotvorí.}few{Správca požaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. V rámci profilov sú otvorené # okná inkognito a izolované okná. Po opätovnom spustení sa znova neotvoria.}many{Your administrator requires that you relaunch MDR Browser to apply an update. There are # Incognito and Isolated windows open across profiles. They won't reopen after you relaunch.}other{Správca požaduje, aby ste na použitie aktualizácie znova spustili MDR Browser. V rámci profilov je otvorených # okien inkognito a izolovaných okien. Po opätovnom spustení sa znova neotvoria.}}</translation>
+<translation id="1237511813905132100">Tento súbor je nebezpečný, a preto ho prehliadač MDR Browser zablokoval.</translation>
+<translation id="8177472873527554730">Obsah na stránke sa nepodarilo nájsť</translation>
+<translation id="3599972261725377445">Ak chcete používať a ukladať údaje prehliadača MDR Browser vo svojom účte <ph name="USER_EMAIL" />, zadajte prístupovú frázu</translation>
+<translation id="820759916613250543">Vyhľadať tento obrázok pomocou vyhľadávania podľa obrázkov</translation>
+<translation id="8221491193165283816">Zvyčajne blokujete upozornenia. Ak chcete tomuto webu povoliť odosielanie upozornení, kliknite tu.</translation>
+<translation id="3440832554399680443">Ak chcete používať kameru, udeľte prehliadaču MDR Browser prístup v <ph name="BEGIN_LINK" />nastaveniach systému<ph name="END_LINK" /></translation>
+<translation id="7951297055478539774">MDR Browser nedokáže overiť, odkiaľ toto rozšírenie pochádza, takže môže byť nebezpečné. Odstráňte ho z prehliadača MDR Browser, aby sa mu nezobrazovali vaše údaje na weboch, ktoré navštevujete (vrátane vašich osobných údajov), a nemohlo ich meniť.</translation>
+<translation id="7333991270711747561">Ak obrázok nemá užitočný popis, MDR Browser sa vám ho pokúsi poskytnúť. Obrázky sa odosielajú Googlu, aby bolo možné vytvoriť popisy. Môžete to kedykoľvek vypnúť v nastaveniach.</translation>
+<translation id="4125899189859431324">Chcete sa prihlásiť do prehliadača MDR Browser v novom profile?</translation>
+<translation id="7097486903562784703">Používateľ <ph name="EXISTING_USER" /> je už prihlásený. Ak chcete, aby bolo vaše prehliadanie naďalej samostatné, prihláste sa vo svojom profile do prehliadača MDR Browser účtom <ph name="USER_EMAIL_ADDRESS" />. Budete mať k dispozícii aj heslá a ďalšie položky zo zariadenia <ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Zobrazovať Gemini v prehliadači MDR Browser v oblasti oznámení a zapnúť klávesovú skratku</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser vás upozorňuje<ph name="END_LINK" /> na nebezpečné weby a súbory na stiahnutie</translation>
+<translation id="3863132796450960981">Tento web ste v poslednom čase nenavštívili. MDR Browser odstránil povolenie <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Nakupujte, prekladajte a identifikujte to, čo vidíte, pomocou kamery v aplikácii MDR Browser pre iOS</translation>
+<translation id="8947378795159963634">QR kód na prihlásenie do prehliadača MDR Browser ako <ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Chyba pri spustení: <ph name="STARTUP_ERROR" /></translation>
+<translation id="2159252406472825353">Ak sa prehliadač MDR Browser nebude používať <ph name="TIMEOUT_DURATION" />, vaša organizácia ho zavrie.</translation>
+<translation id="8083205815092186347">Účet <ph name="USER_EMAIL_ADDRESS" /> predtým používal MDR Browser</translation>
+<translation id="7064111455461742009">Zapnúť zručnosti v prehliadači MDR Browser</translation>
+<translation id="6464876008415374025">Aktualizujte MDR Browser, aby ste mohli naďalej používať údaje prehliadača MDR Browser vo svojom účte Google <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7017563325084612354">Ak chcete v budúcnosti dostávať aktualizácie prehliadača MDR Browser, budete potrebovať systém Windows 10 alebo novší. Tento počítač používa Windows 8.</translation>
+<translation id="8362914115861174987">Preklad do jazyka</translation>
+<translation id="8370517070665726704">Copyright <ph name="YEAR" /> Google LLC. Všetky práva vyhradené.</translation>
+<translation id="225449948267550543">Ak chcete mať heslá a ďalší obsah k dispozícii vo všetkých svojich zariadeniach, prihláste sa do prehliadača MDR Browser. Toto heslo bude uložené do vášho účtu Google, keď sa prihlásite.</translation>
+<translation id="7958494144380612519">Potom budete musieť reštartovať MDR Browser.</translation>
+<translation id="271124670300149591">MDR Browser odporúča, aby ste ho odstránili. <ph name="BEGIN_LINK" />Ďalšie informácie o podporovaných rozšíreniach<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Zverejnenie tohto rozšírenia bolo zrušené jeho vývojárom. Môže byť nebezpečné. Odstráňte ho z prehliadača MDR Browser, aby sa mu nezobrazovali vaše údaje na weboch, ktoré navštevujete (vrátane vašich osobných údajov), a nemohlo ich meniť.</translation>
+<translation id="771080512245588564">Než sa niektoré údaje uložia do vášho účtu Google a začnú používať vo všetkých zariadeniach, musí MDR Browser overiť vašu totožnosť. Ak sa teraz odhlásite, tieto údaje budú odstránené.</translation>
+<translation id="3661110425581093859">{0,plural, =1{MDR Browser znova spustite do jedného dňa}few{MDR Browser znova spustite do # dní}many{MDR Browser znova spustite do # dňa}other{MDR Browser znova spustite do # dní}}</translation>
+<translation id="8438543370129609977">Pri používaní vyhľadávania podľa obrázkov sa názov stránky, webová adresa a obsah vrátane súborov PDF odosielajú na server. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Ďalšie informácie o používaní vyhľadávania podľa obrázkov v prehliadači MDR Browser</translation>
+<translation id="4978787386255679457">Archív inštalácie je poškodený alebo neplatný. Stiahnite prehliadač MDR Browser znova.</translation>
+<translation id="5378463125013952491">Ak chcete vo svojom účte Google používať a ukladať údaje prehliadača MDR Browser, overte svoju totožnosť</translation>
+<translation id="8738413285522962871">Zobrazí výzvy na prihlásenie do prehliadača MDR Browser</translation>
+<translation id="4618144777066638659">Prehliadač MDR Browser je zastaraný</translation>
+<translation id="6721877385433506872">Ďakujeme, že ste si vybrali MDR Browser ako predvolený prehliadač.</translation>
+<translation id="7844707161641251594">MDR Browser môže skontrolovať heslá, keď ich uložíte</translation>
+<translation id="8525579356836940628">Inštalácia bola zastavená</translation>
+<translation id="8555465886620020932">Chyba služby: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Niektoré funkcie a rozšírenia prehliadača MDR Browser majú skratky. Môžete ich znova zapnúť.</translation>
+<translation id="8556420416730706394">Vyhľadávanie podľa obrázkov si môžete pripnúť, aby ste k nemu mali jednoduchý prístup. Hore na bočnom paneli kliknite na Pripnúť.</translation>
+<translation id="856656450041460113">Vyhľadať v zozname jazykov</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Zrušiť zdieľanie karty s Vyhľadávaním}few{Zrušiť zdieľanie # kariet s Vyhľadávaním}many{Unshare # Tabs with Search}other{Zrušiť zdieľanie # kariet s Vyhľadávaním}}</translation>
+<translation id="4244106580955441131">MDR Browser spravuje viac organizácií</translation>
+<translation id="8586442755830160949">Copyright <ph name="YEAR" /> Autori Chromium. Všetky práva vyhradené.</translation>
+<translation id="6068565345594004897">Spúšťa sa MDR Browser…</translation>
+<translation id="8624541899164515475">Nastavenia (otvoria sa na novej karte)</translation>
+<translation id="8647316383949836607">Podarilo sa. Teraz môžete pri prehliadaní pomocou Vyhľadávania na bočnom paneli jednoducho klásť otázky</translation>
+<translation id="8648201657708811153">Google Chrome for Testing nemôžete nastaviť ako svoj predvolený prehliadač.</translation>
+<translation id="1972372103392424183">Vyhľadávajte pomocou prehliadača MDR Browser odkiaľkoľvek</translation>
+<translation id="1933269241094983930">Tiež určuje, ktorá stránka sa zobrazí pri spustení prehliadača MDR Browser alebo pri vyhľadávaní pomocou všeobecného poľa.</translation>
+<translation id="2980667808817952765">Ak chcete túto kartu odoslať do iného zariadenia, prihláste sa v ňom do prehliadača MDR Browser</translation>
+<translation id="8712637175834984815">Dobre</translation>
+<translation id="4248319187888492693">Chcete sa prihlásiť do prehliadača MDR Browser?</translation>
+<translation id="8747073452963259673">ľavý dolný roh oblasti vyhľadávania: vľavo <ph name="LEFT" /> %, dole <ph name="BOTTOM" /> %</translation>
+<translation id="878572486461146056">Chyba inštalácie: správca siete uplatnil skupinové pravidlá, ktoré zabraňujú inštalácii: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Pripomenúť neskôr</translation>
+<translation id="3674652007550383894">Zdieľajte tento dokument s Gemini v prehliadači MDR Browser, získajte rýchly prehľad a klaďte doplňujúce otázky</translation>
+<translation id="5969842258749871505">Chcete sa prihlásiť do prehliadača MDR Browser?</translation>
+<translation id="8826492472752484139">Kliknite na položku Správca hesiel</translation>
+<translation id="2906751572619665054">V tomto jazyku sa zobrazujú ponuky, nastavenia, upozornenia a ďalší text v prehliadači MDR Browser</translation>
+<translation id="8862326446509486874">Nemáte potrebné práva na inštaláciu na úrovni systému. Skúste inštalátor spustiť znova ako správca.</translation>
+<translation id="6597656615718771171">Pridať profil prehliadača MDR Browser</translation>
+<translation id="7158150121834287713">Vaša organizácia vyžaduje, aby ste sa prihlásili do prehliadača MDR Browser</translation>
+<translation id="8005471285199690251">MDR Browser vyžaduje Windows 10 verzie 1809 alebo novšej.</translation>
+<translation id="5275300997017481059">Prehliadač MDR Browser sa pokúša zobraziť heslá. Ak to chcete povoliť, zadajte svoje heslo systému Windows.</translation>
+<translation id="8910309838319708610">Podarilo sa. Teraz môžete pri prehliadaní v režime AI vo Vyhľadávaní jednoducho klásť otázky</translation>
+<translation id="584716268658074392">MDR Browser už nie je váš predvolený prehliadač. Chcete nastaviť MDR Browser ako svoj predvolený prehliadač?</translation>
+<translation id="5204627297514505979">Získajte najlepšie bezpečnostné funkcie prehliadača MDR Browser aj na cestách vďaka aplikácii MDR Browser</translation>
+<translation id="8992964100686160326">MDR Browser sa nedá aktualizovať</translation>
+<translation id="8944232836376404813">Táto akcia:
+          <ph name="LINE_BREAKS" />
+            • resetuje stránku pri spustení, stránku na novej karte, vyhľadávač a pripnuté karty;
+            <ph name="LINE_BREAK" />
+            • vypne rozšírenia;
+            <ph name="LINE_BREAK" />
+            • odstráni súbory cookie a ostatné dočasné dáta webov.
+            <ph name="LINE_BREAKS" />
+            Záložky, história a uložené heslá nebudú ovplyvnené.</translation>
+<translation id="2252754842741314409">Zobrazovať odkazy na weby v prehliadači MDR Browser</translation>
+<translation id="4901678967723454772">Logo MDR Browser Enterprise</translation>
+<translation id="5835587107155392454">MDR Browser nie je možné spustiť, pretože pri otváraní profilu nastala chyba. Skúste MDR Browser reštartovať.</translation>
+<translation id="2405163265479832196">na vyhľadávanie pomocou prehliadača MDR Browser alebo prispôsobenie v <ph name="BEGIN_LINK" />Nastaveniach<ph name="END_LINK" /></translation>
+<translation id="7910405459297039092">Spravovať profily prehliadača MDR Browser</translation>
+<translation id="3018348487152426112">Pomocou klávesnice môžete prechádzať medzi Gemini v prehliadači MDR Browser a otvorenou kartou.</translation>
+<translation id="5877903563528657501">MDR Browser odstráni modely umelej inteligencie z tohto zariadenia. Niektoré weby a funkcie prehliadača MDR Browser nemusia fungovať.</translation>
+<translation id="9018218886431812662">Inštalácia bola dokončená</translation>
+<translation id="349398458773184868">Prihlásiť sa do prehliadača MDR Browser</translation>
+<translation id="5248220586226899390">Zobrazovať vyhľadávanie pomocou prehliadača MDR Browser na paneli s ponukami Macu a zapnúť klávesovú skratku</translation>
+<translation id="6191293790399519785">Prehliadač MDR Browser toto sťahovanie zablokoval, pretože daný súbor archívu obsahuje ďalšie súbory, v ktorých môže byť skrytý malvér</translation>
+<translation id="5552718908531824742">Majte svoje heslá, záložky a históriu stále dokonale synchronizované v rôznych zariadeniach. Aktualizujte si predvolený prehliadač na MDR Browser, aby ste mali jednoduchý prístup k funkciám, ktoré poznáte a obľubujete. MDR Browser bude pripnutý na paneli aplikácií, aby ste k nemu mali rýchly prístup.</translation>
+<translation id="5756564865895503303">Ak chcete mať k dispozícii svoje heslá a ďalší obsah zo zariadenia <ph name="DEVICE" />, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="7685885458209637136">Keď sa prihlásite do ďalších služieb Googlu, prihláste sa do prehliadača MDR Browser</translation>
+<translation id="6731586938795224195">Prehliadač MDR Browser bol automaticky zavretý</translation>
+<translation id="3266787419781006418">Prehliadač MDR Browser je zastaraný</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser sa znova spustí do jednej hodiny}few{MDR Browser sa znova spustí do # hodín}many{MDR Browser sa znova spustí do # hodiny}other{MDR Browser sa znova spustí do # hodín}}</translation>
+<translation id="9106236359747881194">Vyberte text na vyhľadanie</translation>
+<translation id="7260170448058109008">Ak chcete dostávať budúce aktualizácie prehliadača MDR Browser, budete potrebovať systém Windows 10 alebo novší. Tento počítač používa Windows 8.1.</translation>
+<translation id="6902550128286929043">Otvoriť odkaz na novej &amp;karte prehliadača MDR Browser</translation>
+<translation id="911206726377975832">Chcete tiež odstrániť svoje údaje prehliadania?</translation>
+<translation id="9118146721060781133">Tlačidlo Kontextové úlohy na paneli s nástrojmi má novú ikonu. Kliknutím naň môžete klásť otázky pri prehliadaní pomocou kontextových úloh.</translation>
+<translation id="9148058034647219655">Ukončiť</translation>
+<translation id="2639644736950441120">Pokračujte, kde ste prestali: MDR Browser môže obnoviť vaše karty pri každom reštarte. Ak to chcete zapnúť, prejdite do sekcie</translation>
+<translation id="1319596100618508536">Správca systému nakonfiguroval MDR Browser, aby web <ph name="TARGET_URL_HOSTNAME" /> otváral v alternatívnom prehliadači.</translation>
+<translation id="9165824416732784256">Podarilo sa. Teraz môžete pri prehliadaní pomocou Vyhľadávania v Chrome jednoducho klásť otázky</translation>
+<translation id="2206783927387257719">Znova spustiť a aktualizovať MDR Browser</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Upravte MDR Browser podľa seba</translation>
+<translation id="8422421721161951566">MDR Browser nemusí fungovať správne, pretože v systémoch Windows XP a Windows Vista už nie je podporovaný</translation>
+<translation id="945522503751344254">Odoslať spätnú väzbu</translation>
+<translation id="1287537360488082646">Kto používa MDR Browser?</translation>
+<translation id="3878333146968184065">Získajte najsilnejšie zabezpečenie prehliadača MDR Browser</translation>
+<translation id="983803489796659991">Nepodarilo sa nainštalovať, pretože aktualizačný server nemá žiadne údaje o haši aplikácie.</translation>
+<translation id="2011887200709891219">Používať MDR Browser bez účtu</translation>
+<translation id="985602178874221306">Autori prehliadača Chromium</translation>
+<translation id="989970834842471429">Vyberte nejaký text alebo obrázok na vyhľadávanie podľa obrázkov</translation>
+<translation id="622709967264914410">Ak chcete používať polohu, udeľte prehliadaču MDR Browser prístup v <ph name="BEGIN_LINK" />nastaveniach systému<ph name="END_LINK" /></translation>
+</translationbundle>

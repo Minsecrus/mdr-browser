@@ -1,0 +1,506 @@
+/* ==========================================================================
+   mdr://lab — Offline CS Interactive Sandbox Styles (Material 3)
+   Crisp Chrome-like geometry, tonal surfaces, zero bloat
+   ========================================================================== */
+
+.lab-shell {
+  flex: 1;
+  display: flex;
+  min-height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+/* Compact Left Module Rail */
+.lab-rail {
+  width: 176px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+  background: transparent;
+  border-right: 0;
+  overflow-y: auto;
+}
+
+.lab-rail-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.lab-rail-btn:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.lab-rail-btn.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.lab-rail-btn svg {
+  flex: none;
+}
+
+.lab-rail-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Main Lab Workspace */
+.lab-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+/* Unified Single-Step Time Machine Bar */
+.lab-timeline-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 16px;
+  background: var(--mdr-chrome-toolbar-bg, var(--md-sys-color-surface));
+  border-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.lab-timeline-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lab-timeline-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+  max-width: 420px;
+}
+
+.lab-timeline-scrubber input[type='range'] {
+  flex: 1;
+  accent-color: var(--md-sys-color-primary);
+  cursor: pointer;
+}
+
+.lab-timeline-badge {
+  font-family: var(--mdr-font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  min-width: 58px;
+}
+
+.lab-timeline-note {
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container);
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  max-width: 380px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lab-timeline-whatif {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.lab-timeline-bar.is-hidden {
+  display: none;
+}
+
+/* Module Body */
+.lab-stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sub-tabs row inside each module */
+.lab-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lab-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Split / Multi-pane inside modules */
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.lab-grid-main-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+  gap: 12px;
+}
+
+.lab-grid-side-main {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.5fr);
+  gap: 12px;
+}
+
+.lab-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 980px) {
+  .lab-rail {
+    width: 56px;
+    padding: 8px 6px;
+  }
+  .lab-rail-label {
+    display: none;
+  }
+  .lab-rail-btn {
+    justify-content: center;
+    padding: 0;
+  }
+  .lab-grid-2,
+  .lab-grid-main-side,
+  .lab-grid-side-main,
+  .lab-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact Tonal Surfaces */
+.lab-box {
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-low);
+  border: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lab-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lab-box-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  letter-spacing: 0.01em;
+}
+
+/* Canvas & SVG Interactive Viewports */
+.lab-canvas-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 0;
+  overflow: hidden;
+}
+
+.lab-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bit-flipper Cells */
+.lab-bits-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+
+.lab-bit {
+  width: 24px;
+  height: 30px;
+  border-radius: 6px;
+  border: 0;
+  font-family: var(--mdr-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 90ms ease, filter 120ms ease;
+  padding: 0;
+}
+
+.lab-bit:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.lab-bit-sign {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.lab-bit-exp {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.lab-bit-mant {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.lab-bit-zero {
+  opacity: 0.55;
+}
+
+.lab-bit-idx {
+  font-size: 8.5px;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+/* Compact KV Metrics */
+.lab-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.lab-kv {
+  padding: 8px 10px;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lab-kv-label {
+  font-size: 11px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.lab-kv-val {
+  font-family: var(--mdr-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Code / Assembly Textarea */
+.lab-code {
+  width: 100%;
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: var(--md-sys-shape-corner-md);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.lab-code:focus {
+  outline: none;
+  border-color: var(--md-sys-color-primary);
+}
+
+/* Compact Controls */
+.lab-input-sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.lab-select-sm {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+
+.lab-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* Register & Byte Grids */
+.lab-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 4px;
+}
+
+.lab-reg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--md-sys-color-surface-container);
+  font-family: var(--mdr-font-mono);
+  font-size: 11.5px;
+}
+
+.lab-reg.changed {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-weight: 600;
+}
+
+.lab-reg-name {
+  opacity: 0.75;
+}
+
+/* Badge variants */
+.lab-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.lab-tag.ok {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-success);
+}
+
+.lab-tag.warn {
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-warning);
+}
+
+.lab-tag.err {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.lab-tag.pri {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Compact Table Override */
+.lab-table-wrap {
+  overflow: auto;
+  max-height: 290px;
+  border-radius: var(--md-sys-shape-corner-md);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+}
+
+.lab-table th,
+.lab-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lab-table th {
+  position: sticky;
+  top: 0;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--mdr-font-ui);
+  font-weight: 600;
+  z-index: 1;
+}
+
+.lab-table tr.active-row td {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.lab-output-pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 0;
+  font-family: var(--mdr-font-mono);
+  font-feature-settings: var(--mdr-font-ligatures);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 240px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

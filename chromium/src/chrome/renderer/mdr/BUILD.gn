@@ -1,0 +1,26 @@
+# Copyright 2026 MDR Browser Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("mdr") {
+  sources = [
+    "mdr_render_frame_observer.cc",
+    "mdr_render_frame_observer.h",
+    "mdr_script_injector.cc",
+    "mdr_script_injector.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//chrome/common/mdr",
+    "//content/public/renderer",
+    "//mojo/public/cpp/bindings",
+  ]
+
+  deps = [
+    "//chrome/common",
+    "//third_party/blink/public:blink",
+    "//url",
+    "//v8",
+  ]
+}

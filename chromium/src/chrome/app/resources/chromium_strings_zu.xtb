@@ -1,0 +1,824 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="zu">
+<translation id="1006344083777662909">Wabelana ngale thebhu neSearch</translation>
+<translation id="1026101648481255140">Qalisa Kabusha Ukufaka</translation>
+<translation id="1029669172902658969">Qalisa kabusha ukuze ubuyekeze i-&amp;ChromiumOS</translation>
+<translation id="1063173780212118828">I-MDR Browser incoma ukuthi ubuyekeze lesi sandiso</translation>
+<translation id="1596641722865515418">Lapho isayithi icela ukulayisha kusengaphambili ngasese amalinki ekhasini layo, i-MDR Browser isebenzisa amaseva e-Google. Lokhu kufihla ubuwena kusayithi elayishwe ngaphambilini, kodwa i-Google ifunda ukuthi yimaphi amasayithi alayishwa ngaphambilini.</translation>
+<translation id="1065672644894730302">Okuncamelayo kwakho akukwazi ukufundwa.
+
+Ezinye izici kungenzeka zingabi khona futhi izinguquko kokuncamelayo ngeke zize zilondolozwe.</translation>
+<translation id="2877681709302862523">Umzali wakho uvale "Izimvume zamasayithi, ama-app, nezandiso" ze-MDR Browser</translation>
+<translation id="4016751277292207133">IChromium idinga ukufinyelela kunethiwekhi yakho yendawo ukuze ithole futhi isebenzise amadivayisi aseduze</translation>
+<translation id="1974323784169736283">Ukuze useshe isakhi noma isandiso esithile seChromium, thayipha isinqamuleli sayo kubha yekheli, kulandelwe ukhiye wakho wekhibhodi okhethiwe</translation>
+<translation id="1600712790136839314">Bonisa ukusesha ngeChromium kugqoko lwesistimu bese uvula isinqamuleli sekhibhodi</translation>
+<translation id="810234784458531393">I-MDR Browser ifuna ukuthumela amaphasiwedi akho. Thayipha iphasiwedi yakho ye-Windows ukuze uvumele lokhu.</translation>
+<translation id="112640046208448578">Thola izinto noma izindawo bese ukopisha noma uhumusha umbhalo. Lapho usebenzisa Usesho Lomfanekiso, isithombe-sikrini sekhasi sithunyelwa eseveni. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Ukuze uhlole uma ngabe amaphasiwedi akho aphephile yini kusukela ekuphulweni kwedatha nakwezinye izinkinga zokuvikela, <ph name="BEGIN_LINK" />ngena ngemvume ku-MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Umlawuli wakho ucela uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Kukhona iwindi le-Incognito noma Elizimele elivuliwe. Ngeke livuleke kabusha ngemva kokuqalisa kabusha.}one{Umlawuli wakho ucela uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}other{Umlawuli wakho ucela uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}}</translation>
+<translation id="6205307903370775419">Chofoza imenyu ye-MDR Browser</translation>
+<translation id="1157985233335035034">Izilimi zakamuva</translation>
+<translation id="1184145431117212167">Ukufaka kwehlulekile ngoba uhlobo lweWindows yakho alusekelwa.</translation>
+<translation id="7967709235970107061">Mayelana ne-MDR Browser</translation>
+<translation id="1305775601261705717">Thola izexwayiso zokulandelela intengo nge-MDR Browser efonini yakho</translation>
+<translation id="1203500561924088507">Siyabonga ngokufaka. Kufanele uqale kabusha ibhrawuza yakho ngaphambi kokusebenzisa i-<ph name="BUNDLE_NAME" />.</translation>
+<translation id="1208896746806402915">Isithonjana esisha, isinqamuleli esifanayo: Chofoza ukuze ubuze imibuzo njengoba ubhrawuza Ngokusesha kuphaneli eseceleni.</translation>
+<translation id="1232234696885483911">Uma uvula Usesho Lomfanekiso, isihloko sekhasi, i-URL, nekhontenti, okuhlanganisa ama-PDF, kuzothunyelwa ngokuzenzekelayo kuseva. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Ngenkathi ungene ngemvume, ungasebenzisa amaphasiwedi akho nokuningi ngeGoogle Account yakho kuChromium. Ukuze ushintshe lokhu, iya kokuthi “I-akhawunti yakho kuChromium”.</translation>
+<translation id="7375735945217439379">Bonisa iGemini kuChromium kubha yemenyu yeMac</translation>
+<translation id="4712681210068499688">Ukuze ukhethe ingxenye yesikrini kuGemini kuChromium, sebenzisa isinqamuleli sekhibhodi.</translation>
+<translation id="781541207589339192">Ngenkathi le thebhu ingasebenzi, inkumbulo iye yenzelwa isikhala ukugcina i-MDR Browser ishesha. Ungakhetha ukungahlanganisi le sayithi ekutheni ibe engasebenzi.</translation>
+<translation id="1013140656982813513">I-MDR Browser ivimbele lokhu kudawunilodwa ngoba ifayela liyingozi</translation>
+<translation id="2590623741516022013">Uma ungena ngemvume kumasevisi eGoogle efana neGmail noma iYouTube nge-<ph name="USER_EMAIL" />, ungangena ngemvume ngokuzenzakalela kuChromium nge-akhawunti efanayo</translation>
+<translation id="1290883685122687410">Iphutha lesethaphu: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Inkinobho ethi "Sesha kuChrome" kubha yamathuluzi inesithonjana esisha. Yichofoze ukuze ubuze imibuzo njengoba ubhrawuza Ngokusesha kuChrome.</translation>
+<translation id="8431721089536312616">Setha iphrofayela yakho entsha ye-MDR Browser</translation>
+<translation id="5073017331151013667">Zama ngeGemini kuChromium</translation>
+<translation id="4926371107468237585">I-MDR Browser idinga ukufinyelela i-Bluetooth ukuze ihlole amadivayisi we-Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Ngena ngemvume kuChromium efonini yakho</translation>
+<translation id="1330562121671411446">Thola ulimi</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Kukhona iwindi le-Incognito noma Elizimele elivuliwe. Ngeke livuleke kabusha ngemva kokuqalisa kabusha.}one{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}other{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}}</translation>
+<translation id="1345251407431278948">Kuphiniwe! Ungafinyelela futhi Usesho Lomfanekiso ngenkinobho entsha kubha yamathuluzi</translation>
+<translation id="1383876407941801731">Sesha</translation>
+<translation id="141901961143729572">Yabelana ngemicabango yakho</translation>
+<translation id="3014898883841035872">Ukuze wabelane ngewindi lakho, vumela ukurekhodwa kwesikrini kweChromium Kumasethingi Ohlelo.</translation>
+<translation id="1478370723027452770">Thola usizo nge-Chrome Yokuhlola</translation>
+<translation id="1214977552553768679">Ukuze uthole imininingwane yakho egciniwe nokukuma<ph name="DEVICE" />, ngena ngemvume kuChromium</translation>
+<translation id="1497802159252041924">Iphutha lokufaka <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Leli khasi livikelwe</translation>
+<translation id="6321021329965898183">Yabelana ngethebhu ye-MDR Browser</translation>
+<translation id="1254839803698561600">Ngena ngemvume kuChromium</translation>
+<translation id="1547469039832541117">Ivala umsebenzi ogqanyisiwe.</translation>
+<translation id="8318946571528090914">Phina iChromium</translation>
+<translation id="1572572333538561328">Vula kabusha Imodi ye-AI yeGoogle Search</translation>
+<translation id="6879635540030952554">Amathuluzi okuphepha e-MDR Browser</translation>
+<translation id="534804848199726380">IChromium ifuna ukusula idatha Yesiphathi sakho Sephasiwedi. Thayipha iphasiwedi yakho yeWindows ukuze uvumele lokhu.</translation>
+<translation id="3049554636540812050">Uma kuvaliwe, iChromium isusa amamodeli e-AI akudivayisi futhi ngeke iphinde iwadawunilode. Amanye amasayithi nezakhi zeChromium kungenzeka zingasebenzi.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Umlawuli wakho udinga ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe isibuyekezo}=1{Umlawuli wakho udinga ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe isibuyekezo. Iwindi lakho le-Incognito ngeke liphinde livuleke.}one{Umlawuli wakho udinga ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe isibuyekezo. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}other{Umlawuli wakho udinga ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe isibuyekezo. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}}</translation>
+<translation id="8456559974742426437">Buyekeza izilawuli eziyinhloko zobumfihlo nokuvikeleka ku-MDR Browser</translation>
+<translation id="1640672724030957280">Iyadawuniloda...</translation>
+<translation id="1648201623125974721">Isithonjana esisha, isinqamuleli esifanayo: Chofoza ukuze ubuze imibuzo njengoba ubhrawuza Ngemisebenzi Engokomongo.</translation>
+<translation id="1665602916345474427">Ungene ngemvume njengo-<ph name="USER_NAME" />, <ph name="USER_EMAIL" />, ubulungu. Vula imenyu ye-akhawunti</translation>
+<translation id="2156277572695307885">Ungasebenzisa iChromium noma nini lapho uchofoza amalinki emiyalezweni, kumadokhumenti, nakwamanye ama-app Izobuye iphinwe ku-taskbar yakho.</translation>
+<translation id="1709772298389099340">Inikeza amalungelo aphakeme e-<ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Lokhu kuzokuvumela ukuthi ukhethe emadivayisini atholakalayo futhi ubonise okuqukethwe kuwo.</translation>
+<translation id="6618702351245128674">I-MDR Browser izosula idatha yokubhrawuza maduze</translation>
+<translation id="4343972904694521711">I-MDR Browser izozama ukuthuthukisa ukufuna ukuya ku-HTTPS</translation>
+<translation id="7839153580401444210">Idatha ye-MDR Browser esuliwe</translation>
+<translation id="7191277370258965214">I-MDR Browser izoqala kabusha emizuzwaneni engu-<ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Uma i-HTTPS ingatholakali, i-MDR Browser izosebenzisa uxhumo olungavikelekile ngaphandle kokukuxwayisa</translation>
+<translation id="5296366705444436189">Vumela i-MDR Browser ukuthi isebenze ngemuva</translation>
+<translation id="336344127903559756">Ungawasusa noma kunini. IChromium ingase iwadawunilode ngokuzenzekelayo futhi lapho isayithi noma isakhi siwadinga.</translation>
+<translation id="7811504829675422817">Chofoza okuthi <ph name="BEGIN_BOLD" />Yebo<ph name="END_BOLD" /> esazisweni seWindows ukuze uphine iChromium ku-taskbar yakho ukuze uyifinyelele ngokushesha.</translation>
+<translation id="3706673125080443653">Phinda ufake i-MDR Browser</translation>
+<translation id="4124052492501408608">Thola izakhi zokuphepha ezihamba phambili zeChromium usendleleni, nge-app yeChromium efonini yakho</translation>
+<translation id="5058295025337433805">I-MDR Browser izama uku-<ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037">U-<ph name="EXISTING_USER" /> usengenile ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole izandiso zakho nokuningi ku-<ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">Ngokuzayo uma uvula iChromium ku-<ph name="DEVICE_TYPE" /> yakho, uzobona umyalelo wokusebenzisa Umphathi Wephasiwedi YeGoogle.</translation>
+<translation id="4132438722349469292">Ukuze uhlale ubuyela kumasayithi owabhukhimakhile, skena ikhodi ye-QR ngekhamera yefoni yakho ukuze ungene ngemvume kuChromium.</translation>
+<translation id="1838374766361614909">Sula usesho</translation>
+<translation id="3172024106507003472">Ukuze usule idatha yopheqululo kule divayisi kuphela, kuyilapho uyigcina ku-Google Account yakho, <ph name="BEGIN_LINK" />phuma ngemvume ku-MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Dawuniloda iChromium efonini yakho ukuze uvule noma usungule amaqembu ethebhu amasha usendleleni.</translation>
+<translation id="1858576284142106424">Vala Imodi ye-AI Yokusesha</translation>
+<translation id="1862852878885210965">Sesha Ngosesho Lomfanekiso</translation>
+<translation id="3381398029624784051">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole amabhukhimakhi akho nokuningi ku-<ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731">I-<ph name="DEVICE_TYPE" /> yakho isesikhathini samanje</translation>
+<translation id="1880495786739455486">Ungavula kabusha Ukusesha kuphaneli eseceleni ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="1880677175115548835">Khetha umbhalo</translation>
+<translation id="188102464690227119">Inkinobho ethi "Sesha kuphaneli eseceleni" kubha yamathuluzi inesithonjana esisha. Yichofoze ukuze ubuze imibuzo njengoba ubhrawuza Ngokusesha kuphaneli eseceleni.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> - Wabelana ngale thebhu neSearch</translation>
+<translation id="1113868051057028281">IChromium igcina amandla ebhethri ngokukhawulela umsebenzi ongemuva nemiphumela yokubuka, njengokuskrola okubushelelezi namazinga ohlaka lwevidiyo. <ph name="BEGIN_LINK" />Funda kabanzi mayelana Nesongi Samandla<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">Isevisi Yesibuyekezi SeChromium</translation>
+<translation id="2262848671098199773">I-MDR Browser ayiphenduli. Qalisa kabusha manje?</translation>
+<translation id="7485451158455392742">Inhlangano yakho, ebizwa <ph name="MANAGER" />, ifuna ungene ngemvume kuChromium</translation>
+<translation id="193439633299369377">I-ChromiumOS idinga ukuphinda iqaliswe ukuze kusetshenziswe isibuyekezo.</translation>
+<translation id="6367536086705237008">I-MDR Browser ivimbele lokhu kudawunilodwa ngoba uhlobo lwefayela alivamile ukudawunilodwa futhi lingase libe yingozi</translation>
+<translation id="2884488166854331609">I-MDR Browser ayikwazi ukunquma noma isethe isiphequluli esizenzakalelayo</translation>
+<translation id="197326043290947695">Bhrawuza ngobuhlakani Ngosesho Lomfanekiso</translation>
+<translation id="3094253319369627107">Funda ukuthi kungani i-MDR Browser ivimba amanye amafayela, ivula kuthebhu entsha</translation>
+<translation id="5895746405418044543">Kugcina isofthiwe yakho yeChromium ingeyakamuva. Uma le sevisi ikhutshaziswe noma imisiwe, isofthiwe yakho yeChromium ngeke igcinwe ingeyakamuva, okusho ukuthi ukungavikeleki okungase kuphakame akukwazi ukulungiswa futhi izakhi zingase zingasebenzi. Le sevisi iyazikhipha uma ingekho isofthiwe yeChromium eyisebenzisayo.</translation>
+<translation id="4791392711449420091">Lokhu kuzosusa into engu-1 kusuka kule divayisi. Ukuze usebenzise futhi idatha yakho ngokuhamba kwesikhathi, ngena ngemvume ku-MDR Browser njengo-<ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Ukufakwa kwehlulekile. Sicela uzame futhi.</translation>
+<translation id="2039417478970545937">Amasethingi.</translation>
+<translation id="1406342336096971962">Khetha ukuthi ufake phakathi umlando we-MDR Browser ukuze uthole umuzwa womuntu siqu kumasevisi e-Google</translation>
+<translation id="3587237530372479969">Yakhelwe kuChromium ukuze ikusize usungule, ulondoloze, futhi ugcwalise ngokuzenzekelayo amaphasiwedi aqinile. Faka isinqamuleli ukuze ufinyelele kalula.</translation>
+<translation id="5604971670337499479">Chofoza inkinobho ethi Vumelanisa IChrome Nomuntu Ngamunye Ekhasini Lethebhu Entsha ukuze unikeze iChromium ukubukeka okusha</translation>
+<translation id="8712061473643243656">I-MDR Browser ivimbele lokhu kudawuniloda ngoba ifayela liyakhohlisa futhi lingase lenze izinguquko ezingalindelekile kudivayisi yakho</translation>
+<translation id="7891900757353990257">Uzobona umyalelo wokuzama okuthi <ph name="FEATURE_NAME" /> ngesikhathi esilandelayo lapho uvula iChromium iOS.</translation>
+<translation id="8453706836856243190">Amaphasiwedi akho kanye nenye idatha yeChromium oyilondoloze kuGoogle Account yakho izosuswa kule divayisi. Ukuze uphinde uzisebenzise kuChromium, ngena ngemvume futhi.</translation>
+<translation id="1479086495628902491">Ungashintshela kuGemini ekuqaleni ehlotshaniswa neGoogle Account yakho futhi engalawulwa yi-<ph name="DOMAIN" />. Ukushintsha kudinga ukuthi uqalise kabusha iChromium.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Inhlangano yakho isula idatha yokubhrawuza ngokuzenzekelayo uma i-MDR Browser ingasetshenziswanga umzuzu o-1. Lokhu kungase kuhlanganise umlando, ukugcwalisa okuzenzakalelayo, nokudawuniloda. Amathebhu akho azohlala evulekile.}one{Inhlangano yakho isula idatha yokubhrawuza ngokuzenzekelayo uma i-MDR Browser ingasetshenziswanga imizuzu engu-#. Lokhu kungase kuhlanganise umlando, ukugcwalisa okuzenzakalelayo, nokudawuniloda. Amathebhu akho azohlala evulekile.}other{Inhlangano yakho isula idatha yokubhrawuza ngokuzenzekelayo uma i-MDR Browser ingasetshenziswanga imizuzu engu-#. Lokhu kungase kuhlanganise umlando, ukugcwalisa okuzenzakalelayo, nokudawuniloda. Amathebhu akho azohlala evulekile.}}</translation>
+<translation id="2126108037660393668">Ifayela elidawunilodiwe aliphumelelanga lapho liqinisekiswa.</translation>
+<translation id="2135919691573380097">Bika le sayithi</translation>
+<translation id="2137162749895930932">Vala isikrini sokuhumusha</translation>
+<translation id="2147218225094845757">Fihla iphaneli eseceleni</translation>
+<translation id="7069795413214541464">I-MDR Browser ivimbele lokhu kulanda ngoba isayithi alisebenzisi uxhumano oluvikelekile futhi kungenzeka ukuthi ifayela lonaniwe.</translation>
+<translation id="2170098639895543546">Khetha noma yini esekhasini</translation>
+<translation id="2798992010001078315">Yenza i-MDR Browser ngokwezifiso</translation>
+<translation id="2174917724755363426">Ukufaka akuqediwe. Uqinisekile ufuna ukukhansela?</translation>
+<translation id="4445530672692114849">I-MDR Browser - Inethiwekhi Yokungena ngemvume - <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Buyekeza iphutha lokuchekha: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Uma usebenzisa i-akhawunti efanayo kuChromium kuwo wonke amadivayisi akho, ungathola idatha yakho eyengeziwe futhi uqhubeke lapho ugcine khona.</translation>
+<translation id="7752509623162897701">Susa i-akhawunti kuChromium</translation>
+<translation id="2199625713624030299">Vala iGoogle Search kuChrome</translation>
+<translation id="5389366791365237308">Hlukanisa iChromium kwamanye ama-app</translation>
+<translation id="5263283278313969223">Hlala uphephile lapho usendleleni Ngokubhrawuza Okuphephe Ngokuthuthukisiwe kuChromium ye-iOS</translation>
+<translation id="8893729931872411303">Isayithi eyingozi. I-MDR Browser isuse izaziso.</translation>
+<translation id="2236949375853147973">Umsebenzi Wami</translation>
+<translation id="3233885221498550047">Ukuze uthole amakheli akho nokuningi kuwo wonke amadivayisi akho, ngena ngemvume kuChromium. Leli kheli lizolondolozwa kuGoogle Account yakho ngemva kokungena ngemvume.</translation>
+<translation id="9129836169272196691">Amakhono kuChromium</translation>
+<translation id="2283803047247799269">Sesha le thebhu Ngosesho Lomfanekiso</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{IChromium incoma ukumisa ithebhu enciphisa ijubane lebhrawuza yakho}one{IChromium incoma ukumisa amathebhu anciphisa ijubane lebhrawuza yakho}other{IChromium incoma ukumisa amathebhu anciphisa ijubane lebhrawuza yakho}}</translation>
+<translation id="2307973900865360088">Kugcine Edokhini</translation>
+<translation id="4118666591665214386">Kuhlola ama-URL anohlu lwamasayithi angaphephile agcinwe ku-MDR Browser. Uma isayithi lizama ukuntshontsha iphasiwedi yakho, noma uma ulanda ifayela eliyingozi, i-MDR Browser ingathumela nama-URL, kuhlanganise nokuthile okuqukethwe kulelo khasi, Ekuphequluleni Okuphephile.</translation>
+<translation id="2356070529366658676">Buza</translation>
+<translation id="2359808026110333948">Qhubeka</translation>
+<translation id="1420061238327994722">Isandiso esithi "<ph name="EXTENSION_NAME" />" sifuna ukuthi ungene ngemvume kuChromium</translation>
+<translation id="865821618168389853">Vala iChromium Esebenza Ngemuva kuma-App</translation>
+<translation id="6929378024717533467">Ukuze usebenzise lesi sandiso njenge-<ph name="USER_EMAIL_ADDRESS" />, ngena ngemvume kuChromium.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{Idivayisi e-1 ye-HID ibifinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}=1{Idivayisi e-1 ye-HID ifinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}one{Amadivayisi angu-# e-HID abefinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}other{Amadivayisi angu-# e-HID abefinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}}</translation>
+<translation id="6368133008740859228">I-MDR Browser idinga izimvume zekhamera nemakrofoni kule sayithi</translation>
+<translation id="2403703063067034158">Iphutha lokuqala: esinye isenzakalo sokusetha siyaqalisa okwamanje, sicela uzame futhi ngokuhamba kwesikhathi.</translation>
+<translation id="5149266497168443494">Yenza iChromium iphephe usendleleni nge-app yeChromium ku-<ph name="DEVICE_TYPE" /> yakho</translation>
+<translation id="8416334126710956851">Vula amalinki kuChromium kunoma iyiphi i-app futhi ugcine ibhrawuza ifinyeleleka ku-taskbar yakho</translation>
+<translation id="6792147041319935247">Chofoza inkinobho ethi Finyeza ukuze wabelane ngale dokhumenti neGemini kuChromium ukuze uthole iqoqa elisheshayo futhi ubuze imibuzo yokulandelela</translation>
+<translation id="4680746844161906720"><ph name="BEGIN_LINK" />Ngamathuluzi avela ku-MDR Browser<ph name="END_LINK" />, ungabhrawuza ngokuphepha bese uhlala ulawula</translation>
+<translation id="2143023177308025704">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole namaphasiwedi akho nokuningi kuwo wonke amadivayisi akho.</translation>
+<translation id="5397814371816504161">Ukuze usebenzise amaphasiwedi akho alondoloziwe kuwo wonke amadivayisi, skena ikhodi ye-QR ngekhamera yefoni yakho ukuze ungene ngemvume kuChromium.</translation>
+<translation id="2451727308784734061">Sebenzisa isinqamuleli sakho ukuze ufike ngokushesha Kusiphathi Sephasiwedi. Ungahambisa isinqamuleli sakho esikrinini sasekhaya sekhompyutha yakho noma isiqalisi se-app.</translation>
+<translation id="4867626464662518904">I-MDR Browser izovala maduzane</translation>
+<translation id="3050584701133639056">Ku-MDR Browser</translation>
+<translation id="2485422356828889247">Khipha</translation>
+<translation id="2513154137948333830">Ukuqalisa kuyadingeka: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">inhlangano yakho</translation>
+<translation id="2542968102051442371">Khetha umbhalo Ngosesho Lomfanekiso</translation>
+<translation id="2890017696982075891">I-MDR Browser izama ukufaka amaphasiwedi akhona esikhundleni. Thayipha iphasiwedi yakho ye-Windows ukuze uvumele lokhu.</translation>
+<translation id="6503572761154387431">Isisizi se-MDR Browser</translation>
+<translation id="2575822587468774919">Khetha noma yini ukuze useshe Ngosesho Lomfanekiso</translation>
+<translation id="3992671939022346302">Ukuze uthole amaphasiwedi akho kanye nokwengeziwe kuwo wonke amadivayisi akho, ngena ngemvume kuChromium</translation>
+<translation id="1485235422131399968">Skena ikhodi ye-QR ngefoni yakho ukuze udawunilode iChromium bese ungena ngemvume kuGoogle Account yakho.</translation>
+<translation id="692283369761767645">ukusesha ngeChromium.</translation>
+<translation id="1413805071692217288">Qhubeka usebenzisa i-MDR Browser</translation>
+<translation id="259935314519650377">Yehlulekile ukufaka enqolobaneni isifaki esidawunilodiwe. Iphutha: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Isistimu</translation>
+<translation id="3561677705735865333">Inhlangano yakho ingabona futhi ilawule idatha yopheqululo, efana namabhukhimakhi akho, umlando, namaphasiwedi. Ayikwazi ukubona idatha yokubhrawuza kwamanye amaphrofayela eChromium</translation>
+<translation id="6645886649203234621">Qinisekisa ukuthi nguwe ukuze usebenzise futhi ulondoloze idatha yeChromium ku-akhawunti yakho, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo}=1{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Iwindi lakho le-Incognito ngeke liphinde livuleke.}one{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}other{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}}</translation>
+<translation id="6571394102541338463">Qala iChromium</translation>
+<translation id="8707953206743053999">Iphutha le sistimu yokusebenza livele ngesikhathi sokufaka. Sicela uphinde ulande i-MDR Browser.</translation>
+<translation id="7224910901473611090">Ukufinyelela okulula kokusebenzisa iGemini kuChromium kudivayisi yakho yonke, nanoma iChromium incishisiwe.</translation>
+<translation id="4663146279619056668">Ithebhu le-MDR Browser</translation>
+<translation id="2905102002497789127">Ngokuvikela okungeziwe, i-MDR Browser izobethela idatha yakho.</translation>
+<translation id="3433689945358025278">Ukuze uthole amaphasiwedi wakho, amabhukhimakhi, nokuningi kuwo wonke amadivayisi akho, ngena ngemvume kuChromium</translation>
+<translation id="2738871930057338499">Ayikwazi ukuxhuma ku-inthanethi I-HTTP 403 Yenqatshelwe. Sicela uchekhe ukulungiselelwa kommeleli wakho.</translation>
+<translation id="2753623023919742414">Chofoza ukuze useshe</translation>
+<translation id="5649126791327332810">Setha iChromium njengesibuki sakho esizenzakalelayo se-PDF</translation>
+<translation id="8849582027716345760">Lesi sandiso sinohlelo olungayilungele ikhompyutha futhi asiphephile. Sisuse ku-MDR Browser ukuze singasakwazi ukubona nokushintsha idatha yakho kumasayithi owavakashelayo, okufaka phakathi ulwazi lwakho lomuntu siqu.</translation>
+<translation id="2799223571221894425">Qalisa kabusha</translation>
+<translation id="4694375817868962056">IChromium Yakho</translation>
+<translation id="2816462166102338036">Sesha le vidiyo ngesakhi esithi Ukusesha Ngezithombe</translation>
+<translation id="7012405357604721806">Isexwayiso: Ayikwazi iChromium ukuvimbela izandiso ekurekhodeni umlando wakho wokubhrawuza. Ukuze uvale lesi sandiso kumodi ebekwe yodwa, susa okukhethiwe lapha.</translation>
+<translation id="2841525013647267359">Humusha kusuka</translation>
+<translation id="2846251086934905009">Iphutha lokufaka: Isifaki asiqedanga. Ukufakwa kukhanseliwe.</translation>
+<translation id="6209428693285460773">Kukugcina uphephile ku-MDR Browser futhi kungase kusetshenziswe ukuthuthukisa ukuvikeleka kwakho kwamanye ama-app we-Google lapho ungene ngemvume</translation>
+<translation id="2885378588091291677">Isiphathi somsebenzi</translation>
+<translation id="731281995255631640">Mayelana ne-&amp;MDR Browser</translation>
+<translation id="2915996080311180594">Qala Kabusha Ngemuva Kwesikhathi</translation>
+<translation id="7197557718896338428">Idatha yakho ibethelwe ngomushwana wakho wokungena. Ifake ukuze usebenzise futhi wonge idatha yeChromium kuGoogle Account yakho.</translation>
+<translation id="2945997411976714835">Iphutha lokufaka: Inqubo yesifaki yehlulekile ukuqala.</translation>
+<translation id="3689365281557226329">Ngena ngemvume ngokushesha kumasayithi usebenzisa amaphasiwedi alondoloziwe weChromium ku-iOS</translation>
+<translation id="1284854116743124470">Inhlangano yakho iphatha iChromium</translation>
+<translation id="2630340172486892304">I-MDR Browser isesikhathini samanje</translation>
+<translation id="5039321609912184708">Uma isayithi lizama ukuntshontsha iphasiwedi yakho, noma uma ulanda ifayela eliyingozi, i-MDR Browser ingathumela nama-URL, kuhlanganise nokuthile okuqukethwe kulelo khasi, Ekuphequluleni Okuphephile</translation>
+<translation id="2198585458398120469">Ukuze uhlale uphephile ku-inthanethi ngokukhethwayo komzali wakho, ngena ngemvume kuChromium</translation>
+<translation id="9120056894895952067">Ivikela inkumbulo yeChromium kwamanye ama-application ekhompyutheni yakho.</translation>
+<translation id="3003694935412297923">Yonke imisebenzi</translation>
+<translation id="8031159123173469205">{count,plural, =1{IChromium idinga ukuqinisekisa ukuthi uwena ngaphambi kokuthi idatha ethile ilondolozwe kuGoogle Account yakho futhi isetshenziswe kuwo wonke amadivayisi akho. Uma uphuma ngemvume manje, le datha (into e-1) izosulwa.}one{IChromium idinga ukuqinisekisa ukuthi uwena ngaphambi kokuthi idatha ethile ilondolozwe kuGoogle Account yakho futhi isetshenziswe kuwo wonke amadivayisi akho. Uma uphuma ngemvume manje, le datha (izinto ezingu-{count}) izosulwa.}other{IChromium idinga ukuqinisekisa ukuthi uwena ngaphambi kokuthi idatha ethile ilondolozwe kuGoogle Account yakho futhi isetshenziswe kuwo wonke amadivayisi akho. Uma uphuma ngemvume manje, le datha (izinto ezingu-{count}) izosulwa.}}</translation>
+<translation id="3902776025902467862">Vula i-<ph name="URL" /> kuthebhu entsha ku-MDR Browser.</translation>
+<translation id="8752627756707493907">Ukuze uthole izandiso zakho nokukumadivayisi akho, ngena ngemvume kuChromium</translation>
+<translation id="474655906279130804">Ingeza ku-MDR Browser...</translation>
+<translation id="3038232873781883849">Ilinde ukufaka...</translation>
+<translation id="3045032126857188731">Ulimi oluhunyushiwe: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Vala idayalogi yempendulo</translation>
+<translation id="5447397335277700168">U-<ph name="EXISTING_USER" /> usengenile ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole uhlu lwakho lokufunda nokuningi ku-<ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Amanye amaphrofayela e-MDR Browser</translation>
+<translation id="2464420885801058130">Izandiso ziyizengezo ezikuvumela ukuthi uqambe ngokwabahlinzekelwayo iChromium. Ukusuka ekuhlaleni uhlelekile, ukuya ekwenzeni lula imisebenzi yansuku zonke, izandiso zikusiza wenze iChromium ibe ngeyakho.</translation>
+<translation id="6007550551556665862">Siza ukwenza i-MDR Browser ibe ngcono ngokuthumela imibiko yokuphahlazeka ne-<ph name="UMA_LINK" /> ku-Google</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{Idivayisi e-1 ye-USB ibifinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}=1{Idivayisi e-1 ye-USB ifinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}one{Amadivayisi angu-# e-USB abefinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}other{Amadivayisi angu-# e-USB abefinyelelwa yisandiso se-MDR Browser esisodwa noma eziningi}}</translation>
+<translation id="656864492553740065">Ukuze uthole uhlu lwakho lokufunda nokuningi ku-<ph name="DEVICE" />, ngena ngemvume kuChromium</translation>
+<translation id="5337356016664705072">Umlando weChromium</translation>
+<translation id="5301393738310796504">Isifaki sihlulekile ukungaminyanisi ingobo yomlando. Sicela ulande i-MDR Browser futhi.</translation>
+<translation id="310459126943037700">Yehlulekile ukuqeda imisebenzi.</translation>
+<translation id="7444714569515977681">Gcina amaphasiwedi akho, amabhukhimakhi, nomlando kuvunyelaniswe ngokuphelele kuwo wonke amadivayisi. Finyelela kalula izakhi ozaziyo nozithandayo ngokubuyekeza ibhrawuza yakho evuleka ngokuzenzakalelayo ibe yiChromium.</translation>
+<translation id="655491730723969740">I-MDR Browser isebenzisa imakrofoni yakho.</translation>
+<translation id="3137969841538672700">Hudulela oseshweni</translation>
+<translation id="515084003485441036">Le thebhu isebenzisa izinsiza ezengeziwe. Ukuze uthuthukise ukusebenza kwakho, vumela iChromium ikwenze kungasebenzi.</translation>
+<translation id="5623295609630032409">Ukuze wabelane ngesikrini sakho, vumela ukurekhodwa kwesikrini kweChromium Kumasethingi Ohlelo</translation>
+<translation id="4670188058545312707">Phinda uqalise i-MDR Browser</translation>
+<translation id="3161522574479303604">Zonke izilimi</translation>
+<translation id="6806397034627088611">Vula isixhumanisi kuwindi le-MDR Browser Inco&amp;gnito</translation>
+<translation id="3183555099201190073">Finyelela Ukusesha kunoma iyiphi ithebhu</translation>
+<translation id="8023215668761228298">Yenza ngendlela oyifisayo iphrofayela yakho entsha ye-MDR Browser</translation>
+<translation id="7262499536803365026">Ungaqhubeka nokuxoxa Ngemodi ye-AI ngaphandle kokushintsha amathebhu. Ukuze uqalise, ngena ngemvume kuChromium. Uzophinde uthole namaphasiwedi akho nokuningi kuwo wonke amadivayisi akho.</translation>
+<translation id="3379903171742060925">Emva kwesikhathi, iChromium ingakucela ukuthi usebenzise ulwazi olulondoloziwe ukuze uzigcwalisele amafomu</translation>
+<translation id="3973309655529494472">I-MDR Browser ayikwazi ukufunda nokubhala umkhombandlela wayo wedatha:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Ukuze uthole izandiso zakho nokukuma<ph name="DEVICE" />, ngena ngemvume kuChromium</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{Okusha okubuyekeziwe kuChromium kuyatholakala futhi kuzosebenza ngokushesha ngemuva kokuqalisa kabusha. Iwindi lakho Elizimele ngeke livuleke kabusha.}one{Okusha okubuyekeziwe kuChromium kuyatholakala futhi kuzosebenza ngokushesha ngemuva kokuqalisa kabusha. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}other{Okusha okubuyekeziwe kuChromium kuyatholakala futhi kuzosebenza ngokushesha ngemuva kokuqalisa kabusha. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}}</translation>
+<translation id="3286538390144397061">Qala kabusha manje</translation>
+<translation id="6029927841294050172">Okhiye be-Google API abekho. Okunye ukusebenza kwe-MDR Browser kuzokhutshazwa.</translation>
+<translation id="8365101736791205358">Qhubeka usebenzise izinhlelo zokusebenza ezingemuva uma i-MDR Browser ivaliwe</translation>
+<translation id="3154978389047687165">I-MDR Browser izokuxwayisa ngaphambi kokulayisha noma iyiphi isayithi isebenzisa uxhumo olungavikelekile</translation>
+<translation id="3352986031709923790">ikhona elingaphezulu ngakwesokudla lendawo yokusesha: ngakwesokudla okungu-<ph name="RIGHT" />%, phezulu okungu-<ph name="TOP" />%</translation>
+<translation id="6849163490687420204">Idatha ye-MDR Browser ku-akhawunti yakho</translation>
+<translation id="2456438712786658624">Sebenzisa amaphasiwedi akho ngeChromium efonini yakho</translation>
+<translation id="3387527074123400161">I-ChromiumOS</translation>
+<translation id="1535298790988178149">Shintshela kwiphrofayela le-MDR Browser elikhona kakade?</translation>
+<translation id="3412460710772753638">Kokuthi Isiphathi Sephasiwedi kule divayisi</translation>
+<translation id="4174158660128257296">Ukuze uthole amabhukhimakhi akho nokukuma<ph name="DEVICE" />, ngena ngemvume kuChromium</translation>
+<translation id="3438772217992559640">Sesha Le Thebhu Ngosesho Lomfanekiso</translation>
+<translation id="7209019370581845850">Nweba Ukubhrawuza Okuphephe Ngokuthuthukisiwe ngeChromium efonini yakho</translation>
+<translation id="8180822627899084651">Yenza iChromium ibe ngeyakho...</translation>
+<translation id="2061704242949199267">Lokhu kuzobuyekeza izinto ezingu-<ph name="ITEMS_COUNT" /> kusuka kule divayisi. Ukuze ubuyise idatha yakho, ngena ngemvume ku-<ph name="USER_EMAIL" /> njengo.</translation>
+<translation id="6145005470318763610">I-<ph name="SHORTCUT" /> ingashintsha phakathi kwamaphrofayela we-MDR Browser</translation>
+<translation id="4292802680189097908">Sicela uvale wonke amawindi we-MDR Browser uphinde uzame futhi.</translation>
+<translation id="4776455890940056665">Ukuze wabelane ngewindi lakho, vumela ukurekhodwa kwesikrini kweChromium Kumasethingi Ohlelo.</translation>
+<translation id="7180124689052054715">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume.  Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume ku-MDR Browser kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /></translation>
+<translation id="1687901521066865822">Ikhodi ye-QR yokudawuniloda ibhrawuza yeChromium kumadivayisi eselula</translation>
+<translation id="8673161739488428094">Ukuze wabelane ngesikrini sakho, vumela ukurekhodwa kwesikrini kweChromium Kumasethingi Ohlelo.</translation>
+<translation id="3597003331831379823">Ihlulekile ukuqalisa isethaphu ngamalungelo aphakeme. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Ngena ngemvume kuChromium</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Ubulungu.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{Isibuyekezo esisha se-MDR Browser siyatholakala futhi sizosetshenziswa maduze ngemuva kokuthi uqalise kabusha.}=1{Isibuyekezo esisha se-MDR Browser siyatholakala futhi sizosetshenziswa maduze ngemuva kokuthi uqalise kabusha. Iwindi lakho le-Incognito ngeke liphinde livuleke.}one{Isibuyekezo esisha se-MDR Browser siyatholakala futhi sizosetshenziswa maduze ngemuva kokuthi uqalise kabusha. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}other{Isibuyekezo esisha se-MDR Browser siyatholakala futhi sizosetshenziswa maduze ngemuva kokuthi uqalise kabusha. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}}</translation>
+<translation id="3667616615096815454">Ayikwazi ukufaka, uhlelo lokusebenza alwaziwa kuseva.</translation>
+<translation id="859996714801708641">Sebenzisa <ph name="BEGIN_LINK" />umushwana wokungena <ph name="END_LINK" />ukuze ubhale ngokubethela idatha yeChrome kuGoogle Account yakho. Izindlela zokukhokha namakheli kusuka kuGoogle Pay ngeke kubethelwe. Umlando wokubhrawuza ovela kuChromium ngeke uvumelanise.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Umlawuli wakho ucela ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe lesi sibuyekezo}=1{Umlawuli wakho ucela ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe lesi sibuyekezo. Iwindi lakho le-Incognito ngeke liphinde livuleke.}one{Umlawuli wakho ucela ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe lesi sibuyekezo. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}other{Umlawuli wakho ucela ukuthi uqalise kabusha i-MDR Browser ukuze kusetshenziswe lesi sibuyekezo. Amawindi akho angu-# e-Incognito ngeke aze aphinde avuleke.}}</translation>
+<translation id="7494440066974007215">Vula isixhumanisi ku&amp;thebhu elisha le-MDR Browser</translation>
+<translation id="1142432405964005937">Linka i-MDR Browser namanye amasevisi e-Google ngokwenza ngokomuntu ngamunye nangezinye izinjongo</translation>
+<translation id="3729187154190517324">Julisa usesho lwakho ngokufaka amathebhu amaningi, amafayela, namathuluzi usebenzisa inkinobho ethi "Faka ithebhu nokuningi".</translation>
+<translation id="3751920144677881410">Enkinobheni ethi "Sesha iphaneli eseceleni" kubha yamathuluzi, ungavula kabusha iphaneli eseceleni Yokusesha ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="1966673974663065668">Phatha Amaphrofayela e-MDR Browser</translation>
+<translation id="6138388086943962167">Funda ukuthi kungani i-MDR Browser ivimbela ukudawuniloda okuthile</translation>
+<translation id="1771746530083306946">Isebenzisa isitoreji sedivayisi. IChromium isusa amamodeli e-AI angasetshenzisiwe ngemva kwezinsuku ezingama-45 noma uma isitoreji siphansi</translation>
+<translation id="2618897748276260147">I-MDR Browser izokwazisa uma kukhona okudinga isibuyekezo sakho</translation>
+<translation id="2064246880163605640">I-MDR Browser ilayisha kusengaphambili amakhasi okungenzeka uwavakashele, ukuze alayishe ngokushesha lapho uwavakashela</translation>
+<translation id="3810973564298564668">Phatha</translation>
+<translation id="322671736171207869">Ukuze usebenzise amaphasiwedi akho agciniwe, landela ikhodi ye-QR, dawuniloda iChromium ye-iOS bese ungena ngemvume kuGoogle Account yakho</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> - MDR Browser</translation>
+<translation id="846941845342688853">Ukuze uthole amabhukhimakhi nokukumadivayisi akho, ngena ngemvume kuChromium</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Umlawuli wakho ucela uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Iwindi lakho Elizimele ngeke livuleke kabusha.}one{Umlawuli wakho ucela uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}other{Umlawuli wakho ucela uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}}</translation>
+<translation id="3885770153807205175">Okokukhetha ulimi</translation>
+<translation id="1549240839292824457">Yenza ngokwezifiso uphinde ulawule i-MDR Browser. Okuthile kudinga ukuthi ukunake - chofoza ngemininingwane.</translation>
+<translation id="3892148308691398805">Kopisha umbhalo</translation>
+<translation id="6058090227653357262">Lesi sandiso sephula inqubomgomo Yesitolo sewebu se-Chrome, futhi kungenzeka singabi esiphephile. Sisuse ku-MDR Browser ukuze singasakwazi ukubona nokushintsha idatha yakho kumasayithi owavakashelayo, okufaka phakathi ulwazi lwakho lomuntu siqu.</translation>
+<translation id="3909954316701345612">Isithonjana esisha, isinqamuleli esifanayo: Chofoza ukuze ubuze imibuzo njengoba ubhrawuza ngephaneli Yokusesha.</translation>
+<translation id="3941890832296813527">Iphutha lokufaka: Igama lefayela lesifaki alivumelekile noma alisekelwe.</translation>
+<translation id="8584764500664713471">I-MDR Browser izama ukukopisha amaphasiwedi. Thayipha iphasiwedi yakho ye-Windows ukuze uvumele lokhu.</translation>
+<translation id="8416331904807454488">Ukuze uthole imininingwane oyigcinile nokukumadivayisi akho, ngena ngemvume kuChromium</translation>
+<translation id="5394481518945856987">Le bhrawuza elawulwayo ingasebenzisa iGemini esethelwe umsebenzi yi-<ph name="DOMAIN" />. Ingathola ulwazi futhi inikeze izimpendulo ezisekelwe kumafayela namasevisi enhlangano. Ukushintsha kudinga ukuthi uqalise kabusha iChromium.</translation>
+<translation id="395904275706073188">Amakhasi avikelwe awakwazi ukufundwa. Zama ikhasi elehlukile.</translation>
+<translation id="9197657550793246813">Funda ukuthi i-MDR Browser ikugcina kanjani uphephile</translation>
+<translation id="3967822245660637423">Ukulanda kuqedile</translation>
+<translation id="5903393561386185025">Uma uthayipha kubha yekheli noma ebhokisini lokusesha, iChromium ithumela okuthayiphayo kusesho lwenhlangano yakho, i-AI, nakumathuluzi omenzeli ukuthola iziphakamiso.</translation>
+<translation id="3975724895399328945">Mayelana ne-&amp;Google Chrome Yokuhlola</translation>
+<translation id="399788104667917863">Phina kwibha yamathuluzi</translation>
+<translation id="4016217212818346953">Hlala uphephile Ngesiphathi Sephasiwedi</translation>
+<translation id="4022972681110646219">Isikrini sokuhumusha</translation>
+<translation id="4023601594785368013">Ulimi loqobo: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Vula amalinki kuChromium kunoma iyiphi i-app. Futhi ukuze ifinyeleleke kalula, iphinwa ku-taskbar yakho.</translation>
+<translation id="2690749336038562525">Siza i-MDR Browser ibengcono ngokubika <ph name="BEGIN_LINK" />izilungiselelo zamanje<ph name="END_LINK" /></translation>
+<translation id="4055805654398742145">Umphathi Wephasiwedi</translation>
+<translation id="4062925381179797083">Inkinobho ethi "Iphaneli yosesho" kubha yamathuluzi inesithonjana esisha. Yichofoze ukuze ubuze imibuzo njengoba ubhrawuza ngephaneli Yokusesha.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Inhlangano yakho ivala i-MDR Browser ngokuzenzekelayo uma ingasetshenziswanga umzuzu o-1. Idatha yokubhrawuza isuliwe. Lokhu kungase kuhlanganise umlando, ukugcwalisa ngokuzenzakalelayo, nokudawuniloda.}one{Inhlangano yakho ivala i-MDR Browser ngokuzenzekelayo uma ingasetshenziswanga imizuzu engu-#. Idatha yokubhrawuza isuliwe. Lokhu kungase kuhlanganise umlando, ukugcwalisa ngokuzenzakalelayo, nokudawuniloda.}other{Inhlangano yakho ivala i-MDR Browser ngokuzenzekelayo uma ingasetshenziswanga imizuzu engu-#. Idatha yokubhrawuza isuliwe. Lokhu kungase kuhlanganise umlando, ukugcwalisa ngokuzenzakalelayo, nokudawuniloda.}}</translation>
+<translation id="5069381938622488898">I-MDR Browser Incognito</translation>
+<translation id="6315903673430525284">Iya ekhasini elithi Mayelana neChromium</translation>
+<translation id="5756699027694211259">Qamba ngokwabahlinzekelwayo iChrome ukuze unikeze ibhrawuza yakho ukubukeka okusha</translation>
+<translation id="7076739473598670131">Qamba ngokwabahlinzekelwayo iChromium yakho</translation>
+<translation id="4148957013307229264">Iyafaka...</translation>
+<translation id="201672634609022878">Buyekeza iChromium ukuze uhlale uvikelekile</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> - Inethiwekhi Yokungena ngemvume - i-MDR Browser</translation>
+<translation id="2822045625666043406">U-<ph name="EXISTING_USER" /> usengenile ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole uhlu lwakho lokufunda nokuningi kuwo wonke amadivayisi akho.</translation>
+<translation id="6069926468739824214">Thola izinhlelo zokusebenza ezinhle, amageyimu, izandiso, namatimu we-MDR Browser.</translation>
+<translation id="8957046193922728382">Ukuze uthole lesi sandiso nokuningi kuwo wonke amakhompyutha wakho, ngena ngemvume kuChromium</translation>
+<translation id="4488910921611093539">Ukuze uhlale uphephile ku-inthanethi ngokukhetha komzali wakho, shintshela kuphrofayela yakho yeChromium lapho usungene ngemvume kakade njengo-<ph name="USER_EMAIL_ADDRESS" /></translation>
+<translation id="4222932583846282852">Iyakhansela...</translation>
+<translation id="4224210481850767180">Ukufaka kukhanseliwe.</translation>
+<translation id="1334448238760841014">Ikuxwayisa mayelana namasayithi ayingozi, ngisho nalawo i-Google ebingazi ngawo ngaphambili, ngokuhlaziya idatha eningi evela kumasayithi kunokuvikela okujwayelekile. Ungakhetha ukweqa izixwayiso ze-MDR Browser.</translation>
+<translation id="2106283763935989209">Phuma Ngemvume ku-MDR Browser</translation>
+<translation id="105379758786178132">Thola usizo nge-MDR Browser</translation>
+<translation id="4275788652681621337">Khetha iphaneli yohlangothi</translation>
+<translation id="4281844954008187215">Imigomo yesevisi</translation>
+<translation id="5021133987729193121">Ukufaka kuhlulekile ngenxa yephutha elingacacisiwe. Uma ngabe i-MDR Browser iyasebenza manje, sicela uyivale uphinde uzame futhi.</translation>
+<translation id="3288435999126552884">Khipha amaphasiwedi Ukusuka kuChromium</translation>
+<translation id="4304713468139749426">Isiphathi sephasiwedi</translation>
+<translation id="4334241893986177674">Sesha lesi sithombe-skrini</translation>
+<translation id="2100622604519138193">Qalisa iChromium lapho iWindows iqala</translation>
+<translation id="4400772909124543403">Asikho isibuyekezo esitholakalayo</translation>
+<translation id="7845259862053543963">Phuma ku-MDR Browser noma kunjalo?</translation>
+<translation id="4413205837991854510">Bonisa Isinqamuleli Sokusesha Umfanekiso Njalo</translation>
+<translation id="1485369995412601905">Vumela i-MDR Browser isebenze ngemuva</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{IChromium incoma ukuthi usisuse. <ph name="BEGIN_LINK" />Funda kabanzi mayelana nezandiso ezisekelwayo<ph name="END_LINK" />}one{IChromium incoma ukuthi uzisuse. <ph name="BEGIN_LINK" />Funda kabanzi mayelana nezandiso ezisekelwayo<ph name="END_LINK" />}other{IChromium incoma ukuthi uzisuse. <ph name="BEGIN_LINK" />Funda kabanzi mayelana nezandiso ezisekelwayo<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Yenza ngokwezifiso uphinde ulawule i-MDR Browser</translation>
+<translation id="4427306783828095590">Isivikelo esithuthukisiwe senza okuningi ukuvimba ubugebengu bokweba imininingwane ebucayi kanye uhlelo olungayilungele ikhompyutha</translation>
+<translation id="4434353761996769206">Iphutha lesifaki: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596">U-<ph name="MANAGER" /> uphatha iChromium</translation>
+<translation id="2882173109344517905">Faka iphrofayela yeChromium</translation>
+<translation id="4447409407328223819">Mayelana ne-Chrome Yokuhlola</translation>
+<translation id="3301434841985579173">Ukuze usebenzise futhi ulondoloze idatha yeChromium kuGoogle Account yakho, faka umushwana wakho wokungena</translation>
+<translation id="4493028449971051158">Iphutha ekuqaliseni: sicela usebenzise isifaki njengomlawuli.</translation>
+<translation id="4501471624619070934">Ukufaka kuhlulekile ngoba ukufinyelela kukhawulelwe kuleli zwe.</translation>
+<translation id="503112054478658818">Lesi sandiso asikashicileli izindlela zangasese zokuziphatha, njengokuthi siyiqoqa futhi siyisebenzise kanjani idatha. I-MDR Browser incoma ukuthi usisuse.</translation>
+<translation id="1757739158539396408">Siyakwamukela ku-MDR Browser; iwindi elisha lesiphequluli livuliwe</translation>
+<translation id="322192317743646663">I-MDR Browser idinga imvume yokumepha indawo ekuzungezile futhi ilandelele izandla zakho</translation>
+<translation id="3658814715607415342">Usuvele ungene ngemvume njengo-<ph name="USER_EMAIL_ADDRESS" /> kwenye iphrofayela ye-MDR Browser</translation>
+<translation id="6574428179951041348">IChromium ilayisha ngaphambilini amakhasi okwenza ukubhrawuza nokusesha kusheshe. <ph name="BEGIN_LINK" />Funda kabanzi mayelana namakhasi okulayisha kuqala<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Uthuthukisa ukuphepha ku-inthanethi kwawo wonke umuntu uma ubika isayithi ocabanga ukuthi liyingozi.</translation>
+<translation id="8485859001201637411">I-MDR Browser ivimbele lokhu kudawuniloda ngoba uvale Ukuphequlula Okuphephile futhi ifayela alikwazi ukuqinisekiswa</translation>
+<translation id="102490036046070606">Zama iGoogle Lens ngeChromium efonini yakho</translation>
+<translation id="4594305310729380060">Kusiphathi Sephasiwedi kule divayisi</translation>
+<translation id="8280499656782147020">Izinhlelo zokusebenza ze-MDR Browser</translation>
+<translation id="4598116752460667024">Sesha noma iyiphi inqubo ohlwini.</translation>
+<translation id="4602691126289526388">Buza imibuzo kalula njengoba ubhrawuza Ngokusesha</translation>
+<translation id="1767893573208388575">Icishe isesikhathini! Qalisa kabusha i-MDR Browser ukuze uqedele ukubuyekeza.</translation>
+<translation id="6897131831939630033">Isheshisa amasayithi anenjini yeChromium V8 kodwa yenza iChromium ingabi namandla okumelana nokuhlaselwa.</translation>
+<translation id="1823081020718386632">Vula iSearch ngeChromium</translation>
+<translation id="6796948664203193990">Yabelana ngesithombe-skrini sekhontenti engaphandle kweChromium, njengamanye ama-app noma amafayela</translation>
+<translation id="335555709419943217">Iphrofayela yeChromium</translation>
+<translation id="7212283635739427532">Isexwayiso: I-MDR Browser ayikwazi ukuvimbela izandiso kusuka ekurekhodeni umlando wakho wokudlulisa amehlo. Ukuze ukhubaze lesi sandiso kumodi ye-incognito, yekisa ukukhetha le nketho.</translation>
+<translation id="7426475031302484643">Uma futhi wabelana ngemibiko yokusetshenziswa kwe-MDR Browser, leyo mibiko ihlanganisa nama-URL owavakashelayo</translation>
+<translation id="4673710618874938871">Ungene ngemvume njengo-<ph name="USER_NAME" />, ubulungu. Vula imenyu ye-akhawunti</translation>
+<translation id="3765435908332225348">Iphrofayela ibukeka isetshenziswa enye inqubo ye-MDR Browser (<ph name="PROCESS_ID" />) kwenye ikhompyutha (<ph name="HOST_NAME" />). I-MDR Browser ikhiye iphrofayela ukuze ingamosheki. Uma uqinisekile ukuthi azikho ezinye izinqubo ezisebenzisa le phrofayela, ungavula iphrofayela uphinde uqalise i-MDR Browser.</translation>
+<translation id="4680828127924988555">Khansela Ukufaka</translation>
+<translation id="3381330762675307939">Enye idatha yakho yeChromium ayikalondolozwa kuGoogle Account. Zama ukulinda imizuzu embalwa ngaphambi kokuphuma ngemvume. Uma uphuma ngemvume manje, le datha izosulwa.</translation>
+<translation id="1687660168246777811">Ngenkathi ungene ngemvume, ungasebenzisa amaphasiwedi akho nokuningi ukusuka kuGoogle Account yakho kuChromium. I-<ph name="SHORTCUT" /> ingashintsha amasethingi wakho wamasevisi eGoogle.</translation>
+<translation id="6684821366215134420">Umuntu othile ungene ngemvume ngaphambilini ku-MDR Browser kule khompuyutha njengo-<ph name="ACCOUNT_EMAIL_LAST" />. Sicela udale umsebenzisi omusha we-MDR Browser ukuze ugcine ulwazi lwakho luhlukile.</translation>
+<translation id="4724676981607797757">Ukufaka kuhlulekile ngenxa yephutha lephrothokholi engasekelwe.</translation>
+<translation id="2065467587095833265">Phuma ku-MDR Browser noma kunjalo?</translation>
+<translation id="6972919806696340123">Isibuyekezo esibalulekile sokuvikela se-MDR Browser sisanda kufakwa. Qalisa kabusha manje bese sizobuyisela amathebhu akho.</translation>
+<translation id="3456317363952172806">Awukavakashi kamuva nje. IChromium isuse i-<ph name="PERMISSION_1" />, i-<ph name="PERMISSION_2" />, nokunye okungu-<ph name="COUNT" /> okwengeziwe</translation>
+<translation id="546199343847913327">Thola okuningi kolwazi lwakho lweChromium olulondoloziwe</translation>
+<translation id="6655337366131331908">Uma iGemini kuChromium ivuliwe, iphaneli eseceleni ihlala ivuliwe uma usungula amathebhu amasha</translation>
+<translation id="479167709087336770">Lokhu kusebenzisa isihloli sokupeleta esifanayo naleso esisetshenziswe kusesho lwe-Google. Umbhalo owuthayiphayo kusiphequluli uthunyelwa ku-Google. Ungahlala ushintsha le mpatho kuzilungiselelo.</translation>
+<translation id="1074062470043687655">Sebenzisa i-MDR Browser ngaphandle kwe-akhawunti</translation>
+<translation id="4723346246352070488">Umyalo obambeke ngaphakathi we-MDR Browser wokuvumela ithrafikhi ye-mDNS.</translation>
+<translation id="882115700940315531">Qalisa kabusha ukuze Ubuyekeze i-&amp;MDR Browser</translation>
+<translation id="4918086044614829423">Yamukela</translation>
+<translation id="4918844574251943176">Umfanekiso ukopishiwe</translation>
+<translation id="9028081038728158856">Ukuze uthole uhlu lwakho lokufunda nokukumadivayisi akho, ngena ngemvume kuChromium</translation>
+<translation id="6624170372726963896">I-MDR Browser kumodi yasemuva.</translation>
+<translation id="3357712412121675994">Chofoza ukuze uvale ibhokisi lokungena ngemvume leChromium</translation>
+<translation id="3163205996600552963">Ngamaphrofayela weChromium ungahlukanisa zonke izinto zakho zeChromium. Sungula amaphrofayela wabangane nomndeni, noma uhlukanise phakathi komsebenzi nobumnandi.</translation>
+<translation id="2867563665791530360">I-akhawunti Yakho kuChromium</translation>
+<translation id="5088350632679445418">Qala Uchungechunge Olusha ngeSearch</translation>
+<translation id="7694469628235884236">IChromium idinga imvume ukuze ilandelele izandla zakho</translation>
+<translation id="4412837887439157634">Awukavakashi kamuva nje. IChromium isuse i-<ph name="PERMISSION_1" />, i-<ph name="PERMISSION_2" />, i-<ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Ngena ngemvume ku-MDR Browser</translation>
+<translation id="5174969993834422967">Uvamise ukuvimba izaziso. Ukuze uvumele leli sayithi ukuthi likwazise, chofoza isithonjana sesaziso ekhoneni elingakwesokudla lebha yendawo yakho.</translation>
+<translation id="5174983315706567306">Asikho isikhala sediski esanele.</translation>
+<translation id="5184662919967270437">Ibuyekeza idivayisi yakho</translation>
+<translation id="4732881223548539328">I-akhawunti yeChromium idinga ukuqinisekiswa kabusha</translation>
+<translation id="5902606251666248063">Phuma ngemvume ku-MDR Browser</translation>
+<translation id="5234764350956374838">Cashisa</translation>
+<translation id="5248765037108226189">Ungavula kabusha Ukusesha kuChrome ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="1795718903437651329">Vula ilinki kuwindi leChromium Inco&amp;gnito</translation>
+<translation id="5251599664870628153">Inkinobho ethi "Sesha iphaneli eseceleni" kubha yamathuluzi inesithonjana esisha. Yichofoze ukuze ubuze imibuzo njengoba ubhrawuza ngephaneli eseceleni Yokusesha.</translation>
+<translation id="5254294706894496832">Ungaphina iphaneli Yokusesha ukuze ubuze imibuzo njengoba ubhrawuza</translation>
+<translation id="3776585911507848288">Ukuze ufake izinguquko zakho, qalisa kabusha i-MDR Browser</translation>
+<translation id="5328530575321866681">Thola i-app yeChromium</translation>
+<translation id="5794779315189846589">Uma ubhrawuza ngemodi ye-Incognito, i-MDR Browser izokuxwayisa ngaphambi kokulayisha isayithi isebenzisa uxhumo olungavikelekile.</translation>
+<translation id="3759917131288367400">Sesha ngeChromium</translation>
+<translation id="4976530349758652279">Isevisi Yangaphakathi Yesibuyekezi SeChromium</translation>
+<translation id="8785702970435703454">Zisebenzise kanye nezinye izakhi zeGemini kuChromium</translation>
+<translation id="5346389065299425353">Julisa usesho lwakho ngokufaka amathebhu amaningi, amafayela, namathuluzi</translation>
+<translation id="3297943073712945203">I-MDR Browser ithole izincomo ezithile zokuphepha zokubuyekeza kwakho</translation>
+<translation id="6578666477434983265">Amanye Amaphrofayela e-MDR Browser</translation>
+<translation id="5368118228313795342">Ikhodi eyengeziwe: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Ukuze uthole ukwenza ngokomuntu ngamunye, okufaka i-MDR Browser Kumsebenzi Wewebhu nowe-App</translation>
+<translation id="3695535096270971764">Vula usesho ngeChromium</translation>
+<translation id="2204145301767973622">Funda ukuthi kungani i-MDR Browser ivimba amanye amafayela</translation>
+<translation id="4003411774448482947">Ibuyekeza i-MDR Browser (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033">U-<ph name="EXISTING_USER" /> usengenile ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole izandiso zakho nokuningi kuwo wonke amadivayisi akho.</translation>
+<translation id="4125335347095960128">Vumela ukungena ngemvume kwe-MDR Browser</translation>
+<translation id="8676776310883036707">Susa kusuka  ku-MDR Browser</translation>
+<translation id="4622639926532827347">Yehlisa indlela yokusebenza kodwa kwenza iChromium imelane nakakhulu nokuhlaselwa</translation>
+<translation id="6702144393897379516">Setha i-MDR Browser njengesiphequluli sakho esizenzakalelayo</translation>
+<translation id="6438541570702665986">Bonisa ukusesha ngeChromium ku-taskbar yeWindows bese uvula isinqamuleli sekhibhodi</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> - MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{IChromium Incoma Ukumisa Ithebhu Enciphisa Ijubane Lebhrawuza Yakho}one{IChromium Incoma Ukumisa Amathebhu Anciphisa Ijubane Lebhrawuza Yakho}other{IChromium Incoma Ukumisa Amathebhu Anciphisa Ijubane Lebhrawuza Yakho}}</translation>
+<translation id="6536080860521889956">I-MDR Browser kungenzeka ingasebenzi ngokufanelekile ngoba ayisasekelwa kule sistimu yokusatshalaliswa kwe-Linux</translation>
+<translation id="5447409524894069858">I-MDR Browser ivimbele lokhu kudawuniloda ngoba ifayela lingalimaza ama-akhawunti wakho omuntu siqu nawenethiwekhi yokuxhumana nomphakathi</translation>
+<translation id="5029881908017935689">I-MDR Browser izama ukuhlela amaphasiwedi. Thayipha iphasiwedi yakho ye-Windows ukuze uvumele lokhu.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Yeka ukwabelana ngethebhu neSearch}one{Yeka ukwabelana ngamathebhu angu-# ngeSearch}other{Yeka ukwabelana ngamathebhu angu-# neSearch}}</translation>
+<translation id="5524890928877629608">ikhona elingaphezulu ngakwesokunxele lendawo yokusesha: ngakwesokunxele okungu-<ph name="LEFT" />%, phezulu okungu<ph name="TOP" />%</translation>
+<translation id="1021244590469317317">Vula ama-PDF ku-MDR Browser</translation>
+<translation id="5557035028197464376">Okuthi Sesha kuChrome kuphinwe kubha yamathuluzi!</translation>
+<translation id="4807424000515955653">Ukuvikeleka, iChromium ivala ukulungiselela kweJavaScript uma uvakashela isayithi okokuqala ngqa.
+
+Uma leli khasi lingasebenzi njengoba kulindelekile, zama ukuvumela ukulungiselela.</translation>
+<translation id="4637588204431169008">Bonisa iGemini kuChromium kubha yemenyu yeMac bese uvula isinqamuleli sekhibhodi</translation>
+<translation id="352389859914127594">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole ulwazi lwakho olulondoloziwe nokuningi ku-<ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Iphutha ekuqaliseni: sicela usebenzise isifaki njengomsebenzisi ovamile, hhayi njengomlawuli.</translation>
+<translation id="8794410605212679232">Sebenzisa iChromium ngokuzenzakalelayo futhi uyenze iphinwe</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Yabelana Ngethebhu neSearch}one{Yabelana Ngamathebhu angu-# neSearch}other{Yabelana Ngamathebhu angu-# neSearch}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Umlawuli wakho udinga uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Iwindi lakho Elizimele ngeke livuleke kabusha.}one{Umlawuli wakho udinga uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}other{Umlawuli wakho udinga uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}}</translation>
+<translation id="5596627076506792578">Izinketho eziningi</translation>
+<translation id="3887521020527023889">Uphuthelwa izakhi ezintsha nokulungiswa kokuvikeleka. Ukuze ubuyekeze iChromium, sebenzisa umlawuli wephakheji yakho.</translation>
+<translation id="5608863008645990586">Shintshela kuGemini Enterprise ephethwe yi-<ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524">I-<ph name="IMPORTANT_UPDATE" /> isilungile. Ungaqalisa kabusha njengamanje, noma usethe ukuthi iChromium yenze ukubuyekeza uma ngokuzayo isikrini sakho siqhubeka sivuliwe futhi singasetshenziswa isikhathi esingaka <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Isibuyekezo se-MDR Browser siyatholakala}=1{Isibuyekezo se-MDR Browser siyatholakala}one{Isibuyekezo se-MDR Browser sitholakala ngezinsuku ezingu-#}other{Isibuyekezo se-MDR Browser sitholakala ngezinsuku ezingu-#}}</translation>
+<translation id="983760886331266267">Yisule njalo idatha yesayithi kudivayisi yakho lapho uvala i-MDR Browser</translation>
+<translation id="8320686815188409410">Sicela uqalise kabusha i-MDR Browser manje</translation>
+<translation id="4145036144870790810">Ukuze uthole izibuyekezo zeChromium zesikhathi esizayo, uzodinga iWindows 10 uhlobo 1809 noma lwakamuva. Le khompyutha isebenzisa uhlobo oludala lweWindows 10.</translation>
+<translation id="5669863904928111203">I-ChromeOS iphelelwe yisikhathi</translation>
+<translation id="5690427481109656848">I-Google LLC</translation>
+<translation id="1597611097596363174">Veza i-MDR Browser ngalolu limi</translation>
+<translation id="569897634095159764">Ayikwazi ukuxhuma ku-inthanethi Iseva elibamba idinga ukufakazela ubuqiniso.</translation>
+<translation id="3611437007936303173">Amasayithi neChromium kungasebenzisa i-AI esebenza ngokuqondile kudivayisi yakho ukuze uthole izakhi ezifana nezifinyezo, ukulungisa amaphutha okubhala, amagama-ncazo, nokuningi. Lokhu kuhlukile kuGemini kuChromium. <ph name="BEGIN_LINK" />Funda kabanzi nge-AI ekudivayisi<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Enkinobheni ethi "Iphaneli yokusesha" kubha yamathuluzi, ungavula kabusha iphaneli Yokusesha ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="8024214579254262509">IChromium ikhulula inkumbulo kumathebhu angasebenzi. Lokhu kunikeza amathebhu asebenzayo namanye ama-app izinsiza zekhompyutha ezengeziwe futhi kugcina iChromium ishesha. Amathebhu akho angasebenzi aphinde asebenze ngokuzenzekela uma ubuyela kuwo. <ph name="BEGIN_LINK" />Funda kabanzi mayelana Nesilondolozi Senkumbulo<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Uma ukhohlwa umushwana wakho wokungena noma ufuna ukushintsha le sethingi, <ph name="SETTINGS_LINK" /> idatha yeChromium ku-akhawunti yakho</translation>
+<translation id="5446592011018791035">Gcina amaphasiwedi wakho, amabhukhimakhi, nomlando kuvunyelaniswe ngokuphelele kuwo wonke amadivayisi ngokusetha iChromium njengebhrawuza yakho ezenzakalelayo.</translation>
+<translation id="5809516625706423866">Ayikwazi ukuxhuma ku-inthanethi I-HTTP 401 Ayigunyaziwe. Sicela uchekhe ukulungiselelwa kommeleli wakho.</translation>
+<translation id="6916518169255602599">Isheshisa amasayithi ngenjini yeChromium V8 kodwa yenza iChromium imelane kancane nokuhlaselwa. Le sethingi livaliwe.</translation>
+<translation id="2755931993508597368">Ukuze usebenzise futhi ulondoloze idatha yeChromium kuGoogle Account yakho, buyekeza iChromium</translation>
+<translation id="5824893331272123205">Ayikwazanga ukulayisha leli phaneli, zama futhi</translation>
+<translation id="5840880340010374616">Vala iphaneli Yokusesha</translation>
+<translation id="1285727082955518791">Siyakwamukela ku-MDR Browser</translation>
+<translation id="5871205389137001634">Chofoza ukuze uphume Kusesho Lomfanekiso</translation>
+<translation id="923644507698181077">I-MDR Browser ithole ukuthi lezi zinto zinohlelo olungayilungele ikhompyutha</translation>
+<translation id="8635087044761476091">I-MDR Browser ihlale ihlola ukuze iqinisekise ukuthi ibhrawuza inamasethingi aphephe kakhulu. Sizokwazisa uma kukhona okudinga ukubuyekezwa.</translation>
+<translation id="5895138241574237353">Qalisa kabusha</translation>
+<translation id="3296543970393848202">IGemini Enterprise kuChromium</translation>
+<translation id="6036443005134451447">Ukuze usebenzise izakhi ezifana nokuhlola ubugebengu, iChromium ingasebenzisa amamodeli e-AI asebenza ngokuqondile kudivayisi yakho. Uma lokhu kuvaliwe, lezi zakhi zingase zingasebenzi. <ph name="BEGIN_LINK" />Funda kabanzi nge-AI kudivayisi<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> - Inethiwekhi Yokugena ngemvume</translation>
+<translation id="5906655207909574370">Kucishe isesikhathini! Qala kabusha idivayisi yakho ukuze uqedele ukubuyekeza.</translation>
+<translation id="5924017743176219022">Ixhuma Ku-inthanethi...</translation>
+<translation id="5941711191222866238">Nciphisa</translation>
+<translation id="7726557317006748594">Yenza iChromium Yakho</translation>
+<translation id="3251536219516558689">Ungahlala ulawula i-akhawunti yakho kuChromium kule menyu.</translation>
+<translation id="5960071705175224773">Amasethingi akho ashintshwe yi-app engaziwa</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Inhlangano yakho ivala i-MDR Browser ngokuzenzekelayo uma ingasetshenziswanga umzuzu o-1.}one{Inhlangano yakho ivala i-MDR Browser ngokuzenzekelayo uma ingasetshenziswanga imizuzu engu-#.}other{Inhlangano yakho ivala i-MDR Browser ngokuzenzekelayo uma ingasetshenziswanga imizuzu engu-#.}}</translation>
+<translation id="5990360079535151574">Ukusukela kunkinobho ethi "Imisebenzi Engokomongo" kubha yamathuluzi, ungaphinde uvule Imisebenzi Engokomongo ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="5996342273201332056">Ungaphina iphaneli eseceleni Yokusesha ukuze ubuze imibuzo njengoba ubhrawuza</translation>
+<translation id="6009821354356307391">Cela ukulandelela</translation>
+<translation id="6040143037577758943">Vala</translation>
+<translation id="2862392938164503900">Ukuvikela idatha lakho vumela i-MDR Browser isuse izimvume kumasayithi ongakawavakasheli muva nje. Ayizimisi izaziso.</translation>
+<translation id="1551638000447709078">&amp;Vula ku-MDR Browser</translation>
+<translation id="6069027071882229820">Kopisha njengesithombe</translation>
+<translation id="1298900054569122106">I-<ph name="EXTENSION_NAME" /> ingezwe ku-MDR Browser</translation>
+<translation id="6076631285161795690">Enkinobheni ethi "Sesha kuChrome" kubha yamathuluzi, ungavula kabusha Ukusesha kuChrome ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="6090632163254655665">Vula kabusha iphaneli eseceleni Yokusesha</translation>
+<translation id="2957574633366841632">Enza ngendlela oyifisayo uphinde ulawule i-MDR Browser. Isibuyekezo siyatholakala.</translation>
+<translation id="9177226433421506717">Kuvuliwe • I-MDR Browser ayikwazi ukuqinisekisa ukuthi lesi sandiso sivela kuphi</translation>
+<translation id="1499777371593925736">I-akhawunti yakho kuChromium</translation>
+<translation id="6114975763361458436">Vala Usesho kuphaneli eseceleni</translation>
+<translation id="3563855669210670892">Vumela isandiso ukuze ubonise izicelo zokufinyelela kubha yamathuluzi ye-MDR Browser</translation>
+<translation id="2557490700671951567">I-<ph name="FILE_NAME" /> iyingozi, ngakho-ke i-MDR Browser iyivimbile.</translation>
+<translation id="3382329128924824037">I-MDR Browser izovala maduzane futhi isule idatha</translation>
+<translation id="4498447928743664554">Ungashintsha phakathi kwamaphrofayela we-MDR Browser lapha</translation>
+<translation id="8542687028580250856">Uma uvumela amakhukhi, i-MDR Browser ingase iwasebenzise lapho ilayisha kusengaphambili</translation>
+<translation id="6165508094623778733">Funda kabanzi</translation>
+<translation id="2495656044333814094">Sula idatha yeChromium e-akhawuntini yakho</translation>
+<translation id="1134409530990669747">Leli fayela kungenzeka libe nobungozi<ph name="LINE_BREAK" />I-MDR Browser ingakuhlolela lokhu okudawunilodwayo uma unikeza iphasiwedi. Ulwazi mayelana nefayela luthunyelwa kokuthi Ukuphequlula ngokuphephile kwe-Google, kodwa okuqukethwe kufayela kanye nephasiwedi kusala kudivayisi yakho.</translation>
+<translation id="6182736845697986886">Ukufaka kuhlulekile ngenxa yephutha langaphakathi leseva yokubuyekeza.</translation>
+<translation id="8470513115801560865">Yenza isiqinisekiso sokuthi ungene ngemvume ku-MDR Browser ku-<ph name="TARGET_DEVICE_NAME" /> yakho bese uzama ukuthumela futhi.</translation>
+<translation id="1716912148125670157">Sesha futhi ubuze imibuzo noma yikuphi, ngisho noma iChromium incishisiwe. Ivumela iChromium ukuthi isebenze ngemuva.</translation>
+<translation id="6210269448287455102">Vula kabusha Ukusesha kuphaneli eseceleni</translation>
+<translation id="2208630301808872483">Le khompyutha isivele inenguqulo yakamuva kakhulu ye-MDR Browser. Uma isofthiwe ingasebenzi, sicela ukhiphe i-MDR Browser uphinde uzame futhi.</translation>
+<translation id="4001988066156084860">{0,plural, =0{I-MDR Browser izoqalisa kabusha manje}=1{I-MDR Browser izoqalisa kabusha kusekhondi elingu-1}one{I-MDR Browser izoqalisa kabusha kumasekhondi angu-#}other{I-MDR Browser izoqalisa kabusha kumasekhondi angu-#}}</translation>
+<translation id="7918499345820270755">IChromium izobuyekeza uma isikrini sakho singasetshenziswa</translation>
+<translation id="9042200557682389945">Kuhlola ama-URL anohlu lwamasayithi angaphephile agcinwe ku-MDR Browser</translation>
+<translation id="1857801635321867334">Yenza i-MDR Browser ibe yisiphequluli esizenzakalelayo</translation>
+<translation id="6248988683584659830">Izilungiselelo zosesho</translation>
+<translation id="5768573369106274863">IChromium idawuniloda futhi ibuyekeze lawa mamodeli e-AI ngokuzenzekelayo</translation>
+<translation id="7202322024822237113">Phuma ku-MDR Browser?</translation>
+<translation id="703907233149076370">Lawa mathebhu asebenzisa izinsiza ezengeziwe. Ukuze uthuthukise ukusebenza kwakho, vumela iChromium iwenze angasebenzi.</translation>
+<translation id="1300170359476082780">Yenza ngokwezifiso iphrofayela yakho ye-MDR Browser</translation>
+<translation id="2689165476398401510">Qama iphrofayela lakho le-MDR Browser</translation>
+<translation id="70244753876328373">Isandiso sifuna ukuthi ungene kuChromium</translation>
+<translation id="5051215950151668768">I-<ph name="FILE_NAME" /> kungenzeka ibe ingozi, ngakho-ke i-MDR Browser iyivimbile.</translation>
+<translation id="7016591061930994904">I-MDR Browser isebenzisa ikhamela yakho.</translation>
+<translation id="4376551080175541365">Okunye ukusebenza ku-MDR Browser kuyaqhubeka. Sicela uzame futhi emuva kwesikhathi.</translation>
+<translation id="1352812802191143512">Thola ukufinyelela okulula ezakhini ozaziyo, ozithandayo, futhi ozethembayo ngokusetha iChromium njengebhrawuza yakho evuleka ngokuzenzakalelayo.</translation>
+<translation id="3626674256610131087">Isinqamuleli se-MDR Browser</translation>
+<translation id="6980615641538401805">I-MDR Browser ivimbele lokhu kudawunilodwa ngoba ifayela alivamile ukudawunilodwa futhi lingase libe yingozi</translation>
+<translation id="4834196391805871040">Ingabe uqinisekile ukuthi ufuna ukukhipha i-MDR Browser?</translation>
+<translation id="6375219077595103062">Engeza isinqamuleli Kusiphathi Sephasiwedi</translation>
+<translation id="2904964033495792743">Ukuze uqhubeke, ngena ngemvume kuChromium njengo-<ph name="EMAIL" />. Lokhu kuqinisekisa ukuthi unezinqubomgomo zenhlangano yakho.</translation>
+<translation id="4948733072560162079">Ilogo ye-MDR Browser ngaphakathi kwesikrini sekhompyutha.</translation>
+<translation id="5240687994479642691">I-MDR Browser yisiphequluli sewebhu esiqalisa amakhasi wewebhu nezinhlelo zokusebenza ngesivinini sombani. Iyashesha, izinzile, futhi isebenziseka kalula. Dlulisa amehlo kuwebhu ngokuvikeleke kakhulu ngokuvikelwa kuhlelo olungayilungele ikhompyutha nobugebengu bokweba imininingwane ebucayi eyakhelwe ku-MDR Browser.</translation>
+<translation id="5165949701568372277">IChromium iyashesha ukuqalisa futhi izakhi ezisebenzisa iJavaScript kufanele zisebenze ngendlela eziklanywe ngayo</translation>
+<translation id="6434631832954028336">Vula kabusha iphaneli Yokusesha</translation>
+<translation id="6436260184216827876">Usesho Lomfanekiso alutholakali. Zama futhi kamuva.</translation>
+<translation id="6436991218539695041">Isithonjana esisha, isinqamuleli esifanayo: Chofoza ukuze ubuze imibuzo njengoba ubhrawuza Ngokusesha kuChrome.</translation>
+<translation id="6442900851116057561">Qalisa kabusha i-ChromiumOS</translation>
+<translation id="1453515997716216224">I-MDR Browser ilayisha kusengaphambili amakhasi engeziwe ongase uwavakashele, ukuze alayishe ngokushesha kakhudlwana lapho uwavakashela</translation>
+<translation id="6771314673300186309">Dawuniloda iChromium efonini yakho ukuze ulandelele izintengo futhi uthole izexwayiso uma intengo yehla kunoma yiliphi isayithi</translation>
+<translation id="7775116937250217541">Kuvaliwe • I-MDR Browser ayikwazi ukuqinisekisa ukuthi lesi sandiso sivela kuphi</translation>
+<translation id="6496182030641285145">Siyakwamukela kumaphrofayela we-MDR Browser</translation>
+<translation id="7473903236736486137">Ngokuzayo uma uvula iChromium ku-<ph name="DEVICE_TYPE" /> yakho, uzobona umyalelo wokusebenzisa amaqembu amathebhu.</translation>
+<translation id="5005785708011800148">Susa I-akhawunti kuChromium</translation>
+<translation id="6475125381371849386">Qala uchungechunge olusha ngeSearch</translation>
+<translation id="8306683386966109843">Iphinde ilawule ukuthi iliphi ikhasi eliboniswa lapho uqala i-MDR Browser.</translation>
+<translation id="7400108255514476582">Khipha i-MDR Browser</translation>
+<translation id="8608421510168550599">Izinqamuleli zivulwe ku-MDR Browser</translation>
+<translation id="6534946732446042463">Ungavula kabusha iphaneli eseceleni Yokusesha ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="5053026793939249807">Inhlangano yakho ivala i-MDR Browser uma ingasetshenziswa isikhathi esingu-<ph name="TIMEOUT_DURATION" />. Idatha yokubhrawuza isuliwe. Lokhu kungase kuhlanganise umlando, ukugcwalisa ngokuzenzakalelayo, nokudawuniloda.</translation>
+<translation id="6556755379298048869">Sesha ngesinqamuleli sekhibhodi.</translation>
+<translation id="6021977453281506852">Funda kabanzi mayelana <ph name="BEGIN_LINK" />nokuthi i-MDR Browser igcina kanjani idatha yakho iyimfihlo<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Izinguquko kule sethingi zizosetshenziswa uma iChromium iqala kabusha.</translation>
+<translation id="4800269016600789006">Lawula izandiso zakho ngokuchofoza Izandiso kumenyu eyinhloko yeChromium.</translation>
+<translation id="6393793264476959215">Ungashintsha ukuze ubone amaphasiwedi kusuka kwenye iphrofayela ye-MDR Browser</translation>
+<translation id="9138346227200750912">Ukuze kulungiswe amaphutha okupeletwa, i-MDR Browser ithumela umbhalo owuthayiphayo kuzinkambu zombhalo ku-Google</translation>
+<translation id="2036889132506339635">Iya kuzilungiselelo zesaziso se-MDR Browser</translation>
+<translation id="6600016381025017075">Sesha noma yini kuleli khasi</translation>
+<translation id="266420772504160836">Izinguquko zakho zizosebenza ngesikhathi esilandelayo uma uqalisa kabusha i-MDR Browser.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Yabelana ngethebhu neSearch}one{Yabelana ngamathebhu angu-# neSearch}other{Yabelana ngamathebhu angu-# neSearch}}</translation>
+<translation id="2565448142926846948">Ngokuzayo uma uvula iChromium ku-<ph name="DEVICE_TYPE" /> yakho, uzobona umyalelo wokuthola izakhi zokuphepha ezingcono kakhulu zeChromium.</translation>
+<translation id="41796698353533786">IChromium manje iqala ukusebenza lapho iWindows iqala ukuze uqale ukubhrawuza ngokushesha. Ungavala lokhu kumasethingi.</translation>
+<translation id="6644846457769259194">Ibuyekeza idivayisi yakho (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">I-MDR Browser idinga imvume yekhamera ukudala imephu ye-3D yendawo yakho ekuzungezile</translation>
+<translation id="3806775198983416868">Uma futhi ulondoloza amabhukhimakhi ku-Google Account yakho, ungakwazi ukulandelela izintengo zomkhiqizo ku-MDR Browser futhi waziswe uma intengo yehla.</translation>
+<translation id="6676384891291319759">Finyelela i-inthanethi?</translation>
+<translation id="8825545059166857076">Susa idatha yale app kusukela kuChromium</translation>
+<translation id="4815583527890844184">I-MDR Browser idinga imvume yemakrofoni kule sayithi</translation>
+<translation id="6712881677154121168">Iphutha lokudawuniloda: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Iphrofayela yakho ayikwazi ukusetshenziswa ngoba isuka kunguqulo entsha ye-MDR Browser. 
+
+Ezinye izici kungenzeka zingatholakali. Sicela ucacise umkhombandlela wephrofayela ehlukile noma usebenzise inguqulo entsha ye-MDR Browser.</translation>
+<translation id="1384458942799108215">Ukuze uthole ukwenza ngokomuntu ngamunye nezinye izakhi, ezifaka i-MDR Browser Kumsebenzi wewebhu nowe-app nakumasevisi alinkiwe e-Google</translation>
+<translation id="7152861318058416438">I-MDR Browser isivele ifakiwe kubo bonke abasebenzisi kukhompuyutha yakho.</translation>
+<translation id="6737759643107005803">Shintshela emuva kuGemini engaphethwe yi-<ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Ukuze uthole amabhukhimakhi nokuningi kuwo wonke amadivayisi akho, ngena ngemvume kuChromium. Le bhokhimakhi izolondolozwa kuGoogle Account yakho ngemva kokungena ngemvume.</translation>
+<translation id="674891594898436429">Chitha usesho olusebenzayo kule thebhu</translation>
+<translation id="3881878251676500087">Isheshisa amasayithi ngenjini yeChromium V8 kodwa yenza iChromium imelane kancane nokuhlaselwa. Le sethingi livuliwe.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Enye idatha yakho yeChromium ayikalondolozwa kuGoogle Account yakho njengamanje. Zama ukulinda imizuzu embalwa ngaphambi kokuphuma ngemvume. Uma uphuma ngemvume manje, le datha (into e-1) izosulwa.}one{Enye idatha yakho yeChromium ayikalondolozwa kuGoogle Account yakho njengamanje. Zama ukulinda imizuzu embalwa ngaphambi kokuphuma ngemvume. Uma uphuma ngemvume manje, le datha (izinto ezingu-{count}) izosulwa.}other{Enye idatha yakho yeChromium ayikalondolozwa kuGoogle Account yakho njengamanje. Zama ukulinda imizuzu embalwa ngaphambi kokuphuma ngemvume. Uma uphuma ngemvume manje, le datha (izinto ezingu-{count}) izosulwa.}}</translation>
+<translation id="6804256634866838775">Chitha usesho olusebenzayo</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Ubulungu.</translation>
+<translation id="6831043979455480757">Humusha</translation>
+<translation id="684888714667046800">Ayikwazi ukuxhuma ku-inthanethi. Uma usebenzisa uhlelo lokuvikela, sicela uqinisekise ukuthi i-<ph name="PRODUCT_EXE_NAME" /> ikuhlelo lwabagunyaziwe.</translation>
+<translation id="8056203596858693871">I-MDR Browser - <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Ithebhu yokuqhubeka</translation>
+<translation id="6862030660799253820">Sesha lesi sithombe ngesakhi esithi Ukusesha Ngezithombe</translation>
+<translation id="6869568587896659271">Ukufinyelela okulula kumawebhusayithi angezansi kwebha yekheli</translation>
+<translation id="3991455682254668458">I-MDR Browser ithole ukuthi i-"<ph name="EXTENSION_NAME" />" inohlelo olungayilungele ikhompyutha</translation>
+<translation id="6877155553248388166">ikhona elingezansi ngakwesokudla lendawo yokusesha: ngakwesokudla okungu-<ph name="RIGHT" />%, ngezansi okungu-<ph name="BOTTOM" />%</translation>
+<translation id="6896758677409633944">Kopisha</translation>
+<translation id="6898028264630240901">Ungaphina Imisebenzi Engokomongo ukuze ubuze imibuzo kalula njengoba ubhrawuza</translation>
+<translation id="3374794718328124640">Setha iChromium njengebhrawuza evuleka ngokuzenzekela yakho uphinde uyiphine ku-taskbar yakho</translation>
+<translation id="409983070043540694">&amp;Lawula amaphrofayela eChromium</translation>
+<translation id="3358242393260110339">Lesi senzo sizokwenza lokhu:
+          <ph name="LINE_BREAKS" />
+            • Setha kabusha ikhasi lakho lokuqalisa, ikhasi lethebhu entsha, injini yokusesha namathebhu aphiniwe
+            <ph name="LINE_BREAK" />
+            • Vala izandiso
+            <ph name="LINE_BREAK" />
+            • Sula amakhukhi nenye idatha yesikhashana yesayithi
+            <ph name="LINE_BREAK" />
+            • Setha kabusha izinqamuleli zeChromium
+            <ph name="LINE_BREAKS" />
+            Amabhukhimakhi, umlando, namaphasiwedi alondoloziwe ngeke aze athinteke.</translation>
+<translation id="6910835500531437823">Ufinyelele umkhawulo weChromium wamabhukhimakhi angu-<ph name="BOOKMARK_LIMIT" />, ngakho amanye amabhukhimakhi akho awakalondolozwa kuGoogle Account yakho okwamanje.
+
+Amabhukhimakhi amasha awakwazi ukulondolozwa e-akhawuntini yakho uze usule amanye. Uma uphuma ngemvume manje, amabhukhimakhi angalondoloziwe azosulwa.</translation>
+<translation id="3793848831832738082">Vula isixhumanisi kuwindi le-MDR Browser inco&amp;gnito</translation>
+<translation id="6965382102122355670">KULUNGILE</translation>
+<translation id="8815808393623266036">Bhala umushwana wokungena ozowusebenzisa futhi ulondoloze idatha yeChromium ku-akhawunti yakho, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7011190694940573312">Ukufakwa kwehlulekile ngenxa yokuthi lolu hlobo lwesistimu yokusebenza alusekelwe.</translation>
+<translation id="7024536598735240744">Iphutha lokuvula: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Iwindi lakho Elizimele ngeke livuleke kabusha.}one{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}other{Ukuvikelwa Okuthuthukile kudinga ukuthi uqalise kabusha iChromium ukuze usebenzise isibuyekezo. Amawindi akho Azimele angu-# ngeke avuleke kabusha.}}</translation>
+<translation id="8763384018958982175">Yenza i-MDR Browser Ibe Ngeyakho</translation>
+<translation id="7047386856539490735">Ingabe ibe wusizo le miphumela?</translation>
+<translation id="7056949952597412593">Enkinobheni ethi "Sesha kuphaneli eseceleni" kubha yamathuluzi, ungavula kabusha Ukusesha kuphaneli eseceleni ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="9120026431281615359">Buyekeza i-MDR Browser</translation>
+<translation id="6527345426867670744">Uma isithombe singanayo incazelo ephelele, i-MDR Browser izozama ukukunikezela eyodwa. Ukuze udale izincazelo, izithombe zithunyelwa ku-Google.</translation>
+<translation id="7141270731789036260">Yenza i-Chrome ibe ngokwezifiso ukuze ihlolwe</translation>
+<translation id="6950046614049103707">Ungasebenzisa iChromium noma nini lapho uchofoza amalinki emiyalezweni, amadokhumenti, namanye ama-app</translation>
+<translation id="7201444137290641305">Susa <ph name="EXTENSION_NAME" /> kuChromium</translation>
+<translation id="885121540385308500">Inhlangano yakho isula idatha ye-MDR Browser uma ingasetshenziswa isikhathi esingu-<ph name="TIMEOUT_DURATION" />. Lokhu kungase kuhlanganise umlando, ukugcwalisa ngokuzenzakalelayo, nokudawuniloda.</translation>
+<translation id="4187119701618292487">I-MDR Browser idinga imvume yekhamera kule sayithi</translation>
+<translation id="6711616102273631619">Ayikwazanga ukuqalisa i-MDR Browser. Zama futhi.</translation>
+<translation id="6912734644629098761">Buza noma yini, lapho ukhona, ngeGemini kuChromium</translation>
+<translation id="4398559469754379684">Gcina iChromium Edokhini yakho ukuze ufike kuyo ngokushesha noma nini</translation>
+<translation id="4751865345409578806">Sebenzisa i-MDR Browser noma nini lapho uchofoza amalinki emiyalezweni, kumadokhumenti, nakwamanye ama-app</translation>
+<translation id="7216228761061470870">Uma usebenzisa Usesho Lomfanekiso kudeskithophu, isihloko sekhasi, i-URL, nekhontenti, okuhlanganisa ama-PDF, kuthunyelwa kuseva</translation>
+<translation id="2014887417082704568">Isiphathi somsebenzi - I-MDR Browser</translation>
+<translation id="5528984294504350901">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzothola nemininingwane yakho elondoloziwe nokuningi kuwo wonke amadivayisi akho.</translation>
+<translation id="1667400521161666066">Qala ukubhrawuza ngokushesha: IChromium manje ingaqala lapho iWindows iqala.</translation>
+<translation id="7274695763216404502">Kuphiniwe! Sebenzisa Usesho Lomfanekiso futhi kubha yamathuluzi</translation>
+<translation id="7288567540154601580">Amathebhu nezandiso</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{I-MDR Browser incoma ukuthi usisuse}one{I-MDR Browser incoma ukuthi uzisuse}other{I-MDR Browser incoma ukuthi uzisuse}}</translation>
+<translation id="7746803690592806886">Ukuze wabelane ngomsindo wohlelo, vula Amasethingi Ohlelo bese uvumela okuthi 'Ukurekhodwa Komsindo Wohlelo Kuphela' kuChromium. Ngemva kwalokho kuzodingeka uqale kabusha iChromium.</translation>
+<translation id="7299899569525778554">Sesha kudeskithophu</translation>
+<translation id="4365389108252583299">Ibuyekeza i-MDR Browser</translation>
+<translation id="2357749803247888217">Ifayela lakho lokuncamelayo limoshakele noma alivumelekile.
+
+I-MDR Browser ayikwazi ukubuyisela izilungiselelo zakho.</translation>
+<translation id="7324051657739063017">Ungavula kabusha Imisebenzi Engokomongo ukuze ubuze imibuzo ngesikhathi ubhrawuza</translation>
+<translation id="7294797017530627416">Ngumuntu onomushwana wakho wokungena kuphela ongafunda idatha yakho ebetheliwe. Umshwana wokungena awuthunyelwa noma ulondolozwe yiGoogle. Uma ukhohlwa umushwana wakho wokungena noma ufuna ukushintsha le sethingi <ph name="BEGIN_LINK" />susa idatha yeChromium ku-akhawunti yakho<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Umlawuli wakho wesistimu ulungiselele i-MDR Browser ukuthi ivule i-<ph name="ALTERNATIVE_BROWSER_NAME" /> ukuze ifinyelele ku-<ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="7352651011704765696">Okuthile akuhambanga kahle</translation>
+<translation id="3822601242289330948">Ukuze uthole izibuyekezo ezizayo zeChromium, uzodinga imacOS 13 noma eyakamuva. Le khompyutha isebenzisa imacOS 12.</translation>
+<translation id="4891801662909506178">Awukavakashi kamuva nje. IChromium isuse i-<ph name="PERMISSION_1" />, i-<ph name="PERMISSION_2" /></translation>
+<translation id="73786666777299047">Vula isitolo sewebhu se-Chrome</translation>
+<translation id="5692263217831920926">Bonisa iGemini kuChromium kugqoko lwesistimu</translation>
+<translation id="7401687852903179959">Sesha Le Vidiyo Ngosesho Lwesithombe</translation>
+<translation id="4473785728078388521">IChromium manje isiyibhrawuza evuleka ngokuzenzekela yakho</translation>
+<translation id="6750201704489432283">Qhubeka lapho ogcine khona: IChromium ingabuyisela amathebhu akho njalo lapho uqala kabusha Ukuze ukuvale lokhu, iya ku-</translation>
+<translation id="7034163284602815540">Ngenisa Amaphasiwedi KuChromium</translation>
+<translation id="4651745875476148695">1. Chofoza okuthi <ph name="BUTTON_LABEL" /> ngezansi
+2. Chofoza okuthi <ph name="BUTTON_2" /> kumasethingi akho eWindows
+3. Chofoza okuthi <ph name="BUTTON_3" /> esazisweni seWindows ukuze uphine iChromium kutaskbar yakho ukuze ufinyelele ngokushesha</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> - MDR Browser Dev</translation>
+<translation id="7450541714075000668">Umbhalo okopishiwe</translation>
+<translation id="2487167405026793260">Ukuze usebenzise imakrofoni yakho, nikeza iChromium ukufinyelela <ph name="BEGIN_LINK" />amasethingi ohlelo<ph name="END_LINK" /></translation>
+<translation id="7772223000937231493">Ukuze uthole izibuyekezo zesikhathi esizayo ze-MDR Browser, uzodinga i-Windows 10 noma yakamuva. Le khompyutha isebenzisa i-Windows 7.</translation>
+<translation id="2621394554319476216">Qalisa kabusha i-MDR Browser?</translation>
+<translation id="4663504609759561980">Ayikwazi ukufaka inguqulo ye-MDR Browser efana nale esebenzayo okwamanje. Sicela uvale i-MDR Browser uphinde uzame futhi.</translation>
+<translation id="6909377318769132928">Amasayithi cishe azosebenza njengokulindelwe. Uzophuma ngemvume kumasayithi amaningi uma uvala wonke amawindi e-MDR Browser, ngaphandle kwe-Google Account yakho uma ungene ngemvume ku-MDR Browser.</translation>
+<translation id="7527373353833064142">Ungavula kabusha iphaneli Yokusesha ukuze ubuze imibuzo ngenkathi ubhrawuza</translation>
+<translation id="929724231348480917">{0,plural, =1{I-MDR Browser izoqalisa kabusha kuminithi elingu-1}one{I-MDR Browser izoqalisa kabusha emaminithini angu-#}other{I-MDR Browser izoqalisa kabusha emaminithini angu-#}}</translation>
+<translation id="6105361195836492204">Ukuvikela idatha lakho vumela iChromium isuse izimvume emasayithini ongakawavakasheli muva nje.</translation>
+<translation id="7582826101081069259">Vula kabusha Ukusesha kuChrome</translation>
+<translation id="5677580192539590993">Qalisa iChromium ngokuzenzekelayo ukuze uqale ukubhrawuza ngokushesha.</translation>
+<translation id="7583399374488819119">Isifaki Se-<ph name="COMPANY_NAME" /></translation>
+<translation id="7583487342282700781">Isithonjana esisha, isinqamuleli esifanayo: Chofoza ukuze ubuze imibuzo njengoba ubhrawuza ngephaneli eseceleni Yokusesha.</translation>
+<translation id="7603292664535326725">Impumelelo! Manje usungakwazi ukubuza imibuzo kalula njengoba ubhrawuza ngephaneli eseceleni Yokusesha</translation>
+<translation id="3679789249551543234">I-MDR Browser isebenzisa ikhamela yakho nemakrofoni.</translation>
+<translation id="3544387803568155123">Manje unezakhi eziningi ezitholakala kuChromium</translation>
+<translation id="7624307931717240213">Sisebenzisa ulwazi ukuthuthukisa le sevisi. Bheka Inqubomgomo Yobumfihlo kanye Nemigomo Yesevisi.</translation>
+<translation id="7649070708921625228">Usizo</translation>
+<translation id="3065918682458438728">Thola i-App yeChromium</translation>
+<translation id="7658239707568436148">Khansela</translation>
+<translation id="8493323161032639585">I-MDR Browser akusona isiphequluli sakho esizenzakalelayo</translation>
+<translation id="8711148424413201760">Vumelanisa uphinde wenze kube ngeyakho i-MDR Browser kumadivayisi akho wonkana</translation>
+<translation id="3601789857276847830">Isibuyekezo se-MDR Browser</translation>
+<translation id="7041555827955833506">Umsebenzi wakho uvikelekile kuChromium</translation>
+<translation id="7716950018788545737">Imisebenzi iqediwe.</translation>
+<translation id="77283119132245232">Inikeza amasevisi okulandelela isistimu ku-<ph name="BROWSER_NAME" />. Uma le sevisi ikhutshaziwe, ukusebenza kokulandelela okusungulwe yibhrawuza ngeke kuhlanganise imisebenzi yobubanzi besistimu njengokushintshwa kokuqukethwe kanye nemisebenzi esikulungele yochungechunge.</translation>
+<translation id="4039967630031092954">Lokhu kuzosusa idatha yakho yokuphequlula kusukela kule divayisi. Ukuze uthole idatha yakho emuva kwesikhathi, ngena ngemvume ku-MDR Browser njengo-<ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">Isifaki asikwazanga ukudala umkhombandlela wesikhashana. Sicela uhlolele isikhala esikhululekile sediski nemvume ukuze ufake isofthiwe.</translation>
+<translation id="7429838056144769672">Setha Kabusha kuChromium Ezenzakalelayo</translation>
+<translation id="8077296542467137492">Ukuze uvikele umsebenzi wakho kuChromium, inhlangano yakho izokwazi ukubuka noma ukulawula ulwazi oluthile uma ungene ngemvume kuChromium.</translation>
+<translation id="2299642642431535279">Setha iChromium njengokuzenzakalelayo bese uyiphina ku-taskbar</translation>
+<translation id="218059025130615510">Yenza i-MDR Browser isheshe</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> - MDR Browser Canary</translation>
+<translation id="8126615972119104465">Kwenze kube nzima kubantu abanokufinyelela kuthrafikhi yakho ye-inthanethi ukuze babone ukuthi imaphi amasayithi owavakashelayo. I-MDR Browser isebenzisa ukuxhuma okuvikelekile ukuze ibheke ikheli lasesizindeni se-inthanethi lesayithi ku-DNS (Isistimu Yokwetha Isizinda).</translation>
+<translation id="7810005234485217901">Ungaphina Usesho Lomfanekiso ukuze lufinyeleleke kalula</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{Okusha okubuyekeziwe kuChromium kuyatholakala futhi kuzosebenza ngokushesha ngemuva kokuqalisa kabusha. Kukhona iwindi le-Incognito noma Elizimele elivuliwe. Ngeke livuleke kabusha ngemva kokuqalisa kabusha.}one{Okusha okubuyekeziwe kuChromium kuyatholakala futhi kuzosebenza ngokushesha ngemuva kokuqalisa kabusha. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}other{Okusha okubuyekeziwe kuChromium kuyatholakala futhi kuzosebenza ngokushesha ngemuva kokuqalisa kabusha. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}}</translation>
+<translation id="2711815178929807079">Khetha ukuthi yini ongabelana ngayo neChromium</translation>
+<translation id="7042547299938468225">Iphrofayela ye-MDR Browser enale akhawunti isikhona akakade kule divayisi</translation>
+<translation id="7845233973568007926">Siyabonga ngokufaka. Kufanele uqalise kabusha ikhompyutha yakho ngaphambi kokusebenzisa i-<ph name="BUNDLE_NAME" />.</translation>
+<translation id="4474125376530970031">Injini yakho yokusesha ishintshwe ngaphandle kweChromium. Ukuze ikuvikele, iChromium iyisetha kabusha ibuyele kokuzenzakalelayo kwayo kwasekuqaleni. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Yenza iChromium ngokwesifiso sakho ukuze uyinikeze ukubukeka okusha</translation>
+<translation id="887173923547940699">Uma uthayipha ibha yekheli noma ibhokisi losesho, i-MDR Browser ithumela lokho okuthayiphayo kunjini yakho yosesho yokuzenzakalelayo ukuze uthole iziphakamiso ezingcono. Lokhu kuvaliwe ku-Incognito.</translation>
+<translation id="6309706589701930303">I-MDR Browser ayikwazanga ukubuyekezela kwinguqulo yakamuva, ngakho-ke uyalahlekelwa kuzici ezintsha nokulungiswa kokuphepha.</translation>
+<translation id="7154970008175314888">Uma ukhohlwa umushwana wakho wokungena noma ufuna ukushintsha le sethingi, <ph name="BEGIN_LINK" />sula idatha yeChromium ku-akhawunti yakho<ph name="END_LINK" />.</translation>
+<translation id="5349171780545442367">Vula ngokushesha iGemini kuChromium noma nini lapho uyidinga</translation>
+<translation id="6787216941289152671">IChromium ithuthukisa ukuxhuma okungavikelekile ku-HTTPS ngokuzenzekelayo lapho kungenzeka</translation>
+<translation id="173486121211570381">Ubukade ungene ngemvume ku-MDR Browser njengo-<ph name="USER_EMAIL_ADDRESS" />. Sicela usebenzise i-akhawunti efanayo ukuze uphinde ungene ngemvume futhi.</translation>
+<translation id="1017449543232563287">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzothola namabhukhimakhi wakho nokuningi kuwo wonke amadivayisi wakho.</translation>
+<translation id="7947655529129620297">Ungaphina Ukusesha kuphaneli eseceleni ukuze ubuze imibuzo njengoba ubhrawuza</translation>
+<translation id="6466067279795015102">Lokhu ukufakwa kwesibili kwe-MDR Browser, futhi akukwazi ukwenziwa isiphequluli sakho esizenzakalelayo.</translation>
+<translation id="6825461767064464026">Izandiso, ama-app, namatimu asuka emithonjeni engaziwa angalimaza idivayisi yakho. I-MDR Browser incoma ukuzifaka kuphela zisuka ku-<ph name="IDS_EXTENSION_WEB_STORE_TITLE" /></translation>
+<translation id="8004582292198964060">Isiphequluli</translation>
+<translation id="8008233848513969696">Vala iphaneli eseceleni Yokusesha</translation>
+<translation id="2923810244423700839">Uma i-MDR Browser inokufinyelela, amawebhusayithi azokwazi ukukucela ukufinyelela.</translation>
+<translation id="8014387184082426885">Impumelelo! Manje usungakwazi ukubuza imibuzo kalula njengoba ubhrawuza ngephaneli Yokusesha</translation>
+<translation id="5563864125405153735">Phina iChromium ku-taskbar yakho ukuze ufike kuyo ngokushesha noma nini</translation>
+<translation id="80471789339884597">Siyabonga ngokufaka. Kufanele uqalise kabusha wonke amabhrawuza akho ngaphambi kokusebenzisa i-<ph name="BUNDLE_NAME" />.</translation>
+<translation id="8054112667659782652">Bonisa Isinqamuleli Sokusesha Umfanekiso Njalo</translation>
+<translation id="7038390827375361759">Vala iChromium esebenza ngemuva kuma-app</translation>
+<translation id="80790299200510644">Ukusesha Umfanekiso</translation>
+<translation id="8086881907087796310">Ukufakwa kwehlulekile ngenxa yokuthi ikhompyutha yakho ayihlangabezani nezimfuneko zenani elincane lehadiwe.</translation>
+<translation id="8095439028686936591">I-ChromeOS isesikhathini samanje</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> - I-Google Chrome Yokuhlola</translation>
+<translation id="1553416481296587462">I-MDR Browser idinga imvume yendawo kule sayithi</translation>
+<translation id="8878092982409633084">Ngokuzayo uma uvula iChromium ku-<ph name="DEVICE_TYPE" /> yakho, uzobona umyalelo wokusebenzisa izexwayiso zokulandelela intengo.</translation>
+<translation id="8118331347066725040">Thumela impendulo yokusesha nge-Lens</translation>
+<translation id="1552613220356016930">Yenza iChromium ibe ngeyakho</translation>
+<translation id="813913629614996137">Iyaqalisa...</translation>
+<translation id="8158143604667288086">Ungaphina Ukusesha kuChrome ukuze ubuze imibuzo njengoba ubhrawuza</translation>
+<translation id="7908047018987419103">Vula iGemini kuChromium ngesinqamuleli sekhibhodi.</translation>
+<translation id="6348771637869869957">Imigomo Yesevisi Eyengeziwe yeChromium</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Umlawuli wakho udinga uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Kukhona iwindi le-Incognito noma Elizimele elivuliwe. Ngeke livuleke kabusha ngemva kokuqalisa kabusha.}one{Umlawuli wakho udinga uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}other{Umlawuli wakho udinga uqalise kabusha iChromium ukuze kusebenze okubuyekeziwe. Kunamawindi e-Incognito Nazimele angu-# avuliwe kumaphrofayela. Ngeke avuleke kabusha ngemva kokuqalisa kabusha.}}</translation>
+<translation id="1237511813905132100">Leli fayela liyingozi, ngakho-ke i-MDR Browser iyivimbile.</translation>
+<translation id="8177472873527554730">Asikwazi ukuthola ikhontenti kuleli khasi</translation>
+<translation id="3599972261725377445">Bhala umushwana wokungena ozowusebenzisa futhi ulondoloze idatha yeChromium e-akhawuntini yakho, <ph name="USER_EMAIL" /></translation>
+<translation id="820759916613250543">Sesha Lesi sithombe Ngosesho Lomfanekiso</translation>
+<translation id="8221491193165283816">Uvamise ukuvimba izaziso. Ukuze uvumele leli sayithi ukuthi likwazise, chofoza lapha.</translation>
+<translation id="3440832554399680443">Ukuze usebenzise ikhamera yakho, nikeza iChromium ukufinyelela <ph name="BEGIN_LINK" />amasethingi ohlelo<ph name="END_LINK" /></translation>
+<translation id="7951297055478539774">I-MDR Browser ayikwazi ukuqinisekisa ukuthi lesi sandiso sivelaphi, futhi kungenzeka ukuthi asiphephile. Sisuse ku-MDR Browser ukuze singasakwazi ukubona nokushintsha idatha yakho kumasayithi owavakashelayo, okufaka phakathi ulwazi lomuntu siqu.</translation>
+<translation id="7333991270711747561">Uma isithombe singanayo incazelo ephelele, i-MDR Browser izozama ukukunikezela eyodwa. Ukuze udale izincazelo, izithombe zithunyelwa ku-Google. Ungavala lokhu kuzilungiselelo noma kunini.</translation>
+<translation id="4125899189859431324">Ngena ngemvume ku-MDR Browser kuphrofayela entsha?</translation>
+<translation id="7097486903562784703">U-<ph name="EXISTING_USER" /> usevele ungene ngemvume. Ukuze ugcine ukubhrawuza kwakho kuhlukile, ngena ngemvume kuChromium kuphrofayela yakho njengo-<ph name="USER_EMAIL_ADDRESS" /> Uzophinde uthole amaphasiwedi wakho nokuningi ku-<ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Bonisa iGemini kuChromium kugqoko lwesistimu bese uvula isinqamuleli sekhibhodi</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />I-MDR Browser ikuxwayisa<ph name="END_LINK" /> mayelana namasayithi angaphephile kanye nokudawunilodiwe</translation>
+<translation id="3863132796450960981">Awukavakashi kamuva nje. IChromium isuse i-<ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Thenga, humusha futhi uhlonze okubonayo ngekhamera yakho ku-app yeChromium iOS</translation>
+<translation id="8947378795159963634">Ikhodi ye-QR yokungena ngemvume kuChromium njengo-<ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Iphutha ekuqaliseni: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Inhlangano yakho ivala i-MDR Browser uma ingasetshenziswa isikhathi esingu-<ph name="TIMEOUT_DURATION" />.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> ngaphambilini ibisebenzisa i-MDR Browser</translation>
+<translation id="7064111455461742009">Sebenzisa Amakhono kuChromium</translation>
+<translation id="6464876008415374025">Buyekeza iChromium ukuze uqhubeke usebenzisa idatha yeChromium kuGoogle Account yakho, <ph name="ACCOUNT_EMAIL" /></translation>
+<translation id="7017563325084612354">Ukuze uthole izibuyekezo zesikhathi esizayo ze-MDR Browser, uzodinga i-Windows 10 noma yakamuva. Le khompyutha isebenzisa i-Windows 8.</translation>
+<translation id="8362914115861174987">Humushela ku-</translation>
+<translation id="8370517070665726704">© <ph name="YEAR" /> Google LLC. Wonke amalungelo agodliwe.</translation>
+<translation id="225449948267550543">Ukuze uthole amaphasiwedi akho kanye nokwengeziwe kuwo wonke amadivayisi akho, ngena ngemvume kuChromium. Le phasiwedi izolondolozwa kuGoogle Account yakho ngemva kokungena ngemvume.</translation>
+<translation id="7958494144380612519">Khona-ke kuzodingeka uqale kabusha iChromium.</translation>
+<translation id="271124670300149591">IChromium incoma ukuthi usisuse. <ph name="BEGIN_LINK" />Funda kabanzi mayelana nezandiso ezisekelwayo<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Lesi sandiso sisuswe ukushicilela ngunjiniyela waso, futhi kungenzeka sibe esingaphephile. Sisuse ku-MDR Browser ukuze singasakwazi ukubona nokushintsha idatha yakho kumasayithi owavakashelayo, okufaka phakathi ulwazi lwakho lomuntu siqu.</translation>
+<translation id="771080512245588564">IChromium idinga ukuqinisekisa ukuthi uwena ngaphambi kokuthi idatha ethile ilondolozwe kuGoogle Account yakho futhi isetshenziswe kuwo wonke amadivayisi akho. Uma uphuma ngemvume manje, le datha izosulwa.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Qalisa kabusha i-MDR Browser phakathi kosuku}one{Qalisa kabusha i-MDR Browser phakathi kwezinsuku ezingu-#}other{Qalisa kabusha i-MDR Browser phakathi kwezinsuku ezingu-#}}</translation>
+<translation id="8438543370129609977">Uma usebenzisa Usesho Lomfanekiso, isihloko sekhasi, i-URL, nokuqukethwe, okubandakanya ama-PDF, kuthunyelwa kuseva. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Funda kabanzi mayelana nokusesha ngeSearch Yezithombe kuChromium</translation>
+<translation id="4978787386255679457">Ingobo yomlando yesifaki yonakele noma ayivumelekile. Sicela ulande futhi i-MDR Browser.</translation>
+<translation id="5378463125013952491">Ukuze usebenzise futhi ulondoloze idatha yeChromium kuGoogle Account yakho, qinisekisa ukuthi nguwe.</translation>
+<translation id="8738413285522962871">Ibonisa isiqondiso sokungena ngemvume kuChromium</translation>
+<translation id="4618144777066638659">I-MDR Browser ayikho kudethi</translation>
+<translation id="6721877385433506872">Siyabonga ngokukhetha iChromium njengebhrawuza yakho evuleka ngokuzenzekela!</translation>
+<translation id="7844707161641251594">I-MDR Browser ingahlola amaphasiwedi akho lapho uwalondoloza khona</translation>
+<translation id="8525579356836940628">Ukufaka Kumisiwe</translation>
+<translation id="8555465886620020932">Iphutha lesevisi: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Ezinye izakhi zeChromium nezandiso ziza nezinqamuleli. Ungakhetha ukuwavula futhi.</translation>
+<translation id="8556420416730706394">Ungaphina Usesho Lomfanekiso ukuze lufinyeleleke kalula; chofoza inkinobho ethi Phina phezulu kwephaneli eseceleni</translation>
+<translation id="856656450041460113">Sesha uhlu lwezilimi</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Yeka Ukwabelana Ngethebhu neSearch}one{Yeka Ukwabelana Ngamathebhu angu-# ngeSearch}other{Yeka Ukwabelana Ngamathebhu angu-# neSearch}}</translation>
+<translation id="4244106580955441131">Izinhlangano eziningi ziphatha iChromium</translation>
+<translation id="8586442755830160949">Copyright <ph name="YEAR" /> Ababhali be-Chromium. Wonke amalungelo agciniwe.</translation>
+<translation id="6068565345594004897">Iqalisa i-MDR Browser...</translation>
+<translation id="8624541899164515475">Amasethingi, avuleka kuthebhu entsha.</translation>
+<translation id="8647316383949836607">Impumelelo! Manje usungakwazi ukubuza imibuzo kalula njengoba ubhrawuza Ngokusesha kuphaneli eseceleni</translation>
+<translation id="8648201657708811153">I-Google Chrome Yokuhlola ayikwazi ukwenziwa ibhrawuza yakho yokuzenzakalelayo.</translation>
+<translation id="1972372103392424183">Sesha ngeChromium noma kuphi</translation>
+<translation id="1933269241094983930">Iphinda ilawule ukuthi yiliphi ikhasi eliboniswayo uma uqala i-MDR Browser noma usesho kusuka ku-Omnibox.</translation>
+<translation id="2980667808817952765">Ukuze uthumele le thebhu kwenye idivayisi, ngena ngemvume kuChromium lapho</translation>
+<translation id="8712637175834984815">Ngiyitholile</translation>
+<translation id="4248319187888492693">Ngena ngemvume ku-MDR Browser?</translation>
+<translation id="8747073452963259673">ikhona elingezansi ngakwesokunxele lendawo yokusesha: ngakwesokudla okungu-<ph name="LEFT" />%, ngezansi okungu-<ph name="BOTTOM" />%</translation>
+<translation id="878572486461146056">Iphutha lokufaka: Umlawuli wenethiwekhi yakho usebenzise Inqubomgomo Yeqembu evimbela ukufakwa: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Ngikhumbuze ngesinye isikhathi</translation>
+<translation id="3674652007550383894">Yabelana ngale dokhumenti ngeGemini kuChromium ukuze uthole amazwibela asheshayo futhi ubuze imibuzo elandelayo</translation>
+<translation id="5969842258749871505">Ngena Ngemvume ku-MDR Browser?</translation>
+<translation id="8826492472752484139">Chofoza okluthi “Isiphathi Sephasiwedi”</translation>
+<translation id="2906751572619665054">Lolu limi lusetshenziselwa ukubonisa amamenyu, amasethingi, izexwayiso, nomunye umbhalo kuChromium</translation>
+<translation id="8862326446509486874">Awunawo amalungelo afanele wokufakwa okukuleveli yesistimu. Zama ukuqalisa isifaki futhi njengomlawuli.</translation>
+<translation id="6597656615718771171">Faka Iphrofayela yeChromium</translation>
+<translation id="7158150121834287713">Inhlangano yakho ifuna ungene ngemvume kuChromium</translation>
+<translation id="8005471285199690251">IChromium idinga iWindows 10 yohlobo 1809 noma ngaphezulu.</translation>
+<translation id="5275300997017481059">I-MDR Browser izama ukubonisa amaphasiwedi. Thayipha iphasiwedi yakho ye-Windows ukuze uvumele lokhu.</translation>
+<translation id="8910309838319708610">Impumelelo! Manje usungakwazi ukubuza imibuzo kalula njengoba ubhrawuza ngeModi ye-AI Yokusesha</translation>
+<translation id="584716268658074392">IChromium ayiseyona ibhrawuza yakho evuleka ngokuzenzekela. Yenza iChromium ibe yibhrawuza evuleka ngokuzenzekela?</translation>
+<translation id="5204627297514505979">Thola izakhi zokuphepha ezihamba phambili zeChromium usendleleni ngeChromium</translation>
+<translation id="8992964100686160326">Ayikwazi ukubuyekeza i-MDR Browser</translation>
+<translation id="8944232836376404813">Lesi senzo sizokwenza lokhu:
+          <ph name="LINE_BREAKS" />
+            • Setha kabusha ikhasi lakho lokuqalisa, ikhasi lethebhu entsha, injini yokusesha namathebhu aphiniwe
+            <ph name="LINE_BREAK" />
+            • Vala izandiso
+            <ph name="LINE_BREAK" />
+            • Sula amakhukhi nenye idatha yesikhashana yesayithi
+            <ph name="LINE_BREAKS" />
+            Amabhukhimakhi, umlando, namaphasiwedi alondoloziwe ngeke aze athinteke.</translation>
+<translation id="2252754842741314409">Bonisa izinqamuleli zesayithi leChromium</translation>
+<translation id="4901678967723454772">Ilogo ye-MDR Browser Enterprise</translation>
+<translation id="5835587107155392454">Ayikwazi ukuqala iChromium ngoba kukhona okungahambanga kahle lapho uvula iphrofayela yakho. Zama ukuqala kabusha iChromium.</translation>
+<translation id="2405163265479832196">ukusesha ngeChromium noma ukwenza ngokwezifiso <ph name="BEGIN_LINK" />Kumasethingi<ph name="END_LINK" /></translation>
+<translation id="7910405459297039092">Phatha amaphrofayela e-MDR Browser</translation>
+<translation id="3018348487152426112">Sebenzisa ikhibhodi yakho ukuze ufune phakathi kweGemini kuChromium nethebhu yakho evuliwe.</translation>
+<translation id="5877903563528657501">IChromium izosusa amamodeli e-AI kule divayisi. Amanye amasayithi nezakhi zeChromium kungenzeka zingasebenzi.</translation>
+<translation id="9018218886431812662">Ukufaka kuqedile</translation>
+<translation id="349398458773184868">Ngena ngemvume ku-MDR Browser</translation>
+<translation id="5248220586226899390">Bonisa usesho ngeChromium kubha yemenyu yeMac bese uvula isinqamuleli sekhibhodi</translation>
+<translation id="6191293790399519785">I-MDR Browser ivimbele lokhu kudawuniloda ngoba ifayela lengobo yomlando lihlanganisa namanye amafayela angase afihle uhlelo olungayilungele ikhompyutha</translation>
+<translation id="5552718908531824742">Gcina amaphasiwedi akho, amabhukhimakhi, nomlando kuvunyelaniswe ngokuphelele kuwo wonke amadivayisi. Finyelela kalula izakhi ozaziyo nozithandayo ngokubuyekeza ibhrawuza yakho evuleka ngokuzenzakalelayo ibe yiChromium. IChromium izophinwa kutaskbar yakho ukuze ifinyeleleke ngokushesha.</translation>
+<translation id="5756564865895503303">Ukuze uthole amaphasiwedi akho nokuningi ku-<ph name="DEVICE" />, ngena ngemvume kuChromium</translation>
+<translation id="7685885458209637136">Ngena ngemvume ku-MDR Browser uma ungena ngemvume kwamanye amasevisi e-Google</translation>
+<translation id="6731586938795224195">I-MDR Browser ivalwe ngokuzenzekelayo</translation>
+<translation id="3266787419781006418">I-MDR Browser ayikho kudethi</translation>
+<translation id="5800872577277878419">{0,plural, =1{I-MDR Browser izoqalisa kabusha phakathi kwehora}one{I-MDR Browser izoqalisa kabusha emahoreni angu-#}other{I-MDR Browser izoqalisa kabusha emahoreni angu-#}}</translation>
+<translation id="9106236359747881194">Khetha umbhalo ozowusesha</translation>
+<translation id="7260170448058109008">Ukuze uthole izibuyekezo zesikhathi esizayo ze-MDR Browser, uzodinga i-Windows 10 noma yakamuva. Le khompyutha isebenzisa i-Windows 8.1.</translation>
+<translation id="6902550128286929043">Vula isixhumanisi ku&amp;thebhu entsha ye-MDR Browser</translation>
+<translation id="911206726377975832">Phinda ususe idatha yakho yokudlulisa amehlo?</translation>
+<translation id="9118146721060781133">Inkinobho ethi "Imisebenzi Engokomongo" kubha yamathuluzi inesithonjana esisha. Yichofoze ukuze ubuze imibuzo njengoba ubhrawuza Ngemisebenzi Engokomongo.</translation>
+<translation id="9148058034647219655">Phuma</translation>
+<translation id="2639644736950441120">Qhubeka lapho ogcine khona: IChromium ingabuyisela amathebhu akho njalo lapho uqala kabusha. Ukuze ukuvule lokhu, iya ku-</translation>
+<translation id="1319596100618508536">Umlawuli wesistimu yakho ulungise i-MDR Browser ukuthi ivule esinye isiphequluli ukufinyelela i-<ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="9165824416732784256">Impumelelo! Manje usungakwazi ukubuza imibuzo kalula njengoba ubhrawuza Ngokusesha kuChrome</translation>
+<translation id="2206783927387257719">Qalisa kabusha ukuze ubuyekeze i-&amp;MDR Browser</translation>
+<translation id="5567404689183880288">I-MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Yenza i-MDR Browser Ibe ngeyakho</translation>
+<translation id="8422421721161951566">I-MDR Browser kungenzeka ingasebenzi kahle ngoba ayisasekelwa ku-Windows XP noma ku-Windows Vista</translation>
+<translation id="945522503751344254">Thumela impendulo</translation>
+<translation id="1287537360488082646">Ubani osebenzisa i-MDR Browser?</translation>
+<translation id="3878333146968184065">Thola ukuvikeleka okuqine kakhulu kwe-MDR Browser</translation>
+<translation id="983803489796659991">Ukufaka kuhlulekile ngoba iseva yokubuyekeza ayinayo idatha ye-hash ye-application.</translation>
+<translation id="2011887200709891219">Sebenzisa i-MDR Browser Ngaphandle kwe-Akhawunti</translation>
+<translation id="985602178874221306">Ababhali be-Chromium</translation>
+<translation id="989970834842471429">Khetha noma yimuphi umbhalo noma isithombe ukuze useshe Ngosesho Lomfanekiso</translation>
+<translation id="622709967264914410">Ukuze usebenzise indawo yakho, nikeza iChromium ukufinyelela <ph name="BEGIN_LINK" />amasethingi ohlelo<ph name="END_LINK" /></translation>
+</translationbundle>

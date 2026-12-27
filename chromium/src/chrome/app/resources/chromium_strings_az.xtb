@@ -1,0 +1,821 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="az">
+<translation id="1006344083777662909">Bu tabı Axtarış ilə paylaşırsınız</translation>
+<translation id="1026101648481255140">Quraşdırmaya davam edin</translation>
+<translation id="1029669172902658969">&amp;ChromiumOS'i güncəlləmək üçün yenidən başladın</translation>
+<translation id="1063173780212118828">MDR Browser bu artırmanı nəzərdən keçirməyi tövsiyə edir</translation>
+<translation id="1596641722865515418">Sayt səhifədə keçidləri məxfi qaydada əvvəlcədən yükləmək istədikdə MDR Browser Google serverlərindən istifadə edir. Bu, kimliyinizi əvvəlcədən yüklənmiş saytdan gizlədir, lakin Google hansı saytların əvvəlcədən yükləndiyini öyrənir.</translation>
+<translation id="1065672644894730302">Tərcihləriniz oxuna bilmir.
+
+Bəzi funksiyalar əlçatmaz ola bilər ki, nəticədə tərcihlərə edilən dəyişikliklər saxlanmaya bilər.</translation>
+<translation id="2877681709302862523">Valideyn MDR Browser-da "Sayt, tətbiq və artırmalar üçün icazələr"i deaktiv edib</translation>
+<translation id="4016751277292207133">MDR Browser yaxınlıqdakı cihazları tapmaq və istifadə etmək üçün lokal şəbəkəyə giriş tələb edir</translation>
+<translation id="1974323784169736283">Xüsusi MDR Browser funksiyası və ya artırmasını axtarmaq üçün ünvan panelinə onun qısayolunu, sonra isə seçdiyiniz klaviatura düyməsini daxil edin</translation>
+<translation id="1600712790136839314">MDR Browser ilə axtarış bildiriş sahəsində göstərilsin və klaviatura qısayolunu aktivləşdirin</translation>
+<translation id="810234784458531393">MDR Browser parollarınızı eksport etmək istəyir. Buna icazə vermək üçün Windows parolunu yazın.</translation>
+<translation id="112640046208448578">Əşya və ya yerləri müəyyənləşdirin və mətni kopiyalayın, yaxud tərcümə edin. Şəkil Axtarışından istifadə etdiyiniz zaman səhifənin skrinşotu serverə göndərilir. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Parollarınızın data pozuntuları və digər güvənlik məsələlərinə qarşı güvəndə olduğunu yoxlamaq üçün <ph name="BEGIN_LINK" />MDR Browser'a daxil olun<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Açıq Anonim və ya İzolə edilmiş pəncərə var. Yenidən başlatdıqdan sonra təkrar açılmayacaq.}other{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Profillər üzrə # Anonim və İzolə edilmiş pəncərə açıqdır. Yenidən başlatdıqdan sonra onlar yenidən açılmayacaq.}}</translation>
+<translation id="6205307903370775419">MDR Browser menyusuna klikləyin</translation>
+<translation id="1157985233335035034">Son dillər</translation>
+<translation id="1184145431117212167">Windows versiyanız dəstəklənmədiyi üçün quraşdırma alınmadı.</translation>
+<translation id="7967709235970107061">MDR Browser haqqında</translation>
+<translation id="1305775601261705717">Telefonda MDR Browser ilə qiymət izləmə xəbərdarlıqları əldə edin</translation>
+<translation id="1203500561924088507">Quraşdırdığınız üçün təşəkkür edirik. <ph name="BUNDLE_NAME" /> istifadə etməzdən əvvəl brauzerinizi yenidən başlatmalısınız.</translation>
+<translation id="1208896746806402915">Yeni ikon, eyni qısayol: Yan paneldə Axtarış funksiyası ilə axtarış edərkən sual vermək üçün klikləyin.</translation>
+<translation id="1232234696885483911">Şəkil Axtarışını açdığınız zaman səhifənin başlığı, URL və kontent, o cümlədən PDF-lər avtomatik olaraq serverə göndəriləcək. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Daxil olduğunuz müddətdə MDR Browser-da Google Hesabınızdan əldə edilən parolları və s. istifadə edə bilərsiniz. Bunu dəyişmək üçün "MDR Browser-da hesabınız" bölməsinə keçin.</translation>
+<translation id="7375735945217439379">Mac menyu panelində MDR Browser-da Gemini göstərilsin</translation>
+<translation id="4712681210068499688">MDR Browser-da Gemini-da ekranın bir hissəsini seçmək üçün klaviatura qısayolundan istifadə edin.</translation>
+<translation id="781541207589339192">Bu tab deaktiv olduqda MDR Browser-u sürətli saxlamaq üçün yaddaş boşaldıldı. Bu saytın deaktiv olmasını həmişə istisna edə bilərsiniz.</translation>
+<translation id="1013140656982813513">Bu fayl təhlükəli olduğu üçün MDR Browser endirməni blokladı</translation>
+<translation id="2590623741516022013"><ph name="USER_EMAIL" /> ilə Gmail və ya YouTube kimi Google xidmətlərinə daxil olduqda eyni hesab ilə MDR Browser-a avtomatik daxil ola bilərsiniz</translation>
+<translation id="1290883685122687410">Ayarlama xətası: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Alətlər panelindəki "Chrome-da axtarış" düyməsinin yeni ikonu var. Chrome-da Axtarış ilə axtarış edərkən sual vermək üçün ona klikləyin.</translation>
+<translation id="8431721089536312616">Yeni MDR Browser profilinizi ayarlayın</translation>
+<translation id="5073017331151013667">MDR Browser-da Gemini ilə sınayın</translation>
+<translation id="4926371107468237585">MDR Browser Bluetooth cihazlarını araşdırmaq üçün 
+ Bluetooth-a giriş tələb edir. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Telefonda MDR Browser-a daxil olun</translation>
+<translation id="1330562121671411446">Dili aşkar edin</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Açıq Anonim və ya İzolə edilmiş pəncərə var. Yenidən başlatdıqdan sonra təkrar açılmayacaq.}other{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Profillər üzrə # Anonim və İzolə edilmiş pəncərə açıqdır. Yenidən başlatdıqdan sonra onlar yenidən açılmayacaq.}}</translation>
+<translation id="1345251407431278948">Bərkidildi! Alətlər panelindəki yeni düymə ilə Şəkil Axtarışına yenidən daxil ola bilərsiniz</translation>
+<translation id="1383876407941801731">Axtar</translation>
+<translation id="141901961143729572">Fikirlərinizi paylaşın</translation>
+<translation id="3014898883841035872">Pəncərəni paylaşmaq üçün Sistem Ayarlarında MDR Browser üzrə ekranın qeydə alınmasına icazə verin.</translation>
+<translation id="1478370723027452770">Sınaq üçün Chrome ilə bağlı kömək alın</translation>
+<translation id="1214977552553768679"><ph name="DEVICE" /> cihazından yadda saxlanmış məlumatları və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="1497802159252041924">Quraşdırma xətası: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Bu səhifə qorunur</translation>
+<translation id="6321021329965898183">MDR Browser tabı paylaşın</translation>
+<translation id="1254839803698561600">MDR Browser-a daxil olun</translation>
+<translation id="1547469039832541117">Vurğulanan tapşırığı sonlandırır.</translation>
+<translation id="8318946571528090914">MDR Browser-u bərkidin</translation>
+<translation id="1572572333538561328">Sİ rejimində axtarışı yenidən açın</translation>
+<translation id="6879635540030952554">MDR Browser-un güvənlik alətləri</translation>
+<translation id="534804848199726380">MDR Browser Parol Meneceri datanızı silmək istəyir. İcazə vermək üçün Windows parolunu yazın.</translation>
+<translation id="3049554636540812050">Deaktiv olduqda MDR Browser cihazdakı Sİ modellərini silir və onları yenidən endirmir. Bəzi saytlar və MDR Browser funksiyaları işləməyə bilər.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Administrator güncəlləməni tətbiq etmək üçün MDR Browser'u yenidən başlatmanızı tələb edir}=1{Administrator güncəlləməni tətbiq etmək üçün MDR Browser'u yenidən başlatmanızı tələb edir. Anonim pəncərəniz yenidən açılmayacaq.}other{Administrator güncəlləməni tətbiq etmək üçün MDR Browser'u yenidən başlatmanızı tələb edir. # Anonim pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="8456559974742426437">MDR Browser'da əsas məxfilik və təhlükəsizlik nəzarətlərini nəzərdən keçirin</translation>
+<translation id="1640672724030957280">Endirilir...</translation>
+<translation id="1648201623125974721">Yeni ikona, eyni qısayol: Kontekstual tapşırıqlar ilə axtarış edərkən sual vermək üçün klikləyin.</translation>
+<translation id="1665602916345474427"><ph name="USER_NAME" />, <ph name="USER_EMAIL" /> olaraq daxil olmusunuz, üzvlük. Hesab menyusunu açın</translation>
+<translation id="2156277572695307885">İstənilən vaxt mesaj, sənəd və digər tətbiqlərdəki keçidlərə kliklədikdə MDR Browser-dan istifadə edə bilərsiniz. Tapşırıq panelinə də bərkidiləcək.</translation>
+<translation id="1709772298389099340"><ph name="BROWSER_NAME" /> üçün artırılmış imtiyazlar təmin edir.</translation>
+<translation id="1722488837206509557">Bu, əlçatan cihazlardan seçim etmək və oradakı kontenti göstərmək imkanı verəcək.</translation>
+<translation id="6618702351245128674">MDR Browser tezliklə baxış datasını siləcək</translation>
+<translation id="4343972904694521711">MDR Browser naviqasiyaları HTTPS-ə təkmilləşdirməyə cəhd edəcək</translation>
+<translation id="7839153580401444210">Təmizlənmiş MDR Browser datası</translation>
+<translation id="7191277370258965214">MDR Browser <ph name="REMAINING_TIME" /> sonra yenidən başladılacaq</translation>
+<translation id="1543444293022835382">HTTPS əlçatan olmadıqda MDR Browser xəbərdarlıq etmədən təhlükəli bağlantı istifadə edəcək</translation>
+<translation id="5296366705444436189">MDR Browser'a fonda işləməyə icazə verin</translation>
+<translation id="336344127903559756">Onları istənilən vaxt silə bilərsiniz. Sayt və ya funksiya tələb etdikdə MDR Browser onları avtomatik olaraq yenidən endirə bilər.</translation>
+<translation id="7811504829675422817">Sürətli giriş üçün MDR Browser-u tapşırıqlar panelinizə bərkitmək məqsədilə Windows bildirişində <ph name="BEGIN_BOLD" />Bəli<ph name="END_BOLD" /> seçiminə klikləyin.</translation>
+<translation id="3706673125080443653">MDR Browser'u yenidən quraşdırın</translation>
+<translation id="4124052492501408608">Telefonunuzdakı MDR Browser tətbiqi ilə istənilən vaxt, istənilən yerdə MDR Browser-un ən yaxşı təhlükəsizlik funksiyalarını əldə edin</translation>
+<translation id="5058295025337433805">MDR Browser cəhd edir: <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> artıq daxil olub. Axtarışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. <ph name="DEVICE" /> cihazından artırmalarınızı və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="8564180564729692368">Növbəti dəfə <ph name="DEVICE_TYPE" /> cihazında MDR Browser-u açdığınız zaman Google Parol Menecerindən istifadə etmək üçün göstəriş görəcəksiniz.</translation>
+<translation id="4132438722349469292">Əlfəcinlərə əlavə etdiyiniz saytlara hər zaman qayıtmaq üçün telefonunuzun kamerası ilə QR kodunu skan edərək MDR Browser-a daxil olun.</translation>
+<translation id="1838374766361614909">Axtarışı təmizləyin</translation>
+<translation id="3172024106507003472">Baxış datasını yalnız bu cihazdan silib, Google Hesabında saxlamaq üçün <ph name="BEGIN_LINK" />MDR Browser-dan çıxın<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Yolda olarkən yeni tab qrupları açmaq və ya yaratmaq üçün telefonunuza MDR Browser endirin.</translation>
+<translation id="1858576284142106424">Axtarış üzrə Sİ rejimini bağlayın</translation>
+<translation id="1862852878885210965">Şəkil Axtarışı ilə axtarın</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> artıq daxil olub. Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. <ph name="DEVICE" /> cihazından əlfəcinlərinizi və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="1871615898038944731"><ph name="DEVICE_TYPE" /> cihazı güncəldir</translation>
+<translation id="1880495786739455486">Axtarış edərkən sual vermək üçün Axtarışı yan paneldə yenidən aça bilərsiniz</translation>
+<translation id="1880677175115548835">Mətn seçin</translation>
+<translation id="188102464690227119">Alətlər panelindəki "Yan paneldə axtarın" düyməsinin yeni ikonu var. Yan paneldə Axtarış ilə axtarış edərkən sual vermək üçün ona klikləyin.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> - Bu tabı Axtarış ilə paylaşırsınız</translation>
+<translation id="1113868051057028281">MDR Browser arxa fon fəaliyyətini, habelə rahat sürüşdürmə və video çərçivə səviyyəsi kimi vizual effektləri məhdudlaşdırmaqla batareya enerjisinə qənaət edir. <ph name="BEGIN_LINK" />Enerjiyə Qənaət haqqında ətraflı məlumat<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">MDR Browser Güncəlləyici Xidməti</translation>
+<translation id="2262848671098199773">MDR Browser cavab vermir. İndi yenidən başladılsın?</translation>
+<translation id="7485451158455392742">Təşkilatınız, <ph name="MANAGER" />, MDR Browser-a daxil olmağınızı tələb edir</translation>
+<translation id="193439633299369377">Güncəlləşmənin tətbiq olunması üçün ChromiumOS yenidən başladılmalıdır.</translation>
+<translation id="6367536086705237008">Bu fayl növü adətən endirilmədiyi və təhlükəli ola biləcəyi üçün MDR Browser endirməni blokladı</translation>
+<translation id="2884488166854331609">MDR Browser defolt brauzeri müəyyən edə və ya ayarlaya bilmir</translation>
+<translation id="197326043290947695">Şəkil Axtarışı ilə daha səmərəli şəkildə axtarın</translation>
+<translation id="3094253319369627107">MDR Browser-un bəzi faylları bloklama səbəbini öyrənin, yeni tabda açılır</translation>
+<translation id="5895746405418044543">MDR Browser proqram təminatını güncəl saxlayır. Bu xidmət deaktiv edilərsə və ya dayandırılarsa, MDR Browser proqram təminatınız güncəl saxlanılmayacaq, yəni yarana biləcək təhlükəsizlik problemləri aradan qaldırıla bilməz və funksiyalar işləməyə bilər. Bu xidmət ondan istifadə edən MDR Browser proqram təminatı olmadıqda özünü sistemdən silir.</translation>
+<translation id="4791392711449420091">1 element cihazdan silinəcək. Sonradan datanızı bərpa etmək üçün <ph name="USER_EMAIL" /> kimi MDR Browsera daxil olun.</translation>
+<translation id="2018879682492276940">Quraşdırma alınmadı. Yenidən sınayın.</translation>
+<translation id="2039417478970545937">Ayarlar.</translation>
+<translation id="1406342336096971962">Google xidmətlərində daha çox fərdiləşdirilmiş təcrübə üçün MDR Browser tarixçəsinin daxil edilib-edilməməsini seçin</translation>
+<translation id="3587237530372479969">Güclü parollar yaratmağa, onları yadda saxlamağa və avtomatik doldurmağa kömək etmək üçün MDR Browser-a daxil edilib. Asan giriş üçün qısayol əlavə edin.</translation>
+<translation id="5604971670337499479">MDR Browser-un görünüşünü dəyişmək üçün Yeni tab səhifəsində MDR Browser-u fərdiləşdirin düyməsinə klikləyin</translation>
+<translation id="8712061473643243656">Bu fayl aldadıcı olduğu və cihaza gözlənilməz dəyişikliklər edə biləcəyi üçün MDR Browser endirməni blokladı</translation>
+<translation id="7891900757353990257">Növbəti dəfə MDR Browser iOS-u açdığınız zaman <ph name="FEATURE_NAME" /> tətbiqini sınamaq üçün göstəriş görəcəksiniz.</translation>
+<translation id="8453706836856243190">Google hesabınızda yadda saxladığınız parollar və digər MDR Browser datası bu cihazdan silinəcək. Onları MDR Browser-da yenidən istifadə etmək üçün təkrar daxil olun.</translation>
+<translation id="1479086495628902491">Əvvəlcə Google Hesabınızla əlaqələndirilmiş və <ph name="DOMAIN" /> tərəfindən idarə olunmayan Gemini-a keçə bilərsiniz. Keçid üçün MDR Browser-u yenidən başlatmaq lazımdır.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{MDR Browser 1 dəqiqə istifadə edilmədikdə təşkilat baxış datasını avtomatik silir. Bura tarixçə, avtodoldurma və endirmələr daxil ola bilər. Tablar açıq qalacaq.}other{MDR Browser # dəqiqə istifadə edilmədikdə təşkilat baxış datasını avtomatik silir. Bura tarixçə, avtodoldurma və endirmələr daxil ola bilər. Tablar açıq qalacaq.}}</translation>
+<translation id="2126108037660393668">Endirilmiş fayl doğrulanmadı.</translation>
+<translation id="2135919691573380097">Bu saytı şikayət edin</translation>
+<translation id="2137162749895930932">Tərcümə ekranını bağlayın</translation>
+<translation id="2147218225094845757">Yan paneli gizlədin</translation>
+<translation id="7069795413214541464">Sayt güvənli bağlantı istifadə etmədiyi və bu fayla müdaxilə edilmiş ola biləcəyi üçün MDR Browser endirməni blokladı</translation>
+<translation id="2170098639895543546">Səhifədə istədiyinizi seçin</translation>
+<translation id="2798992010001078315">MDR Browser'u fərdiləşdirin</translation>
+<translation id="2174917724755363426">Quraşdırma tamamlanmayıb. Ləğv etmək istədiyinizə əminsiniz?</translation>
+<translation id="4445530672692114849">MDR Browser - Şəbəkəyə Giriş - <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Yeniləmə yoxlaması xətası: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Bütün cihazlarınızda MDR Browser-da eyni hesabdan istifadə etdiyiniz zaman daha çox datanızı əldə edə və qaldığınız yerdən davam edə bilərsiniz.</translation>
+<translation id="7752509623162897701">Hesabı MDR Browser-dan silin</translation>
+<translation id="2199625713624030299">Chrome-da axtarışı bağlayın</translation>
+<translation id="5389366791365237308">MDR Browser-u digər tətbiqlərdən təcrid edin</translation>
+<translation id="5263283278313969223">iOS üçün MDR Browser-da Qabaqcıl Güvənli Baxış ilə yolda daha təhlükəsiz olun</translation>
+<translation id="8893729931872411303">Təhlükəli sayt. MDR Browser bildirişləri sildi.</translation>
+<translation id="2236949375853147973">Fəaliyyətim</translation>
+<translation id="3233885221498550047">Ünvanları və s. datanı bütün cihazlarınızda əldə etmək üçün MDR Browser-a daxil olun. Daxil olduqdan sonra bu ünvan Google Hesabında yadda saxlanılacaq.</translation>
+<translation id="9129836169272196691">MDR Browser-dakı bacarıqlar</translation>
+<translation id="2283803047247799269">Bu tabı Şəkil Axtarışı ilə axtarın</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser brauzeri yavaşladan tabı durdurmağı tövsiyə edir}other{MDR Browser brauzeri yavaşladan tabları durdurmağı tövsiyə edir}}</translation>
+<translation id="2307973900865360088">Dokda saxlayın</translation>
+<translation id="4118666591665214386">URL'ləri MDR Browser'da saxlanılan təhlükəli saytların siyahısı ilə yoxlayır Sayt parolunuzu oğurlamağa çalışdıqda və ya zərərli fayl endirdiyinizdə MDR Browser səhifə məzmunundan kiçik nümunələr də daxil olmaqla, URL'ləri Təhlükəsiz Baxışa göndərə bilər.</translation>
+<translation id="2356070529366658676">Soruşun</translation>
+<translation id="2359808026110333948">Davam edin</translation>
+<translation id="1420061238327994722">"<ph name="EXTENSION_NAME" />" artırması MDR Browser-a daxil olmağınızı istəyir</translation>
+<translation id="865821618168389853">Tətbiqlər üçün arxa fonda işləyən MDR Browser-u deaktiv edin</translation>
+<translation id="6929378024717533467"><ph name="USER_EMAIL_ADDRESS" /> kimi bu artırmanı istifadə etmək üçün MDR Browser-a daxil olun.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{Bir və ya bir neçə MDR Browser artırması 1 HID cihazına daxil olurdu}=1{Bir və ya bir neçə MDR Browser artırması 1 HID cihazına daxil olur}other{Bir və ya bir neçə MDR Browser artırması # HID cihazına daxil olur}}</translation>
+<translation id="6368133008740859228">MDR Browser bu sayt üçün kamera və mikrofon icazəsi tələb edir</translation>
+<translation id="2403703063067034158">Başlatma xətası: başqa ayarlama nümunəsi icra edilir. Sonra yenidən cəhd edin.</translation>
+<translation id="5149266497168443494"><ph name="DEVICE_TYPE" /> cihazındakı MDR Browser tətbiqi ilə MDR Browser-un təhlükəsizlik imkanlarından istənilən vaxt, istənilən yerdə istifadə edin</translation>
+<translation id="8416334126710956851">İstənilən tətbiqdəki keçidləri MDR Browser-da açın və brauzeri tapşırıqlar panelində əlçatan saxlayın</translation>
+<translation id="6792147041319935247">Sürətli icmal əldə etmək və əlavə suallar vermək məqsədilə bu sənədi MDR Browser-da Gemini ilə paylaşmaq üçün İcmallaşdırın düyməsinə klikləyin</translation>
+<translation id="4680746844161906720"><ph name="BEGIN_LINK" />MDR Browser alətləri ilə<ph name="END_LINK" /> təhlükəsiz nəzər sala və nəzarət edə bilərsiniz</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> artıq daxil olub. Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. Bütün cihazlarınızda parollarınızı və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="5397814371816504161">Yadda saxlanılmış parolları cihazlarda istifadə etmək üçün telefonunuzun kamerası ilə QR kodunu skanlayaraq MDR Browser-a daxil olun.</translation>
+<translation id="2451727308784734061">Qısayol ilə Parol menecerinə tez daxil olun. Qısayolu kompüterin əsas ekranına və ya tətbiq işəsalanına köçürə bilərsiniz.</translation>
+<translation id="4867626464662518904">MDR Browser tezliklə bağlanacaq</translation>
+<translation id="3050584701133639056">MDR Browser'da</translation>
+<translation id="2485422356828889247">Sistemdən silin</translation>
+<translation id="2513154137948333830">Yenidən yükləmə tələb edilir: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">təşkilatınız</translation>
+<translation id="2542968102051442371">Şəkil Axtarışı ilə mətn seçin</translation>
+<translation id="2890017696982075891">MDR Browser mövcud parolları əvəz etmək istəyir. İcazə vermək üçün Windows parolunu yazın.</translation>
+<translation id="6503572761154387431">MDR Browser Yardım</translation>
+<translation id="2575822587468774919">Şəkil Axtarışı ilə axtarmaq üçün istədiyinizi seçin</translation>
+<translation id="3992671939022346302">Parolları və s. datanı bütün cihazlarınızda əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="1485235422131399968">MDR Browser-u endirmək və Google Hesabınıza daxil olmaq üçün QR kodunu telefonunuzla skan edin.</translation>
+<translation id="692283369761767645">MDR Browser ilə axtarmaq üçün.</translation>
+<translation id="1413805071692217288">MDR Browser istifadəsinə davam edin</translation>
+<translation id="259935314519650377">Endirilmiş quraşdırıcı keşlənmədi. Xəta: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Sistem</translation>
+<translation id="3561677705735865333">Təşkilat əlfəcin, tarixçə və parollar kimi axtarış datasını görə və idarə edə bilər. Digər MDR Browser profillərindəki axtarış datasını görə bilməz</translation>
+<translation id="6645886649203234621">MDR Browser datasını hesabınızda (<ph name="ACCOUNT_EMAIL" />) istifadə etmək və yadda saxlamaq üçün kimliyinizi doğrulayın</translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir}=1{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Anonim pəncərəniz yenidən açılmayacaq.}other{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. # Anonim pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="6571394102541338463">MDR Browser-u başladın</translation>
+<translation id="8707953206743053999">Quraşdırma zamanı əməliyyat sistemi xətası baş verdi. MDR Browser'u yenidən endirin.</translation>
+<translation id="7224910901473611090">MDR Browser-un ölçüsü minimuma endirilmiş olsa belə, cihazınızda MDR Browser-da Gemini-dan istifadə üçün asan giriş.</translation>
+<translation id="4663146279619056668">MDR Browser Paneli</translation>
+<translation id="2905102002497789127">Əlavə təhlükəsizlik üçün, MDR Browser datanızı şifrələyəcək.</translation>
+<translation id="3433689945358025278">Parolları, əlfəcinləri və s. datanı bütün cihazlarınızda əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="2738871930057338499">İnternetə qoşulmaq olmur. HTTP 403 qadağan edilib. Proksi konfiqurasiyasını yoxlayın.</translation>
+<translation id="2753623023919742414">Klikləyərək axtarın</translation>
+<translation id="5649126791327332810">MDR Browser-u defolt PDF görüntüləyicisi kimi təyin edin</translation>
+<translation id="8849582027716345760">Bu artırmada zərərli proqram var və təhlükəlidir. Onu MDR Browser-dan silin ki, daxil olduğunuz saytlardakı dataya, o cümlədən şəxsi məlumatlara baxa və onları dəyişə bilməsin.</translation>
+<translation id="2799223571221894425">Yenidən başladın</translation>
+<translation id="4694375817868962056">Sizin MDR Browser</translation>
+<translation id="2816462166102338036">Bu videonu Şəkil Axtarışı ilə axtarın</translation>
+<translation id="7012405357604721806">Xəbərdarlıq: MDR Browser artırmaların brauzer tarixçənizi qeydə almasının qarşısını ala bilməz. Bu artırmanı Təcrid rejimində deaktiv etmək üçün bu seçimi silin.</translation>
+<translation id="2841525013647267359">Mənbə dil:</translation>
+<translation id="2846251086934905009">Quraşdırma xətası: Quraşdırıcı prosesi tamamlanmadı. Quraşdırma dayandırıldı.</translation>
+<translation id="6209428693285460773">Daxil olduğunuzda MDR Browser'da sizi qoruyur və digər Google tətbiqlərində təhlükəsizliyinizi artırmaq üçün istifadə edilə bilər</translation>
+<translation id="2885378588091291677">Tapşırıq Meneceri</translation>
+<translation id="731281995255631640">MDR Browser haqqında</translation>
+<translation id="2915996080311180594">Sonra yenidən başladın</translation>
+<translation id="7197557718896338428">Data parol ifadəsi ilə şifrələnib. Google Hesabında MDR Browser datasını istifadə etmək və yadda saxlamaq üçün onu daxil edin.</translation>
+<translation id="2945997411976714835">Quraşdırma xətası: Quraşdırıcı prosesini başlatmaq mümkün olmadı.</translation>
+<translation id="3689365281557226329">iOS-da MDR Browser üçün yadda saxlanmış parollardan istifadə edərək saytlara daha sürətli daxil olun</translation>
+<translation id="1284854116743124470">Təşkilatınız MDR Browser-u idarə edir</translation>
+<translation id="2630340172486892304">MDR Browser güncəldir</translation>
+<translation id="5039321609912184708">Sayt parolunuzu oğurlamağa çalışdıqda və ya zərərli fayl endirdiyinizdə MDR Browser səhifə məzmunundan kiçik nümunələr də daxil olmaqla, URL'ləri Təhlükəsiz Baxışa göndərə bilər</translation>
+<translation id="2198585458398120469">Onlayn təhlükəsizliyinizi valideyninizin seçimləri ilə qorumaq üçün MDR Browser-a daxil olun</translation>
+<translation id="9120056894895952067">MDR Browser-un yaddaşını kompüterinizdəki digər tətbiqlərdən qoruyur.</translation>
+<translation id="3003694935412297923">Bütün tapşırıqlar</translation>
+<translation id="8031159123173469205">{count,plural, =1{Müəyyən datanın Google Hesabınızda yadda saxlanılması və bütün cihazlarda istifadə edilməsi üçün MDR Browser kimliyinizi doğrulamalıdır. İndi çıxsanız, bu data (1 element) silinəcək.}other{Müəyyən datanın Google Hesabınızda yadda saxlanılması və bütün cihazlarda istifadə edilməsi üçün MDR Browser kimliyinizi doğrulamalıdır. İndi çıxsanız, bu data ({count} element) silinəcək.}}</translation>
+<translation id="3902776025902467862">MDR Browser-da yeni tabda <ph name="URL" /> açın.</translation>
+<translation id="8752627756707493907">Bütün cihazlarda artırmaları və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="474655906279130804">Xrom durub ...</translation>
+<translation id="3038232873781883849">Quraşdırılması gözlənilir...</translation>
+<translation id="3045032126857188731">Tərcümə edilmiş dil: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Rəy dialoqunu bağlayın</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> artıq daxil olub. Axtarışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. <ph name="DEVICE" /> cihazından oxu siyahınızı və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="5269156113091689485">Digər MDR Browser profilləri</translation>
+<translation id="2464420885801058130">Artırmalar MDR Browser-u fərdiləşdirməyə imkan verən əlavələrdir. Artırmalar nizamlı qalmaqdan tutmuş gündəlik tapşırıqları sadələşdirməyə qədər MDR Browser-u özünüzə uyğunlaşdırmağa kömək edir.</translation>
+<translation id="6007550551556665862">Qəza raportlarını və <ph name="UMA_LINK" /> linkini Google'a göndərməklə MDR Browser'un daha keyfiyyətli olmasına yardım olun</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{Bir və ya bir neçə MDR Browser artırması 1 USB cihazına daxil olurdu}=1{Bir və ya bir neçə MDR Browser artırması 1 USB cihazına daxil olur}other{Bir və ya bir neçə MDR Browser artırması # USB cihazına daxil olur}}</translation>
+<translation id="656864492553740065"><ph name="DEVICE" /> cihazından oxu siyahısı və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="5337356016664705072">MDR Browser tarixçəsi</translation>
+<translation id="5301393738310796504">Quraşdırıcı arxivi dekompres edə bilmədi. MDR Browser'u yenidən endirməyiniz xahiş olunur.</translation>
+<translation id="310459126943037700">Tapşırıq(lar) sonlandırılmadı.</translation>
+<translation id="7444714569515977681">Parollarınızı, əlfəcinlərinizi və tarixçənizi cihazlar arasında mükəmməl şəkildə sinxronlaşdırın. Defolt brauzerinizi MDR Browser-a güncəlləməklə bildiyiniz və sevdiyiniz funksiyalara asanlıqla daxil olun.</translation>
+<translation id="655491730723969740">MDR Browser mikrofonunuzu istifadə edir.</translation>
+<translation id="3137969841538672700">Sürüşdürərək axtarın</translation>
+<translation id="515084003485441036">Bu tab əlavə resurslardan istifadə edir. Performansı təkmilləşdirmək üçün MDR Browser-a onu deaktiv etmək imkanı verin.</translation>
+<translation id="5623295609630032409">Ekranı paylaşmaq üçün Sistem Ayarlarında MDR Browser üzrə ekranın qeydə alınmasına icazə verin</translation>
+<translation id="4670188058545312707">MDR Browser'u yenidən başladın</translation>
+<translation id="3161522574479303604">Bütün dillər</translation>
+<translation id="6806397034627088611">Linki Gizli MDR Browser Pəncərəsində açın</translation>
+<translation id="3183555099201190073">İstənilən tabdan Axtarışa daxil olun</translation>
+<translation id="8023215668761228298">Yeni MDR Browser profilinizi fərdiləşdirin</translation>
+<translation id="7262499536803365026">Tabları dəyişmədən Sİ rejimi ilə söhbətə davam edə bilərsiniz. Başlamaq üçün MDR Browser-a daxil olun. Bütün cihazlarınızda parollarınızı və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="3379903171742060925">Sonra MDR Browser formaları avtomatik doldurmaq üçün yadda saxlanmış məlumatdan istifadə etmək istəyib-istəmədiyinizi soruşa bilər</translation>
+<translation id="3973309655529494472">MDR Browser öz data direktivini oxuya və yaza bilməz:  <ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376"><ph name="DEVICE" /> cihazından artırmaları və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{MDR Browser üçün yeni güncəllənmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək. İzolə edilmiş pəncərəniz yenidən açılmayacaq.}other{MDR Browser üçün yeni güncəllənmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək. # İzolə edilmiş pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="3286538390144397061">İndi yenidən başladın</translation>
+<translation id="6029927841294050172">Google API açarları çatışmır. MDR Browser'un bəzi funksionallığı deaktiv ediləcək.</translation>
+<translation id="8365101736791205358">MDR Browser bağlı olduqda arxa fon tətbiqləri işləsin?</translation>
+<translation id="3154978389047687165">MDR Browser təhlükəli bağlantı ilə sayt yükləməzdən əvvəl xəbərdarlıq edəcək</translation>
+<translation id="3352986031709923790">axtarış sahəsinin yuxarı sağ küncü: <ph name="RIGHT" />% sağ, <ph name="TOP" />% yuxarı</translation>
+<translation id="6849163490687420204">Hesabdakı MDR Browser datası</translation>
+<translation id="2456438712786658624">Telefonda MDR Browser ilə parollardan istifadə edin</translation>
+<translation id="3387527074123400161">ChromiumOS</translation>
+<translation id="1535298790988178149">Mövcud MDR Browser profilinə keçirilsin?</translation>
+<translation id="3412460710772753638">Bu cihazda Parol Menecerində</translation>
+<translation id="4174158660128257296"><ph name="DEVICE" /> cihazından əlfəcinləri və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="3438772217992559640">Bu tabı Şəkil Axtarışı ilə axtarın</translation>
+<translation id="7209019370581845850">Telefonda MDR Browser ilə qabaqcıl güvənli baxışı genişləndirin</translation>
+<translation id="8180822627899084651">MDR Browser sizin üçün hazırlanır...</translation>
+<translation id="2061704242949199267"><ph name="ITEMS_COUNT" /> element bu cihazdan silinəcək. Sonradan datanızı bərpa etmək üçün MDR Browsera <ph name="USER_EMAIL" /> kimi daxil olun.</translation>
+<translation id="6145005470318763610"><ph name="SHORTCUT" /> MDR Browser profilləri arasında keçid edə bilər</translation>
+<translation id="4292802680189097908">Bütün MDR Browser pəncərələrini bağlayın və yenidən cəhd edin.</translation>
+<translation id="4776455890940056665">Pəncərəni paylaşmaq üçün Sistem Ayarlarında MDR Browser üzrə ekranın qeydə alınmasına icazə verin</translation>
+<translation id="7180124689052054715"><ph name="EXISTING_USER" /> artıq giriş edib.  Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun.</translation>
+<translation id="1687901521066865822">Mobil cihazlarda MDR Browser brauzerini endirmək üçün QR kodu</translation>
+<translation id="8673161739488428094">Ekranı paylaşmaq üçün Sistem Ayarlarında MDR Browser üçün ekranın qeydə alınmasına icazə verin.</translation>
+<translation id="3597003331831379823">Artırılmış imtiyazlar ilə ayarlamanı işə salmaq alınmadı. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">MDR Browser-a daxil olun</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Üzvlük.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{MDR Browser üçün yeni güncəlləmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək.}=1{MDR Browser üçün yeni güncəlləmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək. Anonim pəncərəniz yenidən açılmayacaq.}other{MDR Browser üçün yeni güncəlləmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək. # Anonim pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="3667616615096815454">Quraşdırmaq olmur. Tətbiq serverə məlum deyil.</translation>
+<translation id="859996714801708641">Google Hesabındakı bütün MDR Browser datasını şifrələmək üçün <ph name="BEGIN_LINK" />öz parol ifadələrinizdən<ph name="END_LINK" /> istifadə edin. Google Pay-dən ödəniş metodu və ünvanlar şifrələnməyəcək. MDR Browser-dan brauzer tarixçəsi sinxronlaşdırılmayacaq.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser'u yenidən başlatmanızı tələb edir}=1{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser'u yenidən başlatmanızı tələb edir. Anonim pəncərəniz yenidən açılmayacaq.}other{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser'u yenidən başlatmanızı tələb edir. # Anonim pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="7494440066974007215">Linki yeni MDR Browser tabında açın</translation>
+<translation id="1142432405964005937">Fərdiləşdirmə və digər məqsədlər üçün MDR Browser və digər Google xidmətlərini əlaqələndirin</translation>
+<translation id="3729187154190517324">"Tab və daha çoxunu əlavə edin" düyməsi vasitəsilə bir neçə tab, fayl və alət əlavə etməklə axtarışınızı dərinləşdirin.</translation>
+<translation id="3751920144677881410">Alətlər panelindəki "Axtarış yan paneli" düyməsindən istifadə edərək axtarış zamanı sual vermək üçün Axtarış yan panelini yenidən aça bilərsiniz</translation>
+<translation id="1966673974663065668">MDR Browser profillərini idarə edin</translation>
+<translation id="6138388086943962167">MDR Browser-un bəzi endirmələri bloklama səbəbini öyrənin</translation>
+<translation id="1771746530083306946">Cihaz yaddaşından istifadə edir. MDR Browser istifadə olunmayan Sİ modellərini 45 gündən sonra və ya yaddaş az olduqda silir</translation>
+<translation id="2618897748276260147">Nəzərdən keçirilməli məqam olsa, MDR Browser sizə bildirəcək</translation>
+<translation id="2064246880163605640">Tez yüklənməsi üçün MDR Browser daxil ola biləcəyiniz səhifələri əvvəlcədən yükləyir</translation>
+<translation id="3810973564298564668">İdarə edin</translation>
+<translation id="322671736171207869">Yadda saxlanmış parolları istifadə etmək üçün QR kodunu izləyin, iOS üçün MDR Browser endirin və Google Hesabına daxil olun</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> - MDR Browser</translation>
+<translation id="846941845342688853">Bütün cihazlarda əlfəcinləri və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. İzolə edilmiş pəncərəniz yenidən açılmayacaq.}other{Administrator bu güncəlləməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. # İzolə edilmiş pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="3885770153807205175">Dil seçicisi</translation>
+<translation id="1549240839292824457">MDR Browser'u fərdiləşdirin və nəzarət edin. Buna baxmalısınız - ətraflı məlumat üçün klikləyin.</translation>
+<translation id="3892148308691398805">Mətni kopyalayın</translation>
+<translation id="6058090227653357262">Bu artırma Chrome Veb Dükanı siyasətini pozur və təhlükəli ola bilər. Onu MDR Browser-dan silin ki, daxil olduğunuz saytlardakı dataya, o cümlədən şəxsi məlumatlara baxa və onları dəyişə bilməsin.</translation>
+<translation id="3909954316701345612">Yeni ikon, eyni qısayol: Axtarış paneli ilə axtarış edərkən sual vermək üçün klikləyin.</translation>
+<translation id="3941890832296813527">Quraşdırma xətası: Quraşdırıcı fayl adı yanlışdır və ya dəstəklənmir.</translation>
+<translation id="8584764500664713471">MDR Browser parolları kopyalamağa çalışır. Buna icazə vermək üçün Windows parolunuzu yazın.</translation>
+<translation id="8416331904807454488">Bütün cihazlarda yadda saxlanan məlumatları və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="5394481518945856987">Bu idarə olunan brauzer <ph name="DOMAIN" /> tərəfindən iş üçün ayarlanmış Gemini-dan istifadə edə bilər. O, məlumat tapa və təşkilatın faylları və xidmətləri əsasında cavablar təqdim edə bilər. Keçid üçün MDR Browser-u yenidən başlatmaq lazımdır.</translation>
+<translation id="395904275706073188">Qorunan səhifələri oxumaq mümkün deyil. Fərqli səhifə yoxlayın.</translation>
+<translation id="9197657550793246813">MDR Browser-un təhlükəsizlik təminatı haqqında</translation>
+<translation id="3967822245660637423">Endirmə tamamdır</translation>
+<translation id="5903393561386185025">Ünvan zolağına və ya axtarış xanasına yazdığınız zaman MDR Browser təkliflər təqdim etmək üçün yazdıqlarınızı təşkilatın axtarış, Sİ və agent alətlərinə göndərir.</translation>
+<translation id="3975724895399328945">Sınaq üçün Google Chrome haqqında</translation>
+<translation id="399788104667917863">Alətlər panelinə bərkidin</translation>
+<translation id="4016217212818346953">Parol Meneceri ilə təhlükəsizliyinizi təmin edin</translation>
+<translation id="4022972681110646219">Ekranı tərcümə edin</translation>
+<translation id="4023601594785368013">Orijinal dil: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">MDR Browser-da istənilən tətbiqdən linkləri açın. Asan giriş üçün o, işləmə panelinə bərkidilir.</translation>
+<translation id="2690749336038562525"><ph name="BEGIN_LINK" />Cari ayarları<ph name="END_LINK" /> bildirməklə Chormium'u təkmilləşdirməyə kömək edin</translation>
+<translation id="4055805654398742145">Parol Meneceri</translation>
+<translation id="4062925381179797083">Alətlər panelindəki "Axtarış paneli" düyməsinin yeni ikonu var. Axtarış paneli ilə axtarış edərkən sual vermək üçün ona klikləyin.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{MDR Browser 1 dəqiqə istifadə edilmədikdə təşkilat onu avtomatik bağlayır. Baxış datası silinir. Bura tarixçə, avto doldurma və endirmələr daxil ola bilər.}other{MDR Browser # dəqiqə istifadə edilmədikdə təşkilat onu avtomatik bağlayır. Baxış datası silinir. Bura tarixçə, avto doldurma və endirmələr daxil ola bilər.}}</translation>
+<translation id="5069381938622488898">MDR Browser Anonim</translation>
+<translation id="6315903673430525284">MDR Browser haqqında səhifəsinə keçin</translation>
+<translation id="5756699027694211259">Brauzerə yeni görünüş tətbiq etmək üçün MDR Browser-u fərdiləşdirin</translation>
+<translation id="7076739473598670131">MDR Browser-u fərdiləşdirin</translation>
+<translation id="4148957013307229264">Quraşdırılır...</translation>
+<translation id="201672634609022878">Təhlükəsizliyi təmin etmək üçün MDR Browser-u güncəlləyin</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> - Şəbəkəyə Giriş - MDR Browser</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> artıq daxil olub. Axtarışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. Bütün cihazlarınızda oxu siyahınızı və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="6069926468739824214">MDR Browser üçün möhtəşəm tətbiqlər, oyunlar, artırmalar və temalar kəşf edin.</translation>
+<translation id="8957046193922728382">Bu artırmanı və digərlərini bütün kompüterlərinizdə əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="4488910921611093539">Onlayn təhlükəsizliyinizi valideyninizin seçimləri ilə qorumaq üçün artıq <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olduğunuz MDR Browser profilinə keçin</translation>
+<translation id="4222932583846282852">Ləğv edilir...</translation>
+<translation id="4224210481850767180">Quraşdırma ləğv edildi.</translation>
+<translation id="1334448238760841014">Standart qoruma ilə müqayisədə saytlardan daha çox data təhlil edərək təhlükəli, hətta Google-un bilmədiyi saytlar haqqında xəbərdar edir. MDR Browser xəbərdarlıqlarını ötürə bilərsiniz.</translation>
+<translation id="2106283763935989209">MDR Browser-dan çıxın</translation>
+<translation id="105379758786178132">MDR Browser ilə yardım alın</translation>
+<translation id="4275788652681621337">Yan paneli bağlayın</translation>
+<translation id="4281844954008187215">Xidmət Şərtləri</translation>
+<translation id="5021133987729193121">Naməlum xəta üzündən quraşdırmaq alınmadı. Əgər MDR Browser hazırda işləyirsə, lütfən, qapadın və yenidən cəhd edin.</translation>
+<translation id="3288435999126552884">Parolları MDR Browser-dan eksport edin</translation>
+<translation id="4304713468139749426">Parol Meneceri</translation>
+<translation id="4334241893986177674">Bu skrinşotu axtarın</translation>
+<translation id="2100622604519138193">Windows işə düşdükdə MDR Browser-u işə salın</translation>
+<translation id="4400772909124543403">Güncəllənmə əlçatan deyil</translation>
+<translation id="7845259862053543963">MDR Browser'dan istənilən halda çıxılsın?</translation>
+<translation id="4413205837991854510">Şəkil Axtarışı qısayolunu həmişə göstərin</translation>
+<translation id="1485369995412601905">MDR Browser'a Arxa Fonda İşləmək İcazəsi Verin</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser onu silməyinizi tövsiyə edir. <ph name="BEGIN_LINK" />Dəstəklənən artırmalar haqqında ətraflı məlumat əldə edin<ph name="END_LINK" />}other{MDR Browser onları silməyinizi tövsiyə edir. <ph name="BEGIN_LINK" />Dəstəklənən artırmalar haqqında ətraflı məlumat əldə edin<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Fərdiləşdirin və MDR Browser'u kontrol edin</translation>
+<translation id="4427306783828095590">Təkmil qoruma ilə fişinq və zərərli proqramların bloklanması üçün daha çox iş görülür</translation>
+<translation id="4434353761996769206">Quraşdırıcı xətası: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> MDR Browser-u idarə edir</translation>
+<translation id="2882173109344517905">MDR Browser profili əlavə edin</translation>
+<translation id="4447409407328223819">Sınaq üçün Chrome haqqında</translation>
+<translation id="3301434841985579173">Google Hesabında MDR Browser datasını istifadə etmək və saxlamaq üçün parol ifadəsi daxil edin</translation>
+<translation id="4493028449971051158">Başlatma xətası: quraşdırıcını administrator kimi işə salın.</translation>
+<translation id="4501471624619070934">Bu ölkədə giriş məhdudlaşdırıldığı üçün quraşdırma alınmadı.</translation>
+<translation id="503112054478658818">Bu artırma datanın toplanma və istifadə qaydası kimi məxfilik təcrübələrini dərc etməyib. MDR Browser onu silməyinizi tövsiyə edir.</translation>
+<translation id="1757739158539396408">MDR Browser'a xoş gəlmisiniz; yeni brauzer pəncərəsi açılıb</translation>
+<translation id="322192317743646663">MDR Browser ətrafın xəritəsini çəkmək və əllərinizi izləmək üçün icazə tələb edir</translation>
+<translation id="3658814715607415342">Artıq başqa MDR Browser profilində <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olmusunuz</translation>
+<translation id="6574428179951041348">MDR Browser səhifələri əvvəlcədən yükləyərək baxış və axtarışı sürətləndirir. <ph name="BEGIN_LINK" />Səhifələri əvvəlcədən yükləmək haqqında ətraflı məlumat<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Zərərli olduğunu düşündüyünüz saytı şikayət etdiyiniz zaman hər kəs üçün onlayn təhlükəsizliyi artırın.</translation>
+<translation id="8485859001201637411">Güvənli Baxış deaktiv olduğu və bu fayl doğrulanmadığı üçün MDR Browser endirməni blokladı</translation>
+<translation id="102490036046070606">Telefonda MDR Browser ilə Google Linzanı sınayın</translation>
+<translation id="4594305310729380060">Bu cihazda Parol Menecerinə</translation>
+<translation id="8280499656782147020">MDR Browser Tətbiqləri</translation>
+<translation id="4598116752460667024">Siyahıdan istənilən prosesi axtarın.</translation>
+<translation id="4602691126289526388">Axtarış funksiyası ilə axtarış edərkən asanlıqla suallar verin</translation>
+<translation id="1767893573208388575">Güncəllənmək üzrədir. Güncəlləşməni tamamlamaq üçün MDR Browser'u yenidən işə salın.</translation>
+<translation id="6897131831939630033">MDR Browser-un V8 mühərriki ilə saytları sürətləndirir, lakin MDR Browser-un hücumlara qarşı müqavimətini bir qədər azaldır</translation>
+<translation id="1823081020718386632">MDR Browser ilə Axtarışı açın</translation>
+<translation id="6796948664203193990">Digər tətbiqlər və ya fayllar kimi MDR Browser-dan kənar kontentin skrinşotunu paylaşın</translation>
+<translation id="335555709419943217">MDR Browser profili</translation>
+<translation id="7212283635739427532">Xəbərdarlıq: MDR Browser artırmaların brauzer tarixçənizi yazmasının qarşısını ala bilməz. Bu artırmanı Anonim rejimdə deaktiv etmək üçün bu seçimi ləğv edin.</translation>
+<translation id="7426475031302484643">MDR Browser istifadə hesabatlarını da paylaşırsınızsa, bu hesabatlara ziyarət etdiyiniz keçidlər daxil olacaq</translation>
+<translation id="4673710618874938871"><ph name="USER_NAME" /> olaraq daxil olmusunuz, üzvlük. Hesab menyusunu açın</translation>
+<translation id="3765435908332225348">Profil başqa kompüterdə başqa MDR Browser prosesi tərəfindən (<ph name="PROCESS_ID" />)istifadə olunur (<ph name="HOST_NAME" />). MDR Browser profili xəta almaması üçün qapadıb. Əgər bu profilin başqa proseslər tərəfindən istifadə olunmadığına əminsinizsə, profili blokdan çıxarın və MDR Browser'u yenidən başladın.</translation>
+<translation id="4680828127924988555">Quraşdırmanı ləğv edin</translation>
+<translation id="3381330762675307939">Müəyyən MDR Browser datası Google Hesabında yadda saxlanılmayıb. Çıxmazdan əvvəl bir neçə dəqiqə gözləyin. İndi çıxsanız, bu data silinəcək.</translation>
+<translation id="1687660168246777811">Daxil olduğunuz müddətdə MDR Browser-da Google Hesabınızdan əldə edilən parolları və s. istifadə edə bilərsiniz. <ph name="SHORTCUT" /> Google xidmətləri ayarlarınızı dəyişə bilər.</translation>
+<translation id="6684821366215134420">Kimsə bu kompüterdə <ph name="ACCOUNT_EMAIL_LAST" /> kimi MDR Browser'a daxil olub. Məlumatınızı ayrı saxlamaq üçün yeni MDR Browser istifadəçisi yaradın.</translation>
+<translation id="4724676981607797757">Dəstəklənməyən protokol xətası səbəbindən quraşdırma alınmadı.</translation>
+<translation id="2065467587095833265">MDR Browser'dan istənilən halda çıxılsın?</translation>
+<translation id="6972919806696340123">MDR Browser üçün xüsusi güvənlik güncəllənməsi indicə tətbiq edildi. Yenidən başladaraq açıq qalmış tablarınızı bərpa edə bilərsiniz.</translation>
+<translation id="3456317363952172806">Bu yaxınlarda daxil olmamısınız. MDR Browser sildi: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> və daha <ph name="COUNT" /> icazə.</translation>
+<translation id="546199343847913327">Yadda saxlanılmış MDR Browser məlumatlarınızdan daha çoxunu əldə edin</translation>
+<translation id="6655337366131331908">MDR Browser-da Gemini açıqdırsa, yeni tablar yaradılarkən yan panel açıq qalır</translation>
+<translation id="479167709087336770">Bu, Google axtarışda istifadə edilən eyni orfoqrafiya yoxlayandan istifadə edir. Brauzerdə yazdığınız mətn Google'a göndərilir. Bunu istənilən vaxt ayarlardan dəyişə bilərsiniz.</translation>
+<translation id="1074062470043687655">Hesab olmadan MDR Browser istifadə edin</translation>
+<translation id="4723346246352070488">mDNS trafikinə imkan vermək üçün MDR Browser üçün daxil olan qayda.</translation>
+<translation id="882115700940315531">&amp;MDR Browser'u Güncəlləmək üçün yenidən başladın</translation>
+<translation id="4918086044614829423">Qəbul edin</translation>
+<translation id="4918844574251943176">Şəkil kopyalandı</translation>
+<translation id="9028081038728158856">Bütün cihazlarda oxu siyahısı və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="6624170372726963896">MDR Browser arxa fon rejimindədir.</translation>
+<translation id="3357712412121675994">Klikləyərək MDR Browser giriş dialoqunu bağlayın</translation>
+<translation id="3163205996600552963">MDR Browser profilləri ilə bütün MDR Browser elementlərinizi ayıra bilərsiniz. Dostlarınız və ailəniz üçün profillər yaradın, yaxud iş və əyləncə olaraq ayırın.</translation>
+<translation id="2867563665791530360">MDR Browser-dakı Hesabınız</translation>
+<translation id="5088350632679445418">Axtarış ilə yeni mövzu başladın</translation>
+<translation id="7694469628235884236">MDR Browser əllərinizi izləmək üçün icazə istəyir</translation>
+<translation id="4412837887439157634">Bu yaxınlarda daxil olmamısınız. MDR Browser sildi: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />, <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">MDR Browser'a daxil olun</translation>
+<translation id="5174969993834422967">Adətən bildirişləri bloklayırsınız. Bu saytın sizi xəbərdar etməsi üçün məkan panelinin sağ küncündəki bildiriş işarəsinə klikləyin.</translation>
+<translation id="5174983315706567306">Kifayət qədər disk ölçüsü yoxdur.</translation>
+<translation id="5184662919967270437">Cihazınız güncəllənir</translation>
+<translation id="4732881223548539328">MDR Browser hesabı təkrar doğrulama tələb edir</translation>
+<translation id="5902606251666248063">MDR Browser hesabından çıxın</translation>
+<translation id="5234764350956374838">Kənarlaşdırın</translation>
+<translation id="5248765037108226189">Axtarış edərkən sual vermək üçün Chrome-da Axtarışı yenidən aça bilərsiniz</translation>
+<translation id="1795718903437651329">Keçidi anonim MDR Browser pəncərəsində açın</translation>
+<translation id="5251599664870628153">Alətlər panelindəki "Axtarış yan paneli" düyməsinin yeni ikonu var. Axtarış yan paneli ilə axtarış edərkən sual vermək üçün ona klikləyin.</translation>
+<translation id="5254294706894496832">Axtarış edərkən sual vermək üçün Axtarış panelini bərkidə bilərsiniz</translation>
+<translation id="3776585911507848288">Dəyişiklikləri tətbiq etmək üçün MDR Browser'u yenidən başladın</translation>
+<translation id="5328530575321866681">MDR Browser tətbiqini əldə edin</translation>
+<translation id="5794779315189846589">Anonim rejimdə nəzər saldıqda MDR Browser təhlükəli bağlantı ilə sayt yükləməzdən əvvəl xəbərdarlıq edəcək</translation>
+<translation id="3759917131288367400">MDR Browser ilə axtarın</translation>
+<translation id="4976530349758652279">MDR Browser Güncəlləyici Daxili Xidməti</translation>
+<translation id="8785702970435703454">Onları MDR Browser-da digər Gemini funksiyaları ilə birlikdə istifadə edin</translation>
+<translation id="5346389065299425353">Bir neçə tab, fayl və alət əlavə edərək axtarışı dərinləşdirin</translation>
+<translation id="3297943073712945203">MDR Browser nəzərdən keçirilməli güvənlik tövsiyələri tapdı</translation>
+<translation id="6578666477434983265">Digər MDR Browser profilləri</translation>
+<translation id="5368118228313795342">Əlavə kod: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Fərdiləşdirmə üçün MDR Browser-u Veb və Tətbiq fəaliyyətinə daxil edin</translation>
+<translation id="3695535096270971764">MDR Browser ilə axtarışı açın</translation>
+<translation id="2204145301767973622">MDR Browser-un bəzi faylları bloklama səbəbini öyrənin</translation>
+<translation id="4003411774448482947">MDR Browser güncəllənir (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> artıq daxil olub. Axtarışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. Bütün cihazlarınızda artırmalarınızı və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="4125335347095960128">MDR Browser girişinə icazə verin</translation>
+<translation id="8676776310883036707">MDR Browser'dan silin</translation>
+<translation id="4622639926532827347">Performansı azaldır, lakin MDR Browser-u hücumlara qarşı davamlı edir</translation>
+<translation id="6702144393897379516">MDR Browser'u defolt brauzer təyin edin</translation>
+<translation id="6438541570702665986">MDR Browser ilə axtarışı Windows tapşırıq panelində göstərin və klaviatura qısayolunu aktivləşdirin</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> - MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser brauzeri yavaşladan tabı durdurmağı tövsiyə edir}other{MDR Browser brauzeri yavaşladan tabları durdurmağı tövsiyə edir}}</translation>
+<translation id="6536080860521889956">MDR Browser düzgün işləməyə bilər, çünki daha Linux sistemi üzərində dəstəklənmir</translation>
+<translation id="5447409524894069858">MDR Browser bu endirməni blokladı. Çünki fayl şəxsi və sosial şəbəkə hesablarını zədələyə bilər</translation>
+<translation id="5029881908017935689">MDR Browser parolları redaktə etməyə çalışır. Buna icazə vermək üçün Windows parolunuzu yazın.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Tabın Axtarış ilə paylaşımını ləğv edin}other{# tabın Axtarış ilə paylaşımını ləğv edin}}</translation>
+<translation id="5524890928877629608">axtarış sahəsinin yuxarı sol küncü: <ph name="LEFT" />% sol, <ph name="TOP" />% yuxarı</translation>
+<translation id="1021244590469317317">PDF-ləri MDR Browser'da açın</translation>
+<translation id="5557035028197464376">Chrome-da axtarış alətlər panelinə bərkidildi!</translation>
+<translation id="4807424000515955653">Təhlükəsizlik üçün ilk dəfə daxil olduqda MDR Browser JavaScript optimallaşdırmasını deaktiv edir.
+
+Bu səhifə gözlənildiyi kimi işləmirsə, optimallaşdırmaya icazə verməyə cəhd edin.</translation>
+<translation id="4637588204431169008">Mac menyu panelində MDR Browser-da Gemini göstərilsin və klaviatura qısayolunu aktivləşdirin</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> artıq daxil olub. Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. <ph name="DEVICE" /> cihazından yadda saxlanılmış məlumatları və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="5579324208890605088">Başlatma xətası: quraşdırıcını administrator kimi deyil, adi istifadəçi kimi işə salın.</translation>
+<translation id="8794410605212679232">Defolt olaraq MDR Browser-dan istifadə edin və onu bərkidin</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Tabı Axtarış ilə paylaşın}other{# tabı Axtarış ilə paylaşın}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Administrator güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. İzolə edilmiş pəncərəniz yenidən açılmayacaq.}other{Administrator güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. # İzolə edilmiş pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="5596627076506792578">Əlavə seçimlər</translation>
+<translation id="3887521020527023889">Yeni funksiyaları və təhlükəsizlik düzəlişlərini əldən verirsiniz. MDR Browser-u güncəlləmək üçün paket menecerindən istifadə edin.</translation>
+<translation id="5608863008645990586"><ph name="DOMAIN" /> tərəfindən idarə olunan Gemini Enterprise-a keçin</translation>
+<translation id="8300809804474321524"><ph name="IMPORTANT_UPDATE" /> hazırdır. İndi yenidən başlada və ya MDR Browser-u növbəti dəfə ekranınız <ph name="IDLE_DURATION" /> aktiv və istifadəsiz qaldıqda güncəllənməyə ayarlaya bilərsiniz.</translation>
+<translation id="2348199970862031834">{0,plural, =0{MDR Browser güncəlləməsi əlçatandır}=1{MDR Browser güncəlləməsi əlçatandır}other{MDR Browser güncəlləməsi # gün ərzində əlçatan olub}}</translation>
+<translation id="983760886331266267">MDR Browser-u bağladıqda sayt datasını cihazdan silin</translation>
+<translation id="8320686815188409410">MDR Browser'u indi başladın</translation>
+<translation id="4145036144870790810">Gələcək MDR Browser güncəllənmələrini əldə etmək üçün Windows 10 versiya 1809 və ya daha yeni versiya tələb olunur. Bu kompüter Windows 10-un köhnə versiyasından istifadə edir.</translation>
+<translation id="5669863904928111203">ChromeOS köhnəlib</translation>
+<translation id="5690427481109656848">Google MMC</translation>
+<translation id="1597611097596363174">MDR Browser'u bu dildə görüntüləyin</translation>
+<translation id="569897634095159764">İnternetə qoşulmaq olmur. Proksi serveri identifikasiya tələb edir.</translation>
+<translation id="3611437007936303173">Saytlar və MDR Browser xülasələr, son redaktə, altyazılar və daha çoxu kimi funksiyalar üçün birbaşa cihazınızda işləyən Sİ-dən istifadə edə bilər. Bu, MDR Browser-da Gemini-dan ayrıdır. <ph name="BEGIN_LINK" />Cihazda Sİ haqqında ətraflı məlumat<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Alətlər panelindəki "Axtarış paneli" düyməsindən istifadə edərək axtarış zamanı sual vermək üçün Axtarış panelini yenidən aça bilərsiniz</translation>
+<translation id="8024214579254262509">MDR Browser deaktiv tabların yaddaşını boşaldır. Bu, aktiv tablara və digər tətbiqlərə daha çox kompüter resursu verir və MDR Browser-u sürətləndirir. Qayıtdığınız zaman deaktiv tablar avtomatik olaraq yenidən aktivləşir. <ph name="BEGIN_LINK" />Yaddaşa Qənaət haqqında ətraflı məlumat<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Parol ifadəsini unutsanız, yaxud bu ayarı dəyişmək istəsəniz, hesabdakı MDR Browser datasını <ph name="SETTINGS_LINK" /></translation>
+<translation id="5446592011018791035">MDR Browser-u defolt brauzer kimi təyin etməklə parollarınızı, əlfəcinlərinizi və tarixçənizi cihazlar arasında mükəmməl şəkildə sinxronlaşdırın.</translation>
+<translation id="5809516625706423866">İnternetə qoşulmaq olmur. HTTP 401 üçün icazə verilməyib. Proksi konfiqurasiyasını yoxlayın.</translation>
+<translation id="6916518169255602599">MDR Browser-un V8 mühərriki ilə saytları sürətləndirir, lakin MDR Browser-un hücumlara qarşı müqavimətini bir qədər azaldır. Bu ayar deaktivdir.</translation>
+<translation id="2755931993508597368">Google Hesabınızda MDR Browser datasından istifadə etmək və datanı yadda saxlamaq üçün MDR Browser-u güncəlləyin</translation>
+<translation id="5824893331272123205">Bu paneli yükləmək mümkün olmadı, yenidən cəhd edin</translation>
+<translation id="5840880340010374616">Axtarış panelini bağlayın</translation>
+<translation id="1285727082955518791">MDR Browser'a xoş gəlmisiniz</translation>
+<translation id="5871205389137001634">Şəkil axtarışından çıxmaq üçün klikləyin</translation>
+<translation id="923644507698181077">MDR Browser bu elementlərdə zərərli proqram olduğunu aşkar edib:</translation>
+<translation id="8635087044761476091">MDR Browser brauzerin ən təhlükəsiz ayarlara malik olub-olmadığını müntəzəm yoxlayır. Nəzərdən keçirilməli məqam olsa, sizə bildirəcəyik.</translation>
+<translation id="5895138241574237353">Yenidən başladın</translation>
+<translation id="3296543970393848202">MDR Browser-da Gemini Enterprise</translation>
+<translation id="6036443005134451447">Dələduzluq aşkarlanması kimi funksiyaları dəstəkləmək üçün MDR Browser birbaşa cihazınızdakı Sİ modellərindən istifadə edə bilər. Cihazda Sİ deaktiv olduqda bu funksiyalar işləməyə bilər. <ph name="BEGIN_LINK" />Cihazda Sİ haqqında ətraflı məlumat<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> - Şəbəkəyə Giriş</translation>
+<translation id="5906655207909574370">Güncəllənmək üzrədir! Güncəlləməni tamamlamaq üçün cihazı yenidən başladın.</translation>
+<translation id="5924017743176219022">İnternetə qoşulur...</translation>
+<translation id="5941711191222866238">Minimallaşdırın</translation>
+<translation id="7726557317006748594">MDR Browser-u özünüzə uyğunlaşdırın</translation>
+<translation id="3251536219516558689">Bu menyudan MDR Browser-da hesabınızı idarə edə bilərsiniz.</translation>
+<translation id="5960071705175224773">Ayarlarınız naməlum tətbiq tərəfindən dəyişdirildi</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{MDR Browser 1 dəqiqə istifadə edilmədikdə təşkilat onu avtomatik bağlayır.}other{MDR Browser # dəqiqə istifadə edilmədikdə təşkilat onu avtomatik bağlayır.}}</translation>
+<translation id="5990360079535151574">Alətlər panelindəki "Kontekstual tapşırıqlar" düyməsi ilə axtarış edərkən sual vermək üçün Kontekstual tapşırıqları yenidən aça bilərsiniz</translation>
+<translation id="5996342273201332056">Axtarış edərkən sual vermək üçün Axtarış yan panelini bərkidə bilərsiniz</translation>
+<translation id="6009821354356307391">Əlavə sual soruşun</translation>
+<translation id="6040143037577758943">Qapat</translation>
+<translation id="2862392938164503900">Datanı qorumaq üçün MDR Browser-un son vaxtlar daxil olmadığınız saytlardan icazələri silməsinə icazə verin. Bildirişlər dayanmır.</translation>
+<translation id="1551638000447709078">MDR Browser'də açın</translation>
+<translation id="6069027071882229820">Şəkil kimi kopiyalayın</translation>
+<translation id="1298900054569122106"><ph name="EXTENSION_NAME" /> MDR Browser'a əlavə edildi</translation>
+<translation id="6076631285161795690">Alətlər panelindəki "Chrome-da axtarış" düyməsindən istifadə edərək axtarış zamanı suallar vermək üçün Chrome-da axtarışı yenidən aça bilərsiniz</translation>
+<translation id="6090632163254655665">Axtarış yan panelini yenidən açın</translation>
+<translation id="2957574633366841632">MDR Browser'u fərdiləşdirin və idarə edin. Güncəlləmə əlçatandır.</translation>
+<translation id="9177226433421506717">Yanılı • MDR Browser bu artırmanın mənbəyini doğrulaya bilmir</translation>
+<translation id="1499777371593925736">MDR Browser-dakı hesabınız</translation>
+<translation id="6114975763361458436">Yan paneldə Axtarışı bağlayın</translation>
+<translation id="3563855669210670892">MDR Browser alətlər panelində artırmanın giriş sorğularını göstərməsinə icazə verin</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> təklükəli olduğu üçün MDR Browser onu blok etdi.</translation>
+<translation id="3382329128924824037">MDR Browser tezliklə bağlanacaq və datanı siləcək</translation>
+<translation id="4498447928743664554">Burada MDR Browser profilləri arasında keçid edə bilərsiniz</translation>
+<translation id="8542687028580250856">Kukilərə icazə versəniz, əvvəlcədən yükləmə zamanı MDR Browser onlardan istifadə edə bilər</translation>
+<translation id="6165508094623778733">Ətraflı öyrənin</translation>
+<translation id="2495656044333814094">Hesabdakı MDR Browser datasını silin</translation>
+<translation id="1134409530990669747">Bu fayl təhlükəli ola bilər<ph name="LINE_BREAK" />Parolu təqdim etsəniz, MDR Browser bu endirməni yoxlaya bilər. Fayl haqqında məlumat Google güvənli baxışa göndərilir, lakin fayl kontenti və parol cihazda qalır.</translation>
+<translation id="6182736845697986886">Yeniləmə serverində daxili xəta səbəbindən quraşdırma alınmadı.</translation>
+<translation id="8470513115801560865"><ph name="TARGET_DEVICE_NAME" /> cihazınızda MDR Browser'a daxil olduğunuza əmin olun və sonra yenidən göndərin.</translation>
+<translation id="1716912148125670157">MDR Browser-un ölçüsü minimuma endirilmiş olsa belə, istənilən yerdən axtarış edin və suallar verin. MDR Browser-un arxa fonda işləməsinə icazə verir.</translation>
+<translation id="6210269448287455102">Yan paneldə Axtarışı yenidən açın</translation>
+<translation id="2208630301808872483">Bu kompüterdə MDR Browser'um daha son versiyası var. Proqram təminatı işləmirsə, Chroimum'u sistemdən silin və yenidən cəhd edin.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser indi yenidən başlayacaq}=1{MDR Browser 1 saniyəyə yenidən başlayacaq}other{MDR Browser # saniyəyə yenidən başlayacaq}}</translation>
+<translation id="7918499345820270755">MDR Browser ekranınız istifadə edilmədikdə güncəllənəcək</translation>
+<translation id="9042200557682389945">URL'ləri MDR Browser'da saxlanılan təhlükəli saytların siyahısı ilə yoxlayır</translation>
+<translation id="1857801635321867334">MDR Browser'u defolt brauzer edin</translation>
+<translation id="6248988683584659830">Axtarış ayarları</translation>
+<translation id="5768573369106274863">MDR Browser bu Sİ modellərini avtomatik endirir və güncəlləyir</translation>
+<translation id="7202322024822237113">MDR Browser'dan çıxılsın?</translation>
+<translation id="703907233149076370">Bu tablar əlavə resurslar istifadə edir. Performansı təkmilləşdirmək üçün MDR Browser-a onları deaktiv etmək imkanı verin.</translation>
+<translation id="1300170359476082780">MDR Browser profilinizi fərdiləşdirin</translation>
+<translation id="2689165476398401510">MDR Browser profilinizə ad verin</translation>
+<translation id="70244753876328373">Artırma MDR Browser-a daxil olmağınızı istəyir</translation>
+<translation id="5051215950151668768"><ph name="FILE_NAME" /> təklükəli ola bilər, bu səbəbdən MDR Browser onu blok etdi.</translation>
+<translation id="7016591061930994904">MDR Browser kameranızı istifadə edir.</translation>
+<translation id="4376551080175541365">MDR Browser'da digər əməliyyat davam edir. Sonra yenidən cəhd edin.</translation>
+<translation id="1352812802191143512">MDR Browser-u defolt brauzeriniz kimi ayarlamaqla bildiyiniz, sevdiyiniz və etibar etdiyiniz funksiyalara asanlıqla daxil olun.</translation>
+<translation id="3626674256610131087">MDR Browser qısayolu</translation>
+<translation id="6980615641538401805">Bu fayl adətən endirilmədiyi və təhlükəli ola biləcəyi üçün MDR Browser endirməni blokladı</translation>
+<translation id="4834196391805871040">MDR Browser'u silmək istəyirsiniz?</translation>
+<translation id="6375219077595103062">Parol meneceri üçün qısayol əlavə edin</translation>
+<translation id="2904964033495792743">Davam etmək üçün MDR Browser-a <ph name="EMAIL" /> kimi daxil olun. Bu, təşkilat siyasətlərinin tətbiq edilməsini təmin edir.</translation>
+<translation id="4948733072560162079">Kompüter ekranında MDR Browser loqosu.</translation>
+<translation id="5240687994479642691">MDR Browser veb səhifələri və tətbiqləri ildırım sürəti ilə işlədən veb brauzerdir. MDR Browser sürətlidir, stabildir və istifadəyə rahatdır. MDR Browser ilə internetdən fırıldaqlardan və viruslardan uzaq şəkildə istifadə edin.</translation>
+<translation id="5165949701568372277">MDR Browser daha sürətli işləyir və JavaScript istifadə edən funksiyalar nəzərdə tutulan kimi işləməlidir (tövsiyə olunur)</translation>
+<translation id="6434631832954028336">Axtarış panelini yenidən açın</translation>
+<translation id="6436260184216827876">Şəkil Axtarışı əlçatan deyil. Sonra cəhd edin.</translation>
+<translation id="6436991218539695041">Yeni ikon, eyni qısayol: Chrome-da Axtarış ilə axtarış edərkən sual vermək üçün klikləyin.</translation>
+<translation id="6442900851116057561">ChromiumOS'i yenidən başladın</translation>
+<translation id="1453515997716216224">Tez yüklənməsi üçün MDR Browser daxil ola biləcəyiniz digər səhifələri əvvəlcədən yükləyir</translation>
+<translation id="6771314673300186309">İstənilən saytda qiymətləri izləmək və qiymət endikdə xəbərdarlıq əldə etmək üçün telefonunuza MDR Browser endirin</translation>
+<translation id="7775116937250217541">Sönülü • MDR Browser bu artırmanın mənbəyini doğrulaya bilməz</translation>
+<translation id="6496182030641285145">MDR Browser profillərinə xoş gəlmisiniz</translation>
+<translation id="7473903236736486137">Növbəti dəfə <ph name="DEVICE_TYPE" /> cihazında MDR Browser-u açdığınız zaman tab qruplarından istifadə etmək üçün göstəriş görəcəksiniz.</translation>
+<translation id="5005785708011800148">Hesabı MDR Browser-dan silin</translation>
+<translation id="6475125381371849386">Axtarış ilə yeni mövzu başladın</translation>
+<translation id="8306683386966109843">Həmçinin, MDR Browser açılanda hansı səhifənin göstərildiyini idarə edir.</translation>
+<translation id="7400108255514476582">MDR Browser'u sistemdən silin</translation>
+<translation id="8608421510168550599">Qısayollar MDR Browser-da açılır</translation>
+<translation id="6534946732446042463">Axtarış edərkən sual vermək üçün Axtarış yan panelini yenidən aça bilərsiniz</translation>
+<translation id="5053026793939249807">MDR Browser <ph name="TIMEOUT_DURATION" /> istifadə edilməsə, təşkilat onu bağlayır. Baxış datası silindi. Bura tarixçə, avto doldurma və endirmələr daxil ola bilər.</translation>
+<translation id="6556755379298048869">Klaviatura qısayolu ilə axtarın.</translation>
+<translation id="6021977453281506852"><ph name="BEGIN_LINK" />MDR Browser-un datanı məxfi saxlaması<ph name="END_LINK" /> haqqında ətraflı</translation>
+<translation id="2332704071321796726">Bu ayara edilən dəyişikliklər MDR Browser yenidən başladıqda tətbiq olunacaq.</translation>
+<translation id="4800269016600789006">MDR Browser-un əsas menyusunda Artırmalar seçiminə klikləməklə artırmalarınızı idarə edin.</translation>
+<translation id="6393793264476959215">Dəyişməklə parollara başqa MDR Browser profilindən baxa bilərsiniz</translation>
+<translation id="9138346227200750912">MDR Browser, yazı səhvlərini düzəltmək üçün mətn sahələrinə yazdığınız mətni Google'a göndərir</translation>
+<translation id="2036889132506339635">MDR Browser bildiriş ayarlarına keçin</translation>
+<translation id="6600016381025017075">Bu səhifədə istədiyinizi axtarın</translation>
+<translation id="266420772504160836">Dəyişiklikləriniz gələn dəfə MDR Browser'u başlatdıqda qüvvəyə minəcək.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Tabı Axtarış ilə paylaşın}other{# tabı Axtarış ilə paylaşın}}</translation>
+<translation id="2565448142926846948">Növbəti dəfə <ph name="DEVICE_TYPE" /> cihazında MDR Browser-u açdığınız zaman MDR Browser-un ən yaxşı təhlükəsizlik funksiyalarını əldə etmək üçün göstəriş görəcəksiniz.</translation>
+<translation id="41796698353533786">MDR Browser artıq Windows işə düşdükdə işə salınır. Beləliklə, dərhal nəzər salmağa başlaya bilərsiniz. Bunu ayarlarda söndürə bilərsiniz.</translation>
+<translation id="6644846457769259194">Cihazınız güncəllənir (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser ətrafınızın 3D xəritəsini yaratmaq üçün kameranıza giriş icazəsi tələb edir</translation>
+<translation id="3806775198983416868">MDR Browser-da məhsul qiymətlərini izləmək və qiymət enəndə bildiriş almaq üçün əlfəcinləri Google Hesabında da saxlayın</translation>
+<translation id="6676384891291319759">İnternet</translation>
+<translation id="8825545059166857076">Bu tətbiqin datasını MDR Browser-dan silin</translation>
+<translation id="4815583527890844184">MDR Browser bu sayt üçün mikrofon icazəsi tələb edir</translation>
+<translation id="6712881677154121168">Endirmə xətası: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Profiliniz yeni versiya Google MDR Browser'dan olduğu üçün istifadə edilə bilməz.
+
+Bəzi funksiyalar əlçatmaz ola bilər. Xüsusi profil direktoriyası göstərin və ya yeni MDR Browser versiyası işlədin.</translation>
+<translation id="1384458942799108215">Fərdiləşdirmə və digər funksiyaları əldə etmək üçün MDR Browser-u Veb və Tətbiq fəaliyyəti, habelə əlaqələndirilmiş Google xidmətlərinə daxil edin</translation>
+<translation id="7152861318058416438">MDR Browser kompüterinizdəki bütün istifadəçilər üçün artıq quraşdırılıb.</translation>
+<translation id="6737759643107005803"><ph name="DOMAIN" /> tərəfindən idarə olunmayan Gemini-a qayıdın</translation>
+<translation id="7754918748723889647">Əlfəcinləri və digər məlumatları bütün cihazlarınızda əldə etmək üçün MDR Browser-a daxil olun. Daxil olduqdan sonra bu əlfəcin Google Hesabınızda yadda saxlanılacaq.</translation>
+<translation id="674891594898436429">Bu tabda aktiv axtarışı bağlayın</translation>
+<translation id="3881878251676500087">MDR Browser-un V8 mühərriki ilə saytları sürətləndirir, lakin MDR Browser-un hücumlara qarşı müqavimətini bir qədər azaldır. Bu ayar aktivdir.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Müəyyən MDR Browser datası Google Hesabınızda yadda saxlanılmayıb. Çıxmazdan əvvəl bir neçə dəqiqə gözləyin. İndi çıxsanız, bu data (1 element) silinəcək.}other{Müəyyən MDR Browser datası Google Hesabınızda yadda saxlanılmayıb. Çıxmazdan əvvəl bir neçə dəqiqə gözləyin. İndi çıxsanız, bu data ({count} element) silinəcək.}}</translation>
+<translation id="6804256634866838775">Aktiv axtarışı bağlayın</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Üzvlük.</translation>
+<translation id="6831043979455480757">Tərcümə et</translation>
+<translation id="684888714667046800">İnternetə qoşulmaq olmur. Qoruyucu divar istifadə edirsinizsə, <ph name="PRODUCT_EXE_NAME" /> icazə verilənlər siyahısında olmalıdır.</translation>
+<translation id="8056203596858693871">MDR Browser - <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Davam etmək üçün tab</translation>
+<translation id="6862030660799253820">Bu şəkli Şəkil Axtarışı ilə axtarın</translation>
+<translation id="6869568587896659271">Ünvan panelinin altındakı veb-saytlara asan giriş</translation>
+<translation id="3991455682254668458">MDR Browser "<ph name="EXTENSION_NAME" />" artırmasında zərərli proqram olduğunu aşkar edib</translation>
+<translation id="6877155553248388166">axtarış sahəsinin aşağı sağ küncü: <ph name="RIGHT" />% sağ, <ph name="BOTTOM" />% aşağı</translation>
+<translation id="6896758677409633944">Kopyalayın</translation>
+<translation id="6898028264630240901">Axtarış edərkən sual vermək üçün Kontekstual tapşırıqları bərkidə bilərsiniz</translation>
+<translation id="3374794718328124640">MDR Browser-u defolt brauzer kimi ayarlayın və tapşırıqlar panelinə bərkidin</translation>
+<translation id="409983070043540694">&amp;MDR Browser profillərini idarə edin</translation>
+<translation id="3358242393260110339">Bu əməliyyatın nəticəsində:
+          <ph name="LINE_BREAKS" />
+            • Başlanğıc səhifəniz, yeni tab səhifəniz, axtarış sisteminiz və bərkidilmiş tablarınız sıfırlanacaq
+            <ph name="LINE_BREAK" />
+            • Artırmalar deaktiv ediləcək
+            <ph name="LINE_BREAK" />
+            • Kukilər və digər müvəqqəti sayt datası silinəcək
+            <ph name="LINE_BREAK" />
+            • MDR Browser qısayolları sıfırlanacaq
+            <ph name="LINE_BREAKS" />
+            Əlfəcinlər, tarixçə və yadda saxlanılmış parollara təsiri olmayacaq.</translation>
+<translation id="6910835500531437823">MDR Browser-un <ph name="BOOKMARK_LIMIT" /> əlfəcin limitinə çatdınız, ona görə də əlfəcinlərinizin bir hissəsi hələ Google Hesabınızda yadda saxlanılmayıb.
+
+Bəzilərini silənə qədər yeni əlfəcinləri hesabınızda yadda saxlamaq olmur. İndi çıxsanız, yadda saxlanılmamış əlfəcinlər silinəcək.</translation>
+<translation id="3793848831832738082">Linki gizli MDR Browser pəncərəsində açın</translation>
+<translation id="6965382102122355670">OK</translation>
+<translation id="8815808393623266036">MDR Browser datasını hesabınızda (<ph name="ACCOUNT_EMAIL" />) istifadə etmək və yadda saxlamaq üçün parol ifadəsini daxil edin</translation>
+<translation id="7011190694940573312">Əməliyyat sisteminin bu versiyası dəstəklənmədiyi üçün quraşdırma alınmadı.</translation>
+<translation id="7024536598735240744">Paketin açılması xətası: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. İzolə edilmiş pəncərəniz yenidən açılmayacaq.}other{Qabaqcıl Qoruma güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. # İzolə edilmiş pəncərəniz yenidən açılmayacaq.}}</translation>
+<translation id="8763384018958982175">MDR Browser'u Fərdiləşdirin</translation>
+<translation id="7047386856539490735">Bu nəticələr faydalıdır?</translation>
+<translation id="7056949952597412593">Alətlər panelindəki "Yan paneldə axtarış" düyməsindən istifadə edərək axtarış zamanı suallar vermək üçün yan paneldə Axtarışı yenidən aça bilərsiniz</translation>
+<translation id="9120026431281615359">MDR Browser'u güncəlləşdirin</translation>
+<translation id="6527345426867670744">Şəklin təsviri faydalı deyilsə, MDR Browser Sizin üçün təsviri təmin etməyə çalışacaq. Təsvir yaratmaq üçün şəkillər Google'a göndərilir.</translation>
+<translation id="7141270731789036260">Sınaq üçün Chrome-u fərdiləşdirin</translation>
+<translation id="6950046614049103707">İstənilən vaxt mesaj, sənəd və digər tətbiqlərdə keçidlərə kliklədikdə MDR Browser-dan istifadə edə bilərsiniz</translation>
+<translation id="7201444137290641305"><ph name="EXTENSION_NAME" /> artırmasını MDR Browser-dan silin</translation>
+<translation id="885121540385308500">MDR Browser datası <ph name="TIMEOUT_DURATION" /> istifadə edilməsə, təşkilat onu silir. Bura tarixçə, avto doldurma və endirmələr daxil ola bilər.</translation>
+<translation id="4187119701618292487">MDR Browser bu sayt üçün kamera icazəsi tələb edir</translation>
+<translation id="6711616102273631619">MDR Browser başlamadı. Yenidən sınayın.</translation>
+<translation id="6912734644629098761">MDR Browser-da Gemini ilə istədiyinizi soruşun</translation>
+<translation id="4398559469754379684">İstənilən vaxt ona tez daxil olmaq üçün MDR Browser-u Dokda saxlayın</translation>
+<translation id="4751865345409578806">Mesaj, sənəd və digər tətbiqlərdə keçidlərə kliklədikdə MDR Browser istifadə edin</translation>
+<translation id="7216228761061470870">Masaüstündə Şəkil axtarışından istifadə etdikdə səhifə başlığı, URL və kontent, o cümlədən PDF-lər serverə göndərilir</translation>
+<translation id="2014887417082704568">Tapşırıq Meneceri - MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> artıq daxil olub. Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. Bütün cihazlarınızda yadda saxladığınız məlumatları və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="1667400521161666066">Dərhal nəzər salmağa başlayın: MDR Browser artıq Windows işə düşdükdə işə salına bilər.</translation>
+<translation id="7274695763216404502">Bərkidildi! Alətlər panelində yenidən Şəkil Axtarışından istifadə edin</translation>
+<translation id="7288567540154601580">Tab və artırmalar</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser onu silməyinizi tövsiyə edir}other{MDR Browser onları silməyinizi tövsiyə edir}}</translation>
+<translation id="7746803690592806886">Sistem audiosunu paylaşmaq üçün Sistem Ayarlarını açın və MDR Browser-da "Yalnız Sistem Audiosunun Qeydə Alınması"na icazə verin. Sonra MDR Browser-u yenidən başlatmalı olacaqsınız.</translation>
+<translation id="7299899569525778554">Masaüstündə axtarın</translation>
+<translation id="4365389108252583299">MDR Browser güncəlləşir</translation>
+<translation id="2357749803247888217">Tərcih faylınız zədələnib və ya yanlışdır.  MDR Browser ayarlarınızı bərpa edə bilmir.</translation>
+<translation id="7324051657739063017">Axtarış edərkən sual vermək üçün Kontekstual tapşırıqları yenidən aça bilərsiniz</translation>
+<translation id="7294797017530627416">Yalnız parol ifadəsini bilən şəxs şifrələnmiş datanı oxuya bilər. Google parol ifadəsini əldə etmir və ya saxlamır. Parol ifadəsini unutmusunuzsa və ya bu ayarı dəyişmək istəyirsinizsə, <ph name="BEGIN_LINK" />hesabınızdakı MDR Browser datasını silməlisiniz<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Sistem administratorunun konfiqurasiyasına əsasən MDR Browser <ph name="TARGET_URL_HOSTNAME" /> ünvanına daxil olmaq üçün <ph name="ALTERNATIVE_BROWSER_NAME" /> tətbiqini aça bilər.</translation>
+<translation id="7352651011704765696">Xəta oldu</translation>
+<translation id="3822601242289330948">MDR Browser güncəlləmələrini əldə etmək üçün macOS 13 və ya yeni versiya tələb olunur. Bu kompüter macOS 12 versiyasından istifadə edir.</translation>
+<translation id="4891801662909506178">Bu yaxınlarda daxil olmamısınız. MDR Browser sildi: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Chrome Veb Mağazanı Açın</translation>
+<translation id="5692263217831920926">MDR Browser-da Gemini bildiriş sahəsində göstərilsin</translation>
+<translation id="7401687852903179959">Bu videonu Şəkil Axtarışı ilə axtarın</translation>
+<translation id="4473785728078388521">MDR Browser artıq defolt brauzerinizdir</translation>
+<translation id="6750201704489432283">Qaldığınız yerdən davam edin: MDR Browser hər dəfə yenidən başladıldıqda tablarınızı bərpa edir. Bunu deaktiv etmək üçün keçin:</translation>
+<translation id="7034163284602815540">Parolları MDR Browser-a import edin</translation>
+<translation id="4651745875476148695">1. Aşağıdakı <ph name="BUTTON_LABEL" /> düyməsinə klikləyin
+2. Windows ayarlarında <ph name="BUTTON_2" /> düyməsinə klikləyin
+3. Sürətli giriş üçün MDR Browser-u tapşırıqlar panelinə bərkitmək məqsədilə Windows bildirişində <ph name="BUTTON_3" /> düyməsinə klikləyin</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> - MDR Browser Dev</translation>
+<translation id="7450541714075000668">Mətn kopyalandı</translation>
+<translation id="2487167405026793260">Mikrofondan istifadə etmək üçün MDR Browser-a <ph name="BEGIN_LINK" />sistem ayarlarında<ph name="END_LINK" /> giriş imkanı verin</translation>
+<translation id="7772223000937231493">MDR Browser güncəlləmələrini əldə etmək üçün Windows 10 və ya daha yeni versiya tələb olunur. Bu kompüter Windows 7 istifadə edir.</translation>
+<translation id="2621394554319476216">MDR Browser yenidən başladılsın?</translation>
+<translation id="4663504609759561980">Hazırda istifadə olunan MDR Browser versiyasını quraşdıra bilməzsiniz. Lütfən, MDR Browser'u qapadın və yenidən cəhd edin.</translation>
+<translation id="6909377318769132928">Saytlar gözlənilən kimi işləyəcək. MDR Browser-a daxil olsanız, Google Hesabı istisna olmaqla bütün MDR Browser pəncərələrini bağladıqda əksər saytlardan çıxacaqsınız.</translation>
+<translation id="7527373353833064142">Axtarış edərkən sual vermək üçün Axtarış panelini yenidən aça bilərsiniz</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser 1 dəqiqəyə yenidən başlayacaq}other{MDR Browser # dəqiqəyə yenidən başlayacaq}}</translation>
+<translation id="6105361195836492204">Datanı qorumaq üçün MDR Browser-un son vaxtlar daxil olmadığınız saytlardan icazələri silməsinə icazə verin.</translation>
+<translation id="7582826101081069259">Chrome-da Axtarışı yenidən açın</translation>
+<translation id="5677580192539590993">Dərhal nəzər salmağa başlamaq üçün MDR Browser-u avtomatik işə salın.</translation>
+<translation id="7583399374488819119"><ph name="COMPANY_NAME" /> Quraşdırıcısı</translation>
+<translation id="7583487342282700781">Yeni ikon, eyni qısayol: Axtarış yan paneli ilə axtarış edərkən sual vermək üçün klikləyin.</translation>
+<translation id="7603292664535326725">Uğurlu oldu! Artıq Axtarış yan paneli ilə axtarış edərkən asanlıqla sual verə bilərsiniz</translation>
+<translation id="3679789249551543234">MDR Browser kameranızı və mikrofonunuzu işlədir.</translation>
+<translation id="3544387803568155123">Artıq MDR Browser-da sizin üçün daha çox funksiya əlçatandır</translation>
+<translation id="7624307931717240213">Məlumatdan bu xidməti təkmilləşdirmək üçün istifadə edirik. Məxfilik Siyasətinə və Xidmət Şərtlərinə baxın.</translation>
+<translation id="7649070708921625228">Yardım</translation>
+<translation id="3065918682458438728">MDR Browser tətbiqini əldə edin</translation>
+<translation id="7658239707568436148">Ləğv edin</translation>
+<translation id="8493323161032639585">MDR Browser defolt brauzeriniz deyil</translation>
+<translation id="8711148424413201760">MDR Browser'u cihazlarda sinxronizasiya edin və fərdiləşdirin</translation>
+<translation id="3601789857276847830">MDR Browser güncəllənməsi</translation>
+<translation id="7041555827955833506">İşiniz MDR Browser-da təhlükəsiz şəkildə saxlanılır</translation>
+<translation id="7716950018788545737">Tapşırıq(lar) sonlandırıldı.</translation>
+<translation id="77283119132245232"><ph name="BROWSER_NAME" /> üçün sistem izləmə xidmətləri təqdim edir. Bu xidmət deaktiv edilərsə, brauzer tərəfindən yaradılan performans izlərinə kontekst keçidi və hazır mövzu tədbirləri kimi sistem miqyaslı tədbirlər daxil olmayacaq.</translation>
+<translation id="4039967630031092954">Brauzinq datanız bu cihazdan silinəcək. Sonradan datanızı bərpa etmək üçün MDR Browsera <ph name="USER_EMAIL" /> kimi daxil olun.</translation>
+<translation id="7747138024166251722">Quraşdırıcı müvəqqəti direktoriya yarada bilmədi. Proqramı quraşdırmaq üçün boş disk yeri və icazə tapın.</translation>
+<translation id="7429838056144769672">Defolt MDR Browser-a sıfırlayın</translation>
+<translation id="8077296542467137492">MDR Browser-dakı işinizi qorumaq məqsədilə təşkilatınız MDR Browser-a daxil olduqda müəyyən məlumatlara baxa və ya onları idarə edə biləcək.</translation>
+<translation id="2299642642431535279">MDR Browser-u defolt kimi ayarlayın və işləmə panelinə bərkidin</translation>
+<translation id="218059025130615510">MDR Browser'u sürətli edin</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> - MDR Browser Canary</translation>
+<translation id="8126615972119104465">İnternet trafikinizə girişi olanların daxil olduğunuz saytları görməsini çətinləşdirin. MDR Browser saytın IP ünvanını DNS-də (Domen adı sistemi) axtarmaq üçün güvənli bağlantıdan istifadə edir.</translation>
+<translation id="7810005234485217901">Asan giriş üçün Şəkil Axtarışını bərkidə bilərsiniz</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{MDR Browser üçün yeni güncəllənmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək. Açıq Anonim və ya İzolə edilmiş pəncərə var. Yenidən başlatdıqdan sonra təkrar açılmayacaq.}other{MDR Browser üçün yeni güncəllənmə əlçatandır. MDR Browser yenidən işə başladıqdan sonra tətbiq ediləcək. Profillər üzrə # Anonim və İzolə edilmiş pəncərə açıqdır. Yenidən başlatdıqdan sonra onlar yenidən açılmayacaq.}}</translation>
+<translation id="2711815178929807079">MDR Browser ilə paylaşılacaq kontenti seçin</translation>
+<translation id="7042547299938468225">Bu hesab ilə MDR Browser profili artıq bu cihazda mövcuddur</translation>
+<translation id="7845233973568007926">Quraşdırdığınız üçün təşəkkür edirik. <ph name="BUNDLE_NAME" /> istifadə etməzdən əvvəl kompüterinizi yenidən başlatmalısınız.</translation>
+<translation id="4474125376530970031">Defolt axtarış sisteminiz MDR Browser-dan kənarda dəyişdirildi. MDR Browser sizi qorumaq üçün onu orijinal defoltuna sıfırladı. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">MDR Browser-un görünüşünü dəyişmək üçün fərdiləşdirin</translation>
+<translation id="887173923547940699">Ünvan panelinə və ya axtarış xanasına mətn daxil etdiyiniz zaman MDR Browser sizə daha yaxşı təkliflər təqdim etmək üçün yazdıqlarınızı defolt axtarış sisteminizə göndərir. Bu, Anonim rejimdə deaktivdir.</translation>
+<translation id="6309706589701930303">MDR Browser ən son versiyaya güncəllənə bilmədi. Yeni funksiyaları və təhlükəsizlik həllərini əldən verirsiniz.</translation>
+<translation id="7154970008175314888">Parol ifadəsini unutmusunuzsa, yaxud bu ayarı dəyişmək istəyirsinizsə, <ph name="BEGIN_LINK" />hesabınızdakı MDR Browser datasını silin<ph name="END_LINK" /></translation>
+<translation id="5349171780545442367">İstədiyiniz zaman MDR Browser-da Gemini-ı cəld açın</translation>
+<translation id="6787216941289152671">MDR Browser mümkün olduqda güvənsiz bağlantıları avtomatik olaraq HTTPS-ə təkmilləşdirir</translation>
+<translation id="173486121211570381">MDR Browser'a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olmuşdunuz. Lütfən, yenidən daxil olmaq üçün eyni hesabdan istifadə edin.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> artıq daxil olub. Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. Bütün cihazlarınızda əlfəcinlərinizi və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="7947655529129620297">Axtarış edərkən sual vermək üçün yan paneldə Axtarışı bərkidə bilərsiniz</translation>
+<translation id="6466067279795015102">Bu MDR Browser'un ikinci quraşdırmasıdır və defolt brauzer kimi ayarlana bilmir.</translation>
+<translation id="6825461767064464026">Naməlum mənbələrdən olan artırmalar, tətbiqlər və temalar cihazınıza zərər verə bilər. MDR Browser onları yalnız buradan quraşdırmağı tövsiyə edir: <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /></translation>
+<translation id="8004582292198964060">Brauzer</translation>
+<translation id="8008233848513969696">Axtarış yan panelini bağlayın</translation>
+<translation id="2923810244423700839">MDR Browser'un giriş imkanı olduqda veb saytlar giriş üçün Sizdən icazə istəyəcək.</translation>
+<translation id="8014387184082426885">Uğurlu oldu! Artıq Axtarış paneli ilə axtarış edərkən asanlıqla sual verə bilərsiniz</translation>
+<translation id="5563864125405153735">İstənilən vaxt tez daxil olmaq üçün MDR Browser-u tapşırıqlar panelinə bərkidin</translation>
+<translation id="80471789339884597">Quraşdırdığınız üçün təşəkkür edirik. <ph name="BUNDLE_NAME" /> istifadə etməzdən əvvəl bütün brauzerlərinizi yenidən başlatmalısınız.</translation>
+<translation id="8054112667659782652">Şəkil Axtarışı qısayolunu həmişə göstərin</translation>
+<translation id="7038390827375361759">Tətbiqlər üçün arxa fonda işləyən MDR Browser-u deaktiv edin</translation>
+<translation id="80790299200510644">Şəkil axtarışı</translation>
+<translation id="8086881907087796310">Kompüteriniz minimum avadanlıq tələblərinə cavab vermədiyi üçün quraşdırma alınmadı.</translation>
+<translation id="8095439028686936591">ChromeOS güncəldir</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> - Google Sınaq üçün Chrome</translation>
+<translation id="1553416481296587462">MDR Browser bu sayt üçün məkan icazəsi tələb edir</translation>
+<translation id="8878092982409633084">Növbəti dəfə <ph name="DEVICE_TYPE" /> cihazında MDR Browser-u açdığınız zaman qiymət izləmə xəbərdarlıqlarını aktivləşdirmək üçün göstəriş görəcəksiniz.</translation>
+<translation id="8118331347066725040">Linza ilə axtarış üçün rəy göndərin</translation>
+<translation id="1552613220356016930">MDR Browser-u fərdiləşdirin</translation>
+<translation id="813913629614996137">Başladılır...</translation>
+<translation id="8158143604667288086">Axtarış edərkən sual vermək üçün Chrome-da Axtarışı bərkidə bilərsiniz</translation>
+<translation id="7908047018987419103">Klaviatura qısayolu ilə Gemini-ı MDR Browser-da açın.</translation>
+<translation id="6348771637869869957">MDR Browser üzrə Əlavə Xidmət Şərtləri</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Administrator güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Açıq Anonim və ya İzolə edilmiş pəncərə var. Yenidən başlatdıqdan sonra təkrar açılmayacaq.}other{Administrator güncəllənməni tətbiq etmək üçün MDR Browser-u yenidən başlatmağınızı tələb edir. Profillər üzrə # Anonim və İzolə edilmiş pəncərə açıqdır. Yenidən başlatdıqdan sonra onlar yenidən açılmayacaq.}}</translation>
+<translation id="1237511813905132100">Bu fayl təklükəlidir, bu səbəbdən MDR Browser onu blok etdi.</translation>
+<translation id="8177472873527554730">Səhifədə kontenti tapmaq olmur</translation>
+<translation id="3599972261725377445">MDR Browser datasını hesabınızda (<ph name="USER_EMAIL" />) istifadə etmək və yadda saxlamaq üçün parol ifadəsini daxil edin</translation>
+<translation id="820759916613250543">Bu şəkli Şəkil Axtarışı ilə axtarın</translation>
+<translation id="8221491193165283816">Bildirişləri, adətən, bloklayırsınız. Bu saytın sizə bildirişlər göndərməsinə icazə vermək üçün buraya klikləyin.</translation>
+<translation id="3440832554399680443">Kameradan istifadə etmək üçün MDR Browser-a <ph name="BEGIN_LINK" />sistem ayarlarında<ph name="END_LINK" /> giriş imkanı verin</translation>
+<translation id="7951297055478539774">MDR Browser bu artırmanın mənbəyini yoxlaya bilmir və artırma güvənsiz ola bilər. Onu MDR Browser-dan silin ki, daxil olduğunuz saytlardakı dataya, o cümlədən şəxsi məlumatlara baxa və onları dəyişə bilməsin.</translation>
+<translation id="7333991270711747561">Şəklin təsviri faydalı deyilsə, MDR Browser Sizin üçün təsviri təmin etməyə çalışacaq. Təsvir yaratmaq üçün şəkillər Google'a göndərilir. Bunu istənilən vaxt ayarlardan deaktiv edə bilərsiniz.</translation>
+<translation id="4125899189859431324">Yeni profildə MDR Browser-a daxil olursunuz?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> artıq daxil olub. Baxışı ayrı saxlamaq üçün öz profilinizdə MDR Browser-a <ph name="USER_EMAIL_ADDRESS" /> kimi daxil olun. <ph name="DEVICE" /> hesabından parolları və daha çoxunu da əldə edəcəksiniz.</translation>
+<translation id="6011370388116014695">MDR Browser-da Gemini bildiriş sahəsində göstərilsin və klaviatura qısayolunu aktivləşdirin</translation>
+<translation id="6210523691880111619">MDR Browser təhlükəli sayt və endirmələr haqqında <ph name="BEGIN_LINK" />xəbərdarlıq edir<ph name="END_LINK" /></translation>
+<translation id="3863132796450960981">Bu yaxınlarda daxil olmamısınız. MDR Browser sildi: <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">MDR Browser iOS tətbiqində kamera ilə alış-veriş edin, tərcümə edin və gördüklərinizi müəyyənləşdirin</translation>
+<translation id="8947378795159963634">MDR Browser-a <ph name="USER_NAME" /> kimi daxil olmaq üçün QR kodu</translation>
+<translation id="8313851650939857356">Başlatma xətası: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">MDR Browser <ph name="TIMEOUT_DURATION" /> istifadə edilməsə, təşkilat onu bağlayır.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> əvvəl MDR Browser istifadə edirdi</translation>
+<translation id="7064111455461742009">MDR Browser-dakı bacarıqları aktivləşdirin</translation>
+<translation id="6464876008415374025">MDR Browser datasını Google Hesabınızda (<ph name="ACCOUNT_EMAIL" />) istifadə etmək üçün MDR Browser-u güncəlləyin</translation>
+<translation id="7017563325084612354">MDR Browser güncəlləmələrini əldə etmək üçün Windows 10 və ya daha yeni versiya tələb olunur. Bu kompüter Windows 8 istifadə edir.</translation>
+<translation id="8362914115861174987">Hədəf dil:</translation>
+<translation id="8370517070665726704">Müəllif hüquqları <ph name="YEAR" /> Google MMC. Bütün hüquqlar qorunur.</translation>
+<translation id="225449948267550543">Parolları və s. datanı bütün cihazlarınızda əldə etmək üçün MDR Browser-a daxil olun. Daxil olduqdan sonra bu parol Google Hesabında yadda saxlanılacaq.</translation>
+<translation id="7958494144380612519">Sonra MDR Browser-u yenidən başlatmalı olacaqsınız.</translation>
+<translation id="271124670300149591">MDR Browser onu silməyinizi tövsiyə edir. <ph name="BEGIN_LINK" />Dəstəklənən artırmalar haqqında ətraflı məlumat əldə edin<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Bu artırmanın yayımı tərtibatçı tərəfindən ləğv edildi və təhlükəli ola bilər. Onu MDR Browser-dan silin ki, daxil olduğunuz saytlardakı dataya, o cümlədən şəxsi məlumatlara baxa və onları dəyişə bilməsin.</translation>
+<translation id="771080512245588564">Müəyyən datanın Google Hesabında yadda saxlanılması və bütün cihazlarda istifadə edilməsi üçün MDR Browser kimliyinizi doğrulamalıdır. İndi çıxsanız, bu data silinəcək.</translation>
+<translation id="3661110425581093859">{0,plural, =1{MDR Browser'u bir gün ərzində yenidən başladın}other{MDR Browser'u # gün ərzində yenidən başladın}}</translation>
+<translation id="8438543370129609977">Şəkil axtarışından istifadə edəndə səhifə başlığı, URL və kontent, o cümlədən PDF sənədləri serverə göndərilir. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">MDR Browser-da Şəkil Axtarışı ilə axtarış haqqında ətraflı məlumat</translation>
+<translation id="4978787386255679457">Quraşdırıcı arxivi zədələnib və ya yanlışdır. Lütfən, MDR Browser'u yenidən endirin.</translation>
+<translation id="5378463125013952491">MDR Browser datasını Google Hesabınızda istifadə etmək və yadda saxlamaq üçün kimliyinizi doğrulayın</translation>
+<translation id="8738413285522962871">MDR Browser-a giriş sorğularını göstərir</translation>
+<translation id="4618144777066638659">MDR Browser'um vaxtı keçib</translation>
+<translation id="6721877385433506872">MDR Browser-u defolt brauzer seçdiyiniz üçün təşəkkür edirik!</translation>
+<translation id="7844707161641251594">MDR Browser yadda saxlanan parolları yoxlaya bilər</translation>
+<translation id="8525579356836940628">Quraşdırma dayandırılıb</translation>
+<translation id="8555465886620020932">Xidmət xətası: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Bəzi MDR Browser funksiyaları və artırmaları qısayollara malikdir. Onları yenidən aktiv etməyi seçə bilərsiniz.</translation>
+<translation id="8556420416730706394">Asan giriş üçün Şəkil Axtarışını bərkidə bilərsiniz; yan panelin yuxarısındakı Bərkitmə düyməsinə klikləyin</translation>
+<translation id="856656450041460113">Dil siyahısını axtarın</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Tabın Axtarış ilə paylaşımını ləğv edin}other{# tabın Axtarış ilə paylaşımını ləğv edin}}</translation>
+<translation id="4244106580955441131">Bir neçə təşkilat MDR Browser-u idarə edir</translation>
+<translation id="8586442755830160949">Müəlliflik Hüququ <ph name="YEAR" /> Chromium Müəllifləri. Bütün hüquqlar qorunur.</translation>
+<translation id="6068565345594004897">MDR Browser başlayır...</translation>
+<translation id="8624541899164515475">Ayarlar, yeni tabda açılır.</translation>
+<translation id="8647316383949836607">Uğurlu oldu! Artıq yan paneldə Axtarış funksiyası ilə axtarış edərkən asanlıqla suallar verə bilərsiniz</translation>
+<translation id="8648201657708811153">Sınaq üçün Google Chrome defolt brauzer ola bilməz.</translation>
+<translation id="1972372103392424183">İstənilən yerdən MDR Browser ilə axtarın</translation>
+<translation id="1933269241094983930">O, həmçinin MDR Browser'u başlatdığınız zaman və ya Omnibox'dan axtarış etdiyiniz zaman göstərilən səhifəyə nəzarət edir.</translation>
+<translation id="2980667808817952765">Bu tabı başqa cihaza göndərmək üçün orada MDR Browser-a daxil olun</translation>
+<translation id="8712637175834984815">Anladım</translation>
+<translation id="4248319187888492693">MDR Browser-a daxil olunsun?</translation>
+<translation id="8747073452963259673">axtarış sahəsinin aşağı sol küncü: <ph name="LEFT" />% sol, <ph name="BOTTOM" />% aşağı</translation>
+<translation id="878572486461146056">Quraşdırma xətası: Şəbəkə administratoru quraşdırmanın qarşısını alan Qrup Siyasəti tətbiq edib: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Sonra xatırladın</translation>
+<translation id="3674652007550383894">Sürətli icmal əldə etmək və əlavə suallar vermək üçün sənədi MDR Browser-da Gemini ilə paylaşın</translation>
+<translation id="5969842258749871505">MDR Browser-a daxil olursunuz?</translation>
+<translation id="8826492472752484139">"Parol meneceri" üzərinə klikləyin</translation>
+<translation id="2906751572619665054">Bu dil MDR Browser-da menyuları, ayarları, xəbərdarlıqları və digər mətnləri göstərmək üçün istifadə olunur</translation>
+<translation id="8862326446509486874">Sistem səviyyəli quraşdırma üçün uyğun hüquqlarınız yoxdur. Quraşdırıcını yenidən Administrator olaraq işə salmağa cəhd edin.</translation>
+<translation id="6597656615718771171">MDR Browser profili əlavə edin</translation>
+<translation id="7158150121834287713">Təşkilatınız MDR Browser-a daxil olmağınızı tələb edir</translation>
+<translation id="8005471285199690251">MDR Browser Windows 10 versiya 1809 və ya daha yeni versiya tələb edir.</translation>
+<translation id="5275300997017481059">MDR Browser parolları göstərməyə çalışır. buna icazə vermək üçün Windows parolunuzu yazın.</translation>
+<translation id="8910309838319708610">Uğurlu oldu! Artıq Axtarış Sİ rejimi ilə axtarış edərkən asanlıqla suallar verə bilərsiniz</translation>
+<translation id="584716268658074392">MDR Browser artıq defolt brauzeriniz deyil. MDR Browser defolt brauzer edilsin?</translation>
+<translation id="5204627297514505979">MDR Browser vasitəsilə MDR Browser-un ən yaxşı təhlükəsizlik funksiyalarını istənilən vaxt, istənilən yerdə əldə edin</translation>
+<translation id="8992964100686160326">MDR Browser'u güncəlləmək alınmadı</translation>
+<translation id="8944232836376404813">Bu əməliyyatın nəticəsində:
+          <ph name="LINE_BREAKS" />
+            • Başlanğıc səhifəniz, yeni tab səhifəniz, axtarış sisteminiz və bərkidilmiş tablarınız sıfırlanacaq
+            <ph name="LINE_BREAK" />
+            • Artırmalar deaktiv ediləcək
+            <ph name="LINE_BREAK" />
+            • Kukilər və digər müvəqqəti sayt datası silinəcək
+            <ph name="LINE_BREAKS" />
+            Əlfəcinlər, tarixçə və yadda saxlanılmış parollara təsiri olmayacaq.</translation>
+<translation id="2252754842741314409">MDR Browser sayt qısayolları göstərilsin</translation>
+<translation id="4901678967723454772">MDR Browser Enterprise loqosu</translation>
+<translation id="5835587107155392454">Profilinizi açarkən xəta baş verdiyinə görə MDR Browser-u işə salmaq olmur. MDR Browser-u yenidən başladın.</translation>
+<translation id="2405163265479832196">MDR Browser ilə axtarmaq və ya <ph name="BEGIN_LINK" />Ayarlarda<ph name="END_LINK" /> fərdiləşdirmək üçün</translation>
+<translation id="7910405459297039092">MDR Browser profillərini idarə edin</translation>
+<translation id="3018348487152426112">MDR Browser-da Gemini və açıq tab arasında hərəkət etmək üçün klaviaturadan istifadə edin.</translation>
+<translation id="5877903563528657501">MDR Browser Sİ modellərini bu cihazdan siləcək. Bəzi saytlar və MDR Browser funksiyaları işləməyə bilər.</translation>
+<translation id="9018218886431812662">Quraşdırma tamamlandı</translation>
+<translation id="349398458773184868">MDR Browser'a daxil olun</translation>
+<translation id="5248220586226899390">Mac menyu panelində MDR Browser ilə axtarış göstərilsin və klaviatura qısayolunu aktivləşdirin</translation>
+<translation id="6191293790399519785">MDR Browser bu endirməni blokladı. Çünki arxiv faylına zərərli proqram gizlədə biləcək digər fayllar daxildir</translation>
+<translation id="5552718908531824742">Parollarınızı, əlfəcinlərinizi və tarixçənizi cihazlar arasında mükəmməl şəkildə sinxronlaşdırın. Defolt brauzerinizi MDR Browser-a güncəlləməklə bildiyiniz və sevdiyiniz funksiyalara asanlıqla daxil olun. Sürətli giriş üçün MDR Browser tapşırıqlar panelinə bərkidiləcək.</translation>
+<translation id="5756564865895503303"><ph name="DEVICE" /> cihazından parolları və s. əldə etmək üçün MDR Browser-a daxil olun</translation>
+<translation id="7685885458209637136">Digər Google xidmətlərinə daxil olduqda MDR Browser-a daxil olun</translation>
+<translation id="6731586938795224195">MDR Browser avtomatik bağlandı</translation>
+<translation id="3266787419781006418">MDR Browser'un vaxtı keçib</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser 1 saata yenidən başlayacaq}other{MDR Browser # saata yenidən başlayacaq}}</translation>
+<translation id="9106236359747881194">Axtarmaq üçün mətn seçin</translation>
+<translation id="7260170448058109008">MDR Browser güncəlləmələrini əldə etmək üçün Windows 10 və ya daha yeni versiya tələb olunur. Bu kompüter Windows 8.1 istifadə edir.</translation>
+<translation id="6902550128286929043">Linki Yeni MDR Browser tabında açın</translation>
+<translation id="911206726377975832">Brauzinq datanız da silinsin?</translation>
+<translation id="9118146721060781133">Alətlər panelindəki "Kontekstual tapşırıqlar" düyməsinin yeni ikonası var. Kontekstual tapşırıqlar ilə axtarış edərkən sual vermək üçün ona klikləyin.</translation>
+<translation id="9148058034647219655">Çıxış</translation>
+<translation id="2639644736950441120">Qaldığınız yerdən davam edin: MDR Browser hər dəfə yenidən başladıldıqda tablarınızı bərpa edə bilər. Bunu aktiv etmək üçün keçin:</translation>
+<translation id="1319596100618508536">Sistem administratoru MDR Browser'u <ph name="TARGET_URL_HOSTNAME" /> ünvanına daxil olmaq məqsədilə alternativ brauzer açmaq üçün konfiqurasiya edib.</translation>
+<translation id="9165824416732784256">Uğurlu oldu! Artıq Chrome-da Axtarış ilə axtarış edərkən asanlıqla suallar verə bilərsiniz</translation>
+<translation id="2206783927387257719">&amp;MDR Browser'u güncəlləmək üçün yenidən başladın</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">MDR Browser-u fərdiləşdirin</translation>
+<translation id="8422421721161951566">MDR Browser düzgün işləməyə bilər, çünki daha Windows XP və ya Windows Vista'da dəstəklənmir</translation>
+<translation id="945522503751344254">Geri əlaqə göndərin</translation>
+<translation id="1287537360488082646">MDR Browser'u kim istifadə edir?</translation>
+<translation id="3878333146968184065">MDR Browser’un ən güclü güvənlik sistemini əldə edin</translation>
+<translation id="983803489796659991">Yeniləmə serverində tətbiq heş datası olmadığı üçün quraşdırma alınmadı.</translation>
+<translation id="2011887200709891219">Hesab olmadan MDR Browser istifadə edin</translation>
+<translation id="985602178874221306">Chromium Müəllifləri</translation>
+<translation id="989970834842471429">Şəkil Axtarışı ilə axtarmaq üçün istənilən mətn və ya şəkli seçin</translation>
+<translation id="622709967264914410">Məkandan istifadə etmək üçün MDR Browser-a <ph name="BEGIN_LINK" />sistem ayarlarında<ph name="END_LINK" /> giriş imkanı verin</translation>
+</translationbundle>

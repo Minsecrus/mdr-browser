@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="lv">
+<translation id="130631256467250065">Izmaiņas stāsies spēkā nākamajā reizē, kad restartēsiet ierīci.</translation>
+<translation id="4510386375760545721">MDR Browser padoms: paroļu saglabāšana</translation>
+<translation id="3406301702272718267">Pārejiet uz MDR Browser izvēlni &gt; <ph name="SETTINGS_TITLE" /> &gt; <ph name="SYSTEM_TITLE" /> &gt; <ph name="PROXIES_TITLE" /> un konfigurācijai iestatiet opciju “Bez starpniekservera” vai “Tiešs savienojums”.</translation>
+<translation id="100998174468990691">Avāriju pārskatu sūtīšana nav pieejama pārlūkā MDR Browser.</translation>
+<translation id="1837347351914624083">Jūs skatāt drošu MDR Browser lapu.</translation>
+<translation id="3337265182819501558">Pārlūkā MDR Browser tiek mēģināts mainīt maksājuma veidu aizpildes iestatījumus.</translation>
+<translation id="1532389757857838362">MDR Browser logotips</translation>
+<translation id="204792206127756647">MDR Browser padoms: funkcija “Droša pārlūkošana ar papildu aizsardzību”</translation>
+<translation id="4217664567383622017">Pārlūkā MDR Browser tiek mēģināts automātiski rediģēt maksājuma veidus.</translation>
+<translation id="1424172518872979763">MDR Browser ir kļuvis iespējams, pateicoties <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> atklātā pirmkoda projektam un citai <ph name="BEGIN_LINK_OSS" />atklātā pirmkoda programmatūrai<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">Šī lapa ir bloķēta pārlūkā MDR Browser.</translation>
+<translation id="4338946081076619459">Ugunsmūra vai antivīrusu programmas iestatījumu maiņa, lai atļautu pārlūkam MDR Browser piekļūt tīklam.</translation>
+<translation id="4949828774841497663">Pārejiet uz sadaļu Applications (Lietojumprogrammas) &gt; System Settings (Sistēmas iestatījumi) &gt; Network (Tīkls), atlasiet aktīvo tīklu, noklikšķiniet uz pogas “Details...” (Detalizēta informācija) un noņemiet atlasi visiem starpniekserveriem, kas, iespējams, ir atlasīti.</translation>
+<translation id="3539274324104543820">Atgādinājums: vienmēr pieejamas MDR Browser labākās drošības funkcijas</translation>
+<translation id="6219641124884660544">Pārejiet uz MDR Browser izvēlni &gt; <ph name="SETTINGS_TITLE" /> &gt; <ph name="SYSTEM_TITLE" /> &gt; <ph name="PROXIES_TITLE" /> &gt; Tīkls un internets &gt; Starpniekserveris un noņemiet atzīmi no izvēles rūtiņas “Automātiski noteikt iestatījumus”.</translation>
+<translation id="7867798721740330933">Šīs lapas ir paredzētas MDR Browser izstrādātājiem, un tās var nebūt aktīvi uzturētas vai testētas. Lai tās iespējotu, pārejiet uz lapu <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, noklikšķiniet uz pogas, lai iespējotu atkļūdošanas lapas, un pēc tam atkal pārejiet uz šo lapu.</translation>
+<translation id="5536886810970174710">Pārlūku MDR Browser nodrošina arī cita <ph name="BEGIN_LINK_OSS" />atklātā pirmkoda programmatūra<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Izmaiņas stāsies spēkā, kad restartēsiet MDR Browser.</translation>
+<translation id="2433193051349535249">Pārlūkam MDR Browser ir nepieciešama Bluetooth piekļuve, lai turpinātu savienošanu pārī. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Izmantojiet lietotni MDR Browser, lai piekļūtu MDR Browser drošības iespējām, atrodoties ceļā.</translation>
+<translation id="3445560605800983931">Pārlūku MDR Browser nodrošina <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> atklātā pirmkoda projekts.</translation>
+<translation id="8898696938778252876">Atveriet
+        MDR Browser izvēlni &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        un noņemiet atzīmi no izvēles rūtiņas “<ph name="NO_PREFETCH_DESCRIPTION" />”.
+        Ja problēmu neizdodas novērst, ieteicams atkal atlasīt šo opciju,
+        lai uzlabotu veiktspēju.</translation>
+<translation id="8597726643333341451">Jūs skatāt drošu pārlūka Chrome for Testing lapu</translation>
+<translation id="7649008147306903635">MDR Browser netika pareizi izslēgts.</translation>
+<translation id="48736535231418350">MDR Browser padoms: meklējiet, izmantojot Lens</translation>
+</translationbundle>

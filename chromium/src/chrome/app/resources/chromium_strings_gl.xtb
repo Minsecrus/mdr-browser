@@ -1,0 +1,825 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="gl">
+<translation id="1006344083777662909">Estás compartindo esta pestana coa Busca</translation>
+<translation id="1026101648481255140">Retomar instalación</translation>
+<translation id="1029669172902658969">Reiniciar para actualizar Chromium OS</translation>
+<translation id="1063173780212118828">MDR Browser recoméndache revisar esta extensión.</translation>
+<translation id="1596641722865515418">Cando un sitio solicita precargar as ligazóns da súa páxina de forma privada, MDR Browser usa os servidores de Google. Deste xeito, ocúltaselle a túa identidade ao sitio precargado, pero Google sabe que sitios se precargan.</translation>
+<translation id="1065672644894730302">Non se poden ler as túas preferencias.
+
+É posible que algunhas funcións non estean dispoñibles e que non se garden os cambios nas preferencias.</translation>
+<translation id="2877681709302862523">O teu pai ou nai desactivou en MDR Browser a opción Permisos para sitios, aplicacións e extensións</translation>
+<translation id="4016751277292207133">MDR Browser necesita acceso á túa rede local para detectar e usar dispositivos próximos</translation>
+<translation id="1974323784169736283">Para buscar unha extensión ou función específica de MDR Browser, escribe o seu atallo na barra de enderezos, seguido da tecla que seleccionases</translation>
+<translation id="1600712790136839314">Mostrar busca con MDR Browser na bandexa do sistema e activar atallo de teclado</translation>
+<translation id="810234784458531393">MDR Browser quere exportar os teus contrasinais. Escribe o teu contrasinal de Windows para permitir esta acción.</translation>
+<translation id="112640046208448578">Identifica obxectos ou lugares, e copia ou traduce texto. Cando usas a busca de imaxes, envíase unha captura de pantalla da páxina ao servidor. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Para comprobar se os teus contrasinais están protexidos fronte a violacións da seguranza dos datos e outros problemas de seguranza, debes <ph name="BEGIN_LINK" />iniciar sesión en MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{A persoa que che administra a conta solicita que reinicies MDR Browser para aplicar esta actualización. Hai unha ventá no modo de incógnito ou illada aberta. Non se volverá abrir tras o reinicio.}other{A persoa que che administra a conta solicita que reinicies MDR Browser para aplicar esta actualización. Hai # ventás do modo de incógnito e illadas abertas nos perfís. Non se volverán abrir tras o reinicio.}}</translation>
+<translation id="6205307903370775419">Fai clic no menú de MDR Browser</translation>
+<translation id="1157985233335035034">Idiomas recentes</translation>
+<translation id="1184145431117212167">Produciuse un erro durante a instalación porque a versión de Windows non é compatible.</translation>
+<translation id="7967709235970107061">Acerca de MDR Browser</translation>
+<translation id="1305775601261705717">Recibe alertas de seguimento de prezos con MDR Browser no teléfono</translation>
+<translation id="1203500561924088507">Grazas por levar a cabo a instalación. Para utilizar <ph name="BUNDLE_NAME" />, debes reiniciar o navegador.</translation>
+<translation id="1208896746806402915">Icona nova, mesmo atallo: Fai clic para facer preguntas mentres navegas coa Busca no panel lateral.</translation>
+<translation id="1232234696885483911">Cando abres a busca de imaxes, envíanse automaticamente ao servidor o contido (incluídos os PDF), o URL e o título da páxina. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Mentres teñas a sesión iniciada, poderás usar os teus contrasinais, ademais doutros datos da túa Conta de Google, en MDR Browser. Para cambiar esta opción, vai a A túa conta en MDR Browser.</translation>
+<translation id="7375735945217439379">Mostrar Gemini en MDR Browser na barra de menú de Mac</translation>
+<translation id="4712681210068499688">Para seleccionar unha parte da pantalla en Gemini en MDR Browser, usa o atallo de teclado.</translation>
+<translation id="781541207589339192">Mentres esta pestana estaba inactiva, liberouse memoria para que MDR Browser siga funcionando rápido. Podes optar por excluír este sitio para que nunca estea inactivo.</translation>
+<translation id="1013140656982813513">MDR Browser bloqueou esta descarga porque o ficheiro é perigoso</translation>
+<translation id="2590623741516022013">Cando accedas aos servizos de Google, como Gmail ou YouTube, con <ph name="USER_EMAIL" />, poderás iniciar sesión automaticamente en MDR Browser coa mesma conta</translation>
+<translation id="1290883685122687410">Produciuse un erro durante a configuración: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">O botón Busca en Chrome da barra de ferramentas ten unha icona nova. Fai clic nel para facer preguntas mentres navegas coa Busca en Chrome.</translation>
+<translation id="8431721089536312616">Configura o teu novo perfil de MDR Browser</translation>
+<translation id="5073017331151013667">Probar con Gemini en MDR Browser</translation>
+<translation id="4926371107468237585">MDR Browser precisa acceso ao Bluetooth para explorar 
+ dispositivos Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Inicia sesión en MDR Browser no teléfono</translation>
+<translation id="1330562121671411446">Detectar idioma</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización. Hai unha ventá no modo de incógnito ou illada aberta. Non se volverá abrir tras o reinicio.}other{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización. Hai # ventás no modo de incógnito e illadas abertas nos perfís. Non se volverán abrir tras o reinicio.}}</translation>
+<translation id="1345251407431278948">Fixouse o elemento! Podes volver acceder á busca de imaxes desde o novo botón da barra de ferramentas</translation>
+<translation id="1383876407941801731">Buscar</translation>
+<translation id="141901961143729572">Comparte o que pensas</translation>
+<translation id="3014898883841035872">Para compartir a ventá, vai á configuración do sistema e activa a función de gravación de pantalla para MDR Browser.</translation>
+<translation id="1478370723027452770">Recibir axuda con Chrome for Testing</translation>
+<translation id="1214977552553768679">Para poder acceder á túa información gardada e a outros datos desde <ph name="DEVICE" />, inicia sesión en MDR Browser</translation>
+<translation id="1497802159252041924">Erro de instalación: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Esta páxina está protexida</translation>
+<translation id="6321021329965898183">Compartir unha pestana de MDR Browser</translation>
+<translation id="1254839803698561600">Iniciar sesión en MDR Browser</translation>
+<translation id="1547469039832541117">Finaliza a tarefa destacada.</translation>
+<translation id="8318946571528090914">Fixar MDR Browser</translation>
+<translation id="1572572333538561328">Volver abrir o modo IA da Busca</translation>
+<translation id="6879635540030952554">Ferramentas de seguranza de MDR Browser</translation>
+<translation id="534804848199726380">MDR Browser quere eliminar os datos do xestor de contrasinais. Escribe o teu contrasinal de Windows para permitir esta acción.</translation>
+<translation id="3049554636540812050">Se esta opción está desactivada, MDR Browser quitará os modelos de IA do dispositivo e non os descargará de novo. É posible que algunhas funcións de MDR Browser e certos sitios non estean operativos.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{O teu administrador require que reinicies MDR Browser para aplicar unha actualización}=1{O teu administrador require que reinicies MDR Browser para aplicar unha actualización. A ventá do modo de incógnito non se volverá abrir.}other{O teu administrador require que reinicies MDR Browser para aplicar unha actualización. As # ventás do modo de incógnito non se volverán abrir.}}</translation>
+<translation id="8456559974742426437">Revisa os controis clave de privacidade e seguranza en MDR Browser</translation>
+<translation id="1640672724030957280">Descargando…</translation>
+<translation id="1648201623125974721">Icona nova, mesmo atallo: Fai clic para facer preguntas mentres navegas con tarefas contextuais.</translation>
+<translation id="1665602916345474427">Tes a sesión iniciada como <ph name="USER_NAME" />, <ph name="USER_EMAIL" />, subscrición. Abrir o menú da conta</translation>
+<translation id="2156277572695307885">Podes usar MDR Browser cando fagas clic nas ligazóns de mensaxes, documentos e outras aplicacións. Tamén se fixará na barra de tarefas.</translation>
+<translation id="1709772298389099340">Proporciona privilexios avanzados a <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Esta opción permitirache seleccionar dispositivos entre os que haxa dispoñibles e mostrar contido neles.</translation>
+<translation id="6618702351245128674">MDR Browser vai eliminar os datos de navegación en breve</translation>
+<translation id="4343972904694521711">MDR Browser tentará actualizar as navegacións ao protocolo HTTPS</translation>
+<translation id="7839153580401444210">Borráronse os datos de MDR Browser</translation>
+<translation id="7191277370258965214">MDR Browser reiniciarase dentro de <ph name="REMAINING_TIME" /></translation>
+<translation id="1543444293022835382">Cando o protocolo HTTPS non estea dispoñible, MDR Browser usará unha conexión pouco segura sen avisarte</translation>
+<translation id="5296366705444436189">Deixar que MDR Browser se execute en segundo plano</translation>
+<translation id="336344127903559756">Tes a posibilidade de quitalos cando queiras. MDR Browser poderá descargalos de novo automaticamente cando un sitio ou unha función os necesite.</translation>
+<translation id="7811504829675422817">Fai clic en <ph name="BEGIN_BOLD" />Si<ph name="END_BOLD" /> na notificación de Windows para fixar MDR Browser na barra de tarefas e poder acceder ao navegador rapidamente.</translation>
+<translation id="3706673125080443653">Reinstalar MDR Browser</translation>
+<translation id="4124052492501408608">Goza das mellores funcións de seguranza de MDR Browser esteas onde esteas coa aplicación MDR Browser no teléfono</translation>
+<translation id="5058295025337433805">MDR Browser está tentando <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar das extensións e máis cousas do dispositivo: <ph name="DEVICE" />.</translation>
+<translation id="8564180564729692368">A próxima vez que abras MDR Browser no teu dispositivo (<ph name="DEVICE_TYPE" />), verás unha solicitude para usar o xestor de contrasinais de Google.</translation>
+<translation id="4132438722349469292">Para poder volver sempre aos sitios que engadises aos marcadores, escanea o código QR coa cámara do teléfono e inicia sesión en MDR Browser.</translation>
+<translation id="1838374766361614909">Borrar busca</translation>
+<translation id="3172024106507003472">Para eliminar os datos de navegación só deste dispositivo, pero non da túa Conta de Google, tes que <ph name="BEGIN_LINK" />pechar sesión en MDR Browser<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Descarga MDR Browser no teléfono para abrir ou crear grupos de pestanas esteas onde esteas.</translation>
+<translation id="1858576284142106424">Pechar modo IA da Busca</translation>
+<translation id="1862852878885210965">Facer buscas coa busca de imaxes</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar dos teus marcadores e moito máis desde <ph name="DEVICE" />.</translation>
+<translation id="1871615898038944731">O dispositivo <ph name="DEVICE_TYPE" /> está actualizado</translation>
+<translation id="1880495786739455486">Podes volver abrir a Busca no panel lateral para facer preguntas mentres navegas</translation>
+<translation id="1880677175115548835">Selecciona texto</translation>
+<translation id="188102464690227119">O botón Busca no panel lateral, situado na barra de ferramentas, ten unha icona nova. Fai clic nel para facer preguntas mentres navegas coa Busca no panel lateral.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" />: Estás compartindo esta pestana coa Busca</translation>
+<translation id="1113868051057028281">MDR Browser limita as actividades en segundo plano e os efectos visuais (o desprazamento suave, os fotogramas por segundo dos vídeos…) para aforrar batería. <ph name="BEGIN_LINK" />Máis información sobre Aforro de enerxía<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">Servizo de MDR Browser Updater</translation>
+<translation id="2262848671098199773">MDR Browser non responde. Queres volver inicialo agora?</translation>
+<translation id="7485451158455392742">A túa organización, <ph name="MANAGER" />, esixe que inicies sesión en MDR Browser</translation>
+<translation id="193439633299369377">É necesario reiniciar Chromium OS para aplicar a actualización.</translation>
+<translation id="6367536086705237008">MDR Browser bloqueou esta descarga porque este tipo de ficheiro non se descarga con frecuencia e pode ser perigoso</translation>
+<translation id="2884488166854331609">MDR Browser non pode determinar nin establecer o navegador predeterminado</translation>
+<translation id="197326043290947695">Explora contido de forma máis intelixente coa busca de imaxes</translation>
+<translation id="3094253319369627107">Descubre por que MDR Browser bloquea algúns ficheiros (abrirase nunha pestana nova)</translation>
+<translation id="5895746405418044543">Mantén actualizado o software de MDR Browser. Se este servizo se desactiva ou se detén, o software de MDR Browser non se actualizará, o que quere dicir que non se poderán solucionar as vulnerabilidades de seguranza que poidan xurdir e que poderían afectar a marcha das funcións. Este servizo desinstalarase se ningún software de MDR Browser o usa.</translation>
+<translation id="4791392711449420091">Esta acción eliminará 1 elemento deste dispositivo. Para recuperar os teus datos máis tarde, inicia sesión en MDR Browser como <ph name="USER_EMAIL" />.</translation>
+<translation id="2018879682492276940">Produciuse un erro durante a instalación. Téntao de novo.</translation>
+<translation id="2039417478970545937">Configuración.</translation>
+<translation id="1406342336096971962">Escolle se queres incluír o historial de MDR Browser para gozar de experiencias máis personalizadas cos servizos de Google</translation>
+<translation id="3587237530372479969">Integrado en MDR Browser para axudarche a crear, gardar e autocompletar contrasinais seguros. Engade o atallo para acceder facilmente.</translation>
+<translation id="5604971670337499479">Fai clic no botón Personalizar MDR Browser, na páxina Nova pestana, para darlle un novo aspecto a MDR Browser</translation>
+<translation id="8712061473643243656">MDR Browser bloqueou esta descarga porque o ficheiro é enganoso e pode producir cambios inesperados no teu dispositivo</translation>
+<translation id="7891900757353990257">A próxima vez que abras MDR Browser en iOS, verás unha solicitude para probar <ph name="FEATURE_NAME" />.</translation>
+<translation id="8453706836856243190">Os teus contrasinais e outros datos de MDR Browser que gardases na túa Conta de Google quitaranse deste dispositivo. Para usalos de novo en MDR Browser, volve iniciar sesión.</translation>
+<translation id="1479086495628902491">Podes cambiar á versión de Gemini asociada orixinalmente á túa Conta de Google e que non xestiona <ph name="DOMAIN" />. Para facelo, cómpre reiniciar MDR Browser.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{A túa organización eliminará os datos de navegación automaticamente cando MDR Browser leve 1 minuto sen usarse. Entre esa información, poderían incluírse o historial, os datos da función de autocompletar e as descargas. As pestanas permanecerán abertas.}other{A túa organización eliminará os datos de navegación automaticamente cando MDR Browser leve # minutos sen usarse. Entre esa información, poderían incluírse o historial, os datos da función de autocompletar e as descargas. As pestanas permanecerán abertas.}}</translation>
+<translation id="2126108037660393668">Produciuse un erro ao verificar o ficheiro descargado.</translation>
+<translation id="2135919691573380097">Informar deste sitio</translation>
+<translation id="2137162749895930932">Pechar a pantalla de tradución</translation>
+<translation id="2147218225094845757">Ocultar panel lateral</translation>
+<translation id="7069795413214541464">MDR Browser bloqueou esta descarga porque a conexión que usa o sitio non é segura, polo que é posible que o ficheiro se manipulase</translation>
+<translation id="2170098639895543546">Selecciona calquera cousa da páxina</translation>
+<translation id="2798992010001078315">Personalizar MDR Browser</translation>
+<translation id="2174917724755363426">A instalación non finalizou. Seguro que queres cancelala?</translation>
+<translation id="4445530672692114849">MDR Browser (inicio de sesión de rede, <ph name="PAGE_TITLE" />)</translation>
+<translation id="2190166659037789668">Produciuse un erro durante a comprobación de actualizacións: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Se usas a mesma conta con MDR Browser en todos os teus dispositivos, podes aproveitar ao máximo os teus datos e retomar a actividade onde a deixases.</translation>
+<translation id="7752509623162897701">Quitar conta de MDR Browser</translation>
+<translation id="2199625713624030299">Pechar Busca en Chrome</translation>
+<translation id="5389366791365237308">Illar MDR Browser doutras aplicacións</translation>
+<translation id="5263283278313969223">Protéxete esteas onde esteas coa Navegación segura mellorada en MDR Browser para iOS</translation>
+<translation id="8893729931872411303">Este sitio é perigoso. MDR Browser quitou os permisos de notificacións.</translation>
+<translation id="2236949375853147973">A miña actividade</translation>
+<translation id="3233885221498550047">Para poder acceder aos teus enderezos e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser. Despois de facelo, este enderezo gardarase na túa Conta de Google.</translation>
+<translation id="9129836169272196691">Habilidades en MDR Browser</translation>
+<translation id="2283803047247799269">Busca contido nesta pestana coa busca de imaxes</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser recomenda pór en pausa a pestana que fai que o navegador vaia máis lento}other{MDR Browser recomenda pór en pausa as pestanas que fan que o navegador vaia máis lento}}</translation>
+<translation id="2307973900865360088">Manter na barra de aplicacións</translation>
+<translation id="4118666591665214386">Comproba enderezos URL cunha lista de sitios non seguros almacenada en MDR Browser. Se un sitio tenta roubarche o contrasinal ou se descargas un ficheiro daniño, MDR Browser tamén pode comprobar os enderezos URL, entre os que se inclúen fragmentos de contido das páxinas, a través da función Navegación segura.</translation>
+<translation id="2356070529366658676">Preguntar</translation>
+<translation id="2359808026110333948">Continuar</translation>
+<translation id="1420061238327994722">A extensión \"<ph name="EXTENSION_NAME" />\" quere que inicies sesión en MDR Browser</translation>
+<translation id="865821618168389853">Desactivar execución de MDR Browser en segundo plano para as aplicacións</translation>
+<translation id="6929378024717533467">Para usar esta extensión como <ph name="USER_EMAIL_ADDRESS" />, inicia sesión en MDR Browser.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{Unha ou varias extensións de MDR Browser estaban accedendo a 1 dispositivo de interface humana}=1{Unha ou varias extensións de MDR Browser estaban accedendo a 1 dispositivo de interface humana}other{Unha ou varias extensións de MDR Browser estaban accedendo a # dispositivos de interface humana}}</translation>
+<translation id="6368133008740859228">MDR Browser necesita permiso de acceso á cámara e ao micrófono para este sitio</translation>
+<translation id="2403703063067034158">Produciuse un erro de inicio do sistema: Estase executando outra instancia de configuración. Téntao de novo máis tarde.</translation>
+<translation id="5149266497168443494">Goza da seguranza de MDR Browser esteas onde esteas coa aplicación MDR Browser no teu <ph name="DEVICE_TYPE" /></translation>
+<translation id="8416334126710956851">Abre ligazóns en MDR Browser desde calquera aplicación e accede facilmente ao navegador desde a barra de tarefas</translation>
+<translation id="6792147041319935247">Fai clic no botón Resumir para compartir este documento con Gemini en MDR Browser e obter un resumo rápido, así como para facer consultas adicionais</translation>
+<translation id="4680746844161906720">Coas <ph name="BEGIN_LINK" />ferramentas de MDR Browser<ph name="END_LINK" />, podes navegar de maneira segura e manter o control</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar dos teus contrasinais e moito máis en todos os teus dispositivos.</translation>
+<translation id="5397814371816504161">Para usar os contrasinais gardados en todos os dispositivos, escanea o código QR coa cámara do teléfono e inicia sesión en MDR Browser.</translation>
+<translation id="2451727308784734061">Usa o atallo para acceder rapidamente ao xestor de contrasinais. Podes mover o atallo ao Menú de aplicacións ou á pantalla de inicio do ordenador.</translation>
+<translation id="4867626464662518904">MDR Browser pecharase en breve</translation>
+<translation id="3050584701133639056">En MDR Browser</translation>
+<translation id="2485422356828889247">Desinstalar</translation>
+<translation id="2513154137948333830">Reinicio necesario: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">a túa organización</translation>
+<translation id="2542968102051442371">Selecciona texto coa busca de imaxes</translation>
+<translation id="2890017696982075891">MDR Browser está tentando substituír os contrasinais. Escribe o teu contrasinal de Windows para permitir esta acción.</translation>
+<translation id="6503572761154387431">Asistente de MDR Browser</translation>
+<translation id="2575822587468774919">Selecciona o que queiras buscar coa busca de imaxes</translation>
+<translation id="3992671939022346302">Para poder acceder aos teus contrasinais e moito máis en todos os teus dispositivos, inicia sesión en MDR Browser</translation>
+<translation id="1485235422131399968">Escanea o código QR co teléfono para descargar MDR Browser e iniciar sesión na túa Conta de Google.</translation>
+<translation id="692283369761767645">para facer buscas con MDR Browser.</translation>
+<translation id="1413805071692217288">Seguir usando MDR Browser</translation>
+<translation id="259935314519650377">Produciuse un erro ao almacenar na memoria caché o instalador descargado. Código de erro: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Sistema</translation>
+<translation id="3561677705735865333">A túa organización pode ver e xestionar os datos de navegación (como, por exemplo, os marcadores, o historial e os contrasinais). Non poderá ver os datos de navegación doutros perfís de MDR Browser</translation>
+<translation id="6645886649203234621">Verifica a túa identidade para usar e gardar os datos de MDR Browser na túa conta (<ph name="ACCOUNT_EMAIL" />)</translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización}=1{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización. A ventá do modo de incógnito non se volverá abrir.}other{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización. As # ventás do modo de incógnito non se volverán abrir.}}</translation>
+<translation id="6571394102541338463">Iniciar MDR Browser</translation>
+<translation id="8707953206743053999">Produciuse un erro no sistema operativo durante a instalación. Volve descargar MDR Browser.</translation>
+<translation id="7224910901473611090">Accede facilmente a Gemini en MDR Browser en todo o teu dispositivo, mesmo se MDR Browser está minimizado.</translation>
+<translation id="4663146279619056668">Pestana de MDR Browser</translation>
+<translation id="2905102002497789127">Para obter unha maior seguranza, MDR Browser encriptará os teus datos.</translation>
+<translation id="3433689945358025278">Para poder acceder aos teus contrasinais, marcadores e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser</translation>
+<translation id="2738871930057338499">Non se puido establecer conexión con Internet. Erro: HTTP 403 Forbidden (acceso non permitido). Revisa a configuración do proxy.</translation>
+<translation id="2753623023919742414">Fai clic nun obxecto para buscalo</translation>
+<translation id="5649126791327332810">Define MDR Browser como o teu visor de PDF predeterminado</translation>
+<translation id="8849582027716345760">Esta extensión contén software malicioso, polo que non é segura. Quítaa de MDR Browser para que non poida ver nin cambiar os teus datos (como a túa información persoal) nos sitios que visites.</translation>
+<translation id="2799223571221894425">Iniciar de novo</translation>
+<translation id="4694375817868962056">O teu MDR Browser</translation>
+<translation id="2816462166102338036">Busca este vídeo coa busca de imaxes</translation>
+<translation id="7012405357604721806">Advertencia: MDR Browser non pode evitar que as extensións rexistren o teu historial de navegación. Para desactivar esta extensión no modo illado, anula a selección desta opción.</translation>
+<translation id="2841525013647267359">Idioma de orixe</translation>
+<translation id="2846251086934905009">Erro de instalación: O instalador non completou o proceso. Abortouse a instalación.</translation>
+<translation id="6209428693285460773">Protéxete en MDR Browser e pode utilizarse para mellorar a túa seguranza noutras aplicacións de Google cando teñas a sesión iniciada</translation>
+<translation id="2885378588091291677">Xestor de tarefas</translation>
+<translation id="731281995255631640">Acerca de &amp;MDR Browser</translation>
+<translation id="2915996080311180594">Reiniciar máis tarde</translation>
+<translation id="7197557718896338428">Os teus datos están encriptados cunha frase de acceso. Escríbea para usar e gardar os datos de MDR Browser na túa Conta de Google.</translation>
+<translation id="2945997411976714835">Erro de instalación: Non se puido iniciar o proceso do instalador.</translation>
+<translation id="3689365281557226329">Inicia sesión máis rápido nos sitios utilizando contrasinais gardados en MDR Browser para iOS</translation>
+<translation id="1284854116743124470">A túa organización xestiona MDR Browser</translation>
+<translation id="2630340172486892304">MDR Browser está actualizado</translation>
+<translation id="5039321609912184708">Se un sitio tenta roubarche o contrasinal ou se descargas un ficheiro daniño, MDR Browser tamén pode comprobar os enderezos URL, así como fragmentos de contido das páxinas, a través da función Navegación segura</translation>
+<translation id="2198585458398120469">Para protexerte en liña coas eleccións dos teus pais, inicia sesión en MDR Browser</translation>
+<translation id="9120056894895952067">Protexe a memoria de MDR Browser doutras aplicacións do teu ordenador.</translation>
+<translation id="3003694935412297923">Todas as tarefas</translation>
+<translation id="8031159123173469205">{count,plural, =1{MDR Browser necesita verificar a túa identidade antes de que algúns datos se garden na túa Conta de Google e se poidan usar en todos os teus dispositivos. Se a pechas agora, eliminaranse estes datos (1 elemento).}other{MDR Browser necesita verificar a túa identidade antes de que algúns datos se garden na túa Conta de Google e se poidan usar en todos os teus dispositivos. Se a pechas agora, eliminaranse estes datos ({count} elementos).}}</translation>
+<translation id="3902776025902467862">Abrir <ph name="URL" /> nunha nova pestana en MDR Browser.</translation>
+<translation id="8752627756707493907">Para poder acceder ás túas extensións e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser</translation>
+<translation id="474655906279130804">Engadindo a MDR Browser...</translation>
+<translation id="3038232873781883849">Esperando para realizar a instalación…</translation>
+<translation id="3045032126857188731">Idioma de tradución: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Pechar cadro de diálogo de comentarios</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar da lista de lectura e máis cousas do dispositivo: <ph name="DEVICE" />.</translation>
+<translation id="5269156113091689485">Outros perfís de MDR Browser</translation>
+<translation id="2464420885801058130">As extensións son complementos que che permiten personalizar MDR Browser. Axúdanche a facelo teu, desde manter a organización ata simplificar as tarefas diarias.</translation>
+<translation id="6007550551556665862">Axudar a mellorar MDR Browser enviando informes sobre fallos e <ph name="UMA_LINK" /> a Google</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{Unha ou varias extensións de MDR Browser estaban accedendo a 1 dispositivo USB}=1{Unha ou varias extensións de MDR Browser estaban accedendo a 1 dispositivo USB}other{Unha ou varias extensións de MDR Browser estaban accedendo a # dispositivos USB}}</translation>
+<translation id="656864492553740065">Para poder acceder á lista de lectura e a outros datos desde <ph name="DEVICE" />, inicia sesión en MDR Browser</translation>
+<translation id="5337356016664705072">Historial de MDR Browser</translation>
+<translation id="5301393738310796504">O instalador non puido descomprimir o arquivo. Descarga MDR Browser de novo.</translation>
+<translation id="310459126943037700">Erro ao finalizar as tarefas.</translation>
+<translation id="7444714569515977681">Mantén os contrasinais, os marcadores e o historial perfectamente sincronizados en todos os dispositivos. Actualiza o teu navegador predeterminado a MDR Browser para acceder con facilidade ás funcións que xa coñeces e que tanto che gustan.</translation>
+<translation id="655491730723969740">MDR Browser está utilizando o teu micrófono.</translation>
+<translation id="3137969841538672700">Arrastra o recadro para facer buscas</translation>
+<translation id="515084003485441036">Esta pestana está usando recursos adicionais. Para mellorar o rendemento, permite que MDR Browser a desactive.</translation>
+<translation id="5623295609630032409">Para compartir a pantalla, vai á configuración do sistema e activa a función de gravación de pantalla para MDR Browser</translation>
+<translation id="4670188058545312707">Reiniciar MDR Browser</translation>
+<translation id="3161522574479303604">Todos os idiomas</translation>
+<translation id="6806397034627088611">Abrir ligazón nunha ventá do modo de incó&amp;gnito de MDR Browser</translation>
+<translation id="3183555099201190073">Acceder á Busca desde calquera pestana</translation>
+<translation id="8023215668761228298">Personaliza o teu novo perfil de MDR Browser</translation>
+<translation id="7262499536803365026">Podes seguir chateando co modo IA sen cambiar de pestana. Para comezar, inicia sesión en MDR Browser. Tamén terás acceso aos teus contrasinais e moito máis en todos os teus dispositivos.</translation>
+<translation id="3379903171742060925">Máis adiante MDR Browser pode preguntarche se queres usar a información gardada para autocompletar formularios por ti</translation>
+<translation id="3973309655529494472">MDR Browser non pode ler e escribir no seu directorio de datos:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Para poder acceder ás túas extensións e a outros datos desde <ph name="DEVICE" />, inicia sesión en MDR Browser</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{Hai dispoñible unha actualización nova para MDR Browser que se aplicará en canto o reinicies. Non se volverá abrir a ventá illada.}other{Hai dispoñible unha actualización nova para MDR Browser que se aplicará en canto o reinicies. Non se volverán abrir # ventás illadas.}}</translation>
+<translation id="3286538390144397061">Reiniciar agora</translation>
+<translation id="6029927841294050172">Non se atopan as claves da API de Google. Desactivaranse algunhas funcións de MDR Browser.</translation>
+<translation id="8365101736791205358">Continuar executando aplicacións en segundo plano cando se peche MDR Browser</translation>
+<translation id="3154978389047687165">MDR Browser mostrarache unha advertencia antes de cargar un sitio cunha conexión pouco segura</translation>
+<translation id="3352986031709923790">esquina superior dereita da área de busca: <ph name="RIGHT" /> % á dereita, <ph name="TOP" /> % arriba</translation>
+<translation id="6849163490687420204">Datos de MDR Browser na túa conta</translation>
+<translation id="2456438712786658624">Usa os teus contrasinais con MDR Browser no teléfono</translation>
+<translation id="3387527074123400161">Chromium OS</translation>
+<translation id="1535298790988178149">Queres cambiar ao perfil existente de MDR Browser?</translation>
+<translation id="3412460710772753638">No xestor de contrasinais neste dispositivo</translation>
+<translation id="4174158660128257296">Para poder acceder aos teus marcadores e a outros datos desde <ph name="DEVICE" />, inicia sesión en MDR Browser</translation>
+<translation id="3438772217992559640">Buscar nesta pestana coa busca de imaxes</translation>
+<translation id="7209019370581845850">Amplía a función Navegación segura mellorada con MDR Browser no teléfono</translation>
+<translation id="8180822627899084651">Personalizando MDR Browser...</translation>
+<translation id="2061704242949199267">Esta acción eliminará <ph name="ITEMS_COUNT" /> elementos deste dispositivo. Para recuperar os teus datos máis tarde, inicia sesión en MDR Browser como <ph name="USER_EMAIL" />.</translation>
+<translation id="6145005470318763610">O atallo <ph name="SHORTCUT" /> permite cambiar entre perfís de MDR Browser</translation>
+<translation id="4292802680189097908">Pecha todas as ventás de MDR Browser e téntao de novo.</translation>
+<translation id="4776455890940056665">Para compartir a ventá, vai á configuración do sistema e activa a función de gravación de pantalla para MDR Browser</translation>
+<translation id="7180124689052054715">A sesión está iniciada como <ph name="EXISTING_USER" />.  Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />.</translation>
+<translation id="1687901521066865822">Código QR para descargar o navegador MDR Browser en dispositivos móbiles</translation>
+<translation id="8673161739488428094">Para compartir a pantalla, vai á configuración do sistema e activa a función de gravación de pantalla para MDR Browser.</translation>
+<translation id="3597003331831379823">Produciuse un erro ao executar a configuración con privilexios avanzados. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Inicia sesión en MDR Browser</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Subscrición.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{Hai dispoñible unha actualización nova para MDR Browser e aplicarase en canto o reinicies.}=1{Hai dispoñible unha actualización nova para MDR Browser e aplicarase en canto o reinicies. A ventá do modo de incógnito non se volverá abrir.}other{Hai dispoñible unha actualización nova para MDR Browser e aplicarase en canto o reinicies. As # ventás do modo de incógnito non se volverán abrir.}}</translation>
+<translation id="3667616615096815454">Non se puido levar a cabo a instalación. O servidor non recoñece a aplicación.</translation>
+<translation id="859996714801708641">Usa a túa <ph name="BEGIN_LINK" />propia frase de acceso<ph name="END_LINK" /> para encriptar todos os datos de MDR Browser na túa Conta de Google. Non se encriptarán os métodos de pago nin os enderezos de Google Pay. Tampouco se sincronizará o historial de navegación de MDR Browser.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{O teu administrador pídeche que reinicies MDR Browser para aplicar esta actualización}=1{O teu administrador pídeche que reinicies MDR Browser para aplicar esta actualización. A ventá do modo de incógnito non se volverá abrir.}other{O teu administrador pídeche que reinicies MDR Browser para aplicar esta actualización. As # ventás do modo de incógnito non se volverán abrir.}}</translation>
+<translation id="7494440066974007215">Abrir ligazón nunha nova &amp;pestana de MDR Browser</translation>
+<translation id="1142432405964005937">Vincula MDR Browser e outros servizos de Google se queres para beneficiarte da personalización, entre outras cousas</translation>
+<translation id="3729187154190517324">Para afondar na busca, agrega varias pestanas, ficheiros e ferramentas co botón Engadir unha pestana e moito máis.</translation>
+<translation id="3751920144677881410">Usa o botón Panel lateral da Busca, situado na barra de ferramentas, para volver abrir ese panel e facer preguntas mentres navegas</translation>
+<translation id="1966673974663065668">Xestionar perfís de MDR Browser</translation>
+<translation id="6138388086943962167">Descubre por que MDR Browser bloquea algunhas descargas</translation>
+<translation id="1771746530083306946">Esta opción utiliza o almacenamento do dispositivo. MDR Browser quitará os modelos de IA que non se usen ao cabo de 45 días ou cando quede pouco espazo</translation>
+<translation id="2618897748276260147">MDR Browser informarate se atopa algo que necesites revisar</translation>
+<translation id="2064246880163605640">MDR Browser precargará as páxinas que é probable que visites para que carguen máis rapidamente cando accedas a elas</translation>
+<translation id="3810973564298564668">Xestionar</translation>
+<translation id="322671736171207869">Para usar os contrasinais gardados, escanea o código QR, descarga MDR Browser para iOS e inicia sesión na túa Conta de Google</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" />: MDR Browser</translation>
+<translation id="846941845342688853">Para poder acceder aos teus marcadores e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{A persoa que che administra a conta solicita que reinicies MDR Browser para aplicar esta actualización. Non se volverá abrir a ventá illada.}other{A persoa que che administra a conta solicita que reinicies MDR Browser para aplicar esta actualización. Non se volverán abrir # ventás illadas.}}</translation>
+<translation id="3885770153807205175">Selector de idioma</translation>
+<translation id="1549240839292824457">Personaliza e controla MDR Browser. Algo precisa a túa atención. Fai clic para obter información.</translation>
+<translation id="3892148308691398805">Copiar texto</translation>
+<translation id="6058090227653357262">Esta extensión infrinxe a política de Chrome Web Store e podería non ser segura. Quítaa de MDR Browser para que non poida ver nin cambiar os teus datos (como a túa información persoal) nos sitios que visites.</translation>
+<translation id="3909954316701345612">Icona nova, mesmo atallo: Fai clic para facer preguntas mentres navegas co panel da Busca.</translation>
+<translation id="3941890832296813527">Erro de instalación: O nome de ficheiro do instalador non é válido ou non se admite.</translation>
+<translation id="8584764500664713471">MDR Browser está tentando copiar os contrasinais. Escribe o teu contrasinal de Windows para permitir esta acción.</translation>
+<translation id="8416331904807454488">Para poder acceder á túa información gardada e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser</translation>
+<translation id="5394481518945856987">Este navegador xestionado pode usar Gemini, que <ph name="DOMAIN" /> configurou para o traballo. Pode atopar información e ofrecer respostas baseadas nos ficheiros e nos servizos da organización. Para facer o cambio, cómpre reiniciar MDR Browser.</translation>
+<translation id="395904275706073188">Non se poden ler as páxinas protexidas. Proba con outra.</translation>
+<translation id="9197657550793246813">Descubre como te protexe MDR Browser</translation>
+<translation id="3967822245660637423">Descarga completa</translation>
+<translation id="5903393561386185025">Cando escribas na barra de enderezos ou na caixa de busca, MDR Browser enviará o que escribas ás ferramentas de busca, de IA e de axente da túa organización para ofrecerche suxestións.</translation>
+<translation id="3975724895399328945">Sobre &amp;Google Chrome for Testing</translation>
+<translation id="399788104667917863">Fixar na barra de ferramentas</translation>
+<translation id="4016217212818346953">Protexe a túa seguranza co xestor de contrasinais</translation>
+<translation id="4022972681110646219">Traducir pantalla</translation>
+<translation id="4023601594785368013">Idioma orixinal: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Abre ligazóns en MDR Browser desde calquera aplicación. Ademais, o navegador fíxase na barra de tarefas para que poidas acceder a el facilmente.</translation>
+<translation id="2690749336038562525">Informa da <ph name="BEGIN_LINK" />configuración actual<ph name="END_LINK" /> para axudar a mellorar MDR Browser</translation>
+<translation id="4055805654398742145">X&amp;estor de contrasinais</translation>
+<translation id="4062925381179797083">O botón Panel da Busca, situado na barra de ferramentas, ten unha icona nova. Fai clic nel para facer preguntas mentres navegas co panel da Busca.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{A túa organización pechará MDR Browser automaticamente cando leve 1 minuto sen usarse. Os datos de navegación (entre os que se poderían incluír o historial, os datos da función de autocompletar e as descargas) eliminaranse.}other{A túa organización pechará MDR Browser automaticamente cando leve # minuto sen usarse. Os datos de navegación (entre os que se poderían incluír o historial, os datos da función de autocompletar e as descargas) eliminaranse.}}</translation>
+<translation id="5069381938622488898">Modo de incógnito de MDR Browser</translation>
+<translation id="6315903673430525284">Vai á páxina Acerca de MDR Browser</translation>
+<translation id="5756699027694211259">Personaliza MDR Browser para darlle outro aire ao navegador</translation>
+<translation id="7076739473598670131">Personalizar o teu MDR Browser</translation>
+<translation id="4148957013307229264">Instalando...</translation>
+<translation id="201672634609022878">Actualizar MDR Browser para manter a seguranza</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> (Inicio de sesión, MDR Browser)</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar da lista de lectura e máis cousas dos teus dispositivos.</translation>
+<translation id="6069926468739824214">Descubre aplicacións, xogos, extensións e temas fantásticos para MDR Browser.</translation>
+<translation id="8957046193922728382">Para obter esta extensión e moito máis en todos os teus ordenadores, inicia sesión en MDR Browser</translation>
+<translation id="4488910921611093539">Para protexerte en liña coas eleccións dos teus pais, cambia ao teu perfil de MDR Browser, onde xa tes a sesión iniciada como <ph name="USER_EMAIL_ADDRESS" /></translation>
+<translation id="4222932583846282852">Cancelando…</translation>
+<translation id="4224210481850767180">Cancelouse a instalación.</translation>
+<translation id="1334448238760841014">Analiza máis datos de sitios que a protección estándar para avisarte sobre os que sexan perigosos (mesmo sobre os que Google non coñeza ata ese momento). Se queres, podes omitir as advertencias de MDR Browser.</translation>
+<translation id="2106283763935989209">Pechar sesión en MDR Browser</translation>
+<translation id="105379758786178132">Obter axuda sobre MDR Browser</translation>
+<translation id="4275788652681621337">Pechar o panel lateral</translation>
+<translation id="4281844954008187215">Condicións de servizo</translation>
+<translation id="5021133987729193121">Non se puido efectuar a instalación debido a un erro non especificado. Se se está executando MDR Browser actualmente, péchao e téntao de novo.</translation>
+<translation id="3288435999126552884">Exportar os contrasinais de MDR Browser</translation>
+<translation id="4304713468139749426">Xestor de contrasinais</translation>
+<translation id="4334241893986177674">Buscar esta captura de pantalla</translation>
+<translation id="2100622604519138193">Abrir MDR Browser cando se inicie Windows</translation>
+<translation id="4400772909124543403">Non hai ningunha actualización dispoñible</translation>
+<translation id="7845259862053543963">Queres saír de MDR Browser de todas formas?</translation>
+<translation id="4413205837991854510">Mostrar sempre atallo da busca de imaxes</translation>
+<translation id="1485369995412601905">Deixar que MDR Browser se execute en segundo plano</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser recomenda que a quites. <ph name="BEGIN_LINK" />Máis información sobre as extensións admitidas<ph name="END_LINK" />}other{MDR Browser recomenda que as quites. <ph name="BEGIN_LINK" />Máis información sobre as extensións admitidas<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Personaliza e controla MDR Browser</translation>
+<translation id="4427306783828095590">A protección mellorada é máis eficaz á hora de bloquear o phishing e o software malicioso</translation>
+<translation id="4434353761996769206">Produciuse un erro co instalador: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> xestiona MDR Browser</translation>
+<translation id="2882173109344517905">Engadir perfil de MDR Browser</translation>
+<translation id="4447409407328223819">Sobre Chrome for Testing</translation>
+<translation id="3301434841985579173">Para usar e gardar os datos de MDR Browser na túa Conta de Google, pon o a túa frase de acceso</translation>
+<translation id="4493028449971051158">Produciuse un erro de inicio do sistema: Executa o instalador como persoa administradora.</translation>
+<translation id="4501471624619070934">Produciuse un erro durante a instalación porque o acceso está restrinxido neste país.</translation>
+<translation id="503112054478658818">Esta extensión non ten publicada ningunha práctica de privacidade (como, por exemplo, o modo en que recompila e usa os datos). MDR Browser recomenda que a quites.</translation>
+<translation id="1757739158539396408">Dámosche a benvida a MDR Browser. Abriuse unha nova ventá do navegador</translation>
+<translation id="322192317743646663">MDR Browser necesita permiso para analizar o que te rodea e facer un seguimento das mans</translation>
+<translation id="3658814715607415342">Xa tes a sesión iniciada como <ph name="USER_EMAIL_ADDRESS" /> noutro perfil de MDR Browser</translation>
+<translation id="6574428179951041348">MDR Browser precarga as páxinas para que navegar e facer buscas sexa máis rápido. <ph name="BEGIN_LINK" />Máis información sobre como precargar páxinas<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Informa dos sitios que consideres daniños para mellorar a seguranza en liña para todo o mundo.</translation>
+<translation id="8485859001201637411">MDR Browser bloqueou esta descarga porque, como desactivaches Navegación segura, non se puido verificar o ficheiro</translation>
+<translation id="102490036046070606">Proba Google Lens con MDR Browser no teléfono</translation>
+<translation id="4594305310729380060">No xestor de contrasinais neste dispositivo</translation>
+<translation id="8280499656782147020">Aplicacións de MDR Browser</translation>
+<translation id="4598116752460667024">Busca calquera proceso da lista.</translation>
+<translation id="4602691126289526388">Fai preguntas facilmente mentres navegas coa Busca</translation>
+<translation id="1767893573208388575">A actualización case rematou. Volve iniciar MDR Browser para finalizala.</translation>
+<translation id="6897131831939630033">Acelera os sitios co motor V8 de MDR Browser, pero fai que MDR Browser sexa un pouco menos resistente aos ataques</translation>
+<translation id="1823081020718386632">Abrir busca con MDR Browser</translation>
+<translation id="6796948664203193990">Comparte unha captura de pantalla de contido que non estea en MDR Browser, como o doutras aplicacións ou ficheiros</translation>
+<translation id="335555709419943217">Perfil de MDR Browser</translation>
+<translation id="7212283635739427532">Advertencia: MDR Browser non pode evitar que as extensións rexistren o teu historial de navegación. Para desactivar esta extensión no modo de incógnito, anula a selección desta opción.</translation>
+<translation id="7426475031302484643">Se, ademais, compartes os informes de uso de MDR Browser, neles inclúense os URL que visites</translation>
+<translation id="4673710618874938871">Sesión iniciada como <ph name="USER_NAME" />, subscrición. Abrir o menú da conta</translation>
+<translation id="3765435908332225348">Parece que outro proceso de MDR Browser (<ph name="PROCESS_ID" />) está utilizando o perfil noutro ordenador (<ph name="HOST_NAME" />). MDR Browser bloqueou o perfil para que non se dane. Se estás seguro de que ningún outro proceso está utilizando este perfil, podes desbloquear o perfil e volver iniciar MDR Browser.</translation>
+<translation id="4680828127924988555">Cancelar instalación</translation>
+<translation id="3381330762675307939">Algúns dos teus datos de MDR Browser aínda non se gardaron na túa Conta de Google. Espera uns minutiños antes de pechar a sesión. Se a pechas agora, estes datos eliminaranse.</translation>
+<translation id="1687660168246777811">Mentres teñas a sesión iniciada, poderás usar os teus contrasinais, ademais doutros datos da túa Conta de Google, en MDR Browser. <ph name="SHORTCUT" /> pode cambiar a túa configuración dos servizos de Google.</translation>
+<translation id="6684821366215134420">Anteriormente, alguén iniciou sesión como <ph name="ACCOUNT_EMAIL_LAST" /> en MDR Browser neste ordenador. Crea un novo usuario de MDR Browser para manter a túa información por separado.</translation>
+<translation id="4724676981607797757">Produciuse un erro na instalación debido a un erro de protocolo non compatible.</translation>
+<translation id="2065467587095833265">Queres saír de MDR Browser de todas formas?</translation>
+<translation id="6972919806696340123">Acábase de aplicar unha actualización de seguranza especial para MDR Browser. Reinicia agora e restauraremos as túas pestanas.</translation>
+<translation id="3456317363952172806">Levas un tempo sen entrar. MDR Browser quitou os seguintes permisos: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> e <ph name="COUNT" /> máis.</translation>
+<translation id="546199343847913327">Accede a máis información gardada en MDR Browser</translation>
+<translation id="6655337366131331908">Se Gemini está aberto en MDR Browser, o panel lateral permanecerá aberto cando crees pestanas novas</translation>
+<translation id="479167709087336770">Esta función utiliza o mesmo corrector ortográfico que o usado na busca de Google. O texto que escribas no navegador enviarase a Google. Podes cambiar esta opción na configuración cando queiras.</translation>
+<translation id="1074062470043687655">Utilizar MDR Browser sen ningunha conta</translation>
+<translation id="4723346246352070488">Norma de entrada para MDR Browser para permitir tráfico mDNS.</translation>
+<translation id="882115700940315531">Reiniciar para actualizar &amp;MDR Browser</translation>
+<translation id="4918086044614829423">Aceptar</translation>
+<translation id="4918844574251943176">Copiouse a imaxe</translation>
+<translation id="9028081038728158856">Para poder acceder á lista de lectura e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser</translation>
+<translation id="6624170372726963896">MDR Browser está no modo de segundo plano.</translation>
+<translation id="3357712412121675994">Fai clic para pechar o cadro de diálogo de inicio de sesión de MDR Browser</translation>
+<translation id="3163205996600552963">Cos perfís de MDR Browser podes separar todo o contido que teñas neste navegador. Crea perfís para os amigos e a familia ou ben crea un para o traballo e outro para o lecer.</translation>
+<translation id="2867563665791530360">A túa conta en MDR Browser</translation>
+<translation id="5088350632679445418">Iniciar nova conversa coa Busca</translation>
+<translation id="7694469628235884236">MDR Browser necesita permiso para facer un seguimento das mans</translation>
+<translation id="4412837887439157634">Levas un tempo sen entrar. MDR Browser quitou os seguintes permisos: <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> e <ph name="PERMISSION_3" />.</translation>
+<translation id="9115225202280767855">Inicia sesión en MDR Browser</translation>
+<translation id="5174969993834422967">Adoitas bloquear as notificacións. Para permitir que este sitio che envíe notificacións, fai clic na icona de notificación que está no canto dereito da barra de localización.</translation>
+<translation id="5174983315706567306">Non queda espazo suficiente no disco.</translation>
+<translation id="5184662919967270437">Actualizando o teu dispositivo</translation>
+<translation id="4732881223548539328">Para poder usar a conta de MDR Browser, é necesario volver autenticarse</translation>
+<translation id="5902606251666248063">Pechar sesión en MDR Browser</translation>
+<translation id="5234764350956374838">Rexeitar</translation>
+<translation id="5248765037108226189">Podes volver abrir a Busca en Chrome para facer preguntas mentres navegas</translation>
+<translation id="1795718903437651329">Abrir ligazón nunha ventá do modo de incó&amp;gnito de MDR Browser</translation>
+<translation id="5251599664870628153">O botón Panel lateral da Busca, situado na barra de ferramentas, ten unha icona nova. Fai clic nel para facer preguntas mentres navegas co panel lateral da Busca.</translation>
+<translation id="5254294706894496832">Podes fixar o panel da Busca para facer preguntas mentres navegas</translation>
+<translation id="3776585911507848288">Para aplicar os cambios, reinicia MDR Browser</translation>
+<translation id="5328530575321866681">Obter a aplicación MDR Browser</translation>
+<translation id="5794779315189846589">Cando navegues no modo de incógnito, MDR Browser mostrarache unha advertencia antes de cargar un sitio cunha conexión pouco segura</translation>
+<translation id="3759917131288367400">Buscar con MDR Browser</translation>
+<translation id="4976530349758652279">Servizo interno de MDR Browser Updater</translation>
+<translation id="8785702970435703454">Úsaas xunto con outras funcións de Gemini en MDR Browser</translation>
+<translation id="5346389065299425353">Engade varias pestanas, ficheiros e ferramentas para afondar na busca</translation>
+<translation id="3297943073712945203">MDR Browser atopou algunhas recomendacións de seguranza para que as revises</translation>
+<translation id="6578666477434983265">Outros perfís de MDR Browser</translation>
+<translation id="5368118228313795342">Código adicional: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Para desfrutar da personalización, inclúe MDR Browser en Actividade web e das aplicacións</translation>
+<translation id="3695535096270971764">Abrir busca con MDR Browser</translation>
+<translation id="2204145301767973622">Descubre por que MDR Browser bloquea algúns ficheiros</translation>
+<translation id="4003411774448482947">Actualizando MDR Browser (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar das extensións e máis cousas de todos os teus dispositivos.</translation>
+<translation id="4125335347095960128">Permitir inicio de sesión en MDR Browser</translation>
+<translation id="8676776310883036707">Eliminar de MDR Browser</translation>
+<translation id="4622639926532827347">Reduce o rendemento, pero fai que MDR Browser sexa máis resistente aos ataques</translation>
+<translation id="6702144393897379516">Establecer MDR Browser como o teu navegador predeterminado</translation>
+<translation id="6438541570702665986">Mostrar busca con MDR Browser na barra de tarefas de Windows e activar atallo de teclado</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> (versión beta de MDR Browser)</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser recomenda pór en pausa a pestana que fai que o navegador vaia máis lento}other{MDR Browser recomenda pór en pausa as pestanas que fan que o navegador vaia máis lento}}</translation>
+<translation id="6536080860521889956">Pode que MDR Browser non funcione correctamente porque xa non é compatible con esta distribución de Linux</translation>
+<translation id="5447409524894069858">MDR Browser bloqueou esta descarga porque o ficheiro pode ser perigoso para as túas contas de redes sociais e persoais</translation>
+<translation id="5029881908017935689">MDR Browser está tentando editar os contrasinais. Escribe o teu contrasinal de Windows para permitir esta acción.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Deixar de compartir pestana coa Busca}other{Deixar de compartir # pestanas coa Busca}}</translation>
+<translation id="5524890928877629608">esquina superior esquerda da área de busca: <ph name="LEFT" /> % á esquerda, <ph name="TOP" /> % arriba</translation>
+<translation id="1021244590469317317">Abrir PDF en MDR Browser</translation>
+<translation id="5557035028197464376">Fixouse a opción Busca en Chrome na barra de ferramentas.</translation>
+<translation id="4807424000515955653">Por seguranza, MDR Browser desactiva a optimización de JavaScript cando visitas un sitio por primeira vez.
+
+Proba a permitila se esta páxina non funciona como debería.</translation>
+<translation id="4637588204431169008">Mostrar Gemini en MDR Browser na barra de menú de Mac e activar o atallo de teclado</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás acceder á túa información gardada e moito máis desde <ph name="DEVICE" />.</translation>
+<translation id="5579324208890605088">Produciuse un erro de inicio do sistema: Executa o instalador como un usuario normal, non como persoa administradora.</translation>
+<translation id="8794410605212679232">Utiliza MDR Browser de forma predeterminada e fíxao na barra de tarefas</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Compartir pestana coa Busca}other{Compartir # pestanas coa Busca}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{A persoa que che administra a conta esixe que reinicies MDR Browser para aplicar unha actualización. Non se volverá abrir a ventá illada.}other{A persoa que che administra a conta esixe que reinicies MDR Browser para aplicar unha actualización. Non se volverán abrir # ventás illadas.}}</translation>
+<translation id="5596627076506792578">Máis opcións</translation>
+<translation id="3887521020527023889">Estás deixando pasar novas funcións e correccións de seguranza. Para actualizar MDR Browser, usa o xestor de paquetes.</translation>
+<translation id="5608863008645990586">Cambiar a Gemini Enterprise, que xestiona <ph name="DOMAIN" /></translation>
+<translation id="8300809804474321524">Hai unha <ph name="IMPORTANT_UPDATE" /> dispoñible. Podes reiniciar MDR Browser agora ou configuralo para que se actualice a próxima vez que a pantalla permaneza acendida e sen usar durante <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{Hai unha actualización de MDR Browser dispoñible}=1{Hai unha actualización de MDR Browser dispoñible}other{Hai unha actualización de MDR Browser que leva dispoñible # días}}</translation>
+<translation id="983760886331266267">Eliminar sempre do dispositivo os datos dos sitios cando peches MDR Browser</translation>
+<translation id="8320686815188409410">Reinicia MDR Browser agora</translation>
+<translation id="4145036144870790810">Se queres recibir actualizacións de MDR Browser no futuro, debes instalar a versión 1809 de Windows 10 ou unha posterior. Este ordenador ten unha versión de Windows 10 anterior.</translation>
+<translation id="5669863904928111203">ChromeOS está desactualizado</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Mostrar MDR Browser neste idioma</translation>
+<translation id="569897634095159764">Non se puido establecer conexión con Internet. O servidor proxy require autenticación.</translation>
+<translation id="3611437007936303173">Os sitios e MDR Browser poden usar a IA, que se executará directamente no teu dispositivo para ofrecerche funcións de resumo, revisión ou subtítulos, entre outras cousas. Esta opción é independente de Gemini en MDR Browser. <ph name="BEGIN_LINK" />Máis información sobre a IA no dispositivo<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Usa o botón Panel da Busca, situado na barra de ferramentas, para volver abrilo e facer preguntas mentres navegas</translation>
+<translation id="8024214579254262509">MDR Browser libera memoria das pestanas inactivas. Desta forma, as pestanas activas e outras aplicacións dispoñen de máis recursos informáticos e MDR Browser segue funcionando rápido. As pestanas inactivas volven activarse automaticamente cando regresas a elas. <ph name="BEGIN_LINK" />Máis información sobre o aforro de memoria<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Se esqueciches a frase de acceso ou queres cambiar esta opción de configuración, <ph name="SETTINGS_LINK" /> os datos de MDR Browser da túa conta</translation>
+<translation id="5446592011018791035">Define MDR Browser como o navegador predeterminado para manter os contrasinais, os marcadores e o historial perfectamente sincronizados en todos os dispositivos.</translation>
+<translation id="5809516625706423866">Non se puido establecer conexión con Internet. Erro: HTTP 401 (acceso non autorizado). Revisa a configuración do proxy.</translation>
+<translation id="6916518169255602599">Acelera os sitios co motor V8 de MDR Browser, pero fai que MDR Browser sexa un pouco menos resistente aos ataques. Esta opción de configuración está desactivada.</translation>
+<translation id="2755931993508597368">Actualiza MDR Browser para poder usar e gardar os seus datos na túa Conta de Google</translation>
+<translation id="5824893331272123205">Non se puido cargar este panel; téntao de novo</translation>
+<translation id="5840880340010374616">Pechar panel da Busca</translation>
+<translation id="1285727082955518791">Dámosche a benvida a MDR Browser</translation>
+<translation id="5871205389137001634">Fai clic para saír da busca de imaxes</translation>
+<translation id="923644507698181077">MDR Browser detectou que os seguintes elementos conteñen software malicioso:</translation>
+<translation id="8635087044761476091">MDR Browser fai comprobacións de forma periódica para ver se tes a configuración máis segura. Informarémoste se atopamos algo que necesites revisar.</translation>
+<translation id="5895138241574237353">Reiniciar</translation>
+<translation id="3296543970393848202">Gemini Enterprise en MDR Browser</translation>
+<translation id="6036443005134451447">Para ofrecer funcións como a detección de estafas, MDR Browser pode usar modelos de IA que se executan directamente no teu dispositivo. Se a opción está desactivada, é posible que estas funcións non estean operativas. <ph name="BEGIN_LINK" />Máis información sobre a IA no dispositivo<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> (inicio de sesión de rede)</translation>
+<translation id="5906655207909574370">A actualización case rematou. Reinicia o dispositivo para finalizala.</translation>
+<translation id="5924017743176219022">Conectando a Internet…</translation>
+<translation id="5941711191222866238">Minimizar</translation>
+<translation id="7726557317006748594">Configura MDR Browser ao teu gusto</translation>
+<translation id="3251536219516558689">Podes xestionar a túa conta en MDR Browser desde este menú en calquera momento.</translation>
+<translation id="5960071705175224773">Unha aplicación descoñecida cambiou a túa configuración</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{A túa organización pechará MDR Browser automaticamente cando leve 1 minuto sen usarse.}other{A túa organización pechará MDR Browser automaticamente cando leve # minutos sen usarse.}}</translation>
+<translation id="5990360079535151574">Usa o botón Tarefas contextuais da barra de ferramentas para volver abrir esta función e facer preguntas mentres navegas</translation>
+<translation id="5996342273201332056">Podes fixar o panel lateral da Busca para facer preguntas mentres navegas</translation>
+<translation id="6009821354356307391">Facer outra consulta</translation>
+<translation id="6040143037577758943">Pechar</translation>
+<translation id="2862392938164503900">Para protexer os teus datos, MDR Browser quita permisos dos sitios que non visitaches recentemente. Aínda así, non deixarás de recibir as notificacións.</translation>
+<translation id="1551638000447709078">&amp;Abrir en MDR Browser</translation>
+<translation id="6069027071882229820">Copiar como imaxe</translation>
+<translation id="1298900054569122106">Engadiuse a extensión <ph name="EXTENSION_NAME" /> a MDR Browser</translation>
+<translation id="6076631285161795690">Usa o botón Busca en Chrome, situado na barra de ferramentas, para volver abrir ese buscador en Chrome e facer preguntas mentres navegas</translation>
+<translation id="6090632163254655665">Volver abrir o panel lateral da Busca</translation>
+<translation id="2957574633366841632">Personalizar e controlar MDR Browser. Hai una actualización dispoñible.</translation>
+<translation id="9177226433421506717">Activado • MDR Browser non pode verificar de onde procede esta extensión</translation>
+<translation id="1499777371593925736">A túa conta en MDR Browser</translation>
+<translation id="6114975763361458436">Pechar a Busca no panel lateral</translation>
+<translation id="3563855669210670892">Permitir que a extensión mostre solicitudes de acceso na barra de ferramentas de MDR Browser</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> é perigoso, así que MDR Browser bloqueouno.</translation>
+<translation id="3382329128924824037">MDR Browser pecharase en breve e eliminaranse os datos</translation>
+<translation id="4498447928743664554">Aquí podes cambiar entre perfís de MDR Browser</translation>
+<translation id="8542687028580250856">Se permites o uso de cookies, MDR Browser poderá utilizalas para as precargas</translation>
+<translation id="6165508094623778733">Máis información</translation>
+<translation id="2495656044333814094">Borrar os datos de MDR Browser da túa conta</translation>
+<translation id="1134409530990669747">Este ficheiro pode ser perigoso<ph name="LINE_BREAK" />MDR Browser pode comprobar esta descarga por ti se lle proporcionas o contrasinal. A información sobre o ficheiro enviarase á Navegación segura de Google, pero o contido e o contrasinal do ficheiro permanecerán no teu dispositivo.</translation>
+<translation id="6182736845697986886">Produciuse un erro na instalación debido a un erro interno do servidor de actualizacións.</translation>
+<translation id="8470513115801560865">Asegúrate de iniciar sesión en MDR Browser no teu <ph name="TARGET_DEVICE_NAME" /> e proba a enviar o número de novo.</translation>
+<translation id="1716912148125670157">Fai buscas e preguntas desde calquera lugar, aínda que MDR Browser estea minimizado. Permite que o navegador se execute en segundo plano.</translation>
+<translation id="6210269448287455102">Volver abrir a Busca no panel lateral</translation>
+<translation id="2208630301808872483">Este ordenador xa conta cunha versión máis recente de MDR Browser. Se o software non funciona, desinstala MDR Browser e téntao de novo.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser reiniciarase agora}=1{MDR Browser reiniciarase en 1 segundo}other{MDR Browser reiniciarase en # segundos}}</translation>
+<translation id="7918499345820270755">MDR Browser actualizarase cando non esteas usando a pantalla</translation>
+<translation id="9042200557682389945">Comproba enderezos URL cunha lista de sitios non seguros almacenada en MDR Browser</translation>
+<translation id="1857801635321867334">Establecer MDR Browser como navegador predeterminado</translation>
+<translation id="6248988683584659830">Configuración de busca</translation>
+<translation id="5768573369106274863">MDR Browser descargará e actualizará estes modelos de IA de forma automática</translation>
+<translation id="7202322024822237113">Pechar sesión en MDR Browser?</translation>
+<translation id="703907233149076370">Estas pestanas usan recursos adicionais. Para mellorar o rendemento, permite que MDR Browser as desactive.</translation>
+<translation id="1300170359476082780">Personalizar o teu perfil de MDR Browser</translation>
+<translation id="2689165476398401510">Asígnalle un nome ao teu perfil de MDR Browser</translation>
+<translation id="70244753876328373">Unha extensión quere que inicies sesión en MDR Browser</translation>
+<translation id="5051215950151668768"><ph name="FILE_NAME" /> pode ser perigoso, así que MDR Browser bloqueouno.</translation>
+<translation id="7016591061930994904">MDR Browser está utilizando a túa cámara.</translation>
+<translation id="4376551080175541365">Hai outra operación en MDR Browser que está en progreso. Téntao de novo máis tarde.</translation>
+<translation id="1352812802191143512">Define MDR Browser como navegador predeterminado para acceder con facilidade ás funcións que xa coñeces, que tanto che gustan e nas que confías.</translation>
+<translation id="3626674256610131087">Atallo de MDR Browser</translation>
+<translation id="6980615641538401805">MDR Browser bloqueou esta descarga porque este ficheiro non se descarga con frecuencia e pode ser perigoso</translation>
+<translation id="4834196391805871040">Seguro que queres desinstalar MDR Browser?</translation>
+<translation id="6375219077595103062">Engade un atallo ao xestor de contrasinais</translation>
+<translation id="2904964033495792743">Para continuar, inicia sesión en MDR Browser como <ph name="EMAIL" />. Deste xeito, asegúraste de que se apliquen as políticas da túa organización.</translation>
+<translation id="4948733072560162079">O logotipo de MDR Browser dentro da pantalla dun ordenador.</translation>
+<translation id="5240687994479642691">MDR Browser é un navegador web que executa páxinas web e aplicacións a gran velocidade. É rápido, estable e fácil de utilizar. MDR Browser permíteche navegar na web de forma máis segura, xa que inclúe protección contra malware e phishing.</translation>
+<translation id="5165949701568372277">MDR Browser executarase máis rápido e as funcións que usen JavaScript deberían funcionar tal como se deseñaron</translation>
+<translation id="6434631832954028336">Volver abrir o panel da Busca</translation>
+<translation id="6436260184216827876">A busca de imaxes non está dispoñible. Téntao de novo máis tarde.</translation>
+<translation id="6436991218539695041">Icona nova, mesmo atallo: Fai clic para facer preguntas mentres navegas coa Busca en Chrome.</translation>
+<translation id="6442900851116057561">Reiniciar Chromium OS</translation>
+<translation id="1453515997716216224">MDR Browser precargará aínda máis páxinas que é probable que visites para que carguen máis rapidamente cando accedas a elas</translation>
+<translation id="6771314673300186309">Descarga MDR Browser no teléfono para facer un seguimento dos prezos e recibir alertas cando baixen en calquera sitio</translation>
+<translation id="7775116937250217541">Desactivado • MDR Browser non pode verificar de onde provén esta extensión</translation>
+<translation id="6496182030641285145">Dámosche a benvida aos perfís de MDR Browser</translation>
+<translation id="7473903236736486137">A próxima vez que abras MDR Browser no teu dispositivo (<ph name="DEVICE_TYPE" />), verás unha solicitude para usar os grupos de pestanas.</translation>
+<translation id="5005785708011800148">Quitar conta de MDR Browser</translation>
+<translation id="6475125381371849386">Iniciar nova conversa coa Busca</translation>
+<translation id="8306683386966109843">Tamén controla a páxina que se mostra ao iniciar MDR Browser.</translation>
+<translation id="7400108255514476582">Desinstalar MDR Browser</translation>
+<translation id="8608421510168550599">Atallos abertos en MDR Browser</translation>
+<translation id="6534946732446042463">Podes volver abrir o panel lateral da Busca para facer preguntas mentres navegas</translation>
+<translation id="5053026793939249807">A túa organización pecha MDR Browser cando non se usa durante <ph name="TIMEOUT_DURATION" />. Elimináronse os datos de navegación. Entre esa información, poden incluírse o historial, os datos da función de autocompletar e as descargas.</translation>
+<translation id="6556755379298048869">Fai buscas cun atallo de teclado.</translation>
+<translation id="6021977453281506852">Máis información sobre <ph name="BEGIN_LINK" />como protexe MDR Browser a privacidade dos teus datos<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Os cambios nesta opción de configuración aplicaranse cando se reinicie MDR Browser.</translation>
+<translation id="4800269016600789006">No menú principal de MDR Browser, fai clic en Extensións para xestionalas.</translation>
+<translation id="6393793264476959215">Podes cambiar de perfil para ver os contrasinais doutro perfil de MDR Browser</translation>
+<translation id="9138346227200750912">Para solucionar os erros ortográficos, MDR Browser envía a Google o texto que escribes nos campos de texto</translation>
+<translation id="2036889132506339635">Ir á configuración de notificacións de MDR Browser</translation>
+<translation id="6600016381025017075">Busca calquera cousa nesta páxina</translation>
+<translation id="266420772504160836">Os cambios aplicaranse a próxima vez que reinicies MDR Browser.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Compartir pestana coa Busca}other{Compartir # pestanas coa Busca}}</translation>
+<translation id="2565448142926846948">A próxima vez que abras MDR Browser no teu <ph name="DEVICE_TYPE" />, verás unha solicitude para obter as mellores funcións de seguranza deste servizo.</translation>
+<translation id="41796698353533786">Agora MDR Browser ábrese ao iniciar Windows de modo que poidas comezar a navegar ao instante. Podes desactivar esta función en Configuración.</translation>
+<translation id="6644846457769259194">Actualizando o teu dispositivo (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser necesita permiso de acceso á cámara para crear un mapa 3D do que te rodea</translation>
+<translation id="3806775198983416868">Se tamén gardas os marcadores na túa Conta de Google, poderás facer un seguimento dos prezos dos produtos en MDR Browser e recibir notificacións cando baixen</translation>
+<translation id="6676384891291319759">Accede a Internet</translation>
+<translation id="8825545059166857076">Quitar de MDR Browser os datos desta aplicación</translation>
+<translation id="4815583527890844184">MDR Browser necesita permiso de acceso ao micrófono para este sitio</translation>
+<translation id="6712881677154121168">Produciuse un erro na descarga: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Non se pode utilizar o teu perfil porque procede dunha versión de MDR Browser máis actualizada.
+
+É posible que algunhas funcións non estean dispoñibles. Especifica un directorio de perfil diferente ou utiliza unha versión máis actualizada de MDR Browser.</translation>
+<translation id="1384458942799108215">Para beneficiarte da personalización e doutras funcións, inclúe MDR Browser en Actividade web e das aplicacións e servizos de Google vinculados</translation>
+<translation id="7152861318058416438">MDR Browser xa está instalado para todos os usuarios no teu ordenador.</translation>
+<translation id="6737759643107005803">Volver á versión de Gemini non xestionada por <ph name="DOMAIN" /></translation>
+<translation id="7754918748723889647">Para poder acceder aos teus marcadores e a outros datos en todos os teus dispositivos, inicia sesión en MDR Browser. Despois de facelo, este marcador gardarase na túa Conta de Google.</translation>
+<translation id="674891594898436429">Pechar busca activa nesta pestana</translation>
+<translation id="3881878251676500087">Acelera os sitios co motor V8 de MDR Browser, pero fai que MDR Browser sexa un pouco menos resistente aos ataques. Esta opción de configuración está activada.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Algúns dos teus datos de MDR Browser aínda non se gardaron na túa Conta de Google. Espera uns minutiños antes de pechar a sesión. Se a pechas agora, eliminaranse estes datos (1 elemento).}other{Algúns dos teus datos de MDR Browser aínda non se gardaron na túa Conta de Google. Espera uns minutiños antes de pechar a sesión. Se a pechas agora, eliminaranse estes datos ({count} elementos).}}</translation>
+<translation id="6804256634866838775">Pechar busca activa</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Subscrición.</translation>
+<translation id="6831043979455480757">Traducir</translation>
+<translation id="684888714667046800">Non se puido establecer conexión con Internet. Se utilizas un firewall, asegúrate de que <ph name="PRODUCT_EXE_NAME" /> estea na lista de entidades permitidas.</translation>
+<translation id="8056203596858693871">MDR Browser: <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Toca para continuar</translation>
+<translation id="6862030660799253820">Busca esta imaxe coa busca de imaxes</translation>
+<translation id="6869568587896659271">Acceso sinxelo aos sitios web desde debaixo da barra de enderezos</translation>
+<translation id="3991455682254668458">MDR Browser detectou que "<ph name="EXTENSION_NAME" />" contén software malicioso</translation>
+<translation id="6877155553248388166">esquina inferior dereita da área de busca: <ph name="RIGHT" /> % á dereita, <ph name="BOTTOM" /> % abaixo</translation>
+<translation id="6896758677409633944">Copiar</translation>
+<translation id="6898028264630240901">Podes fixar as tarefas contextuais para facer preguntas mentres navegas</translation>
+<translation id="3374794718328124640">Define MDR Browser como o teu navegador predeterminado e fíxao na barra de tarefas</translation>
+<translation id="409983070043540694">&amp;Xestionar perfís de MDR Browser</translation>
+<translation id="3358242393260110339">Ao levar a cabo esta acción:
+          <ph name="LINE_BREAKS" />
+            • Restableceranse a páxina de inicio, a pestana Nova páxina, o buscador e as pestanas fixadas
+            <ph name="LINE_BREAK" />
+            • Desactivaranse as extensións
+            <ph name="LINE_BREAK" />
+            • Eliminaranse as cookies e outros datos temporais dos sitios
+            <ph name="LINE_BREAK" />
+            • Restableceranse os atallos de MDR Browser
+            <ph name="LINE_BREAKS" />
+            Os marcadores, o historial e os contrasinais gardados non se verán afectados.</translation>
+<translation id="6910835500531437823">Alcanzaches o límite de <ph name="BOOKMARK_LIMIT" /> marcadores de MDR Browser, polo que algúns aínda non se gardaron na túa Conta de Google.
+
+Non poderás gardar máis ata que elimines uns cantos. Se pechas a sesión agora, eliminaranse os marcadores sen gardar.</translation>
+<translation id="3793848831832738082">Abrir ligazón nunha ventá do modo de incó&amp;gnito de MDR Browser</translation>
+<translation id="6965382102122355670">Aceptar</translation>
+<translation id="8815808393623266036">Escribe a túa frase de acceso para usar e gardar os datos de MDR Browser na túa conta (<ph name="ACCOUNT_EMAIL" />)</translation>
+<translation id="7011190694940573312">Produciuse un erro na instalación porque non se admite esta versión do sistema operativo.</translation>
+<translation id="7024536598735240744">Produciuse un erro na descompresión: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización. Non se volverá abrir a ventá illada.}other{A opción Protección avanzada require que reinicies MDR Browser para aplicar unha actualización. Non se volverá abrir # ventás illadas.}}</translation>
+<translation id="8763384018958982175">Personaliza MDR Browser</translation>
+<translation id="7047386856539490735">Estes resultados son útiles?</translation>
+<translation id="7056949952597412593">Usa o botón Busca no panel lateral, situado na barra de ferramentas, para volver abrir ese motor de busca no panel lateral e facer preguntas mentres navegas</translation>
+<translation id="9120026431281615359">Actualizar MDR Browser</translation>
+<translation id="6527345426867670744">Se unha imaxe non ten unha descrición útil, MDR Browser tentará proporcionarche unha. Para crear descricións, envíanse imaxes a Google.</translation>
+<translation id="7141270731789036260">Personalizar Chrome for Testing</translation>
+<translation id="6950046614049103707">Podes usar MDR Browser cando fagas clic nas ligazóns de mensaxes, documentos e outras aplicacións</translation>
+<translation id="7201444137290641305">Eliminar <ph name="EXTENSION_NAME" /> de MDR Browser</translation>
+<translation id="885121540385308500">A túa organización elimina os datos de MDR Browser cando non se usa durante <ph name="TIMEOUT_DURATION" />. Entre esa información, poden incluírse o historial, os datos da función de autocompletar e as descargas.</translation>
+<translation id="4187119701618292487">MDR Browser necesita permiso de acceso á cámara para este sitio</translation>
+<translation id="6711616102273631619">Non se puido iniciar MDR Browser. Téntao de novo.</translation>
+<translation id="6912734644629098761">Fai preguntas desde calquera sitio con Gemini en MDR Browser</translation>
+<translation id="4398559469754379684">Mantén MDR Browser na barra de aplicacións para acceder rapidamente en calquera momento</translation>
+<translation id="4751865345409578806">Usa MDR Browser cada vez que fagas clic nas ligazóns de mensaxes, documentos e outras aplicacións</translation>
+<translation id="7216228761061470870">Cando usas a busca de imaxes no ordenador, envíanse ao servidor o contido (incluídos os PDF), o URL e o título da páxina</translation>
+<translation id="2014887417082704568">Xestor de tarefas: MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás acceder á túa información gardada e moito máis en todos os teus dispositivos.</translation>
+<translation id="1667400521161666066">Comeza a navegar ao instante: MDR Browser xa pode abrirse cando se inicie Windows.</translation>
+<translation id="7274695763216404502">Fixouse o elemento! Usa a busca de imaxes de novo desde a barra de ferramentas</translation>
+<translation id="7288567540154601580">Pestanas e extensións</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser recomenda que a quites}other{MDR Browser recomenda que as quites}}</translation>
+<translation id="7746803690592806886">Para compartir o audio do sistema, abre a configuración do sistema e activa o permiso System Audio Recording Only (Só gravación de audio do sistema) para MDR Browser. Terás que reiniciar MDR Browser.</translation>
+<translation id="7299899569525778554">Facer buscas desde o ordenador</translation>
+<translation id="4365389108252583299">Actualizando MDR Browser</translation>
+<translation id="2357749803247888217">O teu ficheiro de preferencias está danado ou non é válido.
+
+MDR Browser non pode recuperar a túa configuración.</translation>
+<translation id="7324051657739063017">Podes volver abrir as tarefas contextuais para facer preguntas mentres navegas</translation>
+<translation id="7294797017530627416">Só poderá ler os teus datos encriptados quen teña a túa frase de acceso (Google non a recibirá nin a almacenará). Se a esqueces ou queres cambiar esta opción de configuración, terás que <ph name="BEGIN_LINK" />eliminar os datos de MDR Browser da túa conta<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">A persoa que administra o teu sistema configurou MDR Browser para abrir o navegador <ph name="TARGET_URL_HOSTNAME" /> co obxectivo de acceder a <ph name="ALTERNATIVE_BROWSER_NAME" />.</translation>
+<translation id="7352651011704765696">Produciuse un erro</translation>
+<translation id="3822601242289330948">Se queres recibir actualizacións de MDR Browser no futuro, debes instalar o sistema operativo macOS 13 ou unha versión posterior. Este ordenador ten macOS 12.</translation>
+<translation id="4891801662909506178">Levas un tempo sen entrar. MDR Browser quitou os seguintes permisos: <ph name="PERMISSION_1" /> e <ph name="PERMISSION_2" />.</translation>
+<translation id="73786666777299047">Abrir Chrome Web Store</translation>
+<translation id="5692263217831920926">Mostrar Gemini en MDR Browser na bandexa do sistema</translation>
+<translation id="7401687852903179959">Buscar neste vídeo coa busca de imaxes</translation>
+<translation id="4473785728078388521">MDR Browser é agora o teu navegador predeterminado</translation>
+<translation id="6750201704489432283">Retoma a actividade onde a deixaches: MDR Browser restaura as pestanas cada vez que o reinicies. Para desactivar esta opción, vai a</translation>
+<translation id="7034163284602815540">Importar os contrasinais a MDR Browser</translation>
+<translation id="4651745875476148695">1. Fai clic na opción <ph name="BUTTON_LABEL" /> que aparece máis abaixo
+2. Fai clic en <ph name="BUTTON_2" /> dentro da configuración de Windows
+3. Fai clic en <ph name="BUTTON_3" /> na notificación de Windows para fixar MDR Browser na barra de tarefas e poder acceder ao navegador rapidamente</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> (MDR Browser para programadores)</translation>
+<translation id="7450541714075000668">Copiouse o texto</translation>
+<translation id="2487167405026793260">Para usar o micrófono, concédelle acceso a MDR Browser na <ph name="BEGIN_LINK" />configuración do sistema<ph name="END_LINK" /></translation>
+<translation id="7772223000937231493">Se queres recibir actualizacións de MDR Browser no futuro, debes instalar Windows 10 ou unha versión posterior. Este ordenador ten instalado Windows 7.</translation>
+<translation id="2621394554319476216">Queres reiniciar MDR Browser?</translation>
+<translation id="4663504609759561980">Non se pode instalar a mesma versión de MDR Browser que se está executando actualmente. Pecha MDR Browser e téntao de novo.</translation>
+<translation id="6909377318769132928">É probable que os sitios funcionen segundo o previsto. Pecharase a túa sesión na maioría dos sitios cando peches todas as ventás de MDR Browser, excepto a túa Conta de Google se tes a sesión iniciada en MDR Browser.</translation>
+<translation id="7527373353833064142">Podes volver abrir o panel da Busca para facer preguntas mentres navegas</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser reiniciarase en 1 minuto}other{MDR Browser reiniciarase en # minutos}}</translation>
+<translation id="6105361195836492204">Para protexer os teus datos, MDR Browser quita permisos dos sitios que leves tempo sen visitar.</translation>
+<translation id="7582826101081069259">Volver abrir a Busca en Chrome</translation>
+<translation id="5677580192539590993">Abre MDR Browser de maneira automática para comezar a navegar ao instante.</translation>
+<translation id="7583399374488819119">Instalador de <ph name="COMPANY_NAME" /></translation>
+<translation id="7583487342282700781">Icona nova, mesmo atallo: Fai clic para facer preguntas mentres navegas co panel lateral da Busca.</translation>
+<translation id="7603292664535326725">Feito! Agora podes facer preguntas facilmente mentres navegas co panel lateral da Busca</translation>
+<translation id="3679789249551543234">MDR Browser está utilizando a túa cámara e micrófono.</translation>
+<translation id="3544387803568155123">Xa tes máis funcións dispoñibles en MDR Browser</translation>
+<translation id="7624307931717240213">Usamos a información para mellorar este servizo. Consulta a Política de privacidade e as Condicións de servizo.</translation>
+<translation id="7649070708921625228">Axuda</translation>
+<translation id="3065918682458438728">Obter a aplicación MDR Browser</translation>
+<translation id="7658239707568436148">Cancelar</translation>
+<translation id="8493323161032639585">MDR Browser non é o teu navegador predeterminado</translation>
+<translation id="8711148424413201760">Sincroniza e personaliza MDR Browser nos teus dispositivos</translation>
+<translation id="3601789857276847830">Actualización de MDR Browser</translation>
+<translation id="7041555827955833506">O teu traballo está protexido en MDR Browser</translation>
+<translation id="7716950018788545737">Tarefas finalizadas.</translation>
+<translation id="77283119132245232">Fornece servizos de seguimento do sistema para <ph name="BROWSER_NAME" />. Se este servizo está desactivado, os rastros de rendemento creados polo navegador non incluirán eventos de todo o sistema (como os eventos de subprocesos ou de cambio de contexto).</translation>
+<translation id="4039967630031092954">Esta acción eliminará os teus datos de navegación deste dispositivo. Para recuperar os teus datos máis tarde, inicia sesión en MDR Browser como <ph name="USER_EMAIL" />.</translation>
+<translation id="7747138024166251722">O programa de instalación non puido crear un directorio temporal. Comproba se hai espazo libre no disco e se tes autorización para instalar o software.</translation>
+<translation id="7429838056144769672">Restablecer MDR Browser predeterminado</translation>
+<translation id="8077296542467137492">Para protexer o teu traballo en MDR Browser, a túa organización poderá ver ou xestionar certa información cando teñas a sesión iniciada en MDR Browser.</translation>
+<translation id="2299642642431535279">Define MDR Browser como o navegador predeterminado e fíxao na barra de tarefas</translation>
+<translation id="218059025130615510">Fai que MDR Browser sexa máis rápido</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> (versión experimental de MDR Browser)</translation>
+<translation id="8126615972119104465">Fai que ás persoas que teñan acceso ao teu tráfico de Internet lles resulte máis difícil ver os sitios que visitas. MDR Browser usa unha conexión segura para buscar o enderezo IP dos sitios no DNS (Sistema de nomes de dominios).</translation>
+<translation id="7810005234485217901">Podes fixar a busca de imaxes para acceder facilmente</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{Hai dispoñible unha actualización nova para MDR Browser que se aplicará en canto o reinicies. Hai unha ventá no modo de incógnito ou illada aberta. Non se volverá abrir tras o reinicio.}other{Hai dispoñible unha actualización nova para MDR Browser que se aplicará en canto o reinicies. Hai # ventás de incógnito e illadas abertas nos perfís. Non se volverán abrir tras o reinicio.}}</translation>
+<translation id="2711815178929807079">Escoller o que queres compartir con MDR Browser</translation>
+<translation id="7042547299938468225">Neste dispositivo xa existe un perfil de MDR Browser con esta conta</translation>
+<translation id="7845233973568007926">Grazas por levar a cabo a instalación. Para utilizar <ph name="BUNDLE_NAME" />, debes reiniciar o ordenador.</translation>
+<translation id="4474125376530970031">O teu buscador cambiouse desde fóra de MDR Browser. Para protexerte, MDR Browser restableceu a configuración predeterminada orixinal. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Personaliza MDR Browser para darlle outro aire</translation>
+<translation id="887173923547940699">Cando escribes algo na barra de enderezos ou na caixa de busca, MDR Browser envíallo ao motor de busca predeterminado para obter mellores suxestións. Esta opción está desactivada no modo de incógnito.</translation>
+<translation id="6309706589701930303">MDR Browser non se puido actualizar á última versión, polo que non gozas das novas funcións e solucións de seguranza.</translation>
+<translation id="7154970008175314888">Se esqueciches a frase de acceso ou queres cambiar esta opción de configuración, <ph name="BEGIN_LINK" />elimina os datos de MDR Browser da túa conta<ph name="END_LINK" /></translation>
+<translation id="5349171780545442367">Abre rapidamente Gemini en MDR Browser cando o necesites</translation>
+<translation id="6787216941289152671">Sempre que sexa posible, MDR Browser cambiará automaticamente as conexións pouco seguras a HTTPS</translation>
+<translation id="173486121211570381">Iniciaches sesión en MDR Browser como <ph name="USER_EMAIL_ADDRESS" />. Utiliza a mesma conta para iniciar sesión de novo.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar dos teus marcadores e moito máis en todos os teus dispositivos.</translation>
+<translation id="7947655529129620297">Podes fixar a Busca no panel lateral para facer preguntas mentres navegas</translation>
+<translation id="6466067279795015102">Esta é unha instalación secundaria de MDR Browser e non se pode converter no teu navegador predeterminado.</translation>
+<translation id="6825461767064464026">As extensións, as aplicacións e os temas de fontes descoñecidas poden danar o dispositivo. MDR Browser recomenda que os instales só desde <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /></translation>
+<translation id="8004582292198964060">Navegador</translation>
+<translation id="8008233848513969696">Pechar panel lateral da Busca</translation>
+<translation id="2923810244423700839">Unha vez que MDR Browser teña acceso, os sitios web poderán solicitalo tamén.</translation>
+<translation id="8014387184082426885">Feito! Agora podes facer preguntas facilmente mentres navegas co panel da Busca</translation>
+<translation id="5563864125405153735">Fixa MDR Browser na barra de tarefas para acceder máis rápido en calquera momento</translation>
+<translation id="80471789339884597">Grazas por levar a cabo a instalación. Para utilizar <ph name="BUNDLE_NAME" />, debes reiniciar todos os teus navegadores.</translation>
+<translation id="8054112667659782652">Mostrar sempre atallo da busca de imaxes</translation>
+<translation id="7038390827375361759">Desactivar execución de MDR Browser en segundo plano para as aplicacións</translation>
+<translation id="80790299200510644">Busca de imaxes</translation>
+<translation id="8086881907087796310">Produciuse un erro na instalación porque o teu ordenador non cumpre os requisitos mínimos de hardware.</translation>
+<translation id="8095439028686936591">ChromeOS está actualizado</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" />: Google Chrome for Testing</translation>
+<translation id="1553416481296587462">MDR Browser necesita permiso de acceso á localización para este sitio</translation>
+<translation id="8878092982409633084">A próxima vez que abras MDR Browser no teu dispositivo (<ph name="DEVICE_TYPE" />), verás unha solicitude para activar as alertas de seguimento de prezos.</translation>
+<translation id="8118331347066725040">Envía comentarios sobre as buscas con Lens</translation>
+<translation id="1552613220356016930">Configura MDR Browser ao teu gusto</translation>
+<translation id="813913629614996137">Iniciando...</translation>
+<translation id="8158143604667288086">Podes fixar a Busca en Chrome para facer preguntas mentres navegas</translation>
+<translation id="7908047018987419103">Abre Gemini en MDR Browser cun atallo de teclado.</translation>
+<translation id="6348771637869869957">Condicións de servizo adicionais de MDR Browser</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{A persoa que che administra a conta esixe que reinicies MDR Browser para aplicar unha actualización. Hai unha ventá no modo de incógnito ou illada aberta. Non se volverá abrir tras o reinicio.}other{A persoa que che administra a conta esixe que reinicies MDR Browser para aplicar unha actualización. Hai # ventás do modo de incógnito e illadas abertas nos perfís. Non se volverán abrir tras o reinicio.}}</translation>
+<translation id="1237511813905132100">Este ficheiro é perigoso, así que MDR Browser bloqueouno.</translation>
+<translation id="8177472873527554730">Non se puido atopar contido na páxina</translation>
+<translation id="3599972261725377445">Escribe a túa frase de acceso para usar e gardar os datos de MDR Browser na túa conta (<ph name="USER_EMAIL" />)</translation>
+<translation id="820759916613250543">Buscar nesta imaxe coa busca de imaxes</translation>
+<translation id="8221491193165283816">Adoitas bloquear as notificacións. Para permitir que este sitio che envíe notificacións, fai clic aquí.</translation>
+<translation id="3440832554399680443">Para usar a cámara, concédelle acceso a MDR Browser na <ph name="BEGIN_LINK" />configuración do sistema<ph name="END_LINK" /></translation>
+<translation id="7951297055478539774">MDR Browser non pode verificar de onde procede esta extensión, polo que pode non ser segura. Quítaa de MDR Browser para que non poida ver nin cambiar os teus datos (como a túa información persoal) nos sitios que visites.</translation>
+<translation id="7333991270711747561">Se unha imaxe non ten unha descrición útil, MDR Browser tentará proporcionarche unha. Para crear descricións, envíanse imaxes a Google. Podes desactivar esta función na configuración cando queiras.</translation>
+<translation id="4125899189859431324">Queres iniciar sesión en MDR Browser cun perfil novo?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> xa ten a sesión iniciada. Se queres navegar de forma independente, inicia sesión en MDR Browser co teu propio perfil como <ph name="USER_EMAIL_ADDRESS" />. Tamén poderás desfrutar dos teus contrasinais e moito máis desde <ph name="DEVICE" />.</translation>
+<translation id="6011370388116014695">Mostrar Gemini en MDR Browser na bandexa do sistema e activar o atallo de teclado</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser avísate<ph name="END_LINK" /> sobre descargas e sitios pouco seguros</translation>
+<translation id="3863132796450960981">Levas un tempo sen entrar. MDR Browser quitou o seguinte permiso: <ph name="PERMISSION" />.</translation>
+<translation id="3923496961072685889">Compra, traduce e identifica o que vexas coa túa cámara na aplicación MDR Browser para iOS</translation>
+<translation id="8947378795159963634">Código QR para iniciar sesión en MDR Browser como <ph name="USER_NAME" /></translation>
+<translation id="8313851650939857356">Produciuse un erro de inicio do sistema: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">A túa organización pecha MDR Browser cando non se usa durante <ph name="TIMEOUT_DURATION" />.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> estaba utilizando MDR Browser previamente</translation>
+<translation id="7064111455461742009">Activar habilidades en MDR Browser</translation>
+<translation id="6464876008415374025">Actualiza MDR Browser para seguir usando os datos de MDR Browser na túa Conta de Google (<ph name="ACCOUNT_EMAIL" />)</translation>
+<translation id="7017563325084612354">Se queres recibir actualizacións de MDR Browser no futuro, debes instalar Windows 10 ou unha versión posterior. Este ordenador ten instalado Windows 8.</translation>
+<translation id="8362914115861174987">Traducir ao</translation>
+<translation id="8370517070665726704">Copyright <ph name="YEAR" /> Google LLC. Todos os dereitos reservados.</translation>
+<translation id="225449948267550543">Para poder acceder aos teus contrasinais e moito máis en todos os teus dispositivos, inicia sesión en MDR Browser. Despois de iniciar sesión, este contrasinal gardarase na túa Conta de Google.</translation>
+<translation id="7958494144380612519">Terás que reiniciar MDR Browser.</translation>
+<translation id="271124670300149591">MDR Browser recomenda que a quites. <ph name="BEGIN_LINK" />Máis información sobre as extensións admitidas<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">O programador anulou a publicación desta extensión, polo que poida que non sexa segura. Quítaa de MDR Browser para que non poida ver nin cambiar os teus datos (como a túa información persoal) nos sitios que visites.</translation>
+<translation id="771080512245588564">MDR Browser necesita verificar a túa identidade antes de que algúns datos se garden na túa Conta de Google e se poidan usar en todos os teus dispositivos. Se pechas a sesión agora, estes datos eliminaranse.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Reinicia MDR Browser en 1 día}other{Reinicia MDR Browser en # días}}</translation>
+<translation id="8438543370129609977">Cando usas a busca de imaxes, envíanse ao servidor o contido (incluídos os PDF), o URL e o título da páxina. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Máis información sobre como facer consultas coa busca de imaxes de MDR Browser</translation>
+<translation id="4978787386255679457">O arquivo do instalador está danado ou non é válido. Volve descargar MDR Browser.</translation>
+<translation id="5378463125013952491">Para usar e gardar os datos de MDR Browser na túa Conta de Google, verifica a túa identidade</translation>
+<translation id="8738413285522962871">Mostra solicitudes para iniciar sesión en MDR Browser</translation>
+<translation id="4618144777066638659">MDR Browser está desactualizado</translation>
+<translation id="6721877385433506872">Grazas por escoller MDR Browser como navegador predeterminado!</translation>
+<translation id="7844707161641251594">MDR Browser pode comprobar os teus contrasinais cando os gardes</translation>
+<translation id="8525579356836940628">Detívose a instalación</translation>
+<translation id="8555465886620020932">Produciuse un erro no servizo: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Algunhas funcións e extensións de MDR Browser inclúen atallos. Podes decidir se queres volver activalas.</translation>
+<translation id="8556420416730706394">Podes fixar a busca de imaxes para acceder facilmente. Fai clic no botón Fixar que está na parte superior do panel lateral</translation>
+<translation id="856656450041460113">Buscar na lista de idiomas</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Deixar de compartir pestana coa Busca}other{Deixar de compartir # pestanas coa Busca}}</translation>
+<translation id="4244106580955441131">Varias organizacións xestionan MDR Browser</translation>
+<translation id="8586442755830160949">Copyright <ph name="YEAR" />, os autores de Chromium. Reservados todos os dereitos.</translation>
+<translation id="6068565345594004897">Iniciando MDR Browser…</translation>
+<translation id="8624541899164515475">Configuración (ábrese nunha pestana nova).</translation>
+<translation id="8647316383949836607">Feito! Agora podes facer preguntas facilmente mentres navegas coa Busca no panel lateral</translation>
+<translation id="8648201657708811153">Google Chrome for Testing non se pode converter no teu navegador predeterminado.</translation>
+<translation id="1972372103392424183">Facer buscas con MDR Browser desde calquera lugar</translation>
+<translation id="1933269241094983930">Tamén controla a páxina que se mostra ao iniciar MDR Browser ou ao realizar unha busca desde Omnibox.</translation>
+<translation id="2980667808817952765">Para enviar esta pestana a outro dispositivo, inicia sesión en MDR Browser nel</translation>
+<translation id="8712637175834984815">De acordo</translation>
+<translation id="4248319187888492693">Queres iniciar sesión en MDR Browser?</translation>
+<translation id="8747073452963259673">esquina inferior esquerda da área de busca: <ph name="LEFT" /> % á esquerda, <ph name="BOTTOM" /> % abaixo</translation>
+<translation id="878572486461146056">Erro de instalación: A persoa que administra a rede aplicou unha política de grupo que non permite a instalación (<ph name="INSTALL_ERROR" />)</translation>
+<translation id="8813277370772331957">Lembrarmo máis tarde</translation>
+<translation id="3674652007550383894">Comparte este documento con Gemini en MDR Browser para obter un resumo rápido e facer preguntas adicionais</translation>
+<translation id="5969842258749871505">Queres iniciar sesión en MDR Browser?</translation>
+<translation id="8826492472752484139">Fai clic no xestor de contrasinais</translation>
+<translation id="2906751572619665054">Este é o idioma no que se mostran os menús, as opcións de configuración, as alertas e outros textos en MDR Browser</translation>
+<translation id="8862326446509486874">Non tes os dereitos apropiados para efectuar a instalación a nivel do sistema. Tenta volver executar o instalador como administrador.</translation>
+<translation id="6597656615718771171">Engadir perfil de MDR Browser</translation>
+<translation id="7158150121834287713">A túa organización esixe que inicies sesión en MDR Browser</translation>
+<translation id="8005471285199690251">Para usar MDR Browser, precísase a versión 1809 de Windows 10 ou unha posterior.</translation>
+<translation id="5275300997017481059">MDR Browser está tentando mostrar contrasinais. Escribe os teus contrasinais de Windows para permitir esta acción.</translation>
+<translation id="8910309838319708610">Feito! Agora podes facer preguntas facilmente mentres navegas co modo IA da Busca</translation>
+<translation id="584716268658074392">MDR Browser xa non é o teu navegador predeterminado. Queres establecer MDR Browser como navegador predeterminado?</translation>
+<translation id="5204627297514505979">Goza das mellores funcións de seguranza de MDR Browser esteas onde esteas con MDR Browser</translation>
+<translation id="8992964100686160326">Non se puido actualizar MDR Browser</translation>
+<translation id="8944232836376404813">Ao levar a cabo esta acción:
+          <ph name="LINE_BREAKS" />
+            • Restableceranse a páxina de inicio, a pestana Nova páxina, o buscador e as pestanas fixadas
+            <ph name="LINE_BREAK" />
+            • Desactivaranse as extensións
+            <ph name="LINE_BREAK" />
+            • Eliminaranse as cookies e outros datos temporais dos sitios
+            <ph name="LINE_BREAKS" />
+            Os marcadores, o historial e os contrasinais gardados non se verán afectados.</translation>
+<translation id="2252754842741314409">Mostrar atallos de sitios de MDR Browser</translation>
+<translation id="4901678967723454772">Logotipo de MDR Browser Enterprise</translation>
+<translation id="5835587107155392454">Non se puido iniciar MDR Browser porque se produciu un erro ao abrir o perfil. Proba a reiniciar MDR Browser.</translation>
+<translation id="2405163265479832196">para facer buscas con MDR Browser ou personalizar as opcións en <ph name="BEGIN_LINK" />Configuración<ph name="END_LINK" /></translation>
+<translation id="7910405459297039092">Xestionar perfís de MDR Browser</translation>
+<translation id="3018348487152426112">Usa o teclado para navegar entre Gemini en MDR Browser e a pestana que tes aberta.</translation>
+<translation id="5877903563528657501">MDR Browser quitará os modelos de IA deste dispositivo. É posible que algunhas funcións de MDR Browser e certos sitios non estean operativos.</translation>
+<translation id="9018218886431812662">Completouse a instalación</translation>
+<translation id="349398458773184868">Iniciar sesión en MDR Browser</translation>
+<translation id="5248220586226899390">Mostrar busca con MDR Browser na barra de menú de Mac e activar atallo de teclado</translation>
+<translation id="6191293790399519785">MDR Browser bloqueou esta descarga porque o ficheiro de arquivo inclúe outros ficheiros que é posible que conteñan software malicioso</translation>
+<translation id="5552718908531824742">Mantén os contrasinais, os marcadores e o historial perfectamente sincronizados en todos os dispositivos. Actualiza o teu navegador predeterminado a MDR Browser para acceder con facilidade ás funcións que xa coñeces e que tanto che gustan. MDR Browser fixarase na barra de tarefas para que poidas comezar a usalo ben axiña.</translation>
+<translation id="5756564865895503303">Para poder acceder aos teus contrasinais e a outros datos desde <ph name="DEVICE" />, inicia sesión en MDR Browser</translation>
+<translation id="7685885458209637136">Iniciar sesión en MDR Browser cando inicies sesión noutros servizos de Google</translation>
+<translation id="6731586938795224195">MDR Browser pechouse automaticamente</translation>
+<translation id="3266787419781006418">MDR Browser está desactualizado</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser reiniciarase en 1 hora}other{MDR Browser reiniciarase en # horas}}</translation>
+<translation id="9106236359747881194">Selecciona un texto para buscalo</translation>
+<translation id="7260170448058109008">Se queres recibir actualizacións de MDR Browser no futuro, debes instalar Windows 10 ou unha versión posterior. Este ordenador ten instalado Windows 8.1.</translation>
+<translation id="6902550128286929043">Abrir ligazón nunha nova &amp;pestana de MDR Browser</translation>
+<translation id="911206726377975832">Queres eliminar tamén os teus datos de navegación?</translation>
+<translation id="9118146721060781133">O botón Tarefas contextuais da barra de ferramentas ten unha icona nova. Fai clic nel para facer preguntas mentres navegas con tarefas contextuais.</translation>
+<translation id="9148058034647219655">Saír</translation>
+<translation id="2639644736950441120">Retoma a actividade onde a deixaches: MDR Browser pode restaurar as pestanas cada vez que o reinicies. Para activar esta opción, vai a</translation>
+<translation id="1319596100618508536">A persoa que administra o teu sistema configurou MDR Browser para abrir outro navegador co obxectivo de acceder a <ph name="TARGET_URL_HOSTNAME" />.</translation>
+<translation id="9165824416732784256">Feito! Agora podes facer preguntas facilmente mentres navegas coa Busca en Chrome</translation>
+<translation id="2206783927387257719">Reiniciar para actualizar &amp;MDR Browser</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Personaliza MDR Browser</translation>
+<translation id="8422421721161951566">É posible que MDR Browser non funcione correctamente porque xa non admite Windows XP nin Windows Vista</translation>
+<translation id="945522503751344254">Enviar comentarios</translation>
+<translation id="1287537360488082646">Quen está utilizando MDR Browser?</translation>
+<translation id="3878333146968184065">Goza da máxima seguranza de MDR Browser</translation>
+<translation id="983803489796659991">Produciuse un erro na instalación porque o servidor de actualizacións non ten ningún dato de hash para a aplicación.</translation>
+<translation id="2011887200709891219">Usar MDR Browser sen ningunha conta</translation>
+<translation id="985602178874221306">Os autores de Chromium</translation>
+<translation id="989970834842471429">Selecciona calquera texto ou imaxe que queiras procurar mediante a busca de imaxes</translation>
+<translation id="622709967264914410">Para usar a túa localización, concédelle acceso a MDR Browser na <ph name="BEGIN_LINK" />configuración do sistema<ph name="END_LINK" /></translation>
+</translationbundle>

@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="iw">
+<translation id="130631256467250065">השינויים ייכנסו לתוקף בפעם הבאה שהמכשיר יופעל מחדש.</translation>
+<translation id="4510386375760545721">‏טיפ ל-MDR Browser: שמירת סיסמאות</translation>
+<translation id="3406301702272718267">‏צריך להיכנס אל
+          תפריט MDR Browser‏ &gt;
+          <ph name="SETTINGS_TITLE" />
+          ‏&gt;
+          <ph name="SYSTEM_TITLE" />
+          ‏&gt;
+          <ph name="PROXIES_TITLE" />
+          ולבדוק שהתצורה מוגדרת לאפשרות no proxy (ללא שרת proxy‏) או direct (ישיר).</translation>
+<translation id="100998174468990691">‏דיווח על התרסקויות אינו זמין ב-MDR Browser.</translation>
+<translation id="1837347351914624083">‏זהו דף מאובטח של MDR Browser</translation>
+<translation id="3337265182819501558">‏MDR Browser מנסה לשנות את ההגדרות למילוי אמצעי התשלום.</translation>
+<translation id="1532389757857838362">‏לוגו של MDR Browser</translation>
+<translation id="204792206127756647">‏טיפ ל-MDR Browser: הגרסה המשופרת של הגלישה הבטוחה</translation>
+<translation id="4217664567383622017">‏MDR Browser מנסה לערוך את אמצעי התשלום.</translation>
+<translation id="1424172518872979763">‏MDR Browser קיים הודות לפרויקט הקוד הפתוח של <ph name="BEGIN_LINK_CHROMIUM" /> Chromium‏<ph name="END_LINK_CHROMIUM" /> ו<ph name="BEGIN_LINK_OSS" />תוכנות קוד פתוח<ph name="END_LINK_OSS" /> אחרות.</translation>
+<translation id="7363149582962612626">‏הדף הזה נחסם על ידי MDR Browser</translation>
+<translation id="4338946081076619459">‏שינוי הגדרות חומת האש או האנטי-וירוס כדי לאפשר ל-MDR Browser
+          לגשת לרשת.</translation>
+<translation id="4949828774841497663">‏עוברים אל "אפליקציות" &gt; "הגדרות המערכת" &gt; "רשת", ובוחרים את
+          הרשת הפעילה, לוחצים על הכפתור "פרטים…" ומבטלים את הבחירה בכל שרתי ה-proxy
+          שנבחרו.</translation>
+<translation id="3539274324104543820">‏תזכורת: תכונות הבטיחות הכי טובות של MDR Browser – אצלך בכיס</translation>
+<translation id="6219641124884660544">‏צריך להיכנס אל
+          תפריט MDR Browser‏ &gt;
+          <ph name="SETTINGS_TITLE" />
+          ‏&gt;
+          <ph name="SYSTEM_TITLE" />
+          ‏&gt;
+          <ph name="PROXIES_TITLE" />
+          ‏&gt;
+          Network &amp; internet (רשת ואינטרנט) &gt; Proxy (שרת proxy)
+          ולבטל את הבחירה באפשרות Automatically detect settings (זיהוי אוטומטי של ההגדרות).</translation>
+<translation id="7867798721740330933">‏הדפים האלה מיועדים למפתחי MDR Browser. יכול להיות שהם לא מתוחזקים או נבדקים באופן פעיל. כדי להפעיל אותם, עוברים לכתובת <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, לוחצים על הכפתור כדי להפעיל את מצב ניפוי הבאגים בדפים, ואז מנווטים בחזרה לדף הזה.</translation>
+<translation id="5536886810970174710">‏MDR Browser קיים גם הודות ל<ph name="BEGIN_LINK_OSS" />תוכנת קוד פתוח<ph name="END_LINK_OSS" /> אחרת.</translation>
+<translation id="266420772504160836">‏השינויים שביצעת ייכנסו לתוקף בפעם הבאה שתפעיל מחדש את MDR Browser‏.</translation>
+<translation id="2433193051349535249">‏ל-MDR Browser נדרשת גישה ל-Bluetooth כדי להמשיך 
+ את ההתאמה. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">‏עם אפליקציית MDR Browser אפשר לגלוש בראש שקט בכל מקום</translation>
+<translation id="3445560605800983931">‏MDR Browser קיים הודות לפרויקט הקוד הפתוח של <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">‏יש להיכנס אל
+        תפריט MDR Browser &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        ולבטל את הבחירה באפשרות '<ph name="NO_PREFETCH_DESCRIPTION" />'.
+        אם פעולה זו אינה פותרת את הבעיה, מומלץ לבחור שוב באפשרות זו
+        לקבלת ביצועים משופרים.</translation>
+<translation id="8597726643333341451">‏זהו דף מאובטח של Chrome for Testing</translation>
+<translation id="7649008147306903635">‏כיבוי MDR Browser לא בוצע כהלכה.</translation>
+<translation id="48736535231418350">‏טיפ ל-MDR Browser: חיפוש באמצעות Lens</translation>
+</translationbundle>

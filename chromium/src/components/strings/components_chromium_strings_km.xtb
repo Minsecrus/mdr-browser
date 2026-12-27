@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="km">
+<translation id="130631256467250065">ការប្តូររបស់អ្នកនឹងមានប្រសិទ្ធភាពនៅពេលដែលអ្នកចាប់ផ្តើមឧបករណ៍របស់អ្នកឡើងវិញពេលបន្ទាប់។</translation>
+<translation id="4510386375760545721">គន្លឹះ MDR Browser៖ រក្សាទុក​ពាក្យ​សម្ងាត់</translation>
+<translation id="3406301702272718267">ចូល​ទៅកាន់​ម៉ឺនុយ MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          ហើយ​ត្រូវប្រាកដថា​ការកំណត់រចនាសម្ព័ន្ធ​របស់អ្នក​ត្រូវបាន​កំណត់ទៅ "គ្មាន​ប្រូកស៊ី" ឬ "ដោយផ្ទាល់"។</translation>
+<translation id="100998174468990691">ការរាយការណ៍ពីការគាំងមិនមាននៅក្នុង MDR Browser ទេ។</translation>
+<translation id="1837347351914624083">អ្នក​កំពុង​មើល​ទំព័រ MDR Browser ដែល​មាន​សុវត្ថិភាព</translation>
+<translation id="3337265182819501558">MDR Browser កំពុងព្យាយាម​កែប្រែ​ការកំណត់​សម្រាប់​ការបំពេញ​វិធីបង់ប្រាក់។</translation>
+<translation id="1532389757857838362">និមិត្តសញ្ញា MDR Browser</translation>
+<translation id="204792206127756647">គន្លឹះ MDR Browser៖ ការរុករក​ដោយសុវត្ថិភាពបន្ថែម</translation>
+<translation id="4217664567383622017">MDR Browser កំពុង​ព្យាយាម​កែ​វិធីបង់ប្រាក់។</translation>
+<translation id="1424172518872979763">MDR Browser អាចបង្កើតឡើងបានដោយគម្រោងប្រភពបើកចំហរ <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> និង <ph name="BEGIN_LINK_OSS" />កម្មវិធីប្រភពបើកចំហរ<ph name="END_LINK_OSS" /> ផ្សេងទៀត។</translation>
+<translation id="7363149582962612626">ទំព័រនេះត្រូវបានទប់ស្កាត់ដោយ MDR Browser</translation>
+<translation id="4338946081076619459">អនុញ្ញាតឲ្យ MDR Browser ចូលប្រើបណ្តាញនៅក្នុងការកំណត់ firewall ឬកម្មវិធីកម្ចាត់មេរោគ
+        របស់អ្នក។</translation>
+<translation id="4949828774841497663">ចូល​ទៅកាន់ កម្មវិធី &gt; ការកំណត់​ប្រព័ន្ធ &gt; បណ្ដាញ ជ្រើសរើស​បណ្តាញ​ដែលកំពុង​ដំណើរការ ចុច​ប៊ូតុង​ព័ត៌មានលម្អិត រួច​ដក​ការ​ជ្រើសរើស​ប្រូកស៊ីដែលអាច​ត្រូវបាន​ជ្រើសរើស។</translation>
+<translation id="3539274324104543820">ការរំលឹក៖ មុខងារ​សុវត្ថិភាព​ល្អបំផុត​របស់ MDR Browser នៅក្នុង​ហោប៉ៅ​របស់អ្នក</translation>
+<translation id="6219641124884660544">ចូលទៅកាន់​ម៉ឺនុយ MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          បណ្ដាញ និង​អ៊ីនធឺណិត &gt; ប្រូកស៊ី
+          ហើយ​ដក​ការ​ជ្រើសរើស "ចាប់ដឹងការកំណត់​ដោយ​ស្វ័យប្រវត្តិ"។</translation>
+<translation id="7867798721740330933">ទំព័រ​ទាំងនេះ​គឺសម្រាប់ប្រើ​ដោយ​អ្នក​អភិវឌ្ឍន៍ MDR Browser និង​ប្រហែលជា​មិនត្រូវបាន​ថែទាំ ឬ​ធ្វើតេស្ត​យ៉ាងសកម្ម​នោះទេ។ ដើម្បី​បើក​ទំព័រ​ទាំងនេះ សូម​ទៅកាន់ <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, ចុចប៊ូតុង ដើម្បីបើក​ទំព័រ​ជួសជុល បន្ទាប់មក​ទៅកាន់​ទំព័រនេះ​ម្ដងទៀត។</translation>
+<translation id="5536886810970174710">MDR Browser អាច​បង្កើត​ឡើង​បាន​ដោយ<ph name="BEGIN_LINK_OSS" />កម្មវិធីកូដ​ចំហ<ph name="END_LINK_OSS" />ផ្សេង​ទៀត​ផងដែរ។</translation>
+<translation id="266420772504160836">ការផ្លាស់ប្តូររបស់អ្នកនឹងមានប្រសិទ្ធភាពនៅពេលដែលបើកដំណើរការ MDR Browser ឡើងវិញពេលក្រោយ។</translation>
+<translation id="2433193051349535249">MDR Browser ត្រូវការសិទ្ធិ​ចូលប្រើប៊្លូធូស ដើម្បីបន្ត
+ផ្គូផ្គង។ <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">ប្រើកម្មវិធី MDR Browser ដើម្បីនាំយកសុវត្ថិភាពរបស់ MDR Browser តាមខ្លួនពេលធ្វើដំណើរ</translation>
+<translation id="3445560605800983931">MDR Browser អាច​បង្កើត​ឡើង​បាន​ដោយគម្រោងកូដ​ចំហ <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />។</translation>
+<translation id="8898696938778252876">ទៅកាន់
+        ម៉ឺនុយ MDR Browser &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        ហើយ ដកការជ្រើសរើស "<ph name="NO_PREFETCH_DESCRIPTION" />."
+        ប្រសិនបើវាមិនដោះស្រាយបញ្ហានេះ យើងអាចណែនាំការជ្រើសរើសជម្រើសនេះ
+        ម្តងទៀតសម្រាប់ប្រតិបត្តិការដែលបានធ្វើឲ្យប្រសើរឡើង។</translation>
+<translation id="8597726643333341451">អ្នកកំពុងមើលទំព័រ Chrome for Testing ដែលមានសុវត្ថិភាព</translation>
+<translation id="7649008147306903635">MDR Browser មិនបានបិទត្រឹមត្រូវទេ។</translation>
+<translation id="48736535231418350">គន្លឹះ MDR Browser៖ ស្វែងរក​ដោយប្រើ Lens</translation>
+</translationbundle>

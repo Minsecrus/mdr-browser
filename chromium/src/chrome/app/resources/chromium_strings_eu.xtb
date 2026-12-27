@@ -1,0 +1,824 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="eu">
+<translation id="1006344083777662909">Fitxa hau Bilaketa zerbitzuarekin partekatzen ari zara</translation>
+<translation id="1026101648481255140">Berrekin instalazioari</translation>
+<translation id="1029669172902658969">&amp;Chromium OS eguneratzeko, exekuta ezazu berriro</translation>
+<translation id="1063173780212118828">Luzapen hau berrikustea gomendatzen dizu MDR Browser-ek</translation>
+<translation id="1596641722865515418">Webgune batek orriko estekak modu pribatuan aurrez kargatzeko eskatzen duenean, MDR Browser-ek Google-ren zerbitzariak erabiltzen ditu. Horrela, zure identitatea ezkutatzen zaio aurrez kargatutako webguneari, baina Google-k aurrez kargatu diren webguneak hautematen ditu.</translation>
+<translation id="1065672644894730302">Ezin dira zure hobespenak irakurri.
+
+Eginbide batzuk agian dira erabilgarri egongo eta hobespenei egindako aldaketak ez dira aldatuko.</translation>
+<translation id="2877681709302862523">Zure gurasoak "Webguneen, aplikazioen eta luzapenen baimenak" desaktibatu du MDR Browser-en</translation>
+<translation id="4016751277292207133">MDR Browser-ek sare lokalerako sarbidea behar du inguruko gailuak aurkitu eta erabiltzeko</translation>
+<translation id="1974323784169736283">MDR Browser-en eginbide edo luzapen zehatz bat bilatzeko, idatzi haren lasterbidea helbide-barran eta, ondoren, sakatu hautatutako tekla</translation>
+<translation id="1600712790136839314">Erakutsi MDR Browser-ekin bilatzeko aukera sistema-erretiluan eta aktibatu lasterbidea</translation>
+<translation id="810234784458531393">MDR Browser-ek pasahitzak esportatu nahi ditu. Hori baimentzeko, idatzi Windows pasahitza.</translation>
+<translation id="112640046208448578">Identifikatu gauzak edo tokiak eta kopiatu edo itzuli testua. Irudi-bilaketa erabiltzen duzunean, orriaren pantaila-argazki bat bidaltzen da zerbitzarira. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142">Pasahitzak datuen isilpekotasunaren urratzeen eta beste segurtasun-arazoen aurka babestuta dauden egiaztatzeko, <ph name="BEGIN_LINK" />hasi saioa MDR Browser-en<ph name="END_LINK" />.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko edo modu isolatuko leiho bat dago irekita. Ez da berriro irekiko berriro exekutatu ondoren.}other{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko eta modu isolatuko # leiho daude irekita profiletan. Ez dira berriro irekiko berriro exekutatu ondoren.}}</translation>
+<translation id="6205307903370775419">Sakatu MDR Browser-eko menua</translation>
+<translation id="1157985233335035034">Azkenaldian erabilitako hizkuntzak</translation>
+<translation id="1184145431117212167">Ezin izan da instalatu, Windows-en bertsio hau ez delako bateragarria.</translation>
+<translation id="7967709235970107061">MDR Browser arakatzaileari buruz</translation>
+<translation id="1305775601261705717">Jaso prezioen jarraipenari buruzko alertak telefonoan MDR Browser bidez</translation>
+<translation id="1203500561924088507">Eskerrik asko instalatzeagatik. <ph name="BUNDLE_NAME" /> erabiltzeko, arakatzailea berrabiarazi behar duzu.</translation>
+<translation id="1208896746806402915">Ikono berria, lasterbide bera: saka ezazu arakatu bitartean alboko paneleko Bilaketa zerbitzuarekin galderak egiteko.</translation>
+<translation id="1232234696885483911">Irudi-bilaketa irekitzen duzunean, orriaren izena, URLa eta edukia (PDFak barne) zerbitzariari bidaliko zaizkio automatikoki. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Saioa hasita daukazunean, Google-ko kontuko pasahitzak eta beste erabil ditzakezu MDR Browser-en. Hori aldatzeko, joan "Zure kontua MDR Browser-en" atalera.</translation>
+<translation id="7375735945217439379">Erakutsi MDR Browser-eko Gemini Mac-eko menu-barran</translation>
+<translation id="4712681210068499688">MDR Browser-eko Gemini-n pantailaren zati bat hautatzeko, erabili lasterbidea.</translation>
+<translation id="781541207589339192">Fitxa inaktibo zegoen bitartean, memorian tokia egin da MDR Browser-ek bizkor funtzionatzen jarrai dezan. Webgune hau inoiz ez inaktibo ezartzea aukera dezakezu.</translation>
+<translation id="1013140656982813513">MDR Browser-ek deskarga hau blokeatu du, fitxategia arriskutsua delako</translation>
+<translation id="2590623741516022013"><ph name="USER_EMAIL" /> kontuarekin Google-ren zerbitzuetan saioa hastean (adibidez, Gmail-en edo YouTube-n), MDR Browser-en ere automatikoki has dezakezu saioa kontu berarekin</translation>
+<translation id="1290883685122687410">Konfigurazio-errorea: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Tresna-barrako "Chrome-ko Bilaketa" botoiak ikono berri bat du. Saka ezazu arakatu bitartean Chrome-ko Bilaketa zerbitzuarekin galderak egiteko.</translation>
+<translation id="8431721089536312616">Konfiguratu MDR Browser-eko profil berria</translation>
+<translation id="5073017331151013667">Probatu MDR Browser-eko Gemini-rekin</translation>
+<translation id="4926371107468237585">Bluetooth bidezko gailuak arakatzeko, Bluetootha erabiltzeko baimena behar du MDR Browser-ek. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Hasi MDR Browser saioa telefonoan</translation>
+<translation id="1330562121671411446">Hauteman hizkuntza</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak. Ezkutuko moduko edo modu isolatuko leiho bat dago irekita. Ez da berriro irekiko berriro exekutatu ondoren.}other{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak. Ezkutuko moduko eta modu isolatuko # leiho daude irekita profiletan. Ez dira berriro irekiko berriro exekutatu ondoren.}}</translation>
+<translation id="1345251407431278948">Ainguratu da! Tresna-barrako botoi berriaren bidez erabil dezakezu berriro irudi-bilaketa.</translation>
+<translation id="1383876407941801731">Bilaketa</translation>
+<translation id="141901961143729572">Partekatu burutazioak</translation>
+<translation id="3014898883841035872">Leihoa partekatzeko, eman pantaila grabatzeko baimena MDR Browser-i sistemaren ezarpenetan.</translation>
+<translation id="1478370723027452770">Lortu Chrome for Testing-en inguruko laguntza</translation>
+<translation id="1214977552553768679"><ph name="DEVICE" /> gailuan gordetako informazioa eta bestelako datuak eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="1497802159252041924">Instalazio-errorea: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Orri hau babestuta dago</translation>
+<translation id="6321021329965898183">Partekatu MDR Browser-eko fitxa bat</translation>
+<translation id="1254839803698561600">Hasi saioa MDR Browser-en</translation>
+<translation id="1547469039832541117">Nabarmendutako zeregina amaitzen du.</translation>
+<translation id="8318946571528090914">Ainguratu MDR Browser</translation>
+<translation id="1572572333538561328">Ireki berriro Bilaketa zerbitzuaren AA modua</translation>
+<translation id="6879635540030952554">MDR Browser-en segurtasun-tresnak</translation>
+<translation id="534804848199726380">MDR Browser-ek Pasahitz-kudeatzailea zerbitzuan dauzkazun datuak ezabatu behar ditu. Horretarako baimena emateko, idatzi Windows-eko pasahitza.</translation>
+<translation id="3049554636540812050">Desaktibatuta dagoenean, MDR Browser-ek gailuko AAko ereduak kentzen ditu, eta ez ditu berriro deskargatuko. Baliteke webgune eta MDR Browser-en eginbide batzuek ez funtzionatzea.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{MDR Browser berriro exekutatzea behar du administratzaileak, eguneratzea aplikatzeko}=1{MDR Browser berriro exekutatzea behar du administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko leihoa ez da berriro irekiko.}other{MDR Browser berriro exekutatzea behar du administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko # leihoak ez dira berriro irekiko.}}</translation>
+<translation id="8456559974742426437">Berrikusi pribatutasuna eta segurtasuna kontrolatzeko aukera garrantzitsuenak MDR Browser-en</translation>
+<translation id="1640672724030957280">Deskargatzen…</translation>
+<translation id="1648201623125974721">Ikono berria, lasterbide bera: sakatu ezazu arakatu bitartean testuinguruaren araberako zereginak erabilita galderak egiteko.</translation>
+<translation id="1665602916345474427"><ph name="USER_NAME" /> (<ph name="USER_EMAIL" />) gisa hasi duzu saioa. Kidetza bat duzu. Ireki kontuaren menua</translation>
+<translation id="2156277572695307885">MDR Browser erabili ahalko duzu mezu, dokumentu eta aplikazioetako estekak sakatzen dituzunean. Zereginen barran ere ainguratuko da.</translation>
+<translation id="1709772298389099340"><ph name="BROWSER_NAME" /> arakatzailerako gehiegizko baimenak ematen ditu.</translation>
+<translation id="1722488837206509557">Erabilgarri dauden gailuen artean hautatu ahal izango duzu, eta haietan edukia bistaratu.</translation>
+<translation id="6618702351245128674">MDR Browser-ek arakatze-datuak ezabatuko ditu laster</translation>
+<translation id="4343972904694521711">MDR Browser nabigazioetan HTTPS protokoloa ezartzen saiatuko da</translation>
+<translation id="7839153580401444210">Garbitu dira MDR Browser datuak</translation>
+<translation id="7191277370258965214"><ph name="REMAINING_TIME" /> barru berrabiaraziko da MDR Browser</translation>
+<translation id="1543444293022835382">HTTPS erabilgarri ez dagoenean, MDR Browser-ek konexio ez-seguru bat erabiliko du abisatu gabe</translation>
+<translation id="5296366705444436189">Onartu MDR Browser atzeko planoan abiaraztea</translation>
+<translation id="336344127903559756">Edonoiz ken ditzakezu. Baliteke MDR Browser-ek haiek berriro deskargatzea automatikoki webgune edo eginbide batek behar dituenean.</translation>
+<translation id="7811504829675422817">MDR Browser zereginen barran ainguratzeko eta bizkor atzitzeko, sakatu <ph name="BEGIN_BOLD" />Bai<ph name="END_BOLD" /> Windows-en jakinarazpenean.</translation>
+<translation id="3706673125080443653">Instalatu berriro MDR Browser</translation>
+<translation id="4124052492501408608">Lortu MDR Browser-en segurtasun-eginbide onenak edonoiz eta edonon, telefonoan MDR Browser aplikazioa erabiliz</translation>
+<translation id="5058295025337433805">MDR Browser-ek <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). <ph name="DEVICE" /> gailuko luzapenak eta bestelako datuak ere eskuratuko dituzu.</translation>
+<translation id="8564180564729692368"><ph name="DEVICE_TYPE" /> gailuan MDR Browser irekitzen duzun hurrengo aldian, Google-ren Pasahitz-kudeatzailea erabiltzeko eskatuko zaizu.</translation>
+<translation id="4132438722349469292">Laster-marketan gordeta dauzkazun webguneetara beti itzuli ahal izateko, eskaneatu QR kodea telefonoaren kamerarekin MDR Browser-en saioa hasteko.</translation>
+<translation id="1838374766361614909">Garbitu bilaketa</translation>
+<translation id="3172024106507003472">Zure arakatze-datuak gailu honetatik soilik ezabatzeko, baina haiek Google-ko kontuan mantentzeko, <ph name="BEGIN_LINK" />amaitu saioa MDR Browser-en<ph name="END_LINK" />.</translation>
+<translation id="3722473472969432152">Deskargatu MDR Browser telefonoan, fitxa taldeak edonoiz eta edonon ireki edo sortu ahal izateko.</translation>
+<translation id="1858576284142106424">Itxi Bilaketa zerbitzuaren AA modua</translation>
+<translation id="1862852878885210965">Bilatu irudi-bilaketaren bidez</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Gainera, <ph name="DEVICE" /> gailuko laster-markak eta bestelako elementuak lortuko dituzu.</translation>
+<translation id="1871615898038944731">Eguneratuta dago <ph name="DEVICE_TYPE" /> gailua</translation>
+<translation id="1880495786739455486">Alboko paneleko Bilaketa berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="1880677175115548835">Hautatu testua</translation>
+<translation id="188102464690227119">Tresna-barrako "alboko paneleko Bilaketa" botoiak ikono berri bat du. Saka ezazu arakatu bitartean alboko paneleko Bilaketa zerbitzuarekin galderak egiteko.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" />: fitxa hau Bilaketa zerbitzuarekin partekatzen ari zara</translation>
+<translation id="1113868051057028281">MDR Browser-ek bateria aurrezten du atzeko planoko jarduerak eta ikusizko efektuak mugatuta (esaterako, gora eta behera modu leunean egiteko aukera eta bideoen irudi-abiadurak). <ph name="BEGIN_LINK" />Lortu energia-aurreztaileari buruzko informazio gehiago<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">MDR Browser eguneratzeko zerbitzua</translation>
+<translation id="2262848671098199773">MDR Browser-ek ez du eranzuten. Berrabiarazi nahi duzu?</translation>
+<translation id="7485451158455392742">MDR Browser-en saioa hasteko eskatzen dizu zure erakundeak (<ph name="MANAGER" />)</translation>
+<translation id="193439633299369377">Eguneratzea aplikatzeko, berrabiarazi egin behar da Chromium OS.</translation>
+<translation id="6367536086705237008">MDR Browser-ek deskarga hau blokeatu du, fitxategi mota normalean deskargatzen ez delako eta agian arriskutsua delako</translation>
+<translation id="2884488166854331609">MDR Browser-ek ezin du ezarri edo zehaztu arakatzaile lehenetsia</translation>
+<translation id="197326043290947695">Irudi-bilaketarekin era adimenduan arakatu</translation>
+<translation id="3094253319369627107">Ikusi zergatik blokeatzen dituen MDR Browser-ek fitxategi batzuk, beste fitxa batean irekiko da</translation>
+<translation id="5895746405418044543">MDR Browser-en softwarea eguneratuta mantentzen du. Zerbitzu hau desgaitzen edo gelditzen bada, MDR Browser-en softwarea ez da eguneratuta mantenduko; beraz, agertzen diren segurtasun-ahultasunak ezin izango dira konpondu eta eginbideek agian ez dute funtzionatuko. Zerbitzu hau erabiltzen duen MDR Browser-en softwarerik ez badago, automatikoki desinstalatuko da.</translation>
+<translation id="4791392711449420091">Gailuko elementu bat ezabatuko da. Geroago datuak eskuratu nahi izanez gero, hasi saioa MDR Browser-en <ph name="USER_EMAIL" /> gisa.</translation>
+<translation id="2018879682492276940">Ezin izan da instalatu. Saiatu berriro.</translation>
+<translation id="2039417478970545937">Ezarpenak.</translation>
+<translation id="1406342336096971962">Aukeratu ea MDR Browser-eko historia kontuan hartu nahi duzun ala ez Google-ren zerbitzuak modu pertsonalizatuago batean erabiltzeko</translation>
+<translation id="3587237530372479969">MDR Browser-en integratuta dago, pasahitz konplexuak sortzen, gordetzen eta automatikoki betetzen laguntzeko. Gehitu lasterbidea erraz atzitzeko.</translation>
+<translation id="5604971670337499479">MDR Browser-i itxura berri bat emateko, sakatu fitxa berriaren orriko "Pertsonalizatu MDR Browser" botoia</translation>
+<translation id="8712061473643243656">MDR Browser-ek deskarga hau blokeatu du, fitxategia engainagarria delako eta agian espero ez dituzun aldaketak egingo dituelako gailuan</translation>
+<translation id="7891900757353990257"><ph name="FEATURE_NAME" /> probatzeko eskatuko zaizu iOS-erako MDR Browser irekitzen duzun hurrengo aldian.</translation>
+<translation id="8453706836856243190">Google-ko kontuan gordetako pasahitzak eta MDR Browser-eko beste datuak gailu honetatik kenduko dira. MDR Browser-en haiek berriro ere erabiltzeko, hasi saioa berriro.</translation>
+<translation id="1479086495628902491"><ph name="DOMAIN" /> erakundeak kudeatzen ez duen eta aurrez zure Google-ko kontuarekin lotuta zegoen Gemini-ra alda zaitezke. Aldatzeko, MDR Browser berriro exekutatu behar da.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Erakundeak automatikoki ezabatuko ditu arakatze-datuak MDR Browser minutu batez erabiltzen ez bada. Arakatze-datuetan, historia, automatikoki betetako datuak eta deskargak daude. Fitxak irekita mantenduko dira.}other{Erakundeak automatikoki ezabatuko ditu arakatze-datuak MDR Browser # minutuz erabiltzen ez bada. Arakatze-datuetan, historia, automatikoki betetako datuak eta deskargak daude. Fitxak irekita mantenduko dira.}}</translation>
+<translation id="2126108037660393668">Deskargatutako fitxategia ezin izan da egiaztatu.</translation>
+<translation id="2135919691573380097">Salatu webgunea</translation>
+<translation id="2137162749895930932">Itxi itzultzeko pantaila</translation>
+<translation id="2147218225094845757">Ezkutatu alboko panela</translation>
+<translation id="7069795413214541464">MDR Browser-ek deskarga hau blokeatu du, webgunearen konexioa segurua ez delako eta agian fitxategia manipulatu delako</translation>
+<translation id="2170098639895543546">Hautatu orriko edozein gauza</translation>
+<translation id="2798992010001078315">Pertsonalizatu MDR Browser</translation>
+<translation id="2174917724755363426">Ez da osatu instalazioa. Ziur bertan behera utzi nahi duzula?</translation>
+<translation id="4445530672692114849">MDR Browser - Hasi saioa sarean - <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Eguneratzearen egiaztapenaren errorea: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Gailu guztietan MDR Browser-en kontu bera erabiltzen baduzu, datu gehiago atzi ditzakezu eta utzitako tokitik jarrai dezakezu.</translation>
+<translation id="7752509623162897701">Kendu kontua MDR Browser-etik</translation>
+<translation id="2199625713624030299">Itxi Chrome-ko Bilaketa</translation>
+<translation id="5389366791365237308">Isolatu MDR Browser beste aplikazioetatik</translation>
+<translation id="5263283278313969223">Egon seguruago edonoiz eta edonon iOS-erako MDR Browser-eko arakatze seguru hobetuarekin</translation>
+<translation id="8893729931872411303">Webgune arriskutsua. MDR Browser-ek jakinarazpenak erabiltzeko baimena kendu dio.</translation>
+<translation id="2236949375853147973">Nire jarduerak</translation>
+<translation id="3233885221498550047">Helbideak eta bestelako datuak zure gailu guztietan gordeta edukitzeko, hasi saioa MDR Browser-en. Saioa hasi ondoren, helbide hau zure Google-ko kontuan gordeko da.</translation>
+<translation id="9129836169272196691">MDR Browser-eko trebetasunak</translation>
+<translation id="2283803047247799269">Bilatu fitxa honetan irudi-bilaketarekin</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{Arakatzailea mantsotzen duen fitxa pausatzea gomendatzen du MDR Browser-ek}other{Arakatzailea mantsotzen duten fitxak pausatzea gomendatzen du MDR Browser-ek}}</translation>
+<translation id="2307973900865360088">Mantendu Dock-ean</translation>
+<translation id="4118666591665214386">URLak MDR Browser-en gordetako webgune ez-seguruen zerrendan dauden ala ez egiaztatzen du. Webguneren bat pasahitza lapurtzen saiatzen bada, edo fitxategi kaltegarriren bat deskargatzen baduzu, baliteke MDR Browser-ek URLak ere bidaltzea (orriko edukiaren zati batzuk barne) Arakatze segurua eginbideari.</translation>
+<translation id="2356070529366658676">Galdetu</translation>
+<translation id="2359808026110333948">Egin aurrera</translation>
+<translation id="1420061238327994722">"<ph name="EXTENSION_NAME" />" luzapenak MDR Browser-en saioa has dezazun behar du</translation>
+<translation id="865821618168389853">Desgaitu MDR Browser atzeko planoan exekutatzea aplikazioetarako</translation>
+<translation id="6929378024717533467">Luzapen hau <ph name="USER_EMAIL_ADDRESS" /> gisa erabiltzeko, hasi saioa MDR Browser-en.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{MDR Browser-erako luzapen bat edo gehiago giza interfazeko gailu bat erabiltzen ari ziren}=1{MDR Browser-erako luzapen bat edo gehiago giza interfazeko gailu bat erabiltzen ari dira}other{MDR Browser-erako luzapen bat edo gehiago giza interfazeko # gailu erabiltzen ari dira}}</translation>
+<translation id="6368133008740859228">MDR Browser-ek kamera eta mikrofonoa erabiltzeko baimenak behar ditu webgune honetan</translation>
+<translation id="2403703063067034158">Abiarazte-errorea: konfigurazioaren beste instantzia bat exekutatzen ari da. Saiatu berriro geroago.</translation>
+<translation id="5149266497168443494">Eraman MDR Browser-en segurtasuna edonora <ph name="DEVICE_TYPE" /> gailurako MDR Browser aplikazioarekin</translation>
+<translation id="8416334126710956851">Ireki edozein aplikaziotako estekak MDR Browser-en eta mantendu arakatzailea eskura zereginen barran</translation>
+<translation id="6792147041319935247">Sakatu Laburbildu botoia dokumentu hau MDR Browser-eko Gemini-rekin partekatzeko. Horrela, laburpen bizkor bat lortu ahalko duzu, eta galdera gehigarriak egin.</translation>
+<translation id="4680746844161906720"><ph name="BEGIN_LINK" />MDR Browser-en tresnekin<ph name="END_LINK" />, segurtasunez araka dezakezu, eta dena kontrolpean eduki</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Gainera, pasahitzak eta bestelako datuak gailu guztietan izango dituzu.</translation>
+<translation id="5397814371816504161">Gordetako pasahitzak gailu guztietan erabiltzeko, eskaneatu QR kodea telefonoaren kamerarekin MDR Browser-en saioa hasteko.</translation>
+<translation id="2451727308784734061">Erabili lasterbidea Pasahitz-kudeatzailea zerbitzura azkar joateko. Lasterbidea ordenagailuaren orri nagusira edo aplikazioak exekutatzeko tresnara eraman dezakezu.</translation>
+<translation id="4867626464662518904">MDR Browser itxi egingo da laster</translation>
+<translation id="3050584701133639056">MDR Browser-en</translation>
+<translation id="2485422356828889247">Desinstalatu</translation>
+<translation id="2513154137948333830">Berrabiarazi egin behar da: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">zure erakundea</translation>
+<translation id="2542968102051442371">Hautatu testua irudi-bilaketaren bidez</translation>
+<translation id="2890017696982075891">Lehendik dauden pasahitzak ordezten saiatzen ari da MDR Browser. Horretarako baimena emateko, idatzi Windows-eko pasahitza.</translation>
+<translation id="6503572761154387431">MDR Browser laguntzailea</translation>
+<translation id="2575822587468774919">Hautatu edozer, irudi-bilaketarekin bilatzeko</translation>
+<translation id="3992671939022346302">Pasahitzak eta bestelako datuak zure gailu guztietan gordeta edukitzeko, hasi saioa MDR Browser-en</translation>
+<translation id="1485235422131399968">Eskaneatu QR kodea telefonoarekin MDR Browser deskargatzeko eta Google-ko kontuan saioa hasteko.</translation>
+<translation id="692283369761767645">MDR Browser-ekin bilatzeko.</translation>
+<translation id="1413805071692217288">Jarraitu MDR Browser erabiltzen</translation>
+<translation id="259935314519650377">Ezin izan da gorde cachean deskargatutako instalatzailea. Errorea: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Sistema</translation>
+<translation id="3561677705735865333">Erakundeak zure arakatze-datuak ikusi eta kudea ditzake, hala nola laster-markak, historia eta pasahitzak. Ezin ditu ikusi MDR Browser-eko beste profiletako arakatze-datuak.</translation>
+<translation id="6645886649203234621">MDR Browser-eko datuak zure kontuan (<ph name="ACCOUNT_EMAIL" />) erabiltzeko eta gordetzeko, egiaztatu zeu zarela</translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak}=1{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak. Ezkutuko moduko leihoa ez da irekiko berriro.}other{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak. Ezkutuko moduko # leihoak ez dira irekiko berriro.}}</translation>
+<translation id="6571394102541338463">Abiarazi MDR Browser</translation>
+<translation id="8707953206743053999">Sistema-eragilean errore bat gertatu da instalatu bitartean. Deskargatu MDR Browser berriro.</translation>
+<translation id="7224910901473611090">Gailu osoan MDR Browser-eko Gemini erabiltzeko sarbide erraza, baita MDR Browser minimizatuta dagoenean ere.</translation>
+<translation id="4663146279619056668">MDR Browser fitxa</translation>
+<translation id="2905102002497789127">Segurtasun gehiago izateko, MDR Browser-ek datuak enkriptatuko ditu.</translation>
+<translation id="3433689945358025278">Pasahitzak, laster-markak eta bestelako datuak zure gailu guztietan gordeta edukitzeko, hasi saioa MDR Browser-en</translation>
+<translation id="2738871930057338499">Ezin da konektatu Internetera. HTTP 403 (debekatuta). Egiaztatu proxyaren konfigurazioa.</translation>
+<translation id="2753623023919742414">Sakatu bilatzeko</translation>
+<translation id="5649126791327332810">Ezarri MDR Browser PDFen ikustaile lehenetsi gisa</translation>
+<translation id="8849582027716345760">Luzapenak malwarea dauka, eta ez da segurua. Ken ezazu MDR Browser-etik, bisitatzen dituzun webguneetan zure datuak ikusi eta aldatu ezin izan ditzan, informazio pertsonala barne.</translation>
+<translation id="2799223571221894425">Abiarazi berriro</translation>
+<translation id="4694375817868962056">Zure MDR Browser</translation>
+<translation id="2816462166102338036">Egin bilaketak bideo honetan irudi-bilaketarekin</translation>
+<translation id="7012405357604721806">Abisua: MDR Browser-ek ezin du eragotzi luzapenek arakatze-historia erregistratzea. Luzapena modu isolatuan desgaitzeko, desautatu aukera hau.</translation>
+<translation id="2841525013647267359">Itzuli hizkuntza honetatik</translation>
+<translation id="2846251086934905009">Instalazio-errorea: instalatzailea ez da osatu. Instalazioa bertan behera utzi da.</translation>
+<translation id="6209428693285460773">Babestuta mantentzen zaitu MDR Browser-en, eta segurtasuna hobetzeko erabil daiteke Google-ren beste aplikazio batzuetan saioa hasita daukazunean</translation>
+<translation id="2885378588091291677">Zereginen kudeatzailea</translation>
+<translation id="731281995255631640">&amp;MDR Browser arakatzaileari buruz</translation>
+<translation id="2915996080311180594">Berrabiarazi geroago</translation>
+<translation id="7197557718896338428">Datuak pasaesaldiarekin enkriptatuta daude. MDR Browser-eko datuak Google-ko kontuan gordetzeko eta erabiltzeko, idatz ezazu.</translation>
+<translation id="2945997411976714835">Instalazio-errorea: instalatzailearen prozesua ezin izan da hasi.</translation>
+<translation id="3689365281557226329">Hasi saioa bizkorrago webguneetan iOS-erako MDR Browser-en gordetako pasahitzak erabilita</translation>
+<translation id="1284854116743124470">Zure erakundeak kudeatzen du MDR Browser</translation>
+<translation id="2630340172486892304">Eguneratuta dago MDR Browser</translation>
+<translation id="5039321609912184708">Webguneren bat pasahitza lapurtzen saiatzen bada edo fitxategi kaltegarriren bat deskargatzen baduzu, baliteke MDR Browser-ek URLak ere bidaltzea (orriko edukiaren zati batzuk barne) Arakatze segurua eginbideari.</translation>
+<translation id="2198585458398120469">Gurasoen aukerekin sarean seguruago egoteko, hasi saioa MDR Browser-en</translation>
+<translation id="9120056894895952067">MDR Browser-en memoria ordenagailuko beste aplikazioetatik babesten du.</translation>
+<translation id="3003694935412297923">Zeregin guztiak</translation>
+<translation id="8031159123173469205">{count,plural, =1{MDR Browser-ek zeu zarela egiaztatu behar du datu batzuk zure Google-ko kontuan gorde, eta gailu guztietan erabili ahal izan baino lehen. Orain amaitzen baduzu saioa, datu horiek (elementu bat) ezabatuko dira.}other{MDR Browser-ek zeu zarela egiaztatu behar du datu batzuk zure Google-ko kontuan gorde, eta gailu guztietan erabili ahal izan baino lehen. Orain amaitzen baduzu saioa, datu horiek ({count} elementu) ezabatuko dira.}}</translation>
+<translation id="3902776025902467862">Ireki <ph name="URL" /> MDR Browser-eko fitxa berri batean.</translation>
+<translation id="8752627756707493907">Luzapenak eta bestelako datuak gailu guztietan eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="474655906279130804">MDR Browser-era gehitzen…</translation>
+<translation id="3038232873781883849">Instalatzeko zain…</translation>
+<translation id="3045032126857188731">Xede-hizkuntza: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Itxi oharrak bidaltzeko leihoa</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). <ph name="DEVICE" /> gailuko irakurketa-zerrenda eta bestelako datuak ere eskuratuko dituzu.</translation>
+<translation id="5269156113091689485">MDR Browser-eko beste profilak</translation>
+<translation id="2464420885801058130">MDR Browser pertsonalizatzeko aukera ematen dizuten gehigarriak dira luzapenak. Antolatuta egotetik, eguneroko zereginak sinplifikatzera, luzapenek MDR Browser zure beharretara egokitzen laguntzen dizute.</translation>
+<translation id="6007550551556665862">Lagundu MDR Browser hobetzen hutsegite-txostenak eta <ph name="UMA_LINK" /> Google-ra bidalita</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{MDR Browser-erako luzapen bat edo gehiago USB bidezko gailu bat erabiltzen ari ziren}=1{MDR Browser-erako luzapen bat edo gehiago USB bidezko gailu bat erabiltzen ari dira}other{MDR Browser-erako luzapen bat edo gehiago USB bidezko # gailu erabiltzen ari dira}}</translation>
+<translation id="656864492553740065"><ph name="DEVICE" /> gailuko irakurketa-zerrenda eta bestelako datuak eskuratzeko, hasi saioa MDR Browser-en.</translation>
+<translation id="5337356016664705072">MDR Browser-eko historia</translation>
+<translation id="5301393738310796504">Instalatzaileak ezin izan du artxiboa deskonprimitu. Deskargatu berriro MDR Browser.</translation>
+<translation id="310459126943037700">Ezin izan dira amaitu zereginak.</translation>
+<translation id="7444714569515977681">Mantendu pasahitzak, laster-markak eta historia gailuen artean ezin hobeto sinkronizatuta. Atzitu erraz eginbide ezagun eta gogokoak MDR Browser arakatzaile lehenetsi bihurtuta.</translation>
+<translation id="655491730723969740">MDR Browser zure mikrofonoa erabiltzen ari da.</translation>
+<translation id="3137969841538672700">Arrastatu bilatzeko</translation>
+<translation id="515084003485441036">Fitxa honek baliabide gehiago erabiltzen ditu. Errendimendua hobetzeko, eman fitxa inaktibo ezartzeko baimena MDR Browser-i.</translation>
+<translation id="5623295609630032409">Pantaila partekatzeko, eman pantaila grabatzeko baimena MDR Browser-i sistemaren ezarpenetan</translation>
+<translation id="4670188058545312707">Berrabiarazi MDR Browser</translation>
+<translation id="3161522574479303604">Hizkuntza guztiak</translation>
+<translation id="6806397034627088611">Ireki esteka MDR Browser-eko &amp;ezkutuko moduko leiho batean</translation>
+<translation id="3183555099201190073">Atzitu Bilaketa edozein fitxatatik</translation>
+<translation id="8023215668761228298">Pertsonalizatu MDR Browser-eko profil berria</translation>
+<translation id="7262499536803365026">AA moduarekin elkarrizketak izaten jarrai dezakezu fitxaz aldatu gabe. Hasteko, hasi saioa MDR Browser-en. Pasahitzak eta beste ere izango dituzu gailu guztietan.</translation>
+<translation id="3379903171742060925">Aurrerago, gordetako informazioa inprimakiak automatikoki betetzeko erabili nahi duzun ala ez galdetu ahal izango dizu MDR Browser-ek</translation>
+<translation id="3973309655529494472">MDR Browser-ek ezin du irakurri bere datu-direktorioa eta ezin du idatzi bertan:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376"><ph name="DEVICE" /> gailuko luzapenak eta bestelako datuak eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{MDR Browser-en eguneratze bat erabilgarri dago eta berriro exekutatzen duzunean aplikatuko da. Leiho isolatua ez da irekiko berriro.}other{MDR Browser-en eguneratze bat erabilgarri dago eta berriro exekutatzen duzunean aplikatuko da. # leiho isolatu ez dira irekiko berriro.}}</translation>
+<translation id="3286538390144397061">Berrabiarazi orain</translation>
+<translation id="6029927841294050172">Google APIko gakoak falta dira. MDR Browser-en funtzionalitate batzuk desgaitu egingo dira.</translation>
+<translation id="8365101736791205358">Mantendu atzeko planoko aplikazioak abian MDR Browser ixten denean</translation>
+<translation id="3154978389047687165">MDR Browser-ek abisatu egingo dizu webgune bat konexio ez-seguru batekin kargatu aurretik</translation>
+<translation id="3352986031709923790">bilaketa-eremuaren goiko eskuineko ertza: % <ph name="RIGHT" /> eskuinean, % <ph name="TOP" /> goian</translation>
+<translation id="6849163490687420204">Kontuan dauden MDR Browser-eko datuak</translation>
+<translation id="2456438712786658624">Erabili pasahitzak telefonoan MDR Browser-ekin</translation>
+<translation id="3387527074123400161">Chromium OS</translation>
+<translation id="1535298790988178149">Lehendik dagoen MDR Browser-eko profil batera aldatu nahi duzu?</translation>
+<translation id="3412460710772753638">Gailuko Pasahitz-kudeatzailea zerbitzuan</translation>
+<translation id="4174158660128257296"><ph name="DEVICE" /> gailuko laster-markak eta bestelako datuak eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="3438772217992559640">Bilatu fitxa honetan irudi-bilaketarekin</translation>
+<translation id="7209019370581845850">Hedatu Arakatze seguru hobetua telefonoan MDR Browser-ekin</translation>
+<translation id="8180822627899084651">MDR Browser pertsonalizatzen…</translation>
+<translation id="2061704242949199267">Gailuko <ph name="ITEMS_COUNT" /> elementu ezabatuko dira. Geroago datuak eskuratu nahi izanez gero, hasi saioa MDR Browser-en <ph name="USER_EMAIL" /> gisa.</translation>
+<translation id="6145005470318763610"><ph name="SHORTCUT" /> da MDR Browser-eko profil batetik bestera aldatzeko lasterbidea</translation>
+<translation id="4292802680189097908">Itxi MDR Browser leiho guztiak eta saiatu berriro.</translation>
+<translation id="4776455890940056665">Leihoa partekatzeko, eman pantaila grabatzeko baimena MDR Browser-i sistemaren ezarpenetan</translation>
+<translation id="7180124689052054715"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada.  Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />).</translation>
+<translation id="1687901521066865822">MDR Browser arakatzailea gailu mugikorretan deskargatzeko QR kodea</translation>
+<translation id="8673161739488428094">Pantaila partekatzeko, eman pantaila grabatzeko baimena MDR Browser-i sistemaren ezarpenetan.</translation>
+<translation id="3597003331831379823">Ezin izan da exekutatu konfigurazioa gehiegizko baimenekin. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Hasi saioa MDR Browser-en</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Kidetza.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{MDR Browser-en eguneratze bat erabilgarri dago eta sistema eragilea berriro exekutatzen duzunean aplikatuko da.}=1{MDR Browser-en eguneratze bat erabilgarri dago eta sistema eragilea berriro exekutatzen duzunean aplikatuko da. Ezkutuko moduko leihoa ez da berriro irekiko.}other{MDR Browser-en eguneratze bat erabilgarri dago eta sistema eragilea berriro exekutatzen duzunean aplikatuko da. Ezkutuko moduko # leihoak ez dira berriro irekiko.}}</translation>
+<translation id="3667616615096815454">Ezin da instalatu, zerbitzariak ez duelako ezagutzen aplikazioa.</translation>
+<translation id="859996714801708641">Erabili <ph name="BEGIN_LINK" />zeure pasaesaldia<ph name="END_LINK" /> Google-ko kontuko MDR Browser-eko datu guztiak enkriptatzeko. Google Pay-ko ordainketa-metodoak eta helbideak ez dira enkriptatuko. MDR Browser-eko arakatze-historia ez da sinkronizatuko.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko}=1{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko leihoa ez da berriro irekiko.}other{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko # leihoak ez dira berriro irekiko.}}</translation>
+<translation id="7494440066974007215">Ireki esteka MDR Browser-eko beste &amp;fitxa batean</translation>
+<translation id="1142432405964005937">Lotu MDR Browser eta Google-ren beste zerbitzuak pertsonalizaziorako eta bestelako helburu batzuetarako</translation>
+<translation id="3729187154190517324">Sakondu bilaketan fitxa, fitxategi eta tresna bat baino gehiago gehituta "Gehitu fitxa bat eta gauza gehiago" botoiaren bidez.</translation>
+<translation id="3751920144677881410">Tresna-barran dagoen "Bilaketa zerbitzuaren alboko panela" botoiaren bidez, Bilaketa zerbitzuaren alboko panela berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="1966673974663065668">Kudeatu MDR Browser-eko profilak</translation>
+<translation id="6138388086943962167">Ikusi zergatik blokeatzen dituen MDR Browser-ek deskarga batzuk</translation>
+<translation id="1771746530083306946">Gailuko biltegia erabiltzen du. Erabiltzen ez diren AAko ereduak 45 egunen buruan edo biltegiratzeko toki gutxi dagoenean kentzen ditu MDR Browser-ek.</translation>
+<translation id="2618897748276260147">MDR Browser-ek jakinaraziko dizu ezerk zure berrikuspena behar badu</translation>
+<translation id="2064246880163605640">Ziurrenik bisitatuko dituzun orriak aurrez kargatzen ditu MDR Browser-ek, bisitatzen dituzunean bizkorrago karga daitezen</translation>
+<translation id="3810973564298564668">Kudeatu</translation>
+<translation id="322671736171207869">Gordetako pasahitzak erabiltzeko, jarraitu QR kodeari, deskargatu iOS-erako MDR Browser eta hasi saioa Google-ko kontuan</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> - MDR Browser</translation>
+<translation id="846941845342688853">Laster-markak eta bestelako datuak gailu guztietan eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko. Leiho isolatua ez da irekiko berriro.}other{MDR Browser berriro exekutatzeko eskatu dizu administratzaileak, eguneratzea aplikatzeko. # leiho isolatu ez dira irekiko berriro.}}</translation>
+<translation id="3885770153807205175">Hizkuntza-hautatzailea</translation>
+<translation id="1549240839292824457">Pertsonalizatu eta kontrolatu MDR Browser. Zure arreta behar duen zerbait dago. Sakatu informazio gehiago ikusteko.</translation>
+<translation id="3892148308691398805">Kopiatu testua</translation>
+<translation id="6058090227653357262">Luzapenak Chrome Web Store-ren gidalerroak urratzen ditu, eta agian ez da segurua. Ken ezazu MDR Browser-etik, bisitatzen dituzun webguneetan zure datuak ikusi eta aldatu ezin izan ditzan, informazio pertsonala barne.</translation>
+<translation id="3909954316701345612">Ikono berria, lasterbide bera: saka ezazu arakatu bitartean Bilaketa zerbitzuaren panelarekin galderak egiteko.</translation>
+<translation id="3941890832296813527">Instalazio-errorea: instalatzailearen fitxategi-izenak ez du balio edo ez da onartzen.</translation>
+<translation id="8584764500664713471">Pasahitzak kopiatzen saiatzen ari da MDR Browser. Hori baimentzeko, idatzi Windows-eko pasahitza.</translation>
+<translation id="8416331904807454488">Gordetako informazioa eta bestelako datuak gailu guztietan eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="5394481518945856987">Kudeatutako arakatzaile honek <ph name="DOMAIN" /> erakundeak lanerako konfiguratutako Gemini erabil dezake. Erakundearen fitxategietan eta zerbitzuetan oinarrituta informazioa aurkitu eta erantzunak eman ditzake. Aldatzeko, MDR Browser berriro exekutatu behar da.</translation>
+<translation id="395904275706073188">Babestutako orriak ezin dira irakurri. Probatu beste orri batekin.</translation>
+<translation id="9197657550793246813">Lortu MDR Browser-ek zu babesteko duen moduari buruzko informazio gehiago</translation>
+<translation id="3967822245660637423">Deskargatzen amaitu da</translation>
+<translation id="5903393561386185025">Helbide-barran edo bilaketa-koadroan zerbait idazten duzunean, MDR Browser-ek erakundearen bilaketa- eta agente-tresnetara, eta AA bidezkoetara bidaltzen du idatzitakoa, iradokizunak lortzeko.</translation>
+<translation id="3975724895399328945">Google Chrome for Testing-i buruz</translation>
+<translation id="399788104667917863">Ainguratu tresna-barran</translation>
+<translation id="4016217212818346953">Egon seguru Pasahitz-kudeatzailea zerbitzuarekin</translation>
+<translation id="4022972681110646219">Itzuli pantaila</translation>
+<translation id="4023601594785368013">Jatorrizko hizkuntza: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Ireki estekak MDR Browser-en edozein aplikaziotatik. Gainera, errazago atzitzeko, zereginen barran ainguratuko da.</translation>
+<translation id="2690749336038562525">Lagundu MDR Browser hobetzen <ph name="BEGIN_LINK" />oraingo ezarpenen<ph name="END_LINK" /> berri emanda</translation>
+<translation id="4055805654398742145">Pasahitz-kudeatzailea</translation>
+<translation id="4062925381179797083">Tresna-barrako "Bilaketa zerbitzuaren panela" botoiak ikono berri bat du. Saka ezazu arakatu bitartean Bilaketa zerbitzuaren panelarekin galderak egiteko.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Erakundeak automatikoki itxiko du MDR Browser minutu batez erabiltzen ez bada. Arakatze-datuak ezabatuko dira. Arakatze-datuetan, historia, automatikoki betetako datuak eta deskargak daude.}other{Erakundeak automatikoki itxiko du MDR Browser # minutuz erabiltzen ez bada. Arakatze-datuak ezabatuko dira. Arakatze-datuetan, historia, automatikoki betetako datuak eta deskargak daude.}}</translation>
+<translation id="5069381938622488898">MDR Browser-en ezkutuko modua</translation>
+<translation id="6315903673430525284">Joan "MDR Browser arakatzaileari buruz" orrira</translation>
+<translation id="5756699027694211259">Arakatzaileari itxura berria emateko, pertsonalizatu MDR Browser</translation>
+<translation id="7076739473598670131">Pertsonalizat&amp;u MDR Browser</translation>
+<translation id="4148957013307229264">Instalatzen…</translation>
+<translation id="201672634609022878">Eguneratu MDR Browser seguru egoteko</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> - Hasi saioa sarean - MDR Browser</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Irakurketa-zerrenda eta bestelako datuak ere eskuratuko dituzu gailu guztietan.</translation>
+<translation id="6069926468739824214">Ezagutu MDR Browser-erako aplikazio, joko, luzapen eta gai bikainak.</translation>
+<translation id="8957046193922728382">Luzapen hori eta gauza gehiago ordenagailu guztietan lortzeko, hasi saioa MDR Browser-en</translation>
+<translation id="4488910921611093539">Gurasoen aukerekin sarean seguruago egoteko, aldatu zure MDR Browser-eko profilera, bertan <ph name="USER_EMAIL_ADDRESS" /> gisa saioa hasita baitaukazu jada</translation>
+<translation id="4222932583846282852">Bertan behera uzten…</translation>
+<translation id="4224210481850767180">Bertan behera utzi da instalazioa.</translation>
+<translation id="1334448238760841014">Webgune arriskutsuen berri ematen dizu, Google-k ezagutzen ez zituenak barne, webguneetan babes estandarrak baino datu gehiago aztertuz. MDR Browser-en abisuak saltatzea aukera dezakezu.</translation>
+<translation id="2106283763935989209">Amaitu MDR Browser-eko saioa</translation>
+<translation id="105379758786178132">Lortu MDR Browser erabiltzeko laguntza</translation>
+<translation id="4275788652681621337">Itxi alboko panela</translation>
+<translation id="4281844954008187215">Zerbitzu-baldintzak</translation>
+<translation id="5021133987729193121">Instalazioak huts egin du zehaztu gabeko errore batengatik. MDR Browser abian bada, itxi eta ireki berriro.</translation>
+<translation id="3288435999126552884">Esportatu pasahitzak MDR Browser-etik</translation>
+<translation id="4304713468139749426">Pasahitz-kudeatzailea</translation>
+<translation id="4334241893986177674">Bilatu pantaila-argazki honetan</translation>
+<translation id="2100622604519138193">Exekutatu MDR Browser Windows abiaraztean</translation>
+<translation id="4400772909124543403">Ez dago eguneratzerik erabilgarri</translation>
+<translation id="7845259862053543963">MDR Browser-etik irten nahi duzu hala ere?</translation>
+<translation id="4413205837991854510">Erakutsi beti irudi-bilaketaren lasterbidea</translation>
+<translation id="1485369995412601905">Onartu MDR Browser atzeko planoan abiaraztea</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{Kentzea gomendatzen dizu MDR Browser-ek. <ph name="BEGIN_LINK" />Lortu onartzen diren luzapenei buruzko informazio gehiago<ph name="END_LINK" />}other{Kentzea gomendatzen dizu MDR Browser-ek. <ph name="BEGIN_LINK" />Lortu onartzen diren luzapenei buruzko informazio gehiago<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Pertsonalizatu eta kontrolatu MDR Browser</translation>
+<translation id="4427306783828095590">Babes handiagoa eskaintzen du phishingaren eta malwarearen aurka</translation>
+<translation id="4434353761996769206">Instalatzailearen errorea: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> erabiltzaileak kudeatzen du MDR Browser</translation>
+<translation id="2882173109344517905">Gehitu MDR Browser-eko profil bat</translation>
+<translation id="4447409407328223819">Chrome for Testing-i buruz</translation>
+<translation id="3301434841985579173">MDR Browser-eko datuak Google-ko kontuan gordetzeko eta erabiltzeko, idatzi pasaesaldia</translation>
+<translation id="4493028449971051158">Abiarazte-errorea: exekutatu instalatzailea administratzaile gisa.</translation>
+<translation id="4501471624619070934">Ezin izan da instalatu, herrialde honetan sarbidea murriztuta dagoelako.</translation>
+<translation id="503112054478658818">Luzapen honek ez du argitaratu pribatutasun-jardunbiderik (adibidez, datuak biltzeko eta erabiltzeko duen moduari buruz). Kentzea gomendatzen dizu MDR Browser-ek.</translation>
+<translation id="1757739158539396408">Ongi etorri MDR Browser-era; beste leiho bat ireki da arakatzailean</translation>
+<translation id="322192317743646663">MDR Browser-ek zure inguruaren mapa bat sortzeko eta zure eskuen jarraipena egiteko baimenak behar ditu</translation>
+<translation id="3658814715607415342">Jadanik hasita daukazu saioa <ph name="USER_EMAIL_ADDRESS" /> gisa MDR Browser-eko beste profil batean</translation>
+<translation id="6574428179951041348">MDR Browser-ek orriak aurrez kargatzen ditu, bizkorrago arakatu eta bila dezazun. <ph name="BEGIN_LINK" />Lortu aurrez kargatutako orriei buruzko informazio gehiago<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Salatu kaltegarriak direla uste duzun webguneak sareko segurtasuna guztientzat hobetzeko.</translation>
+<translation id="8485859001201637411">MDR Browser-ek deskarga hau blokeatu du, Arakatze segurua desaktibatu duzulako eta fitxategia egiaztatu ezin delako</translation>
+<translation id="102490036046070606">Probatu Google Lens telefonoan MDR Browser-ekin</translation>
+<translation id="4594305310729380060">Gailuko Pasahitz-kudeatzailea zerbitzuan</translation>
+<translation id="8280499656782147020">MDR Browser aplikazioak</translation>
+<translation id="4598116752460667024">Bilatu zerrendako edozein prozesu.</translation>
+<translation id="4602691126289526388">Egin galderak erraz Bilaketa zerbitzuarekin arakatu bitartean</translation>
+<translation id="1767893573208388575">Ia amaitu dugu! Eguneratzen amaitzeko, exekutatu MDR Browser berriro.</translation>
+<translation id="6897131831939630033">Webguneen abiadura handitzen du MDR Browser-en V8 motorrarekin, baina erasoen aurrean MDR Browser apur bat ahultzen du</translation>
+<translation id="1823081020718386632">Ireki bilaketa MDR Browser-ekin</translation>
+<translation id="6796948664203193990">Partekatu MDR Browser-etik kanpoko edukiaren pantaila-argazki bat, hala nola beste aplikazio edo fitxategi batzuetako edukiarena</translation>
+<translation id="335555709419943217">MDR Browser-eko profila</translation>
+<translation id="7212283635739427532">Abisua: MDR Browser-ek ezin die eragotzi luzapenei arakatze-historia erregistratzea. Ezkutuko moduan luzapen hau desgaitzeko, desautatu aukera.</translation>
+<translation id="7426475031302484643">MDR Browser-en erabilera-txostenak ere partekatzen badituzu, bisitatzen dituzun URLak agertuko dira txosten horietan</translation>
+<translation id="4673710618874938871"><ph name="USER_NAME" /> gisa hasi duzu saioa. Kidetza bat duzu. Ireki kontuaren menua</translation>
+<translation id="3765435908332225348">Beste MDR Browser prozesu bat (<ph name="PROCESS_ID" />) beste ordenagailu batean (<ph name="HOST_NAME" />) profila erabiltzen ari dela dirudi. MDR Browser-ek profila blokeatu du honda ez dadin. Ziur badakizu ez dela beste inongo prozesurik profila erabiltzen ari, profila desblokea dezakezu eta MDR Browser berrabiarazi.</translation>
+<translation id="4680828127924988555">Utzi instalazioa bertan behera</translation>
+<translation id="3381330762675307939">MDR Browser-eko datu batzuk ez dira gorde Google-ko kontuan oraindik. Saioa amaitu aurretik, itxaron minutu batzuk. Orain amaitzen baduzu saioa, ezabatu egingo dira datuak.</translation>
+<translation id="1687660168246777811">Saioa hasita daukazunean, Google-ko kontuko pasahitzak eta beste erabil ditzakezu MDR Browser-en. Google-ren zerbitzuen ezarpenak aldatzeko, erabili <ph name="SHORTCUT" />.</translation>
+<translation id="6684821366215134420">Norbaitek <ph name="ACCOUNT_EMAIL_LAST" /> gisa hasi du saioa MDR Browser-en ordenagailu hau erabilita. Zure informazioa bereizita izateko, sortu beste MDR Browser erabiltzaile bat.</translation>
+<translation id="4724676981607797757">Instalazioak huts egin du, protokoloa onartu ez delako.</translation>
+<translation id="2065467587095833265">MDR Browser-etik irten nahi duzu hala ere?</translation>
+<translation id="6972919806696340123">MDR Browser-en segurtasun-eguneratze berezi bat aplikatu berri da. Berrabiarazi gailua, eta fitxak leheneratuko dizkizugu.</translation>
+<translation id="3456317363952172806">Azkenaldian ez duzu bisitatu webgune hau. MDR Browser-ek <ph name="PERMISSION_1" /> eta <ph name="PERMISSION_2" /> erabiltzeko baimenak eta beste <ph name="COUNT" /> baimen kendu dizkio.</translation>
+<translation id="546199343847913327">Lortu MDR Browser-en gordetako informazio gehiago</translation>
+<translation id="6655337366131331908">MDR Browser-eko Gemini irekita badago, alboko panela irekita geratzen da fitxak sortzean</translation>
+<translation id="479167709087336770">Google Bilaketa zerbitzuan erabiltzen den ortografia-zuzentzaile bera erabiltzen da. Arakatzailean idazten duzun testua Google-ri bidaltzen zaio. Aukera horiek aldatzeko, joan ezarpenetara.</translation>
+<translation id="1074062470043687655">Erabili MDR Browser saioa hasi gabe</translation>
+<translation id="4723346246352070488">MDR Browser-ek mDNS trafikoa baimentzeko sarrerako araua.</translation>
+<translation id="882115700940315531">Exekuta ezazu berriro &amp;MDR Browser eguneratzeko</translation>
+<translation id="4918086044614829423">Onartu</translation>
+<translation id="4918844574251943176">Kopiatu da irudia</translation>
+<translation id="9028081038728158856">Irakurketa-zerrenda eta bestelako datuak gailu guztietan eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="6624170372726963896">MDR Browser atzeko planoko moduan dago.</translation>
+<translation id="3357712412121675994">MDR Browser-en saioa hasteko leihoa ixteko, sakatu hau</translation>
+<translation id="3163205996600552963">MDR Browser-eko profilekin, MDR Browser-en dituzun gauza guztiak bereiz ditzakezu. Sortu profilak lagunentzat eta familiako kideentzat, edo banandu gauza pertsonalak eta lanekoak.</translation>
+<translation id="2867563665791530360">Zure kontua MDR Browser-en</translation>
+<translation id="5088350632679445418">Hasi elkarrizketa-hari berri bat Bilaketa zerbitzuarekin</translation>
+<translation id="7694469628235884236">MDR Browser-ek zure eskuen jarraipena egiteko baimena behar du</translation>
+<translation id="4412837887439157634">Azkenaldian ez duzu bisitatu webgune hau. MDR Browser-ek <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> eta <ph name="PERMISSION_3" /> erabiltzeko baimena kendu dio.</translation>
+<translation id="9115225202280767855">Hasi saioa MDR Browser-en</translation>
+<translation id="5174969993834422967">Jakinarazpenak blokeatu ohi dituzu. Webgune honen jakinarazpenak jasotzeko, sakatu kokapenaren barrako eskuineko izkinan dagoen jakinarazpen-ikonoa.</translation>
+<translation id="5174983315706567306">Ez dago nahikoa tokirik diskoan.</translation>
+<translation id="5184662919967270437">Gailua eguneratzen</translation>
+<translation id="4732881223548539328">Berriro autentifikatu behar da MDR Browser-eko kontua</translation>
+<translation id="5902606251666248063">Amaitu MDR Browser-eko saioa</translation>
+<translation id="5234764350956374838">Baztertu</translation>
+<translation id="5248765037108226189">Chrome-ko Bilaketa berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="1795718903437651329">Ireki esteka MDR Browser-eko ezkutuko moduko leiho batean</translation>
+<translation id="5251599664870628153">Tresna-barrako "Bilaketa zerbitzuaren alboko panela" botoiak ikono berri bat du. Saka ezazu arakatu bitartean Bilaketa zerbitzuaren alboko panelarekin galderak egiteko.</translation>
+<translation id="5254294706894496832">Bilaketa zerbitzuaren panela ainguratu egin dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="3776585911507848288">Aldaketak aplikatzeko, exekutatu MDR Browser berriro</translation>
+<translation id="5328530575321866681">Lortu MDR Browser aplikazioa</translation>
+<translation id="5794779315189846589">Ezkutuko moduan arakatzen duzunean, MDR Browser-ek abisatu egingo dizu webgune bat konexio ez-seguru batekin kargatu aurretik</translation>
+<translation id="3759917131288367400">Bilatu MDR Browser-ekin</translation>
+<translation id="4976530349758652279">MDR Browser eguneratzeko barneko zerbitzua</translation>
+<translation id="8785702970435703454">Erabil itzazu MDR Browser-eko Gemini-ren beste eginbide batzuekin batera</translation>
+<translation id="5346389065299425353">Sakondu bilaketan fitxa, fitxategi eta tresna bat baino gehiago gehituta</translation>
+<translation id="3297943073712945203">MDR Browser-ek segurtasun-gomendio batzuk aurkitu ditu berrikus ditzazun</translation>
+<translation id="6578666477434983265">MDR Browser-eko beste profilak</translation>
+<translation id="5368118228313795342">Kode gehigarria: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Pertsonalizazioa eskuratzeko, sartu MDR Browser sareko eta aplikazioetako jardueretan</translation>
+<translation id="3695535096270971764">Ireki bilaketa MDR Browser-ekin</translation>
+<translation id="2204145301767973622">Ikusi zergatik blokeatzen dituen MDR Browser-ek fitxategi batzuk</translation>
+<translation id="4003411774448482947">MDR Browser eguneratzen (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Luzapenak eta bestelako datuak ere eskuratuko dituzu gailu guztietan.</translation>
+<translation id="4125335347095960128">Baimendu MDR Browser-en saioa hastea</translation>
+<translation id="8676776310883036707">Kendu MDR Browser-etik</translation>
+<translation id="4622639926532827347">Errendimendua gutxitzen du, baina MDR Browser erasoen aurrean indartzen du</translation>
+<translation id="6702144393897379516">Ezarri MDR Browser arakatzaile lehenetsi gisa</translation>
+<translation id="6438541570702665986">Erakutsi MDR Browser-ekin bilatzeko aukera Windows-en zereginen barran eta aktibatu lasterbidea</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> - MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{Arakatzailea mantsotzen duen fitxa pausatzea gomendatzen du MDR Browser-ek}other{Arakatzailea mantsotzen duten fitxak pausatzea gomendatzen du MDR Browser-ek}}</translation>
+<translation id="6536080860521889956">MDR Browser-ek agian ez du behar bezala funtzionatuko ez delako jada bateragarria Linux banaketa honekin</translation>
+<translation id="5447409524894069858">MDR Browser-ek deskarga hau blokeatu du, fitxategiak zure kontu pertsonalak eta sare sozialetakoak kaltetuko dituelako agian</translation>
+<translation id="5029881908017935689">Pasahitzak editatzen saiatzen ari da MDR Browser. Hori baimentzeko, idatzi Windows-eko pasahitza.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Utzi fitxa Bilaketa zerbitzuarekin partekatzeari}other{Utzi # fitxa Bilaketa zerbitzuarekin partekatzeari}}</translation>
+<translation id="5524890928877629608">bilaketa-eremuaren goiko ezkerreko ertza: % <ph name="LEFT" /> ezkerrean, % <ph name="TOP" /> goian</translation>
+<translation id="1021244590469317317">Ireki PDFak MDR Browser-en</translation>
+<translation id="5557035028197464376">Ainguratu da Chrome-ko Bilaketa tresna-barran!</translation>
+<translation id="4807424000515955653">Segurtasunagatik, MDR Browser-ek JavaScript-en optimizazioa desaktibatzen du webgune bat lehen aldiz bisitatzen duzunean.
+
+Orri honek espero bezala funtzionatzen ez badu, eman optimizatzeko baimena.</translation>
+<translation id="4637588204431169008">Erakutsi MDR Browser-eko Gemini Mac-eko menu-barran eta aktibatu lasterbidea</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Gainera, <ph name="DEVICE" /> gailuan gordetako informazioa eta bestelako datuak lortuko dituzu.</translation>
+<translation id="5579324208890605088">Abiarazte-errorea: exekutatu instalatzailea erabiltzaile arrunt gisa, ez administratzaile gisa.</translation>
+<translation id="8794410605212679232">Erabili MDR Browser modu lehenetsian eta aingura ezazu</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Partekatu fitxa Bilaketa zerbitzuarekin}other{Partekatu # fitxa Bilaketa zerbitzuarekin}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{MDR Browser berriro exekuta dezazun behar du administratzaileak, eguneratzea aplikatzeko. Leiho isolatua ez da irekiko berriro.}other{MDR Browser berriro exekuta dezazun behar du administratzaileak, eguneratzea aplikatzeko. # leiho isolatu ez dira irekiko berriro.}}</translation>
+<translation id="5596627076506792578">Aukera gehiago</translation>
+<translation id="3887521020527023889">Eginbide berriak eta segurtasun-konponketak falta zaizkizu. MDR Browser eguneratzeko, erabili pakete-kudeatzailea.</translation>
+<translation id="5608863008645990586">Aldatu <ph name="DOMAIN" /> erakundeak kudeatutako Gemini Enterprise-ra</translation>
+<translation id="8300809804474321524"><ph name="IMPORTANT_UPDATE" /> prest dago. Orain berriro exekutatu dezakezu, edo MDR Browser pantaila piztuta eta <ph name="IDLE_DURATION" /> inaktibo igarotzen dituzun hurrengo aldian eguneratzeko ezarri.</translation>
+<translation id="2348199970862031834">{0,plural, =0{MDR Browser arakatzailearen eguneratze bat dago erabilgarri}=1{MDR Browser arakatzailearen eguneratze bat dago erabilgarri}other{MDR Browser arakatzailearen eguneratze batek # egun daramatza erabilgarri}}</translation>
+<translation id="983760886331266267">MDR Browser ixten duzunean, ezabatu beti webguneetako datuak gailutik</translation>
+<translation id="8320686815188409410">Berrabiarazi MDR Browser</translation>
+<translation id="4145036144870790810">Etorkizunean MDR Browser-en eguneratzeak jasotzeko, Windows 10-en 1809 bertsioa edo berriago bat beharko duzu. Ordenagailu honek Windows 10-en bertsio zaharrago bat darabil.</translation>
+<translation id="5669863904928111203">ChromeOS ez dago eguneratuta</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Bistaratu MDR Browser hizkuntza honetan</translation>
+<translation id="569897634095159764">Ezin da konektatu Internetera. Proxy-zerbitzariak autentifikazioa behar du.</translation>
+<translation id="3611437007936303173">Webguneek eta MDR Browser-ek gailuan zuzenean exekutatzen den AA erabil dezakete laburpenak, berrikuspenak, azpitituluak eta abar eskaintzeko. AA hori MDR Browser-eko Gemini-tik bereizita dago. <ph name="BEGIN_LINK" />Lortu gailuko AAri buruzko informazio gehiago<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Tresna-barran dagoen "Bilaketa zerbitzuaren panela" botoiaren bidez, Bilaketa zerbitzuaren panela berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="8024214579254262509">MDR Browser-ek tokia egiten du fitxa inaktiboei dagokienez. Horrela, fitxa aktiboek eta gainerako aplikazioek ordenagailuaren baliabide gehiago izango dituzte, eta bizkorrago ibiliko da MDR Browser. Fitxa inaktiboak haietara itzultzen zarenean aktibatuko dira berriro. <ph name="BEGIN_LINK" />Lortu memoria-aurreztaileari buruzko informazio gehiago<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617">Pasaesaldia ahazten bazaizu edo ezarpena aldatu nahi baduzu, <ph name="SETTINGS_LINK" /> kontuko MDR Browser-eko datuak</translation>
+<translation id="5446592011018791035">Ezarri MDR Browser arakatzaile lehenetsi gisa pasahitzak, laster-markak eta historia gailuen artean ezin hobeto sinkronizatuta mantentzeko.</translation>
+<translation id="5809516625706423866">Ezin da konektatu Internetera. HTTP 401 (baimenik gabe). Egiaztatu proxyaren konfigurazioa.</translation>
+<translation id="6916518169255602599">Webguneen abiadura handitzen du MDR Browser-en V8 motorrarekin, baina erasoen aurrean MDR Browser apur bat ahulagoa da. Desaktibatuta dago ezarpena.</translation>
+<translation id="2755931993508597368">MDR Browser-eko datuak zure Google-ko kontuan erabiltzeko eta gordetzeko, eguneratu MDR Browser</translation>
+<translation id="5824893331272123205">Ezin izan da kargatu panel hau, saiatu berriro</translation>
+<translation id="5840880340010374616">Itxi Bilaketa zerbitzuaren panela</translation>
+<translation id="1285727082955518791">Ongi etorri MDR Browser-era</translation>
+<translation id="5871205389137001634">Irudi-bilaketatik irteteko, sakatu hau</translation>
+<translation id="923644507698181077">Elementuok malwarea dutela hauteman du MDR Browser-ek:</translation>
+<translation id="8635087044761476091">MDR Browser-ek maiz begiratzen die arakatzailearen ezarpenei, ahalik eta seguruenak direla ziurtatzeko. Ezarpenen bat berrikustea komeni bazaizu, jakinarazpen bat bidaliko dizugu.</translation>
+<translation id="5895138241574237353">Berrabiarazi</translation>
+<translation id="3296543970393848202">MDR Browser-eko Gemini Enterprise</translation>
+<translation id="6036443005134451447">Azpikeria-hautematea eta antzeko eginbideak eskaintzeko, MDR Browser-ek gailuan zuzenean exekutatzen diren AAko ereduak erabil ditzake. Desaktibatuta badago, baliteke eginbide horiek ez funtzionatzea. <ph name="BEGIN_LINK" />Lortu gailuko AAri buruzko informazio gehiago<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> - Hasi saioa sarean</translation>
+<translation id="5906655207909574370">Ia amaitu dugu! Eguneratzen amaitzeko, berrabiarazi gailua.</translation>
+<translation id="5924017743176219022">Internetera konektatzen…</translation>
+<translation id="5941711191222866238">Minimizatu</translation>
+<translation id="7726557317006748594">Zeureganatu MDR Browser</translation>
+<translation id="3251536219516558689">Menu honetatik kudea dezakezu MDR Browser-eko kontua.</translation>
+<translation id="5960071705175224773">Aplikazio ezezagun batek zure ezarpenak aldatu ditu</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Erakundeak automatikoki itxiko du MDR Browser minutu batez erabiltzen ez bada.}other{Erakundeak automatikoki itxiko du MDR Browser # minutuz erabiltzen ez bada.}}</translation>
+<translation id="5990360079535151574">Tresna-barrako "Testuinguruaren araberako zereginak" botoiaren bidez, testuinguruaren araberako zereginak berriro ireki ditzakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="5996342273201332056">Bilaketa zerbitzuaren alboko panela ainguratu egin dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="6009821354356307391">Eskatu jarraipena egiteko</translation>
+<translation id="6040143037577758943">Itxi</translation>
+<translation id="2862392938164503900">Datuak babesteko, eman azkenaldian bisitatu ez dituzun webguneei baimenak kentzeko baimena MDR Browser-i. Ez ditu geldiarazten jakinarazpenak.</translation>
+<translation id="1551638000447709078">&amp;Ireki MDR Browser-en</translation>
+<translation id="6069027071882229820">Kopiatu irudi gisa</translation>
+<translation id="1298900054569122106">Gehitu da <ph name="EXTENSION_NAME" /> luzapena MDR Browser-en</translation>
+<translation id="6076631285161795690">Tresna-barran dagoen "Chrome-ko Bilaketa" botoiaren bidez, Chrome-ko Bilaketa berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="6090632163254655665">Ireki berriro Bilaketa zerbitzuaren alboko panela</translation>
+<translation id="2957574633366841632">Pertsonalizatu eta kontrolatu MDR Browser. Eguneratze bat erabilgarri dago.</translation>
+<translation id="9177226433421506717">Aktibatuta • MDR Browser-ek ezin du egiaztatu luzapena nondik datorren</translation>
+<translation id="1499777371593925736">Zure kontua MDR Browser-en</translation>
+<translation id="6114975763361458436">Itxi alboko paneleko Bilaketa</translation>
+<translation id="3563855669210670892">Eman MDR Browser-eko tresna-barran sarbide-eskaerak erakusteko baimena luzapenari</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> arriskutsua da; horregatik, blokeatu egin du MDR Browser-ek.</translation>
+<translation id="3382329128924824037">MDR Browser-ek arakatze-datuak ezabatuko ditu eta itxi egingo da laster</translation>
+<translation id="4498447928743664554">Aldatu MDR Browser-eko profila hemen</translation>
+<translation id="8542687028580250856">Cookieak onartzen badituzu, baliteke MDR Browser-ek haiek erabiltzea orriak aurrez kargatzeko</translation>
+<translation id="6165508094623778733">Lortu informazio gehiago</translation>
+<translation id="2495656044333814094">Garbitu MDR Browser-eko datuak kontutik</translation>
+<translation id="1134409530990669747">Baliteke fitxategi hau arriskutsua izatea<ph name="LINE_BREAK" />MDR Browser-ek deskarga hau egiazta dezake pasahitza idazten baduzu. Fitxategiari buruzko informazioa Google-ren Arakatze segurua eginbidera bidaliko da, baina fitxategiaren edukia eta pasahitza zure gailuan geratuko dira.</translation>
+<translation id="6182736845697986886">Instalazioak huts egin du, eguneratze-zerbitzariak barneko errore bat izan duelako.</translation>
+<translation id="8470513115801560865">Ziurtatu MDR Browser-eko saioa hasita daukazula <ph name="TARGET_DEVICE_NAME" /> gailuan eta saiatu berriro bidaltzen.</translation>
+<translation id="1716912148125670157">Bilatu eta egin galderak edonondik, baita MDR Browser minimizatuta badago ere. Atzeko planoan exekutatzeko baimena ematen dio MDR Browser-i.</translation>
+<translation id="6210269448287455102">Ireki berriro alboko paneleko Bilaketa</translation>
+<translation id="2208630301808872483">Ordenagailuak MDR Browser arakatzailearen bertsio berriagoa du. Softwareak ez badu funtzionatzean, desinstalatu MDR Browser eta saiatu berriro.</translation>
+<translation id="4001988066156084860">{0,plural, =0{Orain exekutatuko da MDR Browser berriro}=1{1 segundo barru exekutatuko da MDR Browser berriro}other{# segundo barru exekutatuko da MDR Browser berriro}}</translation>
+<translation id="7918499345820270755">MDR Browser eguneratu egingo da pantaila erabiltzen ez denean</translation>
+<translation id="9042200557682389945">URLak MDR Browser-en gordetako webgune ez-seguruen zerrendan dauden ala ez egiaztatzen du.</translation>
+<translation id="1857801635321867334">Ezarri MDR Browser arakatzaile lehenetsi gisa</translation>
+<translation id="6248988683584659830">Bilatu ezarpenetan</translation>
+<translation id="5768573369106274863">MDR Browser-ek automatikoki deskargatzen eta eguneratzen ditu AAko eredu horiek.</translation>
+<translation id="7202322024822237113">MDR Browser-eko saioa amaitu?</translation>
+<translation id="703907233149076370">Fitxa hauek baliabide gehigarriak erabiltzen dituzte. Errendimendua hobetzeko, eman fitxa horiek inaktibo ezartzeko baimena MDR Browser-i.</translation>
+<translation id="1300170359476082780">Pertsonalizatu MDR Browser-eko profila</translation>
+<translation id="2689165476398401510">Eman izen bat MDR Browser-eko profilari</translation>
+<translation id="70244753876328373">Luzapen batek MDR Browser-en saioa has dezazun behar du</translation>
+<translation id="5051215950151668768">Baliteke <ph name="FILE_NAME" /> arriskutsua izatea; horregatik, blokeatu egin du MDR Browser-ek.</translation>
+<translation id="7016591061930994904">MDR Browser zure kamera erabiltzen ari da.</translation>
+<translation id="4376551080175541365">Beste eragiketa bat egiten ari da MDR Browser. Saiatu berriro geroago.</translation>
+<translation id="1352812802191143512">Atzitu erraz eginbide ezagunak, gogoko dituzunak eta fidagarri zaizkizunak MDR Browser arakatzaile lehenetsi bihurtuta.</translation>
+<translation id="3626674256610131087">MDR Browser-en lasterbidea</translation>
+<translation id="6980615641538401805">MDR Browser-ek deskarga hau blokeatu du, fitxategia normalean deskargatzen ez delako eta agian arriskutsua delako</translation>
+<translation id="4834196391805871040">Ziur MDR Browser desinstalatu nahi duzula?</translation>
+<translation id="6375219077595103062">Gehitu Pasahitz-kudeatzailea zerbitzurako lasterbide bat</translation>
+<translation id="2904964033495792743">Jarraitzeko, hasi saioa MDR Browser-en <ph name="EMAIL" /> helbide elektronikoarekin. Horrek bermatuko du zure erakundearen gidalerroak jasotzen dituzula.</translation>
+<translation id="4948733072560162079">MDR Browser-en logotipoa ordenagailu baten pantailan.</translation>
+<translation id="5240687994479642691">Web-orriak eta aplikazioak tximista bezain azkar abiarazten dituen web-arakatzailea da MDR Browser. Bizkorra, egonkorra eta erabiltzeko erraza da. MDR Browser-ek malwarearen eta phishingaren aurka dituen babes inkorporatuei esker, seguruago ibiliko zara Interneten.</translation>
+<translation id="5165949701568372277">MDR Browser-ek bizkorrago funtzionatzen du, eta JavaScript darabilten eginbideek behar bezala funtzionatu beharko lukete</translation>
+<translation id="6434631832954028336">Ireki berriro Bilaketa zerbitzuaren panela</translation>
+<translation id="6436260184216827876">Irudi-bilaketa ez dago erabilgarri. Saiatu berriro geroago.</translation>
+<translation id="6436991218539695041">Ikono berria, lasterbide bera: saka ezazu arakatu bitartean Chrome-ko Bilaketa zerbitzuarekin galderak egiteko.</translation>
+<translation id="6442900851116057561">Berrabiarazi Chromium OS</translation>
+<translation id="1453515997716216224">Ziurrenik bisitatuko dituzun are orri gehiago aurrez kargatzen ditu MDR Browser-ek, bisitatzen dituzunean bizkorrago karga daitezen</translation>
+<translation id="6771314673300186309">Deskargatu MDR Browser telefonoan, prezioen jarraipena egiteko eta alertak jasotzeko edozein webgunetan prezio-jaitsierak egotean</translation>
+<translation id="7775116937250217541">Desaktibatuta • MDR Browser-ek ezin du egiaztatu luzapena nondik datorren</translation>
+<translation id="6496182030641285145">Ongi etorri MDR Browser-eko profiletara</translation>
+<translation id="7473903236736486137"><ph name="DEVICE_TYPE" /> gailuan MDR Browser irekitzen duzun hurrengo aldian, fitxa taldeak erabiltzeko eskatuko zaizu.</translation>
+<translation id="5005785708011800148">Kendu kontua MDR Browser-etik</translation>
+<translation id="6475125381371849386">Hasi elkarrizketa-hari berri bat Bilaketa zerbitzuarekin</translation>
+<translation id="8306683386966109843">MDR Browser abiarazten duzunean erakusten den orria ere kontrolatzen du.</translation>
+<translation id="7400108255514476582">Desinstalatu MDR Browser</translation>
+<translation id="8608421510168550599">MDR Browser-en irekita dauden lasterbideak</translation>
+<translation id="6534946732446042463">Bilaketa zerbitzuaren alboko panela berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="5053026793939249807">Erakundeak MDR Browser ixten du <ph name="TIMEOUT_DURATION" />z erabiltzen ez denean. Arakatze-datuak ezabatu dira. Arakatze-datuen barnean daude historia, automatikoki betetako datuak eta deskargak.</translation>
+<translation id="6556755379298048869">Bilatu lasterbide batekin.</translation>
+<translation id="6021977453281506852">Lortu <ph name="BEGIN_LINK" />MDR Browser-ek zure datuen pribatutasuna babesteko duen moduari<ph name="END_LINK" /> buruzko informazio gehiago</translation>
+<translation id="2332704071321796726">Ezarpen honetan egindako aldaketak MDR Browser berrabiarazi ondoren aplikatuko dira.</translation>
+<translation id="4800269016600789006">Luzapenak kudeatzeko, sakatu Luzapenak MDR Browser-en menu nagusian.</translation>
+<translation id="6393793264476959215">MDR Browser-eko beste profil bateko pasahitzak ikustera joan zaitezke</translation>
+<translation id="9138346227200750912">Ortografia-akatsak konpondu ahal izateko, testu-eremuetan idazten duzun testua Google-ri bidaltzen dio MDR Browser-ek</translation>
+<translation id="2036889132506339635">Joan MDR Browser-en jakinarazpen-ezarpenetara</translation>
+<translation id="6600016381025017075">Bilatu edozer orri honetan</translation>
+<translation id="266420772504160836">Aldaketek MDR Browser abiarazten duzun hurrengo aldian izango dute eragina.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Partekatu fitxa Bilaketa zerbitzuarekin}other{Partekatu # fitxa Bilaketa zerbitzuarekin}}</translation>
+<translation id="2565448142926846948"><ph name="DEVICE_TYPE" /> gailuan MDR Browser irekitzen duzun hurrengo aldian, MDR Browser-en segurtasun-eginbide onenak lortzeko eskatuko zaizu.</translation>
+<translation id="41796698353533786">Orain, Windows abiaraztean exekutatzen da MDR Browser, berehala arakatzen has zaitezen. Aukera hori desaktibatzeko, joan Ezarpenak atalera.</translation>
+<translation id="6644846457769259194">Gailua eguneratzen (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser-ek kamera erabiltzeko baimena behar du zure inguruaren 3D-ko mapa bat sortzeko</translation>
+<translation id="3806775198983416868">Era berean, laster-markak Google-ko kontuan gordetzen badituzu, MDR Browser-en produktuen prezioen jarraipena egin ahal izango duzu, eta prezioak jaisten direnean jakinarazpenak jaso</translation>
+<translation id="6676384891291319759">Sartu Interneten</translation>
+<translation id="8825545059166857076">Kendu aplikazio honetako datuak MDR Browser-etik</translation>
+<translation id="4815583527890844184">MDR Browser-ek mikrofonoa erabiltzeko baimena behar du webgune honetan</translation>
+<translation id="6712881677154121168">Deskarga-errorea: <ph name="DOWNLOAD_ERROR" /></translation>
+<translation id="3201242169545035657">Ezin duzu profila erabili MDR Browser bertsio berriago batekoa delako.
+
+Baliteke eginbide batzuk erabilgarri ez egotea. Adierazi beste profil-direktorio bat edo erabili MDR Browser bertsio berriago bat.</translation>
+<translation id="1384458942799108215">Pertsonalizazioa eta beste eginbide batzuk eskuratzeko, sartu MDR Browser sareko eta aplikazioetako jardueretan eta lotutako Google-ren zerbitzuetan</translation>
+<translation id="7152861318058416438">Ordenagailuko erabiltzaile guztientzat dago instalatuta MDR Browser.</translation>
+<translation id="6737759643107005803">Itzuli <ph name="DOMAIN" /> erakundeak kudeatzen ez duen Gemini-ra</translation>
+<translation id="7754918748723889647">Laster-markak eta bestelako datuak zure gailu guztietan erabili ahal izateko, hasi saioa MDR Browser-en. Saioa hasi ondoren, laster-marka hau zure Google-ko kontuan gordeko da.</translation>
+<translation id="674891594898436429">Baztertu fitxa honetako bilaketa aktiboa</translation>
+<translation id="3881878251676500087">Webguneen abiadura handitzen du MDR Browser-en V8 motorrarekin, baina erasoen aurrean MDR Browser apur bat ahulagoa da. Aktibatuta dago ezarpena.</translation>
+<translation id="2843791542511081703">{count,plural, =1{MDR Browser-eko datu batzuk ez dira gorde Google-ko kontuan oraindik. Saioa amaitu aurretik, itxaron minutu batzuk. Orain amaitzen baduzu saioa, datu horiek (elementu bat) ezabatuko dira.}other{MDR Browser-eko datu batzuk ez dira gorde Google-ko kontuan oraindik. Saioa amaitu aurretik, itxaron minutu batzuk. Orain amaitzen baduzu saioa, datu horiek ({count} elementu) ezabatuko dira.}}</translation>
+<translation id="6804256634866838775">Baztertu bilaketa aktiboa</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Kidetza.</translation>
+<translation id="6831043979455480757">Itzuli</translation>
+<translation id="684888714667046800">Ezin da konektatu Internetera. Suebaki bat erabiltzen baduzu, ziurtatu <ph name="PRODUCT_EXE_NAME" /> baimendutakoen zerrendan dagoela.</translation>
+<translation id="8056203596858693871">MDR Browser - <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Aurrera egiteko, sakatu tabuladorea</translation>
+<translation id="6862030660799253820">Egin bilaketak irudi honetan irudi-bilaketarekin</translation>
+<translation id="6869568587896659271">Helbide-barraren atzeko Webguneetarako sarbide erraza helbide-barraren azpian</translation>
+<translation id="3991455682254668458">"<ph name="EXTENSION_NAME" />" elementuak malwarea duela hauteman du MDR Browser-ek</translation>
+<translation id="6877155553248388166">bilaketa-eremuaren beheko eskuineko ertza: % <ph name="RIGHT" /> eskuinean, % <ph name="BOTTOM" /> behean</translation>
+<translation id="6896758677409633944">Kopiatu</translation>
+<translation id="6898028264630240901">Testuinguruaren araberako zereginak aingura ditzakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="3374794718328124640">Ezarri MDR Browser arakatzaile lehenetsi gisa eta aingura ezazu zereginen barran</translation>
+<translation id="409983070043540694">&amp;Kudeatu MDR Browser-eko profilak</translation>
+<translation id="3358242393260110339">Ekintza honen bidez:
+          <ph name="LINE_BREAKS" />
+            • Abiarazte-orria, fitxa berriaren orria, bilatzailea eta fitxa ainguratuak berrezarriko dira.
+            <ph name="LINE_BREAK" />
+            • Luzapenak desgaituko dira.
+            <ph name="LINE_BREAK" />
+            • Cookieak eta webguneetako bestelako aldi baterako datuak ezabatuko dira.
+            <ph name="LINE_BREAK" />
+            • MDR Browser-en lasterbideak berrezarriko dira.
+            <ph name="LINE_BREAKS" />
+            Ekintzak ez die eragingo laster-markei, historiari eta gordetako pasahitzei.</translation>
+<translation id="6910835500531437823">MDR Browser-ek onartzen dituen laster-marken mugara iritsi zara (<ph name="BOOKMARK_LIMIT" />). Beraz, laster-marka batzuk ez dira gorde Google-ko kontuan oraindik.
+
+Laster-marka batzuk ezabatu arte, ezingo da beste laster-markarik gorde kontuan. Orain saioa amaitzen baduzu, gorde gabeko laster-markak ezabatuko dira.</translation>
+<translation id="3793848831832738082">Ireki esteka MDR Browser-eko &amp;ezkutuko moduko leiho batean</translation>
+<translation id="6965382102122355670">Ados</translation>
+<translation id="8815808393623266036">MDR Browser-eko datuak zure kontuan (<ph name="ACCOUNT_EMAIL" />) erabiltzeko eta gordetzeko, idatzi pasaesaldia</translation>
+<translation id="7011190694940573312">Instalazioak huts egin du, sistema eragilearen bertsio hau bateragarria ez delako.</translation>
+<translation id="7024536598735240744">Despaketatze-errorea: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak. Leiho isolatua ez da irekiko berriro.}other{Eguneratzea aplikatzeko, MDR Browser berriro exekuta dezazun behar du Babes aurreratua ezarpenak. # leiho isolatu ez dira irekiko berriro.}}</translation>
+<translation id="8763384018958982175">Pertsonalizatu MDR Browser</translation>
+<translation id="7047386856539490735">Erabilgarriak al dira emaitzak?</translation>
+<translation id="7056949952597412593">Tresna-barran dagoen "Alboko paneleko Bilaketa" botoiaren bidez, alboko paneleko Bilaketa berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="9120026431281615359">Eguneratu MDR Browser</translation>
+<translation id="6527345426867670744">Irudiren batek ez badu azalpen lagungarririk, halako bat lortzen ahaleginduko da MDR Browser. Azalpen horiek sortzeko, irudiak Google-ri bidaltzen zaizkio.</translation>
+<translation id="7141270731789036260">Pertsonalizatu Chrome for Testing</translation>
+<translation id="6950046614049103707">MDR Browser erabili ahalko duzu mezu, dokumentu eta aplikazioetako estekak sakatzen dituzunean</translation>
+<translation id="7201444137290641305">Kendu <ph name="EXTENSION_NAME" /> MDR Browser-etik</translation>
+<translation id="885121540385308500">Erakundeak MDR Browser-eko datuak ezabatzen ditu <ph name="TIMEOUT_DURATION" />z erabiltzen ez denean. Arakatze-datuen barnean daude historia, automatikoki betetako datuak eta deskargak.</translation>
+<translation id="4187119701618292487">MDR Browser-ek kamera erabiltzeko baimena behar du webgune honetan</translation>
+<translation id="6711616102273631619">Ezin izan da exekutatu MDR Browser. Saiatu berriro.</translation>
+<translation id="6912734644629098761">Galdetu edozer gauza, zauden tokitik bertatik, MDR Browser-eko Gemini-rekin</translation>
+<translation id="4398559469754379684">Mantendu MDR Browser Dock-ean, hura bizkor atzitzeko edonoiz</translation>
+<translation id="4751865345409578806">Erabili MDR Browser mezu, dokumentu edo beste aplikazioetako estekak sakatzean</translation>
+<translation id="7216228761061470870">Ordenagailuan Irudi-bilaketa erabiltzen duzunean, orriaren izena, URLa eta edukia (PDFak barne) zerbitzariari bidaltzen zaizkio</translation>
+<translation id="2014887417082704568">Ataza-kudeatzailea - MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Gainera, gordetako informazioa eta bestelako datuak gailu guztietan izango dituzu.</translation>
+<translation id="1667400521161666066">Hasi berehala arakatzen: orain, Windows abiaraztean exekuta daiteke MDR Browser.</translation>
+<translation id="7274695763216404502">Ainguratu da! Tresna-barraren bidez erabil dezakezu berriro irudi-bilaketa.</translation>
+<translation id="7288567540154601580">Fitxak eta luzapenak</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{Kentzea gomendatzen dizu MDR Browser-ek}other{Kentzea gomendatzen dizu MDR Browser-ek}}</translation>
+<translation id="7746803690592806886">Sistemaren audioa partekatzeko, ireki Sistemaren ezarpenak eta eman sistemaren audioa soilik grabatzeko baimena MDR Browser-i. MDR Browser berrabiarazi beharko duzu ondoren.</translation>
+<translation id="7299899569525778554">Bilatu ordenagailutik</translation>
+<translation id="4365389108252583299">MDR Browser eguneratzen</translation>
+<translation id="2357749803247888217">Hobespenen fitxategia hondatuta dago edo ez da baliozkoa.
+
+MDR Browser-ek ezin ditu ezarpenak berreskuratu.</translation>
+<translation id="7324051657739063017">Testuinguruaren araberako zereginak berriro ireki ditzakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="7294797017530627416">Zure pasaesaldia dakitenek soilik irakur ditzakete zure datu enkriptatuak. Google-k ez du jasoko pasaesaldia, ezta gordeko ere. Pasaesaldia ahazten bazaizu edo ezarpena aldatu nahi baduzu, <ph name="BEGIN_LINK" />kontuko MDR Browser-eko datuak ezabatu beharko dituzu<ph name="END_LINK" />.</translation>
+<translation id="6156692691122241121">Sistemaren administratzailearen konfigurazioaren arabera, MDR Browser-ek <ph name="ALTERNATIVE_BROWSER_NAME" /> arakatzailea ireki behar du <ph name="TARGET_URL_HOSTNAME" /> helbidera joateko.</translation>
+<translation id="7352651011704765696">Arazo bat izan da</translation>
+<translation id="3822601242289330948">Etorkizunean MDR Browser-en eguneratzeak eskuratzeko, macOS 13 edo berriago bat beharko duzu. Ordenagailu hau macOS 12 erabiltzen ari da.</translation>
+<translation id="4891801662909506178">Azkenaldian ez duzu bisitatu webgune hau. MDR Browser-ek <ph name="PERMISSION_1" /> eta <ph name="PERMISSION_2" /> erabiltzeko baimena kendu dio.</translation>
+<translation id="73786666777299047">Ireki Chrome Web Store</translation>
+<translation id="5692263217831920926">Erakutsi MDR Browser-eko Gemini sistema-erretiluan</translation>
+<translation id="7401687852903179959">Bilatu bideo honetan irudi-bilaketarekin</translation>
+<translation id="4473785728078388521">MDR Browser da orain arakatzaile lehenetsia</translation>
+<translation id="6750201704489432283">Jarraitu utzi zenuen tokitik: MDR Browser-ek fitxak leheneratzen ditu berrabiarazten duzun bakoitzean. Aukera hori desaktibatzeko, joan hona:</translation>
+<translation id="7034163284602815540">Inportatu pasahitzak MDR Browser-era</translation>
+<translation id="4651745875476148695">1. Sakatu beheko <ph name="BUTTON_LABEL" />.
+2. Sakatu <ph name="BUTTON_2" /> Windows-en ezarpenetan.
+3. MDR Browser zereginen barran ainguratzeko eta bizkor atzitzeko, sakatu <ph name="BUTTON_3" /> Windows-en jakinarazpenean.</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> - MDR Browser Dev</translation>
+<translation id="7450541714075000668">Kopiatu da testua</translation>
+<translation id="2487167405026793260">Mikrofonoa erabiltzeko, eman baimena MDR Browser-i <ph name="BEGIN_LINK" />sistemaren ezarpenetan<ph name="END_LINK" /></translation>
+<translation id="7772223000937231493">Etorkizunean MDR Browser-en eguneratzeak eskuratzeko, Windows 10 edo bertsio berriago bat beharko duzu. Ordenagailu hau Windows 7 erabiltzen ari da.</translation>
+<translation id="2621394554319476216">MDR Browser berriro exekutatu nahi duzu?</translation>
+<translation id="4663504609759561980">Ezin da instalatu une honetan abian den MDR Browser-en bertsio bera. Itxi MDR Browser eta saiatu berriro.</translation>
+<translation id="6909377318769132928">Webguneek espero bezala funtzionatuko dute ziurrenik. MDR Browser-eko leiho guztiak ixtean, webgune gehienetako saioa amaituko da Google-ko kontuarena izan ezik, baldin eta MDR Browser-en saioa hasita badaukazu.</translation>
+<translation id="7527373353833064142">Bilaketa zerbitzuaren panela berriro ireki dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="929724231348480917">{0,plural, =1{1 minutu barru exekutatuko da MDR Browser berriro}other{# minutu barru exekutatuko da MDR Browser berriro}}</translation>
+<translation id="6105361195836492204">Datuak babesteko, eman azkenaldian bisitatu ez dituzun webguneei baimenak kentzeko baimena MDR Browser-i.</translation>
+<translation id="7582826101081069259">Ireki berriro Bilaketa Chrome-n</translation>
+<translation id="5677580192539590993">Exekutatu MDR Browser automatikoki berehala arakatzen hasteko.</translation>
+<translation id="7583399374488819119"><ph name="COMPANY_NAME" /> zerbitzuaren instalatzailea</translation>
+<translation id="7583487342282700781">Ikono berria, lasterbide bera: saka ezazu arakatu bitartean Bilaketa zerbitzuaren alboko panelarekin galderak egiteko.</translation>
+<translation id="7603292664535326725">Eginda! Orain, arakatu bitartean galderak egin ditzakezu erraz, Bilaketa zerbitzuaren alboko panelarekin.</translation>
+<translation id="3679789249551543234">MDR Browser kamera eta mikrofonoa erabiltzen ari da.</translation>
+<translation id="3544387803568155123">Orain, eginbide gehiago dituzu MDR Browser-en</translation>
+<translation id="7624307931717240213">Zerbitzu hau hobetzeko erabiltzen dugu informazioa. Ikusi Pribatutasun-gidalerroak eta Zerbitzu-baldintzak.</translation>
+<translation id="7649070708921625228">Laguntza</translation>
+<translation id="3065918682458438728">Lortu MDR Browser aplikazioa</translation>
+<translation id="7658239707568436148">Utzi</translation>
+<translation id="8493323161032639585">MDR Browser ez da zure arakatzaile lehenetsia</translation>
+<translation id="8711148424413201760">Sinkronizatu eta pertsonalizatu MDR Browser gailu guzietan</translation>
+<translation id="3601789857276847830">MDR Browser-en eguneratzea</translation>
+<translation id="7041555827955833506">Zure lana babestuta dago MDR Browser-en</translation>
+<translation id="7716950018788545737">Amaitu dira zereginak.</translation>
+<translation id="77283119132245232"><ph name="BROWSER_NAME" /> arakatzailerako sistemaren jarraipen-zerbitzuak ematen ditu. Zerbitzua desgaitzen bada, arakatzaileak sortutako errendimendu-arrastoetan ez dira sartuko sistema osoko gertaerak (adibidez, testuinguru-aldaketen eta elkarrizketa-hariak prest egotearen gertaerak).</translation>
+<translation id="4039967630031092954">Gailuko arakatze-datuak ezabatuko dira. Geroago datuak eskuratu nahi izanez gero, hasi saioa MDR Browser-en <ph name="USER_EMAIL" /> gisa.</translation>
+<translation id="7747138024166251722">Instalatzaileak ezin izan du sortu behin behineko direktoriorik. Softwarea instalatzeko, egiaztatu diskoan duzun espazio librea eta baimena.</translation>
+<translation id="7429838056144769672">Berrezarri MDR Browser gai lehenetsira</translation>
+<translation id="8077296542467137492">MDR Browser-en egiten duzun lana babesteko, erakundeak informazio jakina ikusi edo kudeatu ahalko du MDR Browser-en saioa hasita daukazunean.</translation>
+<translation id="2299642642431535279">Ezarri MDR Browser arakatzaile lehenetsi gisa eta aingura ezazu zereginen barran</translation>
+<translation id="218059025130615510">Bizkortu MDR Browser</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> - MDR Browser Canary</translation>
+<translation id="8126615972119104465">Zaildu zure Interneteko trafikorako sarbidea duten pertsonei bisitatzen dituzun webguneak ikustea. MDR Browser-ek konexio seguru bat erabiltzen du DNSan (domeinu-izenen sistema) webgune baten IP helbidea bilatzean.</translation>
+<translation id="7810005234485217901">Irudi-bilaketa erraz erabiltzeko, aingura ezazu</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{MDR Browser-en eguneratze bat erabilgarri dago eta berriro exekutatzen duzunean aplikatuko da. Ezkutuko moduko edo modu isolatuko leiho bat dago irekita. Ez da berriro irekiko berriro exekutatu ondoren.}other{MDR Browser-en eguneratze bat erabilgarri dago eta berriro exekutatzen duzunean aplikatuko da. Ezkutuko moduko eta modu isolatuko # leiho daude irekita profiletan. Ez dira berriro irekiko berriro exekutatu ondoren.}}</translation>
+<translation id="2711815178929807079">Aukeratu zer partekatu nahi duzun MDR Browser-ekin</translation>
+<translation id="7042547299938468225">Badago kontu honen MDR Browser-eko profil bat gailu honetan</translation>
+<translation id="7845233973568007926">Eskerrik asko instalatzeagatik. <ph name="BUNDLE_NAME" /> erabiltzeko, ordenagailua berrabiarazi behar duzu.</translation>
+<translation id="4474125376530970031">Bilatzailea MDR Browser-etik kanpo aldatu da. Zu babesteko, MDR Browser-ek jatorrizko balio lehenetsira berrezarri du. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Pertsonalizatu MDR Browser itxura berri bat emateko</translation>
+<translation id="887173923547940699">Helbide-barran edo bilaketa-koadroan zerbait idazten duzunean, MDR Browser-ek bilatzaile lehenetsira bidaltzen du, iradokizun hobeak lortzeko. Ezkutuko moduan, aukera hori desaktibatuta dago.</translation>
+<translation id="6309706589701930303">Ezin izan da eguneratu MDR Browser azken bertsiora; beraz, ez dituzu erabilgarri eginbide berriak eta segurtasun-konponketak.</translation>
+<translation id="7154970008175314888">Pasaesaldia ahazten bazaizu edo ezarpena aldatu nahi baduzu, <ph name="BEGIN_LINK" />ezabatu kontuko MDR Browser-eko datuak<ph name="END_LINK" /></translation>
+<translation id="5349171780545442367">Ireki bizkor MDR Browser-eko Gemini, behar duzunean</translation>
+<translation id="6787216941289152671">MDR Browser-ek konexio ez-seguruen maila HTTPSra igotzen du automatikoki posible denean</translation>
+<translation id="173486121211570381">MDR Browser-en <ph name="USER_EMAIL_ADDRESS" /> gisa hasi duzu saioa. Saioa berriro hasteko, erabili hasiera batean erabilitako kontu bera.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Gainera, laster-markak eta bestelako datuak gailu guztietan izango dituzu.</translation>
+<translation id="7947655529129620297">Bilaketa alboko panelean aingura dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="6466067279795015102">MDR Browser-en bigarren mailako instalazio bat da hau; beraz, ezin duzu ezarri arakatzaile lehenetsi gisa.</translation>
+<translation id="6825461767064464026">Iturburu ezezagunetatik datozen luzapenek, aplikazioek eta gaiek gailua kalte dezakete. Halakoak <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /> zerbitzutik bakarrik instalatzea gomendatzen du MDR Browser-ek.</translation>
+<translation id="8004582292198964060">Arakatzailea</translation>
+<translation id="8008233848513969696">Itxi Bilaketa zerbitzuaren alboko panela</translation>
+<translation id="2923810244423700839">MDR Browser-ek sarbidea duenean, webguneek sarbidea eskatuko dizute.</translation>
+<translation id="8014387184082426885">Eginda! Orain, arakatu bitartean galderak egin ditzakezu erraz, Bilaketa zerbitzuaren panelarekin.</translation>
+<translation id="5563864125405153735">Ainguratu MDR Browser zereginen barran, hura bizkor atzitzeko edonoiz</translation>
+<translation id="80471789339884597">Eskerrik asko instalatzeagatik. <ph name="BUNDLE_NAME" /> erabiltzeko, arakatzaile guztiak berrabiarazi behar dituzu.</translation>
+<translation id="8054112667659782652">Erakutsi beti irudi-bilaketaren lasterbidea</translation>
+<translation id="7038390827375361759">Desgaitu MDR Browser atzeko planoan exekutatzea aplikazioetarako</translation>
+<translation id="80790299200510644">Irudi-bilaketa</translation>
+<translation id="8086881907087796310">Instalazioak huts egin du, ordenagailuak hardwarearen gutxieneko eskakizunak betetzen ez dituelako.</translation>
+<translation id="8095439028686936591">ChromeOS eguneratuta dago</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" />: Google Chrome for Testing</translation>
+<translation id="1553416481296587462">MDR Browser-ek kokapena erabiltzeko baimena behar du webgune honetan</translation>
+<translation id="8878092982409633084"><ph name="DEVICE_TYPE" /> gailuan MDR Browser irekitzen duzun hurrengo aldian, prezioen jarraipenaren alertak gaitzeko eskatuko zaizu.</translation>
+<translation id="8118331347066725040">Bidali Lens-ekin bilatzeari buruzko oharrak</translation>
+<translation id="1552613220356016930">Zeureganatu MDR Browser</translation>
+<translation id="813913629614996137">Hasieratzen…</translation>
+<translation id="8158143604667288086">Chrome-ko Bilaketa ainguratu egin dezakezu, arakatu bitartean galderak egiteko</translation>
+<translation id="7908047018987419103">Ireki MDR Browser-eko Gemini lasterbide batekin.</translation>
+<translation id="6348771637869869957">MDR Browser-en zerbitzu-baldintza gehigarriak</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{MDR Browser berriro exekuta dezazun behar du administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko edo modu isolatuko leiho bat dago irekita. Ez da berriro irekiko berriro exekutatu ondoren.}other{MDR Browser berriro exekuta dezazun behar du administratzaileak, eguneratzea aplikatzeko. Ezkutuko moduko eta modu isolatuko # leiho daude irekita profiletan. Ez dira berriro irekiko berriro exekutatu ondoren.}}</translation>
+<translation id="1237511813905132100">Fitxategia arriskutsua da; horregatik, blokeatu egin du MDR Browser-ek.</translation>
+<translation id="8177472873527554730">Ezin da aurkitu edukirik orrian</translation>
+<translation id="3599972261725377445">MDR Browser-eko datuak zure kontuan (<ph name="USER_EMAIL" />) erabiltzeko eta gordetzeko, idatzi pasaesaldia</translation>
+<translation id="820759916613250543">Bilatu irudi honetan irudi-bilaketarekin</translation>
+<translation id="8221491193165283816">Jakinarazpenak blokeatu ohi dituzu. Webgune honen jakinarazpenak jasotzeko, egin klik hemen.</translation>
+<translation id="3440832554399680443">Kamera erabiltzeko, eman baimena MDR Browser-i <ph name="BEGIN_LINK" />sistemaren ezarpenetan<ph name="END_LINK" /></translation>
+<translation id="7951297055478539774">MDR Browser-ek ezin du egiaztatu luzapena nondik datorren, eta baliteke segurua ez izatea. Ken ezazu MDR Browser-etik, bisitatzen dituzun webguneetan zure datuak ikusi eta aldatu ezin izan ditzan, informazio pertsonala barne.</translation>
+<translation id="7333991270711747561">Irudiren batek ez badu azalpen lagungarririk, halako bat lortzen ahaleginduko da MDR Browser. Azalpen horiek sortzeko, irudiak Google-ri bidaltzen zaizkio. Aukera hori desaktibatu nahi baduzu, joan ezarpenetara.</translation>
+<translation id="4125899189859431324">MDR Browser-en beste profil batekin hasi nahi duzu saioa?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> erabiltzaileak hasita dauka saioa jada. Arakatze-jarduerak bereizita edukitzeko, hasi saioa MDR Browser-en zeure profilarekin (<ph name="USER_EMAIL_ADDRESS" />). Gainera, <ph name="DEVICE" /> gailuko pasahitzak eta bestelako datuak lortuko dituzu.</translation>
+<translation id="6011370388116014695">Erakutsi MDR Browser-eko Gemini sistema-erretiluan eta aktibatu lasterbidea</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser-ek abisatu egiten dizu<ph name="END_LINK" /> webgune edo deskarga bat segurua ez bada</translation>
+<translation id="3863132796450960981">Azkenaldian ez duzu bisitatu webgune hau. MDR Browser-ek <ph name="PERMISSION" /> erabiltzeko baimena kendu dio.</translation>
+<translation id="3923496961072685889">Arakatu produktuak, itzuli testua eta identifikatu ikusten duzuna kamerarekin iOS-erako MDR Browser aplikazioan</translation>
+<translation id="8947378795159963634">MDR Browser-en <ph name="USER_NAME" /> gisa saioa hasteko QR kodea</translation>
+<translation id="8313851650939857356">Abiarazte-errorea: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Erakundeak MDR Browser ixten du <ph name="TIMEOUT_DURATION" />z erabiltzen ez denean.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> MDR Browser erabiltzen ari da lehendik ere</translation>
+<translation id="7064111455461742009">Gaitu trebetasunak MDR Browser-en</translation>
+<translation id="6464876008415374025">MDR Browser-eko datuak Google-ko kontuan (<ph name="ACCOUNT_EMAIL" />) erabiltzen jarraitzeko, eguneratu MDR Browser</translation>
+<translation id="7017563325084612354">Etorkizunean MDR Browser-en eguneratzeak eskuratzeko, Windows 10 edo bertsio berriago bat beharko duzu. Ordenagailua Windows 8 erabiltzen ari da.</translation>
+<translation id="8362914115861174987">Itzuli hizkuntza honetara:</translation>
+<translation id="8370517070665726704">Copyright <ph name="YEAR" /> Google LLC. Eskubide guztiak erreserbatuta.</translation>
+<translation id="225449948267550543">Pasahitzak eta bestelako datuak zure gailu guztietan gordeta edukitzeko, hasi saioa MDR Browser-en. Saioa hasi ondoren, pasahitz hau zure Google-ko kontuan gordeko da.</translation>
+<translation id="7958494144380612519">MDR Browser berrabiarazi beharko duzu ondoren.</translation>
+<translation id="271124670300149591">Kentzea gomendatzen dizu MDR Browser-ek. <ph name="BEGIN_LINK" />Lortu onartzen diren luzapenei buruzko informazio gehiago<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Garatzaileak luzapena desargitaratu du, eta agian ez da segurua. Ken ezazu MDR Browser-etik, bisitatzen dituzun webguneetan zure datuak ikusi eta aldatu ezin izan ditzan, informazio pertsonala barne.</translation>
+<translation id="771080512245588564">MDR Browser-ek zeu zarela egiaztatu behar du datu batzuk zure Google-ko kontuan gorde eta gailu guztietan erabili baino lehen. Orain amaitzen baduzu saioa, ezabatu egingo dira datuak.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Exekutatu MDR Browser berriro egun bateko epean}other{Exekutatu MDR Browser berriro # eguneko epean}}</translation>
+<translation id="8438543370129609977">Irudi-bilaketa erabiltzen duzunean, orriaren izena, URLa eta edukia, PDFak barne, zerbitzariari bidaltzen zaizkio. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Lortu MDR Browser-en irudi-bilaketa erabiltzeari buruzko informazio gehiago</translation>
+<translation id="4978787386255679457">Instalatzailearen artxiboa hondatuta dago edo baliogabea da. Deskargatu MDR Browser berriro.</translation>
+<translation id="5378463125013952491">MDR Browser-eko datuak Google-ko kontuan gordetzeko eta erabiltzeko, egiaztatu zeu zarela</translation>
+<translation id="8738413285522962871">Chrome-n saioa hasteko eskaera-mezuak erakusten ditu</translation>
+<translation id="4618144777066638659">MDR Browser zaharkituta dago</translation>
+<translation id="6721877385433506872">Eskerrik asko MDR Browser arakatzaile lehenetsi gisa aukeratzeagatik!</translation>
+<translation id="7844707161641251594">Gordetzen dituzun pasahitzak egiaztatzeko gai da MDR Browser</translation>
+<translation id="8525579356836940628">Gelditu da instalazioa</translation>
+<translation id="8555465886620020932">Zerbitzuaren errorea: <ph name="SERVICE_ERROR" /></translation>
+<translation id="7585133349770714896">MDR Browser-en eginbide eta luzapen batzuek lasterbideak dituzte. Haiek berriro aktibatzea aukera dezakezu.</translation>
+<translation id="8556420416730706394">Irudi-bilaketa erraz erabiltzeko, aingura ezazu. Horretarako, sakatu ainguratzeko botoia alboko panelaren goialdean.</translation>
+<translation id="856656450041460113">Bilatu hizkuntzen zerrendan</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Utzi fitxa Bilaketa zerbitzuarekin partekatzeari}other{Utzi # fitxa Bilaketa zerbitzuarekin partekatzeari}}</translation>
+<translation id="4244106580955441131">Erakunde batek baino gehiagok kudeatzen dute MDR Browser</translation>
+<translation id="8586442755830160949">Copyright <ph name="YEAR" /> Chromium-en egileak. Eskubide guztiak erreserbatuta.</translation>
+<translation id="6068565345594004897">MDR Browser abiarazten…</translation>
+<translation id="8624541899164515475">Ezarpenak, beste fitxa batean irekitzen da.</translation>
+<translation id="8647316383949836607">Eginda! Orain, arakatu bitartean galderak egin ditzakezu erraz, alboko paneleko Bilaketa zerbitzuarekin.</translation>
+<translation id="8648201657708811153">Google Chrome for Testing ezin da ezarri arakatzaile lehenetsi gisa.</translation>
+<translation id="1972372103392424183">Bilatu MDR Browser-ekin edonondik</translation>
+<translation id="1933269241094983930">MDR Browser hasten duzunean edo Omnibox-etik bilaketak egiten dituzunean erakusten den orria ere kontrolatzen du.</translation>
+<translation id="2980667808817952765">Fitxa beste gailu batera bidaltzeko, hasi saioa MDR Browser-en bertan</translation>
+<translation id="8712637175834984815">Ados</translation>
+<translation id="4248319187888492693">MDR Browser-en saioa hasi nahi duzu?</translation>
+<translation id="8747073452963259673">bilaketa-eremuaren beheko ezkerreko ertza: % <ph name="LEFT" /> ezkerrean, % <ph name="BOTTOM" /> behean</translation>
+<translation id="878572486461146056">Instalazio-errorea: zure sarearen administratzaileak talde-gidalerro bat ezarri du, edozer instalatzea eragozten duena (<ph name="INSTALL_ERROR" />)</translation>
+<translation id="8813277370772331957">Gogorarazi geroago</translation>
+<translation id="3674652007550383894">Partekatu dokumentu hau MDR Browser-eko Gemini-rekin laburpen bizkor bat lortzeko eta galdera gehigarriak egiteko</translation>
+<translation id="5969842258749871505">MDR Browser-en saioa hasi nahi duzu?</translation>
+<translation id="8826492472752484139">Sakatu Pasahitz-kudeatzailea</translation>
+<translation id="2906751572619665054">MDR Browser-en menuak, ezarpenak, alertak eta bestelako testuak bistaratzeko erabiltzen da hizkuntza hau</translation>
+<translation id="8862326446509486874">Ez dituzu eskubide egokiak sistema mailako instalazio bat egiteko. Saiatu instalatzailea administratzaile gisa abiarazten.</translation>
+<translation id="6597656615718771171">Gehitu MDR Browser-eko profil bat</translation>
+<translation id="7158150121834287713">MDR Browser-en saioa hasteko eskatzen dizu zure erakundeak</translation>
+<translation id="8005471285199690251">Windows 10-en 1809 bertsioa edo berriago bat behar da MDR Browser erabiltzeko.</translation>
+<translation id="5275300997017481059">MDR Browser pasahitzak erakusten saiatzen ari da. Hori baimentzeko, idatzi Windows pasahitza.</translation>
+<translation id="8910309838319708610">Eginda! Orain, arakatu bitartean galderak egin ditzakezu erraz, Bilaketa zerbitzuaren AA moduarekin.</translation>
+<translation id="584716268658074392">MDR Browser jada ez da arakatzaile lehenetsia. MDR Browser arakatzaile lehenetsi gisa ezarri nahi duzu?</translation>
+<translation id="5204627297514505979">Lortu MDR Browser-en segurtasun-eginbide onenak edonoiz eta edonon MDR Browser-ekin</translation>
+<translation id="8992964100686160326">Ezin da eguneratu MDR Browser</translation>
+<translation id="8944232836376404813">Ekintza honen bidez:
+          <ph name="LINE_BREAKS" />
+            • Abiarazte-orria, fitxa berriaren orria, bilatzailea eta fitxa ainguratuak berrezarriko dira.
+            <ph name="LINE_BREAK" />
+            • Luzapenak desgaituko dira.
+            <ph name="LINE_BREAK" />
+            • Cookieak eta webguneetako bestelako aldi baterako datuak ezabatuko dira.
+            <ph name="LINE_BREAKS" />
+            Ekintzak ez die eragingo laster-markei, historiari eta gordetako pasahitzei.</translation>
+<translation id="2252754842741314409">Erakutsi MDR Browser-eko webguneen lasterbideak</translation>
+<translation id="4901678967723454772">MDR Browser Enterprise-ren logotipoa</translation>
+<translation id="5835587107155392454">Ezin da abiarazi MDR Browser, arazo bat izan delako profila irekitzean. Berrabiarazi MDR Browser.</translation>
+<translation id="2405163265479832196">MDR Browser-ekin bilatzeko edo <ph name="BEGIN_LINK" />Ezarpenak<ph name="END_LINK" /> atalean pertsonalizatzeko</translation>
+<translation id="7910405459297039092">Kudeatu MDR Browser-eko profilak</translation>
+<translation id="3018348487152426112">Erabili teklatua MDR Browser-eko Gemini-ren eta irekita daukazun fitxaren artean nabigatzeko.</translation>
+<translation id="5877903563528657501">MDR Browser-ek AAko ereduak kenduko ditu gailu honetatik. Baliteke webgune eta MDR Browser-en eginbide batzuek ez funtzionatzea.</translation>
+<translation id="9018218886431812662">Instalatu da</translation>
+<translation id="349398458773184868">Hasi saioa MDR Browser-en</translation>
+<translation id="5248220586226899390">Erakutsi MDR Browser-ekin bilatzeko aukera Mac-en menu-barran eta aktibatu lasterbidea</translation>
+<translation id="6191293790399519785">MDR Browser-ek deskarga hau blokeatu du, artxibo-fitxategi honek beste fitxategi batzuk dituelako, eta agian haietan malwarea dagoelako</translation>
+<translation id="5552718908531824742">Mantendu pasahitzak, laster-markak eta historia gailu guztietan ezin hobeto sinkronizatuta. Atzitu erraz eginbide ezagun eta gogokoak MDR Browser arakatzaile lehenetsi bihurtuta. MDR Browser zereginen barran ainguratuko da, hura bizkor atzitzeko.</translation>
+<translation id="5756564865895503303"><ph name="DEVICE" /> gailuko pasahitzak eta bestelako datuak eskuratzeko, hasi saioa MDR Browser-en</translation>
+<translation id="7685885458209637136">Hasi saioa MDR Browser-en Google-ren beste zerbitzuetan saioa hasten duzunean</translation>
+<translation id="6731586938795224195">MDR Browser automatikoki itxi da</translation>
+<translation id="3266787419781006418">MDR Browser zaharkituta dago</translation>
+<translation id="5800872577277878419">{0,plural, =1{Ordubete barru exekutatuko da MDR Browser berriro}other{# ordu barru exekutatuko da MDR Browser berriro}}</translation>
+<translation id="9106236359747881194">Hautatu bilatu beharreko testua</translation>
+<translation id="7260170448058109008">Etorkizunean MDR Browser-en eguneratzeak eskuratzeko, Windows 10 edo bertsio berriago bat beharko duzu. Ordenagailu hau Windows 8.1 erabiltzen ari da.</translation>
+<translation id="6902550128286929043">Ireki esteka MDR Browser-eko beste &amp;fitxa batean</translation>
+<translation id="911206726377975832">Arakatze-datuak ere ezabatu nahi dituzu?</translation>
+<translation id="9118146721060781133">Tresna-barrako "Testuinguruaren araberako zereginak" botoiak ikono berri bat du. Saka ezazu arakatu bitartean testuinguruaren araberako zereginak erabilita galderak egiteko.</translation>
+<translation id="9148058034647219655">Irten</translation>
+<translation id="2639644736950441120">Jarraitu utzi zenuen tokitik: MDR Browser-ek fitxak lehenera ditzake berrabiarazten duzun bakoitzean. Aukera hori aktibatzeko, joan hona:</translation>
+<translation id="1319596100618508536">Sistemaren administratzailearen konfigurazioaren arabera, MDR Browser-ek beste arakatzaile bat ireki behar du <ph name="TARGET_URL_HOSTNAME" /> helbidera joateko.</translation>
+<translation id="9165824416732784256">Eginda! Orain, arakatu bitartean galderak egin ditzakezu erraz, Chrome-ko Bilaketa zerbitzuarekin.</translation>
+<translation id="2206783927387257719">Exekuta ezazu berriro &amp;MDR Browser eguneratzeko</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Pertsonalizatu MDR Browser</translation>
+<translation id="8422421721161951566">MDR Browser-ek agian ez du behar bezala funtzionatuko, jada ez baita bateragarria Windows XP eta Windows Vista-rekin</translation>
+<translation id="945522503751344254">Bidali oharrak</translation>
+<translation id="1287537360488082646">Nor erabiltzen ari da MDR Browser?</translation>
+<translation id="3878333146968184065">Lortu MDR Browser-en segurtasun-aukerarik sendoena</translation>
+<translation id="983803489796659991">Instalazioak huts egin du, eguneratze-zerbitzariak aplikaziorako hash-daturik ez duelako.</translation>
+<translation id="2011887200709891219">Erabili MDR Browser konturik gabe</translation>
+<translation id="985602178874221306">Chromium egileak</translation>
+<translation id="989970834842471429">Hautatu testu bat edo irudi bat, hura irudi-bilaketarekin bilatzeko</translation>
+<translation id="622709967264914410">Kokapena erabiltzeko, eman baimena MDR Browser-i <ph name="BEGIN_LINK" />sistemaren ezarpenetan<ph name="END_LINK" /></translation>
+</translationbundle>

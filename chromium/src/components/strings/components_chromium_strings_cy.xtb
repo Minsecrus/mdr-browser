@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="cy">
+<translation id="130631256467250065">Bydd eich newidiadau yn dod i rym y tro nesaf y byddwch yn ailgychwyn eich dyfais.</translation>
+<translation id="4510386375760545721">Awgrym MDR Browser: Cadw Cyfrineiriau</translation>
+<translation id="3406301702272718267">Ewch i
+          ddewislen MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          a gwnewch yn siŵr bod eich ffurfweddiad wedi'i osod i "dim dirprwy weinydd" neu i "uniongyrchol."</translation>
+<translation id="100998174468990691">Nid yw adrodd am doriadau ar gael yn MDR Browser.</translation>
+<translation id="1837347351914624083">Rydych yn edrych ar dudalen MDR Browser ddiogel</translation>
+<translation id="3337265182819501558">Mae MDR Browser yn ceisio addasu gosodiadau ar gyfer llenwi dulliau talu.</translation>
+<translation id="1532389757857838362">Logo MDR Browser</translation>
+<translation id="204792206127756647">Awgrym MDR Browser: Gwell Pori'n Ddiogel</translation>
+<translation id="4217664567383622017">Mae MDR Browser yn ceisio golygu dulliau talu.</translation>
+<translation id="1424172518872979763">Mae MDR Browser yn bosib oherwydd prosiect ffynhonnell agored <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> a <ph name="BEGIN_LINK_OSS" />meddalwedd ffynhonnell agored<ph name="END_LINK_OSS" /> eraill.</translation>
+<translation id="7363149582962612626">Mae'r dudalen hon wedi'i rhwystro gan MDR Browser</translation>
+<translation id="4338946081076619459">Caniatewch i MDR Browser gael mynediad at y rhwydwaith yn eich gosodiadau wal dân neu 
+         wrthfeirysau.</translation>
+<translation id="4949828774841497663">Ewch i Apiau &gt; Gosodiadau System &gt; Rhwydwaith, dewiswch y
+          rhwydwaith gweithredol, cliciwch ar y botwm Manylion... a dad-ddewiswch unrhyw ddirprwyon gweinydd
+          a allai fod wedi cael eu dewis.</translation>
+<translation id="3539274324104543820">Atgoffwr: Nodweddion diogelwch gorau MDR Browser yn eich poced</translation>
+<translation id="6219641124884660544">Ewch i
+          ddewislen MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Rhwydwaith a rhyngrwyd &gt; Dirprwy weinydd
+          a dad-ddewis "Canfod gosodiadau yn awtomatig".</translation>
+<translation id="7867798721740330933">Mae'r tudalennau hyn wedi'u bwriadu i'w defnyddio gan ddatblygwyr MDR Browser, ac mae'n bosib na fyddant yn cael eu cynnal na'u profi'n weithredol. Er mwyn eu galluogi, llywiwch i <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, cliciwch ar y botwm i alluogi tudalennau dadfygio, ac yna llywiwch i'r dudalen hon eto.</translation>
+<translation id="5536886810970174710">Mae MDR Browser hefyd yn bosib oherwydd <ph name="BEGIN_LINK_OSS" />meddalwedd ffynhonnell agored<ph name="END_LINK_OSS" /> eraill.</translation>
+<translation id="266420772504160836">Bydd eich newidiadau yn dod i rym y tro nesaf y byddwch yn ail-lansio MDR Browser.</translation>
+<translation id="2433193051349535249">Mae angen mynediad Bluetooth ar MDR Browser i barhau i 
+baru <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Defnyddiwch yr ap MDR Browser i fynd â diogelwch MDR Browser gyda chi wrth fynd</translation>
+<translation id="3445560605800983931">Mae MDR Browser yn bosib oherwydd y prosiect ffynhonnell agored <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />.</translation>
+<translation id="8898696938778252876">Ewch i
+          ddewislen MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          a dad-ddewiswch "<ph name="NO_PREFETCH_DESCRIPTION" />."
+          Os na fydd hyn yn datrys y broblem, rydym yn argymell dewis yr opsiwn hwn
+          eto ar gyfer perfformiad gwell.</translation>
+<translation id="8597726643333341451">Rydych yn edrych ar dudalen Chrome for Testing ddiogel</translation>
+<translation id="7649008147306903635">Ni wnaeth MDR Browser gau'n gywir.</translation>
+<translation id="48736535231418350">Awgrym MDR Browser: Chwilio â Google Lens</translation>
+</translationbundle>

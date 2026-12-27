@@ -1,0 +1,825 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="af">
+<translation id="1006344083777662909">Jy deel tans hierdie oortjie met Search</translation>
+<translation id="1026101648481255140">Hervat installering</translation>
+<translation id="1029669172902658969">Herbegin om &amp;Chromium-bedryfstelsel op te dateer</translation>
+<translation id="1063173780212118828">MDR Browser beveel aan dat jy hierdie uitbreiding nagaan</translation>
+<translation id="1596641722865515418">MDR Browser gebruik Google-bedieners wanneer ’n werf vra om skakels op hul bladsy vooraf te laai. Dit versteek jou identiteit vir die werf wat vooraf gelaai is, maar Google vind uit watter werwe vooraf gelaai word.</translation>
+<translation id="1065672644894730302">Jou voorkeure kan nie gelees word nie.
+
+Sommige kenmerke kan dalk nie beskikbaar wees nie en veranderings aan voorkeure sal nie gestoor word nie.</translation>
+<translation id="2877681709302862523">Jou ouer het “Toestemmings vir werwe, apps en uitbreidings” vir MDR Browser afgeskakel</translation>
+<translation id="4016751277292207133">MDR Browser het toegang tot jou plaaslike netwerk nodig om toestelle in die omtrek te ontdek en te gebruik</translation>
+<translation id="1974323784169736283">Om ’n spesifieke MDR Browser-kenmerk of -uitbreiding te soek, moet jy sy kortpad in die adresbalk tik, gevolg deur jou gekose sleutelbordsleutel</translation>
+<translation id="1600712790136839314">Wys Soek met MDR Browser in stelsellaai en skakel kortpadsleutel aan</translation>
+<translation id="810234784458531393">MDR Browser wil jou wagwoorde uitvoer. Tik jou Windows-wagwoord in om dit toe te laat.</translation>
+<translation id="112640046208448578">Identifiseer dinge of plekke en kopieer of vertaal teks. Wanneer jy Prentsoektog gebruik, word ’n skermskoot van die bladsy na die bediener toe gestuur. <ph name="LEARN_MORE" /></translation>
+<translation id="7707211537319842142"><ph name="BEGIN_LINK" />Meld by MDR Browser aan<ph name="END_LINK" /> om te kyk of jou wagwoorde teen dataskendings en ander sekuriteitkwessies beveilig word.</translation>
+<translation id="3384212354934311362">{COUNT,plural, =1{Jou admin vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas. ’n Incognito- of geïsoleerde venster is oop. Dit sal nie weer oopmaak nadat jy herbegin het nie.}other{Jou admin vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas. # Incognito- en geïsoleerde vensters is in alle profiele oop. Hulle sal nie weer oopmaak nadat jy herbegin het nie.}}</translation>
+<translation id="6205307903370775419">Klik die MDR Browser-kieslys</translation>
+<translation id="1157985233335035034">Onlangse tale</translation>
+<translation id="1184145431117212167">Installering het misluk omdat jou weergawe van Windows nie gesteun word nie.</translation>
+<translation id="7967709235970107061">Meer oor MDR Browser</translation>
+<translation id="1305775601261705717">Kry waarskuwings oor prysnasporing met MDR Browser op jou foon</translation>
+<translation id="1203500561924088507">Dankie dat jy geïnstalleer het. Jy moet jou blaaier herbegin voordat jy <ph name="BUNDLE_NAME" /> gebruik.</translation>
+<translation id="1208896746806402915">Nuwe ikoon, dieselfde kortpad: Klik om vrae te vra terwyl jy met Search in die kantpaneel blaai.</translation>
+<translation id="1232234696885483911">Wanneer jy Prentsoektog oopmaak, sal die bladsytitel, URL en inhoud, insluitend PDF’s, outomaties na die bediener toe gestuur word. <ph name="LEARN_MORE" /></translation>
+<translation id="2510568765610490579">Terwyl jy aangemeld is, kan jy jou wagwoorde en meer uit jou Google-rekening in MDR Browser gebruik. Gaan na “Jou rekening in MDR Browser” toe om dit te verander.</translation>
+<translation id="7375735945217439379">Wys Gemini in MDR Browser in die Mac-kieslysbalk</translation>
+<translation id="4712681210068499688">Gebruik kortpadsleutel om ’n deel van die skerm in Gemini in MDR Browser te kies.</translation>
+<translation id="781541207589339192">Geheue is beskikbaar gemaak terwyl hierdie oortjie onaktief was om MDR Browser vinnig te hou. Jy kan kies om hierdie werf altyd daarvan uit te sluit om onaktief te wees.</translation>
+<translation id="1013140656982813513">MDR Browser het hierdie aflaai geblokkeer omdat die lêer gevaarlik is</translation>
+<translation id="2590623741516022013">Wanneer jy by Google-dienste soos Gmail of YouTube met <ph name="USER_EMAIL" /> aanmeld, kan jy met dieselfde rekening outomaties by MDR Browser aanmeld</translation>
+<translation id="1290883685122687410">Opstellingfout: <ph name="METAINSTALLER_EXIT_CODE" />. <ph name="WINDOWS_ERROR" /></translation>
+<translation id="1304670607231413751">Die “Search in Chrome”-knoppie op die nutsbalk het ’n nuwe ikoon. Klik dit om vrae te vra terwyl jy met Search in Chrome blaai.</translation>
+<translation id="8431721089536312616">Stel jou nuwe MDR Browser-profiel op</translation>
+<translation id="5073017331151013667">Probeer met Gemini in MDR Browser</translation>
+<translation id="4926371107468237585">MDR Browser het Bluetooth-toegang nodig om 
+ Bluetooth-toestelle te verken. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="4549883996654974638">Meld aan by MDR Browser op jou foon</translation>
+<translation id="1330562121671411446">Bespeur taal</translation>
+<translation id="5459314535390380892">{COUNT,plural, =1{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. ’n Incognito- of geïsoleerde venster is oop. Dit sal nie weer oopmaak nadat jy herbegin het nie.}other{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. # Incognito- en geïsoleerde vensters is in alle profiele oop. Hulle sal nie weer oopmaak nadat jy herbegin het nie.}}</translation>
+<translation id="1345251407431278948">Vasgespeld! Jy kan weer toegang tot Prentsoektog kry vanaf die nuwe knoppie op die nutsbalk</translation>
+<translation id="1383876407941801731">Soek</translation>
+<translation id="141901961143729572">Deel jou gedagtes</translation>
+<translation id="3014898883841035872">Om jou venster te deel, moet jy skermopname vir MDR Browser in Stelselinstellings toelaat.</translation>
+<translation id="1478370723027452770">Kry hulp met Chrome-toetsweergawe</translation>
+<translation id="1214977552553768679">Meld aan by MDR Browser om jou gestoorde inligting en meer van <ph name="DEVICE" /> af te kry</translation>
+<translation id="1497802159252041924">Installeerfout: <ph name="INSTALL_ERROR" /></translation>
+<translation id="1518627427551567882">Hierdie bladsy is beskermd</translation>
+<translation id="6321021329965898183">Deel 'n MDR Browser-oortjie</translation>
+<translation id="1254839803698561600">Meld by MDR Browser aan</translation>
+<translation id="1547469039832541117">Beëindig die gemerkte taak.</translation>
+<translation id="8318946571528090914">Speld MDR Browser vas</translation>
+<translation id="1572572333538561328">Maak Search-KI-modus weer oop</translation>
+<translation id="6879635540030952554">MDR Browser se veiligheidnutsgoed</translation>
+<translation id="534804848199726380">MDR Browser wil jou Wagwoordbestuurder-data uitvee. Tik jou Windows-wagwoord in om dit toe te laat.</translation>
+<translation id="3049554636540812050">Wanneer dit af is, verwyder MDR Browser op-toestel-KI-modelle en sal dit nie weer aflaai nie. Sommige werwe en MDR Browser-kenmerke sal dalk nie werk nie.</translation>
+<translation id="4504279742836566847">{COUNT,plural, =0{Jou administrateur vereis dat jy MDR Browser herbegin om 'n opdatering toe te pas}=1{Jou administrateur vereis dat jy MDR Browser herbegin om 'n opdatering toe te pas. Jou incognitovenster sal nie weer oopgemaak word nie.}other{Jou administrateur vereis dat jy MDR Browser herbegin om 'n opdatering toe te pas. Jou # incognitovensters sal nie weer oopgemaak word nie.}}</translation>
+<translation id="8456559974742426437">Gaan belangrike privaatheid- en sekuriteitkontroles in MDR Browser na</translation>
+<translation id="1640672724030957280">Laai tans af …</translation>
+<translation id="1648201623125974721">Nuwe ikoon, dieselfde kortpad: Klik om vrae te vra terwyl jy met Kontekstuele Take blaai.</translation>
+<translation id="1665602916345474427">Aangemeld as <ph name="USER_NAME" />, <ph name="USER_EMAIL" />, lidmaatskap. Maak die rekeningkieslys oop</translation>
+<translation id="2156277572695307885">Jy kan MDR Browser enige tyd gebruik wanneer jy op skakels in boodskappe, dokumente en ander apps klik. Dit sal ook op jou taakbalk vasgespeld word.</translation>
+<translation id="1709772298389099340">Verskaf verhoogde voorregte vir <ph name="BROWSER_NAME" />.</translation>
+<translation id="1722488837206509557">Hiermee sal jy uit beskikbare toestelle kan kies en inhoud daarop kan wys.</translation>
+<translation id="6618702351245128674">MDR Browser gaan blaaierdata binnekort uitvee</translation>
+<translation id="4343972904694521711">MDR Browser sal probeer om navigasies na HTTPS op te gradeer</translation>
+<translation id="7839153580401444210">MDR Browser-data is uitgevee</translation>
+<translation id="7191277370258965214">MDR Browser sal oor <ph name="REMAINING_TIME" /> herbegin</translation>
+<translation id="1543444293022835382">MDR Browser sal ’n onveilige verbinding gebruik sonder om jou te waarsku wanneer HTTPS nie beskikbaar is nie</translation>
+<translation id="5296366705444436189">Laat MDR Browser in die agtergrond loop</translation>
+<translation id="336344127903559756">Jy kan hulle enige tyd verwyder. MDR Browser kan hulle outomaties weer aflaai wanneer ’n werf of ’n kenmerk hulle nodig het.</translation>
+<translation id="7811504829675422817">Klik <ph name="BEGIN_BOLD" />Ja<ph name="END_BOLD" /> in die Windows-kennisgewing om MDR Browser vir kitstoegang op jou taakbalk vas te speld.</translation>
+<translation id="3706673125080443653">Herinstalleer MDR Browser</translation>
+<translation id="4124052492501408608">Kry MDR Browser se beste veiligheidskenmerke terwyl jy aan die beweeg is met die MDR Browser-app op jou foon</translation>
+<translation id="5058295025337433805">MDR Browser probeer tans om <ph name="AUTHENTICATION_PURPOSE" /></translation>
+<translation id="2302208587933670037"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou uitbreidings en meer van <ph name="DEVICE" /> af kry.</translation>
+<translation id="8564180564729692368">Jy sal ’n porboodskap sien om Google Wagwoordbestuurder te gebruik wanneer jy volgende keer MDR Browser op jou <ph name="DEVICE_TYPE" /> oopmaak.</translation>
+<translation id="4132438722349469292">Om altyd terug te gaan na werwe wat jy geboekmerk het, moet jy die QR-kode met jou foon se kamera skandeer om by MDR Browser aan te meld.</translation>
+<translation id="1838374766361614909">Vee soektog uit</translation>
+<translation id="3172024106507003472"><ph name="BEGIN_LINK" />Meld by MDR Browser af<ph name="END_LINK" /> om blaaierdata net van hierdie toestel af uit te vee terwyl jy dit in jou Google-rekening hou.</translation>
+<translation id="3722473472969432152">Laai MDR Browser op jou foon af om nuwe oortjiegroepe oop te maak of te skep terwyl jy aan die beweeg is.</translation>
+<translation id="1858576284142106424">Maak Search-KI-modus toe</translation>
+<translation id="1862852878885210965">Soek met Prentsoektog</translation>
+<translation id="3381398029624784051"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou boekmerke en meer van <ph name="DEVICE" /> af kry.</translation>
+<translation id="1871615898038944731">Jou <ph name="DEVICE_TYPE" /> is op datum</translation>
+<translation id="1880495786739455486">Jy kan Search in die kantpaneel weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="1880677175115548835">Kies teks</translation>
+<translation id="188102464690227119">Die “Search in kantpaneel”-knoppie op die nutsbalk het ’n nuwe ikoon. Klik dit om vrae te vra terwyl jy met Search in die kantpaneel blaai.</translation>
+<translation id="1888946382735994145"><ph name="WINDOW_TITLE" /> – Jy deel tans hierdie oortjie met Search</translation>
+<translation id="1113868051057028281">MDR Browser bespaar batterykrag deur agtergrondaktiwiteit en visuele effekte, soos gladde rollees en videoraamtempo’s, te beperk. <ph name="BEGIN_LINK" />Kry meer inligting oor Energiebespaarder<ph name="END_LINK" /></translation>
+<translation id="3308058889449372237">MDR Browser-opdateerderdiens</translation>
+<translation id="2262848671098199773">MDR Browser reageer nie. Herbegin nou?</translation>
+<translation id="7485451158455392742">Jou organisasie, <ph name="MANAGER" />, vereis dat jy by MDR Browser aanmeld</translation>
+<translation id="193439633299369377">Chromium-bedryfstelsel moet herbegin word om die opdatering toe te pas.</translation>
+<translation id="6367536086705237008">MDR Browser het hierdie aflaai geblokkeer omdat die lêertipe nie algemeen afgelaai word nie en dit gevaarlik kan wees</translation>
+<translation id="2884488166854331609">MDR Browser kan nie die verstekblaaier bepaal of stel nie</translation>
+<translation id="197326043290947695">Blaai slimmer met Prentsoektog</translation>
+<translation id="3094253319369627107">Vind uit hoekom MDR Browser sommige lêers blokkeer – maak in ’n nuwe oortjie oop</translation>
+<translation id="5895746405418044543">Hou jou MDR Browser-sagteware bygewerk. As hierdie diens gedeaktiveer of gestop word, sal jou MDR Browser-sagteware nie bygewerk gehou word nie, wat beteken dat sekuriteitskwesbaarhede kan opduik wat nie reggestel kan word nie, en dat kenmerke dalk nie sal werk nie. Hierdie diens deïnstalleer vanself wanneer geen MDR Browser-sagteware dit gebruik nie.</translation>
+<translation id="4791392711449420091">Dit sal 1 item op hierdie toestel uitvee. Meld as <ph name="USER_EMAIL" /> by MDR Browser aan om jou data later op te haal.</translation>
+<translation id="2018879682492276940">Kan nie installeer nie. Probeer weer.</translation>
+<translation id="2039417478970545937">Instellings.</translation>
+<translation id="1406342336096971962">Kies of jy MDR Browser-geskiedenis wil insluit vir meer gepersonaliseerde ervarings in Google-dienste</translation>
+<translation id="3587237530372479969">Ingebou in MDR Browser om jou te help om sterk wagwoorde te skep, te stoor en te outovul. Voeg die kortpad by vir maklike toegang.</translation>
+<translation id="5604971670337499479">Klik die Pasmaak MDR Browser-knoppie op die Nuwe Oortjie-bladsy om vir MDR Browser ’n nuwe voorkoms te gee</translation>
+<translation id="8712061473643243656">MDR Browser het hierdie aflaai geblokkeer omdat die lêer misleidend is en onverwagte veranderinge aan jou toestel kan maak</translation>
+<translation id="7891900757353990257">Jy sal ’n porboodskap sien om <ph name="FEATURE_NAME" /> te probeer wanneer jy volgende keer MDR Browser iOS oopmaak.</translation>
+<translation id="8453706836856243190">Jou wagwoorde en ander MDR Browser-data wat jy in jou Google-rekening gestoor het, sal van hierdie toestel verwyder word. Meld weer aan as jy hulle weer in MDR Browser wil gebruik.</translation>
+<translation id="1479086495628902491">Jy kan oorskakel na Gemini wat oorspronklik met jou Google-rekening geassosieer is en nie deur <ph name="DOMAIN" /> bestuur word nie. MDR Browser moet herbegin word om oor te skakel.</translation>
+<translation id="7520147916595898854">{COUNT,plural, =1{Jou organisasie vee blaaierdata outomaties uit nadat MDR Browser 1 minuut lank nie gebruik is nie. Dit kan geskiedenis, outovul en aflaaie insluit. Jou oortjies sal oopbly.}other{Jou organisasie vee blaaierdata outomaties uit nadat MDR Browser # minute lank nie gebruik is nie. Dit kan geskiedenis, outovul en aflaaie insluit. Jou oortjies sal oopbly.}}</translation>
+<translation id="2126108037660393668">Die afgelaaide lêer kon nie geverifieer word nie.</translation>
+<translation id="2135919691573380097">Gee hierdie werf aan</translation>
+<translation id="2137162749895930932">Maak vertaalskerm toe</translation>
+<translation id="2147218225094845757">Versteek kantpaneel</translation>
+<translation id="7069795413214541464">MDR Browser het hierdie aflaai geblokkeer omdat die werf nie ’n veilige verbinding gebruik nie en daar moontlik met die lêer gepeuter is</translation>
+<translation id="2170098639895543546">Kies enigiets op die bladsy</translation>
+<translation id="2798992010001078315">Pasmaak MDR Browser</translation>
+<translation id="2174917724755363426">Installering is nie afgehandel nie. Is jy seker jy wil kanselleer?</translation>
+<translation id="4445530672692114849">MDR Browser – Netwerkaanmelding – <ph name="PAGE_TITLE" /></translation>
+<translation id="2190166659037789668">Opdateringkontroleringfout: <ph name="UPDATE_CHECK_ERROR" />.</translation>
+<translation id="7739174639492003649">Wanneer jy dieselfde rekening in MDR Browser op al jou toestelle gebruik, kan jy meer van jou data kry en aangaan waar jy opgehou het.</translation>
+<translation id="7752509623162897701">Verwyder rekening uit MDR Browser</translation>
+<translation id="2199625713624030299">Maak Search in Chrome toe</translation>
+<translation id="5389366791365237308">Isoleer MDR Browser van ander apps</translation>
+<translation id="5263283278313969223">Bly veiliger terwyl jy aan die beweeg is met Verbeterde Veiligblaai op MDR Browser vir iOS</translation>
+<translation id="8893729931872411303">Gevaarlike webwerf. MDR Browser het kennisgewings verwyder.</translation>
+<translation id="2236949375853147973">My aktiwiteit</translation>
+<translation id="3233885221498550047">Meld aan by MDR Browser om jou adresse en meer op al jou toestelle te kry. Hierdie adres sal in jou Google-rekening gestoor word nadat jy aangemeld het.</translation>
+<translation id="9129836169272196691">Vaardighede in MDR Browser</translation>
+<translation id="2283803047247799269">Deursoek hierdie oortjie met Prentsoektog</translation>
+<translation id="1190150564812074886">{NUM_TABS,plural, =1{MDR Browser beveel aan dat jy die oortjie wat jou blaaier stadig maak, onderbreek}other{MDR Browser beveel aan dat jy die oortjies wat jou blaaier stadig maak, onderbreek}}</translation>
+<translation id="2307973900865360088">Hou gedok</translation>
+<translation id="4118666591665214386">Vergelyk URL'e met 'n lys onveilige werwe wat in MDR Browser geberg is. As 'n werf probeer om jou wagwoord te steel, of wanneer jy 'n skadelike lêer aflaai, sal MDR Browser dalk ook URL'e, insluitend stukkies bladsyinhoud, na Veiligblaai toe stuur.</translation>
+<translation id="2356070529366658676">Vra</translation>
+<translation id="2359808026110333948">Gaan voort</translation>
+<translation id="1420061238327994722">Die uitbreiding “<ph name="EXTENSION_NAME" />” wil hê dat jy by MDR Browser moet aanmeld</translation>
+<translation id="865821618168389853">Deaktiveer MDR Browser wat op die agtergrond vir apps loop</translation>
+<translation id="6929378024717533467">Meld aan by MDR Browser om hierdie uitbreiding as <ph name="USER_EMAIL_ADDRESS" /> te gebruik.</translation>
+<translation id="5683889867516287406">{NUM_DEVICES,plural, =0{Een of meer MDR Browser-uitbreidings het toegang tot 1 MKT-toestel gehad}=1{Een of meer MDR Browser-uitbreidings het tans toegang tot 1 MKT-toestel}other{Een of meer MDR Browser-uitbreidings het tans toegang tot # MKT-toestelle}}</translation>
+<translation id="6368133008740859228">MDR Browser het kamera- en mikrofoontoestemming vir hierdie werf nodig</translation>
+<translation id="2403703063067034158">Aanskakelingsfout: ’n ander geval of opstelling word tans gebruik; probeer weer later.</translation>
+<translation id="5149266497168443494">Gebruik die MDR Browser-app op jou <ph name="DEVICE_TYPE" /> om die veiligheid van MDR Browser saam te neem terwyl jy aan die beweeg is</translation>
+<translation id="8416334126710956851">Maak skakels in MDR Browser vanaf enige app oop en hou die blaaier toeganklik op jou taakbalk</translation>
+<translation id="6792147041319935247">Klik die Som Op-knoppie om hierdie dokument met Gemini in MDR Browser te deel om ’n vinnige oorsig te kry en opvolgvrae te vra</translation>
+<translation id="4680746844161906720">Met <ph name="BEGIN_LINK" />nutsgoed van MDR Browser<ph name="END_LINK" /> kan jy veilig blaai en in beheer bly</translation>
+<translation id="2143023177308025704"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou wagwoorde en meer op al jou toestelle kry.</translation>
+<translation id="5397814371816504161">Om jou gestoorde wagwoorde op verskillende toestelle te gebruik, moet jy die QR-kode met jou foon se kamera skandeer om by MDR Browser aan te meld.</translation>
+<translation id="2451727308784734061">Gebruik jou kortpad om vinnig na Wagwoordbestuurder toe te gaan. Jy kan jou kortpad na jou rekenaar se tuisskerm of applanseerder toe skuif.</translation>
+<translation id="4867626464662518904">MDR Browser gaan binnekort toemaak</translation>
+<translation id="3050584701133639056">In MDR Browser</translation>
+<translation id="2485422356828889247">Deïnstalleer</translation>
+<translation id="2513154137948333830">Herselflaai word vereis: <ph name="INSTALL_SUCCESS" /></translation>
+<translation id="251329670120169391">jou organisasie</translation>
+<translation id="2542968102051442371">Kies teks met Prentsoektog</translation>
+<translation id="2890017696982075891">MDR Browser probeer tans bestaande wagwoorde vervang. Tik jou Windows-wagwoord in om dit toe te laat.</translation>
+<translation id="6503572761154387431">MDR Browser-helper</translation>
+<translation id="2575822587468774919">Kies enigiets om met Prentsoektog te soek</translation>
+<translation id="3992671939022346302">Meld aan by MDR Browser om jou wagwoorde en meer op al jou toestelle te kry</translation>
+<translation id="1485235422131399968">Skandeer die QR-kode met jou foon om MDR Browser af te laai en by jou Google-rekening aan te meld.</translation>
+<translation id="692283369761767645">om met MDR Browser te soek.</translation>
+<translation id="1413805071692217288">Hou aan om MDR Browser te gebruik</translation>
+<translation id="259935314519650377">Kon nie die afgelaaide installeerder kas nie. Fout: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
+<translation id="2620436844016719705">Stelsel</translation>
+<translation id="3561677705735865333">Jou organisasie kan blaaierdata sien en bestuur, soos jou boekmerke, geskiedenis en wagwoorde. Dit kan nie blaaierdata in ander MDR Browser-profiele sien nie</translation>
+<translation id="6645886649203234621">Verifieer dat dit jy is om MDR Browser-data in jou rekening, <ph name="ACCOUNT_EMAIL" />, te gebruik en te stoor</translation>
+<translation id="2146985637599157906">{COUNT,plural, =0{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas}=1{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. Jou Incognito-venster sal nie weer oopmaak nie.}other{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. Jou # Incognito-vensters sal nie weer oopmaak nie.}}</translation>
+<translation id="6571394102541338463">Begin MDR Browser</translation>
+<translation id="8707953206743053999">'n Bedryfstelselfout het voorgekom met installering. Laai MDR Browser asseblief weer af.</translation>
+<translation id="7224910901473611090">Maklike toegang om Gemini in MDR Browser oral op jou toestel te gebruik, selfs al is MDR Browser geminimeer.</translation>
+<translation id="4663146279619056668">MDR Browser-oortjie</translation>
+<translation id="2905102002497789127">MDR Browser sal jou data enkripteer vir bykomende sekuriteit.</translation>
+<translation id="3433689945358025278">Meld aan by MDR Browser om jou wagwoorde, boekmerke en meer op al jou toestelle te kry</translation>
+<translation id="2738871930057338499">Kon nie aan die internet koppel nie. HTTP 403 verbode. Gaan asseblief jou proxy-opstelling na.</translation>
+<translation id="2753623023919742414">Klik om te soek</translation>
+<translation id="5649126791327332810">Stel MDR Browser as jou verstek-PDF-bekyker</translation>
+<translation id="8849582027716345760">Hierdie uitbreiding bevat wanware en is onveilig. Verwyder dit uit MDR Browser sodat dit nie meer jou data, insluitend jou persoonlike inligting, op werwe wat jy besoek kan sien en verander nie.</translation>
+<translation id="2799223571221894425">Begin weer</translation>
+<translation id="4694375817868962056">Jou MDR Browser</translation>
+<translation id="2816462166102338036">Soek hierdie video met Prentsoektog</translation>
+<translation id="7012405357604721806">Waarskuwing: MDR Browser kan nie verhoed dat uitbreidings jou blaaigeskiedenis aanteken nie. Ontkies dié opsie om hierdie uitbreiding in Isolasiemodus te deaktiveer.</translation>
+<translation id="2841525013647267359">Vertaal uit</translation>
+<translation id="2846251086934905009">Installeerfout: Die installeerder is nie voltooi nie. Die installasie is gestaak.</translation>
+<translation id="6209428693285460773">Hou jou veilig op MDR Browser en kan gebruik word om jou sekuriteit in ander Google-programme te verbeter wanneer jy aangemeld is</translation>
+<translation id="2885378588091291677">Taakbestuurder</translation>
+<translation id="731281995255631640">Meer oor MDR Browser</translation>
+<translation id="2915996080311180594">Herbegin later</translation>
+<translation id="7197557718896338428">Jou data is met jou wagfrase geënkripteer. Voer dit in om MDR Browser-data in jou Google-rekening te gebruik en te stoor.</translation>
+<translation id="2945997411976714835">Installeerfout: Die installeerderproses kon nie begin nie.</translation>
+<translation id="3689365281557226329">Meld vinniger by werwe aan deur gestoorde wagwoorde vir MDR Browser op iOS te gebruik</translation>
+<translation id="1284854116743124470">Jou organisasie bestuur MDR Browser</translation>
+<translation id="2630340172486892304">MDR Browser is op datum</translation>
+<translation id="5039321609912184708">As 'n werf probeer om jou wagwoord te steel, of wanneer jy 'n skadelike lêer aflaai, sal MDR Browser dalk ook URL'e, insluitend stukkies bladsyinhoud, na Veiligblaai toe stuur</translation>
+<translation id="2198585458398120469">Meld aan by MDR Browser om met jou ouers se keuses veiliger aanlyn te bly</translation>
+<translation id="9120056894895952067">Beskerm MDR Browser se geheue teen ander apps op jou rekenaar.</translation>
+<translation id="3003694935412297923">Alle take</translation>
+<translation id="8031159123173469205">{count,plural, =1{MDR Browser moet verifieer dat dit jy is voordat sommige data in jou Google-rekening gestoor kan word en op al jou toestelle gebruik kan word. As jy nou afmeld, sal hierdie data (1 item) uitgevee word.}other{MDR Browser moet verifieer dat dit jy is voordat sommige data in jou Google-rekening gestoor kan word en op al jou toestelle gebruik kan word. As jy nou afmeld, sal hierdie data ({count} items) uitgevee word.}}</translation>
+<translation id="3902776025902467862">Maak <ph name="URL" /> in 'n nuwe oortjie in MDR Browser oop.</translation>
+<translation id="8752627756707493907">Meld aan by MDR Browser om jou uitbreidings en meer op al jou toestelle te kry</translation>
+<translation id="474655906279130804">Voeg tans by MDR Browser …</translation>
+<translation id="3038232873781883849">Wag tans om te installeer...</translation>
+<translation id="3045032126857188731">Vertaalde taal: <ph name="LANGUAGE" /></translation>
+<translation id="3047590466164881923">Maak terugvoerdialoog toe</translation>
+<translation id="5447397335277700168"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou leeslys en meer van <ph name="DEVICE" /> af kry.</translation>
+<translation id="5269156113091689485">Ander MDR Browser-profiele</translation>
+<translation id="2464420885801058130">Uitbreidings is byvoegings waarmee jy MDR Browser kan pasmaak. Uitbreidings help jou om MDR Browser jou eie te maak – dit help jou om dinge te organiseer en alledaagse take eenvoudiger te maak.</translation>
+<translation id="6007550551556665862">Help om MDR Browser beter te maak deur omvalverslae en <ph name="UMA_LINK" /> na Google te stuur</translation>
+<translation id="1554231990723968354">{NUM_DEVICES,plural, =0{Een of meer MDR Browser-uitbreidings het toegang tot 1 USB-toestel gehad}=1{Een of meer MDR Browser-uitbreidings het tans toegang tot 1 USB-toestel}other{Een of meer MDR Browser-uitbreidings het tans toegang tot # USB-toestelle}}</translation>
+<translation id="656864492553740065">Meld aan by MDR Browser om jou leeslys en meer van <ph name="DEVICE" /> af te kry</translation>
+<translation id="5337356016664705072">MDR Browser-geskiedenis</translation>
+<translation id="5301393738310796504">Die installeerder kon nie die argief se saampersing omkeer nie. Laai MDR Browser asseblief weer af.</translation>
+<translation id="310459126943037700">Kon nie taak(take) beëindig nie.</translation>
+<translation id="7444714569515977681">Hou jou wagwoorde, boekmerke en geskiedenis perfek gesinkroniseer op alle toestelle. Kry maklik toegang tot die kenmerke wat jy ken en van hou deur jou verstekblaaier na MDR Browser op te dateer.</translation>
+<translation id="655491730723969740">MDR Browser gebruik tans jou mikrofoon.</translation>
+<translation id="3137969841538672700">Sleep om te soek</translation>
+<translation id="515084003485441036">Hierdie oortjie gebruik ekstra hulpbronne. Laat MDR Browser dit onaktief maak om jou werkverrigting te verbeter.</translation>
+<translation id="5623295609630032409">Om jou skerm te deel, moet jy skermopname vir MDR Browser in Stelselinstellings toelaat.</translation>
+<translation id="4670188058545312707">Herbegin MDR Browser</translation>
+<translation id="3161522574479303604">Alle tale</translation>
+<translation id="6806397034627088611">Maak skakel in 'n incognitovenster in MDR Browser oop</translation>
+<translation id="3183555099201190073">Kry toegang tot Search vanaf enige oortjie</translation>
+<translation id="8023215668761228298">Pasmaak jou nuwe MDR Browser-profiel</translation>
+<translation id="7262499536803365026">Jy kan aanhou om met KI-modus te klets sonder om oortjies te wissel. Meld aan by MDR Browser om te begin. Jy sal ook jou wagwoorde en meer op al jou toestelle kry.</translation>
+<translation id="3379903171742060925">MDR Browser kan jou later vra of jy gestoorde inligting wil gebruik om vorms vir jou te outovul</translation>
+<translation id="3973309655529494472">MDR Browser kan nie sy datagids lees of daarheen skryf nie:
+
+<ph name="USER_DATA_DIRECTORY" /></translation>
+<translation id="8393171154952244376">Meld aan by MDR Browser om jou uitbreidings en meer van <ph name="DEVICE" /> af te kry</translation>
+<translation id="6360204753327766424">{COUNT,plural, =1{’n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin. Jou geïsoleerde venster sal nie weer oopmaak nie.}other{’n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin. Jou # geïsoleerde vensters sal nie weer oopmaak nie.}}</translation>
+<translation id="3286538390144397061">Herbegin nou</translation>
+<translation id="6029927841294050172">Google API-sleutels ontbreek. Sommige funksies van MDR Browser sal gedeaktiveer word.</translation>
+<translation id="8365101736791205358">Hou aan om agtergrondprogramme te laat loop wanneer MDR Browser toe is</translation>
+<translation id="3154978389047687165">MDR Browser sal jou waarsku voordat enige werf met ’n onveilige verbinding gelaai word</translation>
+<translation id="3352986031709923790">boonste regterhoek van soekgebied: regs <ph name="RIGHT" />%, bo <ph name="TOP" />%</translation>
+<translation id="6849163490687420204">MDR Browser-data in jou rekening</translation>
+<translation id="2456438712786658624">Gebruik jou wagwoorde met MDR Browser op jou foon</translation>
+<translation id="3387527074123400161">Chromium-bedryfstelsel</translation>
+<translation id="1535298790988178149">Skakel oor na bestaande MDR Browser-profiel?</translation>
+<translation id="3412460710772753638">In Wagwoordbestuurder op hierdie toestel</translation>
+<translation id="4174158660128257296">Meld aan by MDR Browser om jou boekmerke en meer van <ph name="DEVICE" /> af te kry</translation>
+<translation id="3438772217992559640">Soek hierdie oortjie met prentsoektog</translation>
+<translation id="7209019370581845850">Verleng Verbeterde Veiligblaai met MDR Browser op jou foon</translation>
+<translation id="8180822627899084651">Maak tans MDR Browser joune …</translation>
+<translation id="2061704242949199267">Dit sal <ph name="ITEMS_COUNT" /> items op hierdie toestel uitvee. Meld as <ph name="USER_EMAIL" /> by MDR Browser aan om jou data later op te haal.</translation>
+<translation id="6145005470318763610"><ph name="SHORTCUT" /> kan tussen MDR Browser-profiele wissel</translation>
+<translation id="4292802680189097908">Maak asseblief alle MDR Browser-vensters toe en probeer weer.</translation>
+<translation id="4776455890940056665">Om jou venster te deel, moet jy skermopname vir MDR Browser in Stelselinstellings toelaat.</translation>
+<translation id="7180124689052054715"><ph name="EXISTING_USER" /> is reeds aangemeld.  Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou.</translation>
+<translation id="1687901521066865822">QR-kode om MDR Browser-blaaier op mobiele toestelle af te laai</translation>
+<translation id="8673161739488428094">Om jou skerm te deel, moet jy skermopname vir MDR Browser in Stelselinstellings toelaat.</translation>
+<translation id="3597003331831379823">Kon nie opstelling met verhoogde voorregte laat loop nie. <ph name="METAINSTALLER_ERROR" /></translation>
+<translation id="4700863263669606714">Meld by MDR Browser aan</translation>
+<translation id="36205707939705218"><ph name="USER_NAME" />, <ph name="EMAIL" />. Lidmaatskap.</translation>
+<translation id="4905732446494934761">{COUNT,plural, =0{'n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin.}=1{'n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin. Jou incognitovenster sal nie weer oopgemaak word nie.}other{'n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin. Jou # incognitovensters sal nie weer oopgemaak word nie.}}</translation>
+<translation id="3667616615096815454">Kan nie installeer nie, die app is onbekend aan die bediener.</translation>
+<translation id="859996714801708641">Gebruik jou eie <ph name="BEGIN_LINK" />wagfrase<ph name="END_LINK" /> om al die MDR Browser-data in jou Google-rekening te enkripteer. Betaalmetodes en adresse van Google Pay af sal nie geënkripteer word nie. Blaaigeskiedenis van MDR Browser af sal nie sinkroniseer nie.</translation>
+<translation id="2266591272144997571">{COUNT,plural, =0{Jou administrateur vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas}=1{Jou administrateur vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas. Jou incognitovenster sal nie weer oopgemaak word nie.}other{Jou administrateur vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas. Jou # incognitovensters sal nie weer oopgemaak word nie.}}</translation>
+<translation id="7494440066974007215">Maak skakel in 'n nuwe MDR Browser-oortjie oop</translation>
+<translation id="1142432405964005937">Koppel MDR Browser en ander Google-dienste vir personalisering en ander doeleindes</translation>
+<translation id="3729187154190517324">Voeg verskeie oortjies, lêers en nutsgoed by met die “Voeg ’n oortjie en meer by”-knoppie om dieper te soek.</translation>
+<translation id="3751920144677881410">Jy kan die Search-kantpaneel vanaf die “Search-kantpaneel”-knoppie op die nutsbalk weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="1966673974663065668">Bestuur MDR Browser-profiele</translation>
+<translation id="6138388086943962167">Vind uit hoekom MDR Browser sommige aflaaie blokkeer</translation>
+<translation id="1771746530083306946">Gebruik toestelberging. MDR Browser verwyder ongebruikte KI-modelle ná 45 dae of wanneer berging min is</translation>
+<translation id="2618897748276260147">MDR Browser sal jou laat weet as jy enigiets moet hersien</translation>
+<translation id="2064246880163605640">MDR Browser laai bladsye wat jy moontlik sal besoek vooraf, sodat hulle vinniger laai wanneer jy hulle wel besoek</translation>
+<translation id="3810973564298564668">Bestuur</translation>
+<translation id="322671736171207869">Volg die QR-kode, laai MDR Browser vir iOS af en meld by jou Google-rekening aan om jou gestoorde wagwoorde te gebruik</translation>
+<translation id="8394023359166499767"><ph name="PAGE_TITLE" /> – MDR Browser</translation>
+<translation id="846941845342688853">Meld aan by MDR Browser om jou boekmerke en meer op al jou toestelle te kry</translation>
+<translation id="2704089321308473102">{COUNT,plural, =1{Jou admin vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas. Jou geïsoleerde venster sal nie weer oopmaak nie.}other{Jou admin vra dat jy MDR Browser herbegin om hierdie opdatering toe te pas. Jou # geïsoleerde vensters sal nie weer oopmaak nie.}}</translation>
+<translation id="3885770153807205175">Taalkieser</translation>
+<translation id="1549240839292824457">Pasmaak en beheer MDR Browser. Iets verg jou aandag – klik vir besonderhede.</translation>
+<translation id="3892148308691398805">Kopieer teks</translation>
+<translation id="6058090227653357262">Hierdie uitbreiding oortree Chrome Webwinkel se beleid, en kan onveilig wees. Verwyder dit uit MDR Browser sodat dit nie meer jou data, insluitend jou persoonlike inligting, op werwe wat jy besoek kan sien en verander nie.</translation>
+<translation id="3909954316701345612">Nuwe ikoon, dieselfde kortpad: Klik om vrae te vra terwyl jy met die Search-paneel blaai.</translation>
+<translation id="3941890832296813527">Installeerfout: Die installeerderlêernaam is ongeldig of word nie ondersteun nie.</translation>
+<translation id="8584764500664713471">MDR Browser probeer tans om wagwoorde te kopieer. Tik jou Windows-wagwoord in om dit toe te laat.</translation>
+<translation id="8416331904807454488">Meld aan by MDR Browser om jou gestoorde inligting en meer op al jou toestelle te kry</translation>
+<translation id="5394481518945856987">Hierdie bestuurde blaaier kan Gemini wat vir werk deur <ph name="DOMAIN" /> opgestel is, gebruik. Dit kan inligting soek en antwoorde verskaf wat op die organisasie se lêers en dienste gegrond is. MDR Browser moet herbegin word om oor te skakel.</translation>
+<translation id="395904275706073188">Beskermde bladsye kan nie gelees word nie. Probeer ’n ander bladsy.</translation>
+<translation id="9197657550793246813">Vind uit hoe MDR Browser jou veilig hou</translation>
+<translation id="3967822245660637423">Aflaai is voltooi</translation>
+<translation id="5903393561386185025">Wanneer jy in die adresbalk of soekkassie tik, stuur MDR Browser dit wat jy tik na jou organisasie se soek-, KI- en agentnutsgoed om voorstelle te kry.</translation>
+<translation id="3975724895399328945">Meer oor &amp;Google Chrome-toetsweergawe</translation>
+<translation id="399788104667917863">Spel aan nutsbalk vas</translation>
+<translation id="4016217212818346953">Bly veilig met Wagwoordbestuurder</translation>
+<translation id="4022972681110646219">Vertaal skerm</translation>
+<translation id="4023601594785368013">Oorspronklike taal: <ph name="LANGUAGE" /></translation>
+<translation id="3540011401992855694">Maak skakels in MDR Browser vanaf enige app oop. Dit word ook vir maklike toegang in jou taakbalk vasgespeld.</translation>
+<translation id="2690749336038562525">Help om MDR Browser te verbeter deur die <ph name="BEGIN_LINK" />huidige instellings<ph name="END_LINK" /> aan te gee</translation>
+<translation id="4055805654398742145">W&amp;agwoordbestuurder</translation>
+<translation id="4062925381179797083">Die “Search-paneel”-knoppie op die nutsbalk het ’n nuwe ikoon. Klik dit om vrae te vra terwyl jy met die Search-paneel blaai.</translation>
+<translation id="3348426396298758035">{COUNT,plural, =1{Jou organisasie maak MDR Browser outomaties toe nadat dit 1 minuut lank nie gebruik is nie. Blaaierdata word uitgevee. Dit kan geskiedenis, outovul en aflaaie insluit.}other{Jou organisasie maak MDR Browser outomaties toe nadat dit # minute lank nie gebruik is nie. Blaaierdata word uitgevee. Dit kan geskiedenis, outovul en aflaaie insluit.}}</translation>
+<translation id="5069381938622488898">MDR Browser Incognito</translation>
+<translation id="6315903673430525284">Gaan na Meer oor MDR Browser-bladsy</translation>
+<translation id="5756699027694211259">Pasmaak Chrome om vir jou blaaier ’n nuwe voorkoms te gee</translation>
+<translation id="7076739473598670131">P&amp;asmaak jou MDR Browser</translation>
+<translation id="4148957013307229264">Installeer tans …</translation>
+<translation id="201672634609022878">Dateer MDR Browser op om veilig te bly</translation>
+<translation id="1173839554827933544"><ph name="PAGE_TITLE" /> – Netwerkaanmelding – MDR Browser</translation>
+<translation id="2822045625666043406"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou leeslys en meer op al jou toestelle kry.</translation>
+<translation id="6069926468739824214">Ontdek wonderlike programme, speletjies, uitbreidings en temas vir MDR Browser.</translation>
+<translation id="8957046193922728382">Meld by MDR Browser aan om hierdie uitbreiding en meer op al jou rekenaars te kry</translation>
+<translation id="4488910921611093539">Skakel oor na jou MDR Browser-profiel waar jy reeds aangemeld is as <ph name="USER_EMAIL_ADDRESS" /> om met jou ouers se keuses veiliger aanlyn te bly</translation>
+<translation id="4222932583846282852">Kanselleer tans …</translation>
+<translation id="4224210481850767180">Die installering is gekanselleer.</translation>
+<translation id="1334448238760841014">Waarsku jou oor gevaarlike werwe – selfs werwe waarvan Google nie voorheen geweet het nie – deur meer data van werwe te ontleed as standaardbeskerming. Jy kan kies om MDR Browser-waarskuwings oor te slaan.</translation>
+<translation id="2106283763935989209">Meld by MDR Browser af</translation>
+<translation id="105379758786178132">Kry hulp met MDR Browser</translation>
+<translation id="4275788652681621337">Maak kantpaneel toe</translation>
+<translation id="4281844954008187215">Diensbepalings</translation>
+<translation id="5021133987729193121">Kon weens 'n ongespesifiseerde fout nie installeer nie. As MDR Browser tans loop, maak dit asseblief toe en probeer weer.</translation>
+<translation id="3288435999126552884">Voer wagwoorde vanaf MDR Browser uit</translation>
+<translation id="4304713468139749426">Wagwoordbestuurder</translation>
+<translation id="4334241893986177674">Deursoek hierdie skermskoot</translation>
+<translation id="2100622604519138193">Begin MDR Browser wanneer Windows begin</translation>
+<translation id="4400772909124543403">Geen opdatering is beskikbaar nie</translation>
+<translation id="7845259862053543963">Verlaat MDR Browser in elk geval?</translation>
+<translation id="4413205837991854510">Wys altyd kortpad vir Prentsoektog</translation>
+<translation id="1485369995412601905">Laat MDR Browser in die agtergrond loop</translation>
+<translation id="8349142295387545589">{NUM_EXTENSIONS,plural, =1{MDR Browser beveel aan dat jy dit verwyder. <ph name="BEGIN_LINK" />Kry meer inligting oor gesteunde uitbreidings<ph name="END_LINK" />}other{MDR Browser beveel aan dat jy hulle verwyder. <ph name="BEGIN_LINK" />Kry meer inligting oor gesteunde uitbreidings<ph name="END_LINK" />}}</translation>
+<translation id="3841179876694616308">Pasmaak en beheer MDR Browser</translation>
+<translation id="4427306783828095590">Verbeterde beskerming doen meer om uitvissing en wanware te blokkeer</translation>
+<translation id="4434353761996769206">Installeerderfout: <ph name="INSTALLER_ERROR" /></translation>
+<translation id="1006762388738991596"><ph name="MANAGER" /> bestuur MDR Browser</translation>
+<translation id="2882173109344517905">Voeg MDR Browser-profiel by</translation>
+<translation id="4447409407328223819">Meer oor Chrome-toetsweergawe</translation>
+<translation id="3301434841985579173">Voer jou wagfrase in om MDR Browser-data in jou Google-rekening te gebruik en te stoor</translation>
+<translation id="4493028449971051158">Aanskakelingfout: laat loop die installeerder as administrateur.</translation>
+<translation id="4501471624619070934">Installasie het misluk omdat toegang in hierdie land beperk is.</translation>
+<translation id="503112054478658818">Hierdie uitbreiding het nie privaatheidpraktyke gepubliseer nie, soos hoe dit data insamel en gebruik. MDR Browser beveel aan dat jy dit verwyder.</translation>
+<translation id="1757739158539396408">Welkom by MDR Browser; nuwe blaaiervenster is oopgemaak</translation>
+<translation id="322192317743646663">MDR Browser het toestemming nodig om jou omgewing te karteer en jou hande na te spoor</translation>
+<translation id="3658814715607415342">Jy het reeds in ’n ander MDR Browser-profiel as <ph name="USER_EMAIL_ADDRESS" /> aangemeld</translation>
+<translation id="6574428179951041348">MDR Browser laai bladsye vooraf wat blaai en soek vinniger maak. <ph name="BEGIN_LINK" />Kry meer inligting oor voorafgelaaide bladsye<ph name="END_LINK" /></translation>
+<translation id="4549180975214802957">Verbeter aanlyn veiligheid vir almal wanneer jy ’n werf aangee wat jy dink skadelik is.</translation>
+<translation id="8485859001201637411">MDR Browser het hierdie aflaai geblokkeer omdat jy Veiligblaai afgeskakel het en die lêer nie geverifieer kan word nie</translation>
+<translation id="102490036046070606">Probeer Google Lens met MDR Browser op jou foon</translation>
+<translation id="4594305310729380060">Na Wagwoordbestuurder op hierdie toestel</translation>
+<translation id="8280499656782147020">MDR Browser-programme</translation>
+<translation id="4598116752460667024">Soek enige proses op die lys.</translation>
+<translation id="4602691126289526388">Vra maklik vrae terwyl jy met Search blaai</translation>
+<translation id="1767893573208388575">Amper op datum! Herbegin MDR Browser om opdatering te voltooi.</translation>
+<translation id="6897131831939630033">Maak werwe met MDR Browser se V8-enjin vinniger, maar maak MDR Browser effens minder bestand teen aanvalle</translation>
+<translation id="1823081020718386632">Maak Search met MDR Browser oop</translation>
+<translation id="6796948664203193990">Deel ’n skermskoot van inhoud buite MDR Browser, soos ander apps of lêers</translation>
+<translation id="335555709419943217">MDR Browser-profiel</translation>
+<translation id="7212283635739427532">Waarskuwing: MDR Browser kan nie keer dat uitbreidings rekord hou van jou blaaigeskiedenis nie. Ontkies hierdie opsie om hierdie uitbreiding in Incognito-modus te deaktiveer.</translation>
+<translation id="7426475031302484643">As jy ook MDR Browser-gebruiksverslae deel, sluit daardie verslae die URL'e in wat jy besoek</translation>
+<translation id="4673710618874938871">Aangemeld as <ph name="USER_NAME" />, lidmaatskap. Maak die rekeningkieslys oop</translation>
+<translation id="3765435908332225348">Dit lyk of die profiel deur 'n ander MDR Browser-proses (<ph name="PROCESS_ID" />) op 'n ander rekenaar (<ph name="HOST_NAME" />) gebruik word. MDR Browser het jou profiel gesluit sodat dit nie gekorrupteer word nie. As jy seker is dat geen ander prosesse hierdie profiel gebruik nie, kan jy die profiel ontsluit en MDR Browser herbegin.</translation>
+<translation id="4680828127924988555">Kanselleer installering</translation>
+<translation id="3381330762675307939">Sommige van jou MDR Browser-data is nog nie in jou Google-rekening gestoor nie. Probeer om ’n paar minute te wag voordat jy afmeld. As jy nou afmeld, sal hierdie data uitgevee word.</translation>
+<translation id="1687660168246777811">Terwyl jy aangemeld is, kan jy jou wagwoorde en meer van jou Google-rekening in MDR Browser gebruik. <ph name="SHORTCUT" /> kan jou Google-dienste-instellings verander.</translation>
+<translation id="6684821366215134420">Iemand het voorheen op hierdie rekenaar as <ph name="ACCOUNT_EMAIL_LAST" /> by MDR Browser aangemeld. Skep asseblief 'n nuwe MDR Browser-gebruiker om jou inligting apart te hou.</translation>
+<translation id="4724676981607797757">Installasie het misluk as gevolg van ’n ongesteunde protokolfout.</translation>
+<translation id="2065467587095833265">Verlaat MDR Browser in elk geval?</translation>
+<translation id="6972919806696340123">'n Spesiale sekuriteitopdatering vir MDR Browser is sopas toegepas. Herbegin nou en ons sal jou oortjies teruglaai.</translation>
+<translation id="3456317363952172806">Jy het nie onlangs die webwerf besoek nie. MDR Browser het <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> en nog <ph name="COUNT" /> verwyder.</translation>
+<translation id="546199343847913327">Kry meer van jou gestoorde MDR Browser-inligting</translation>
+<translation id="6655337366131331908">As Gemini in MDR Browser oop is, bly die kantpaneel oop wanneer nuwe oortjies geskep word</translation>
+<translation id="479167709087336770">Dit gebruik dieselfde speltoetser wat in Google-soektog gebruik word. Teks wat jy in die blaaier tik, word na Google toe gestuur. Jy kan altyd hierdie gedrag in instellings verander.</translation>
+<translation id="1074062470043687655">Gebruik MDR Browser sonder 'n rekening</translation>
+<translation id="4723346246352070488">Inkomende reël vir MDR Browser om mDNS-verkeer toe te laat.</translation>
+<translation id="882115700940315531">Begin weer om &amp;MDR Browser op te dateer</translation>
+<translation id="4918086044614829423">Aanvaar</translation>
+<translation id="4918844574251943176">Prent is gekopieer</translation>
+<translation id="9028081038728158856">Meld aan by MDR Browser om jou leeslys en meer op al jou toestelle te kry</translation>
+<translation id="6624170372726963896">MDR Browser is in agtergrondmodus.</translation>
+<translation id="3357712412121675994">Klik om die MDR Browser-aanmeldingdialoog toe te maak</translation>
+<translation id="3163205996600552963">Met MDR Browser-profiele kan jy al jou MDR Browser-goed skei. Skep profiele vir vriende en familielede, of verdeel tussen werk en pret.</translation>
+<translation id="2867563665791530360">Jou rekening in MDR Browser</translation>
+<translation id="5088350632679445418">Begin nuwe gespreksdraad met Search</translation>
+<translation id="7694469628235884236">MDR Browser benodig toestemming om jou hande na te spoor</translation>
+<translation id="4412837887439157634">Jy het nie onlangs die webwerf besoek nie. MDR Browser het <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" />, <ph name="PERMISSION_3" /> verwyder.</translation>
+<translation id="9115225202280767855">Meld by MDR Browser aan</translation>
+<translation id="5174969993834422967">Jy blokkeer gewoonlik kennisgewings. Klik die kennisgewing-ikoon in die regter hoek van jou liggingbalk sodat dié werf jou in kennis kan stel.</translation>
+<translation id="5174983315706567306">Te min skyfspasie.</translation>
+<translation id="5184662919967270437">Dateer tans jou toestel op</translation>
+<translation id="4732881223548539328">MDR Browser-rekening vereis herstawing</translation>
+<translation id="5902606251666248063">Meld af uit MDR Browser</translation>
+<translation id="5234764350956374838">Verwerp</translation>
+<translation id="5248765037108226189">Jy kan Search in Chrome weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="1795718903437651329">Maak skakel in MDR Browser Inco&amp;gnito-venster oop</translation>
+<translation id="5251599664870628153">Die “Search-kantpaneel”-knoppie op die nutsbalk het ’n nuwe ikoon. Klik dit om vrae te vra terwyl jy met die Search-kantpaneel blaai.</translation>
+<translation id="5254294706894496832">Jy kan die Search-paneel vasspeld om vrae te vra terwyl jy blaai</translation>
+<translation id="3776585911507848288">Herbegin MDR Browser om jou veranderinge toe te pas</translation>
+<translation id="5328530575321866681">Kry die MDR Browser-app</translation>
+<translation id="5794779315189846589">MDR Browser sal jou waarsku voordat ’n werf met ’n onveilige verbinding gelaai word wanneer jy in Incognitomodus blaai</translation>
+<translation id="3759917131288367400">Soek met MDR Browser</translation>
+<translation id="4976530349758652279">MDR Browser-opdateerderdiens (intern)</translation>
+<translation id="8785702970435703454">Gebruik hulle saam met ander Gemini-kenmerke in MDR Browser</translation>
+<translation id="5346389065299425353">Voeg verskeie oortjies, lêers en nutsgoed by om dieper te soek</translation>
+<translation id="3297943073712945203">MDR Browser het ’n paar veiligheidsaanbevelings vir jou hersiening gekry</translation>
+<translation id="6578666477434983265">Ander MDR Browser-profiele</translation>
+<translation id="5368118228313795342">Ekstra kode: <ph name="EXTRA_CODE" />.</translation>
+<translation id="7326967894710846985">Sluit MDR Browser by Web- en Appaktiwiteit in om personalisering te kry</translation>
+<translation id="3695535096270971764">Maak Search met MDR Browser oop</translation>
+<translation id="2204145301767973622">Vind uit hoekom MDR Browser sommige lêers blokkeer</translation>
+<translation id="4003411774448482947">Dateer MDR Browser tans op (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1649031167759865033"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou uitbreidings en meer op al jou toestelle kry.</translation>
+<translation id="4125335347095960128">Laat MDR Browser-aanmelding toe</translation>
+<translation id="8676776310883036707">Verwyder van MDR Browser af</translation>
+<translation id="4622639926532827347">Verminder werkverrigting, maar maak MDR Browser meer bestand teen aanvalle</translation>
+<translation id="6702144393897379516">Stel MDR Browser as jou verstekblaaier</translation>
+<translation id="6438541570702665986">Wys Soek met MDR Browser in die Windows-taakbalk en skakel kortpadsleutel aan</translation>
+<translation id="8845497761144586215"><ph name="PAGE_TITLE" /> – MDR Browser Beta</translation>
+<translation id="8984634863268793461">{NUM_TABS,plural, =1{MDR Browser beveel aan dat jy die oortjie wat jou blaaier stadig maak, onderbreek}other{MDR Browser beveel aan dat jy die oortjies wat jou blaaier stadig maak, onderbreek}}</translation>
+<translation id="6536080860521889956">MDR Browser sal dalk nie reg werk nie omdat dit nie meer in hierdie Linux-uitreiking gesteun word nie</translation>
+<translation id="5447409524894069858">MDR Browser het hierdie aflaai geblokkeer omdat die lêer jou persoonlike en sosialenetwerkrekeninge kan beskadig</translation>
+<translation id="5029881908017935689">MDR Browser probeer tans om wagwoorde te wysig. Tik jou Windows-wagwoord in om dit toe te laat.</translation>
+<translation id="550687958592841318">{NUM_TABS,plural, =1{Ontdeel oortjie met Search}other{Ontdeel # oortjies met Search}}</translation>
+<translation id="5524890928877629608">boonste linkerhoek van soekgebied: links <ph name="LEFT" />%, bo <ph name="TOP" />%</translation>
+<translation id="1021244590469317317">Maak PDF's in MDR Browser oop</translation>
+<translation id="5557035028197464376">Search in Chrome is op nutsbalk vasgespeld!</translation>
+<translation id="4807424000515955653">MDR Browser skakel vir sekuriteitredes JavaScript-optimering af wanneer jy ’n werf vir die eerste keer besoek.
+
+Probeer om optimering toe te laat as hierdie bladsy nie werk soos verwag nie.</translation>
+<translation id="4637588204431169008">Wys Gemini in MDR Browser in Mac-kieslysbalk en skakel kortpadsleutel aan</translation>
+<translation id="352389859914127594"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou gestoorde inligting en meer van <ph name="DEVICE" /> af kry.</translation>
+<translation id="5579324208890605088">Aanskakelingfout: laat loop die installeerder as ’n gereelde gebruiker, nie as administrateur nie.</translation>
+<translation id="8794410605212679232">Gebruik MDR Browser by verstek en speld dit vas</translation>
+<translation id="5595526984151073167">{NUM_TABS,plural, =1{Deel oortjie met Search}other{Deel # oortjies met Search}}</translation>
+<translation id="6279788907018529399">{COUNT,plural, =1{Jou admin vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. Jou geïsoleerde venster sal nie weer oopmaak nie.}other{Jou admin vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. Jou # geïsoleerde vensters sal nie weer oopmaak nie.}}</translation>
+<translation id="5596627076506792578">Meer opsies</translation>
+<translation id="3887521020527023889">Jy mis nuwe kenmerke en sekuriteitoplossings. Gebruik jou pakketbestuurder om MDR Browser op te dateer.</translation>
+<translation id="5608863008645990586">Skakel oor na Gemini Enterprise wat deur <ph name="DOMAIN" /> bestuur word</translation>
+<translation id="8300809804474321524">’n <ph name="IMPORTANT_UPDATE" /> is gereed. Jy kan nou herbegin, of MDR Browser stel om op te dateer die volgende keer wanneer jou skerm aan en ongebruik bly vir <ph name="IDLE_DURATION" />.</translation>
+<translation id="2348199970862031834">{0,plural, =0{'n MDR Browser-opdatering is beskikbaar}=1{'n MDR Browser-opdatering is beskikbaar}other{'n MDR Browser-opdatering is al # dae lank beskikbaar}}</translation>
+<translation id="983760886331266267">Vee altyd werfdata op jou toestel uit wanneer jy MDR Browser toemaak</translation>
+<translation id="8320686815188409410">Herbegin MDR Browser asseblief nou</translation>
+<translation id="4145036144870790810">Jy het Windows 10-weergawe 1809 of nuwer nodig om in die toekoms MDR Browser-opdaterings te kry. Hierdie rekenaar gebruik ’n ouer weergawe van Windows 10.</translation>
+<translation id="5669863904928111203">ChromeOS is verouderd</translation>
+<translation id="5690427481109656848">Google LLC</translation>
+<translation id="1597611097596363174">Wys MDR Browser in hierdie taal</translation>
+<translation id="569897634095159764">Kon nie aan die internet koppel nie. Instaanbediener vereis stawing.</translation>
+<translation id="3611437007936303173">Werwe en MDR Browser kan KI wat direk op jou toestel loop, gebruik vir kenmerke soos opsommings, proeflees, onderskrifte en meer. Dit is apart van Gemini in MDR Browser. <ph name="BEGIN_LINK" />Kry meer inligting oor KI op jou toestel<ph name="END_LINK" /></translation>
+<translation id="5762954990778294910">Jy kan die Search-paneel weer vanaf die “Search-paneel”-knoppie op die nutsbalk oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="8024214579254262509">MDR Browser maak geheue uit onaktiewe oortjies beskikbaar. Dit gee aktiewe oortjies en ander apps meer rekenaarhulpbronne en hou MDR Browser vinnig. Jou onaktiewe oortjies word outomaties weer aktief wanneer jy na hulle toe teruggaan. <ph name="BEGIN_LINK" />Kry meer inligting oor Geheuebespaarder<ph name="END_LINK" /></translation>
+<translation id="5450491565151149617"><ph name="SETTINGS_LINK" /> die MDR Browser-data in jou rekening indien jy jou wagfrase vergeet het of hierdie instelling wil verander</translation>
+<translation id="5446592011018791035">Hou jou wagwoorde, boekmerke en geskiedenis perfek gesinkroniseer op alle toestelle deur MDR Browser as jou verstekblaaier te stel.</translation>
+<translation id="5809516625706423866">Kon nie aan die internet koppel nie. HTTP 401 ongemagtig. Gaan asseblief jou proxy-opstelling na.</translation>
+<translation id="6916518169255602599">Maak werwe vinniger met MDR Browser se V8-enjin, maar maak MDR Browser effens minder bestand teen aanvalle. Hierdie instelling is af.</translation>
+<translation id="2755931993508597368">Dateer MDR Browser op om MDR Browser-data in jou Google-rekening te gebruik en te stoor</translation>
+<translation id="5824893331272123205">Kon nie hierdie paneel laai nie, probeer weer</translation>
+<translation id="5840880340010374616">Maak Search-paneel toe</translation>
+<translation id="1285727082955518791">Welkom by MDR Browser</translation>
+<translation id="5871205389137001634">Klik om uit Prentsoektog te gaan</translation>
+<translation id="923644507698181077">MDR Browser het bevind dat hierdie items wanware bevat:</translation>
+<translation id="8635087044761476091">MDR Browser kontroleer gereeld om seker te maak jou blaaier het die veiligste instellings. Ons sal jou laat weet as jy enigiets moet nagaan.</translation>
+<translation id="5895138241574237353">Herbegin</translation>
+<translation id="3296543970393848202">Gemini Enterprise in MDR Browser</translation>
+<translation id="6036443005134451447">Om kenmerke soos swendelbespeuring aan te dryf, kan MDR Browser KI-modelle gebruik wat direk op jou toestel loop. Wanneer dit af is, sal hierdie kenmerke dalk nie werk nie. <ph name="BEGIN_LINK" />Kry meer inligting oor KI op jou toestel<ph name="END_LINK" /></translation>
+<translation id="5903106910045431592"><ph name="PAGE_TITLE" /> – Netwerkaanmelding</translation>
+<translation id="5906655207909574370">Amper op datum! Herbegin jou toestel om opdatering te voltooi.</translation>
+<translation id="5924017743176219022">Koppel tans aan die internet …</translation>
+<translation id="5941711191222866238">Maak kleiner</translation>
+<translation id="7726557317006748594">Maak MDR Browser joune</translation>
+<translation id="3251536219516558689">Jy kan altyd jou rekening in MDR Browser vanaf hierdie kieslys bestuur.</translation>
+<translation id="5960071705175224773">Jou instellings is deur ’n onbekende app verander</translation>
+<translation id="4247992172616738890">{COUNT,plural, =1{Jou organisasie maak MDR Browser outomaties toe nadat dit 1 minuut lank nie gebruik is nie.}other{Jou organisasie maak MDR Browser outomaties toe nadat dit # minute lank nie gebruik is nie.}}</translation>
+<translation id="5990360079535151574">Jy kan vanaf die “Kontekstuele Take”-knoppie op die nutsbalk Kontekstuele Take heropen om vrae te vra terwyl jy blaai</translation>
+<translation id="5996342273201332056">Jy kan die Search-kantpaneel vasspeld om vrae te vra terwyl jy blaai</translation>
+<translation id="6009821354356307391">Vra vir ’n opvolg</translation>
+<translation id="6040143037577758943">Maak toe</translation>
+<translation id="2862392938164503900">Laat MDR Browser toestemmings van werwe verwyder wat jy nie onlangs besoek het nie om jou data te beskerm. Stop nie kennisgewings nie.</translation>
+<translation id="1551638000447709078">&amp;Maak in MDR Browser oop</translation>
+<translation id="6069027071882229820">Kopieer as prent</translation>
+<translation id="1298900054569122106"><ph name="EXTENSION_NAME" /> is by MDR Browser gevoeg</translation>
+<translation id="6076631285161795690">Jy kan Search in Chrome vanaf die “Search in Chrome”-knoppie op die nutsbalk weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="6090632163254655665">Maak Search-kantpaneel weer oop</translation>
+<translation id="2957574633366841632">Pasmaak en beheer MDR Browser. Opdatering is beskikbaar.</translation>
+<translation id="9177226433421506717">Aan • MDR Browser kan nie verifieer waarvandaan hierdie uitbreiding kom nie</translation>
+<translation id="1499777371593925736">Jou rekening in MDR Browser</translation>
+<translation id="6114975763361458436">Maak Soek in kantpaneel toe</translation>
+<translation id="3563855669210670892">Laat uitbreiding toe om toegangversoeke op die MDR Browser-nutsbalk te wys</translation>
+<translation id="2557490700671951567"><ph name="FILE_NAME" /> is gevaarlik en daarom het MDR Browser dit geblokkeer.</translation>
+<translation id="3382329128924824037">MDR Browser gaan binnekort toemaak en data uitvee</translation>
+<translation id="4498447928743664554">Jy kan hier tussen MDR Browser-profiele wissel</translation>
+<translation id="8542687028580250856">As jy webkoekies toelaat, kan MDR Browser hulle met vooraflaai gebruik</translation>
+<translation id="6165508094623778733">Kom meer te wete</translation>
+<translation id="2495656044333814094">Vee die MDR Browser-data in jou rekening uit</translation>
+<translation id="1134409530990669747">Hierdie lêer kan gevaarlik wees<ph name="LINE_BREAK" />MDR Browser kan hierdie aflaai vir jou nagaan as jy die wagwoord verskaf. Inligting oor die lêer word na Google Veiligblaai gestuur, maar die lêerinhoud en wagwoord bly op jou toestel.</translation>
+<translation id="6182736845697986886">Installering het misluk as gevolg van ’n interne opdateringbedienerfout.</translation>
+<translation id="8470513115801560865">Maak seker dat jy by MDR Browser aangemeld is op jou <ph name="TARGET_DEVICE_NAME" /> en probeer dan weer stuur.</translation>
+<translation id="1716912148125670157">Soek en vra vrae van enige plek af, selfs al is MDR Browser geminimeer. Laat MDR Browser toe om op die agtergrond te loop.</translation>
+<translation id="6210269448287455102">Maak Soek weer in kantpaneel oop</translation>
+<translation id="2208630301808872483">Hierdie rekenaar het reeds 'n meer onlangse weergawe van MDR Browser. As die sagteware nie werk nie, deïnstalleer MDR Browser en probeer weer.</translation>
+<translation id="4001988066156084860">{0,plural, =0{MDR Browser sal nou herbegin}=1{MDR Browser sal oor 1 sekonde herbegin}other{MDR Browser sal oor # sekondes herbegin}}</translation>
+<translation id="7918499345820270755">MDR Browser sal opdateer wanneer jou skerm ongebruik is</translation>
+<translation id="9042200557682389945">Vergelyk URL'e met 'n lys onveilige werwe wat in MDR Browser geberg word</translation>
+<translation id="1857801635321867334">Maak MDR Browser die verstekblaaier</translation>
+<translation id="6248988683584659830">Soekinstellings</translation>
+<translation id="5768573369106274863">MDR Browser laai hierdie KI-modelle outomaties af en dateer hulle op</translation>
+<translation id="7202322024822237113">Meld by MDR Browser af?</translation>
+<translation id="703907233149076370">Hierdie oortjies gebruik ekstra hulpbronne. Om jou prestasie te verbeter, laat MDR Browser hulle onaktief maak.</translation>
+<translation id="1300170359476082780">Pasmaak jou MDR Browser-profiel</translation>
+<translation id="2689165476398401510">Gee jou MDR Browser-profiel 'n naam</translation>
+<translation id="70244753876328373">’n Uitbreiding wil hê dat jy by MDR Browser moet aanmeld</translation>
+<translation id="5051215950151668768"><ph name="FILE_NAME" /> kan gevaarlik wees en daarom het MDR Browser dit geblokkeer.</translation>
+<translation id="7016591061930994904">MDR Browser gebruik tans jou kamera.</translation>
+<translation id="4376551080175541365">'n Ander handeling in MDR Browser vind tans plaas. Probeer asseblief later weer.</translation>
+<translation id="1352812802191143512">Kry maklik toegang tot die kenmerke wat jy ken, van hou en vertrou deur MDR Browser as jou verstekblaaier te stel.</translation>
+<translation id="3626674256610131087">MDR Browser-kortpad</translation>
+<translation id="6980615641538401805">MDR Browser het hierdie aflaai geblokkeer omdat die lêer nie algemeen afgelaai word nie en dit gevaarlik kan wees</translation>
+<translation id="4834196391805871040">Is jy seker jy wil MDR Browser deïnstalleer?</translation>
+<translation id="6375219077595103062">Voeg ’n kortpad na Wagwoordbestuurder by</translation>
+<translation id="2904964033495792743">Meld aan by MDR Browser as <ph name="EMAIL" /> om voort te gaan. Dit maak seker dat jy jou organisasie se beleide het.</translation>
+<translation id="4948733072560162079">MDR Browser-logo binne ’n rekenaarskerm.</translation>
+<translation id="5240687994479642691">MDR Browser is 'n webblaaier wat webbladsye en programme blitsvinning laat loop. Dis vinnig, stabiel en maklik om te gebruik. Blaai veiliger deur die web met beskerming teen wanware en uitvissing wat by MDR Browser ingebou is.</translation>
+<translation id="5165949701568372277">MDR Browser loop vinniger en kenmerke wat JavaScript gebruik, behoort volgens ontwerp te werk</translation>
+<translation id="6434631832954028336">Maak Search-paneel weer oop</translation>
+<translation id="6436260184216827876">Prentsoektog is nie beskikbaar nie. Probeer later weer.</translation>
+<translation id="6436991218539695041">Nuwe ikoon, dieselfde kortpad: Klik om vrae te vra terwyl jy met Search in Chrome blaai.</translation>
+<translation id="6442900851116057561">Herbegin Chromium-bedryfstelsel</translation>
+<translation id="1453515997716216224">MDR Browser laai selfs nog meer bladsye wat jy moontlik sal besoek vooraf, sodat hulle vinniger laai wanneer jy hulle wel besoek.</translation>
+<translation id="6771314673300186309">Laai MDR Browser op jou foon af om pryse na te spoor en opletberigte te kry wanneer die prys op enige werf daal</translation>
+<translation id="7775116937250217541">Af • MDR Browser kan nie verifieer waarvandaan hierdie uitbreiding kom nie</translation>
+<translation id="6496182030641285145">Welkom by MDR Browser-profiele</translation>
+<translation id="7473903236736486137">Jy sal ’n porboodskap sien om oortjiegroepe te gebruik wanneer jy volgende keer MDR Browser op jou <ph name="DEVICE_TYPE" /> oopmaak.</translation>
+<translation id="5005785708011800148">Verwyder rekening uit MDR Browser</translation>
+<translation id="6475125381371849386">Begin nuwe gespreksdraad met Search</translation>
+<translation id="8306683386966109843">Dit beheer ook watter bladsy gewys word wanneer jy MDR Browser begin.</translation>
+<translation id="7400108255514476582">Deïnstalleer MDR Browser</translation>
+<translation id="8608421510168550599">Kortpaaie maak in MDR Browser oop</translation>
+<translation id="6534946732446042463">Jy kan die Search-kantpaneel weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="5053026793939249807">Jou organisasie maak MDR Browser toe wanneer dit <ph name="TIMEOUT_DURATION" /> lank nie gebruik is nie. Blaaierdata is uitgevee. Dit kan geskiedenis, outovul en aflaaie insluit.</translation>
+<translation id="6556755379298048869">Soek met ’n kortpadsleutel.</translation>
+<translation id="6021977453281506852">Kom meer te wete oor <ph name="BEGIN_LINK" />hoe MDR Browser jou data privaat hou<ph name="END_LINK" /></translation>
+<translation id="2332704071321796726">Veranderinge aan hierdie instelling sal toegepas word sodra MDR Browser herbegin.</translation>
+<translation id="4800269016600789006">Bestuur jou uitbreidings deur Uitbreidings in die MDR Browser-hoofkieslys te klik.</translation>
+<translation id="6393793264476959215">Jy kan oorskakel om wagwoorde van ’n ander MDR Browser-profiel af te sien</translation>
+<translation id="9138346227200750912">MDR Browser stuur die teks wat jy in teksvelde intik na Google toe om spelfoute reg te maak</translation>
+<translation id="2036889132506339635">Gaan na MDR Browser se kennisgewinginstellings</translation>
+<translation id="6600016381025017075">Soek na enigiets op hierdie bladsy</translation>
+<translation id="266420772504160836">Jou veranderinge sal in werking tree wanneer jy MDR Browser weer herbegin.</translation>
+<translation id="6614182654067789793">{NUM_TABS,plural, =1{Deel oortjie met Search}other{Deel # oortjies met Search}}</translation>
+<translation id="2565448142926846948">Jy sal ’n porboodskap sien om MDR Browser se beste veiligheidkenmerke te kry wanneer jy volgende keer MDR Browser op jou <ph name="DEVICE_TYPE" /> oopmaak.</translation>
+<translation id="41796698353533786">MDR Browser begin nou wanneer Windows begin sodat jy dadelik kan begin blaai. Jy kan dit in instellings afskakel.</translation>
+<translation id="6644846457769259194">Dateer tans jou toestel op (<ph name="PROGRESS_PERCENT" />)</translation>
+<translation id="1823718559517775382">MDR Browser het kameratoestemming nodig om 'n 3D-kaart van jou omgewing te skep</translation>
+<translation id="3806775198983416868">As jy jou boekmerke ook in jou Google-rekening stoor, kan jy produkpryse in MDR Browser naspoor en kennisgewings kry wanneer die prys daal</translation>
+<translation id="6676384891291319759">Gaan by die internet in</translation>
+<translation id="8825545059166857076">Verwyder hierdie app se data uit MDR Browser</translation>
+<translation id="4815583527890844184">MDR Browser het mikrofoontoestemming vir hierdie werf nodig</translation>
+<translation id="6712881677154121168">Aflaaifout: <ph name="DOWNLOAD_ERROR" />.</translation>
+<translation id="3201242169545035657">Jou profiel kan nie gebruik word nie want dit is van 'n nuwer weergawe van MDR Browser af.
+
+Sommige kenmerke sal dalk nie beskikbaar wees nie. Spesifiseer 'n ander profielgids of gebruik 'n nuwer weergawe van MDR Browser.</translation>
+<translation id="1384458942799108215">Sluit MDR Browser by Web- en Appaktiwiteit en gekoppelde Google-dienste in om personalisering en ander kenmerke te kry</translation>
+<translation id="7152861318058416438">MDR Browser is reeds vir alle gebruikers op jou rekenaar geïnstalleer.</translation>
+<translation id="6737759643107005803">Skakel terug na Gemini wat nie deur <ph name="DOMAIN" /> bestuur word nie</translation>
+<translation id="7754918748723889647">Meld aan by MDR Browser om jou boekmerke en meer op al jou toestelle te kry. Hierdie boekmerk sal in jou Google-rekening gestoor word nadat jy aangemeld het.</translation>
+<translation id="674891594898436429">Maak aktiewe soektog in hierdie oortjie toe</translation>
+<translation id="3881878251676500087">Maak werwe vinniger met MDR Browser se V8-enjin, maar maak MDR Browser effens minder bestand teen aanvalle. Hierdie instelling is aan.</translation>
+<translation id="2843791542511081703">{count,plural, =1{Sommige van jou MDR Browser-data is nog nie in jou Google-rekening gestoor nie. Probeer om ’n paar minute te wag voordat jy afmeld. As jy nou afmeld, sal hierdie data (1 item) uitgevee word.}other{Sommige van jou MDR Browser-data is nog nie in jou Google-rekening gestoor nie. Probeer om ’n paar minute te wag voordat jy afmeld. As jy nou afmeld, sal hierdie data ({count} items) uitgevee word.}}</translation>
+<translation id="6804256634866838775">Maak aktiewe soektog toe</translation>
+<translation id="6818170431027022139"><ph name="USER_NAME_OR_EMAIL" />. Lidmaatskap.</translation>
+<translation id="6831043979455480757">Vertaal</translation>
+<translation id="684888714667046800">Kan nie aan die internet koppel nie. As jy ’n brandmuur gebruik, moet jy seker maak dat <ph name="PRODUCT_EXE_NAME" /> op die toelaatlys is.</translation>
+<translation id="8056203596858693871">MDR Browser – <ph name="PAGE_TITLE" /></translation>
+<translation id="6859580922007887573">Oortjie om voort te gaan</translation>
+<translation id="6862030660799253820">Soek hierdie prent met Prentsoektog</translation>
+<translation id="6869568587896659271">Maklike toegang tot webwerwe onder die adresbalk</translation>
+<translation id="3991455682254668458">MDR Browser het bevind dat "<ph name="EXTENSION_NAME" />" wanware bevat</translation>
+<translation id="6877155553248388166">onderste regterhoek van soekgebied: regs <ph name="RIGHT" />%, onder <ph name="BOTTOM" />%</translation>
+<translation id="6896758677409633944">Kopieer</translation>
+<translation id="6898028264630240901">Jy kan Kontekstuele Take vasspeld om vrae te vra terwyl jy blaai</translation>
+<translation id="3374794718328124640">Stel MDR Browser as jou verstekblaaier en speld dit aan jou taakbalk vas</translation>
+<translation id="409983070043540694">&amp;Bestuur MDR Browser-profiele</translation>
+<translation id="3358242393260110339">Hierdie handeling sal:
+          <ph name="LINE_BREAKS" />
+            • Jou afskopbladsy, Nuwe Oortjie-bladsy, soekenjin en vasgespelde oortjies terugstel
+            <ph name="LINE_BREAK" />
+            • Uitbreidings deaktiveer
+            <ph name="LINE_BREAK" />
+            • Webkoekies en ander tydelike werfdata uitvee
+            <ph name="LINE_BREAK" />
+            • MDR Browser-kortpaaie terugstel
+            <ph name="LINE_BREAKS" />
+            Boekmerke, geskiedenis en gestoorde wagwoorde sal nie geraak word nie.</translation>
+<translation id="6910835500531437823">Jy het MDR Browser se limiet van <ph name="BOOKMARK_LIMIT" /> boekmerke bereik, en daarom is sommige van jou boekmerke nog nie in jou Google-rekening gestoor nie.
+
+Nuwe boekmerke kan nie in jou rekening gestoor word totdat jy sommige uitvee nie. As jy nou afmeld, sal ongestoorde boekmerke uitgevee word.</translation>
+<translation id="3793848831832738082">Maak skakel in 'n incognitovenster in MDR Browser oop</translation>
+<translation id="6965382102122355670">OK</translation>
+<translation id="8815808393623266036">Voer jou wagfrase in om MDR Browser-data in jou rekening, <ph name="ACCOUNT_EMAIL" />, te gebruik en te stoor</translation>
+<translation id="7011190694940573312">Installering het misluk omdat hierdie weergawe van die bedryfstelsel nie gesteun word nie.</translation>
+<translation id="7024536598735240744">Uitpakfout: <ph name="UNPACK_ERROR" />.</translation>
+<translation id="6259365131475079118">{COUNT,plural, =1{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. Jou geïsoleerde venster sal nie weer oopmaak nie.}other{Gevorderde Beskerming vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. Jou # geïsoleerde vensters sal nie weer oopmaak nie.}}</translation>
+<translation id="8763384018958982175">Maak MDR Browser jou eie</translation>
+<translation id="7047386856539490735">Is hierdie resultate nuttig?</translation>
+<translation id="7056949952597412593">Jy kan Search in die kantpaneel vanaf die “Search in die kantpaneel”-knoppie op die nutsbalk weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="9120026431281615359">Dateer MDR Browser op</translation>
+<translation id="6527345426867670744">As 'n prent nie 'n nuttige beskrywing het nie, sal MDR Browser probeer om een vir jou te verskaf. Prente word na Google toe gestuur om beskrywings te skep.</translation>
+<translation id="7141270731789036260">Pasmaak Chrome-toetsweergawe</translation>
+<translation id="6950046614049103707">Jy kan MDR Browser enige tyd gebruik wanneer jy op skakels in boodskappe, dokumente en ander apps klik</translation>
+<translation id="7201444137290641305">Verwyder <ph name="EXTENSION_NAME" /> uit MDR Browser</translation>
+<translation id="885121540385308500">Jou organisasie vee MDR Browser-data uit wanneer dit <ph name="TIMEOUT_DURATION" /> lank nie gebruik is nie. Dit kan geskiedenis, outovul en aflaaie insluit.</translation>
+<translation id="4187119701618292487">MDR Browser het kameratoestemming vir hierdie werf nodig</translation>
+<translation id="6711616102273631619">Kon nie MDR Browser begin nie. Probeer weer.</translation>
+<translation id="6912734644629098761">Vra enigiets, net waar jy is, met Gemini in MDR Browser</translation>
+<translation id="4398559469754379684">Hou MDR Browser in jou dok om enige tyd vinnig daarby uit te kom</translation>
+<translation id="4751865345409578806">Gebruik MDR Browser enige tyd wanneer jy op skakels in boodskappe, dokumente en ander apps klik</translation>
+<translation id="7216228761061470870">Wanneer jy Prentsoektog gebruik, word die bladsytitel, URL en inhoud, insluitend PDF’s, na die bediener toe gestuur</translation>
+<translation id="2014887417082704568">Taakbestuurder – MDR Browser</translation>
+<translation id="5528984294504350901"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou gestoorde inligting en meer op al jou toestelle kry.</translation>
+<translation id="1667400521161666066">Begin dadelik blaai: MDR Browser kan nou begin wanneer Windows begin.</translation>
+<translation id="7274695763216404502">Vasgespeld! Probeer Prentsoektog weer van die nutsbalk af</translation>
+<translation id="7288567540154601580">Oortjies en uitbreidings</translation>
+<translation id="8454225745758834336">{NUM_EXTENSIONS,plural, =1{MDR Browser beveel aan dat jy dit verwyder}other{MDR Browser beveel aan dat jy hulle verwyder}}</translation>
+<translation id="7746803690592806886">Maak Stelselinstellings oop en laat “Slegs stelseloudio-opname” vir MDR Browser toe om stelseloudio te deel. Jy sal dan MDR Browser moet herbegin.</translation>
+<translation id="7299899569525778554">Soek vanaf rekenaar</translation>
+<translation id="4365389108252583299">Dateer tans MDR Browser op</translation>
+<translation id="2357749803247888217">Jou voorkeurelêer is korrup of ongeldig.
+
+MDR Browser kan nie jou instellings herwin nie.</translation>
+<translation id="7324051657739063017">Jy kan Kontekstuele Take heropen om vrae te vra terwyl jy blaai</translation>
+<translation id="7294797017530627416">Net iemand met jou wagfrase kan jou geënkripteerde data lees. Die wagfrase word nie na Google toe gestuur of deur Google geberg nie. Jy sal <ph name="BEGIN_LINK" />die MDR Browser-data in jou rekening moet uitvee<ph name="END_LINK" /> indien jy jou wagfrase vergeet of hierdie instelling wil verander.</translation>
+<translation id="6156692691122241121">Jou stelseladministrateur het MDR Browser opgestel om <ph name="ALTERNATIVE_BROWSER_NAME" /> oop te maak om by <ph name="TARGET_URL_HOSTNAME" /> in te gaan.</translation>
+<translation id="7352651011704765696">Iets het verkeerd geloop</translation>
+<translation id="3822601242289330948">Jy het macOS 13 of nuwer nodig om in die toekoms MDR Browser-opdaterings te kry. Hierdie rekenaar gebruik macOS 12.</translation>
+<translation id="4891801662909506178">Jy het nie onlangs die webwerf besoek nie. MDR Browser het <ph name="PERMISSION_1" />, <ph name="PERMISSION_2" /> verwyder.</translation>
+<translation id="73786666777299047">Maak Chrome Webwinkel oop</translation>
+<translation id="5692263217831920926">Wys Gemini in MDR Browser in die stelsellaai</translation>
+<translation id="7401687852903179959">Soek hierdie video met prentsoektog</translation>
+<translation id="4473785728078388521">MDR Browser is nou jou verstekblaaier</translation>
+<translation id="6750201704489432283">Gaan voort waar jy opgehou het: MDR Browser stel elke keer as jy herbegin, jou oortjies terug. Om dit af te skakel, gaan na</translation>
+<translation id="7034163284602815540">Voer wagwoorde na MDR Browser in</translation>
+<translation id="4651745875476148695">1. Klik <ph name="BUTTON_LABEL" /> hier onder
+2. Klik <ph name="BUTTON_2" /> in jou Windows-instellings
+3. Klik <ph name="BUTTON_3" /> in die Windows-kennisgewing om MDR Browser vir kitstoegang op jou taakbalk vas te speld</translation>
+<translation id="1024426660960624575"><ph name="PAGE_TITLE" /> – MDR Browser Dev</translation>
+<translation id="7450541714075000668">Teks gekopieer</translation>
+<translation id="2487167405026793260">Jy moet vir MDR Browser toegang in <ph name="BEGIN_LINK" />stelselinstellings<ph name="END_LINK" /> gee om jou mikrofoon te gebruik</translation>
+<translation id="7772223000937231493">Jy het Windows 10 of nuwer nodig om in die toekoms MDR Browser-opdaterings te kry. Hierdie rekenaar gebruik Windows 7.</translation>
+<translation id="2621394554319476216">Herbegin MDR Browser?</translation>
+<translation id="4663504609759561980">Kan nie dieselfde MDR Browser-weergawe installeer wat tans gebruik word nie. Maak MDR Browser asseblief toe en probeer weer.</translation>
+<translation id="6909377318769132928">Werwe sal waarskynlik werk soos verwag. Jy sal by die meeste werwe afgemeld word wanneer jy alle MDR Browser-vensters toemaak, behalwe jou Google-rekening as jy by MDR Browser aangemeld is.</translation>
+<translation id="7527373353833064142">Jy kan die Search-paneel weer oopmaak om vrae te vra terwyl jy blaai</translation>
+<translation id="929724231348480917">{0,plural, =1{MDR Browser sal oor 1 minuut herbegin}other{MDR Browser sal oor # minute herbegin}}</translation>
+<translation id="6105361195836492204">Laat MDR Browser toestemmings van werwe verwyder wat jy nie onlangs besoek het nie om jou data te beskerm.</translation>
+<translation id="7582826101081069259">Maak Search in Chrome weer oop</translation>
+<translation id="5677580192539590993">Begin MDR Browser outomaties om dadelik te begin blaai.</translation>
+<translation id="7583399374488819119"><ph name="COMPANY_NAME" />-installeerder</translation>
+<translation id="7583487342282700781">Nuwe ikoon, dieselfde kortpad: Klik om vrae te vra terwyl jy met die Search-kantpaneel blaai.</translation>
+<translation id="7603292664535326725">Sukses! Jy kan nou maklik vrae vra terwyl jy met Search-kantpaneel blaai</translation>
+<translation id="3679789249551543234">MDR Browser gebruik tans jou kamera en mikrofoon.</translation>
+<translation id="3544387803568155123">Jy het nou meer kenmerke beskikbaar in MDR Browser</translation>
+<translation id="7624307931717240213">Ons gebruik inligting om hierdie diens te verbeter. Sien privaatheidsbeleid en diensbepalings.</translation>
+<translation id="7649070708921625228">Hulp</translation>
+<translation id="3065918682458438728">Kry die MDR Browser-app</translation>
+<translation id="7658239707568436148">Kanselleer</translation>
+<translation id="8493323161032639585">MDR Browser is nie jou verstekblaaier nie</translation>
+<translation id="8711148424413201760">Sinkroniseer en personaliseer MDR Browser op al jou toestelle</translation>
+<translation id="3601789857276847830">MDR Browser-opdatering</translation>
+<translation id="7041555827955833506">Jou werk is veilig op MDR Browser</translation>
+<translation id="7716950018788545737">Taak(take) het geëindig.</translation>
+<translation id="77283119132245232">Verskaf stelselnasporingdienste vir <ph name="BROWSER_NAME" />. As hierdie diens gedeaktiveer is, sal prestasiespore wat deur die blaaier geskep word, nie stelselwye gevalle soos kontekswisseling en gespreksdraadgevalle wat gereed is, insluit nie.</translation>
+<translation id="4039967630031092954">Dit sal jou blaaierdata op hierdie toestel uitvee. Meld as <ph name="USER_EMAIL" /> by MDR Browser aan om jou data later op te haal.</translation>
+<translation id="7747138024166251722">Die installeerder kon nie 'n tydelike gids skep nie. Gaan asseblief na vir beskikbare skyfspasie en toestemming om sagteware te installeer.</translation>
+<translation id="7429838056144769672">Stel terug na verstek-MDR Browser</translation>
+<translation id="8077296542467137492">Jou organisasie sal sekere inligting kan bekyk of bestuur om jou werk op MDR Browser te beveilig wanneer jy by MDR Browser aangemeld is.</translation>
+<translation id="2299642642431535279">Stel MDR Browser as verstek en speld dit aan taakbalk vas</translation>
+<translation id="218059025130615510">Maak MDR Browser vinniger</translation>
+<translation id="6257851267433486323"><ph name="PAGE_TITLE" /> – MDR Browser Canary</translation>
+<translation id="8126615972119104465">Maak dit moeiliker vir mense met toegang tot jou internetverkeer om te sien watter werwe jy besoek. MDR Browser gebruik ’n veilige verbinding om ’n webwerf se IP-adres in die DNS (domeinnaamstelsel) op te soek.</translation>
+<translation id="7810005234485217901">Jy kan Prentsoektog vir vinnige toegang vasspeld</translation>
+<translation id="6733995334056440454">{COUNT,plural, =1{’n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin. ’n Incognito- of geïsoleerde venster is oop. Dit sal nie weer oopmaak nadat jy herbegin het nie.}other{’n Nuwe opdatering vir MDR Browser is beskikbaar en sal toegepas word sodra jy herbegin. # Incognito- en geïsoleerde vensters is in alle profiele oop. Hulle sal nie weer oopmaak nadat jy herbegin het nie.}}</translation>
+<translation id="2711815178929807079">Kies wat om met MDR Browser te deel</translation>
+<translation id="7042547299938468225">'n MDR Browser-profiel met hierdie rekening bestaan reeds op hierdie toestel</translation>
+<translation id="7845233973568007926">Dankie dat jy geïnstalleer het. Jy moet jou rekenaar herbegin voordat jy <ph name="BUNDLE_NAME" /> gebruik.</translation>
+<translation id="4474125376530970031">Jou soekenjin is van buite MDR Browser af verander. MDR Browser het dit na die oorspronklike verstek teruggestel om jou te beskerm. <ph name="LEARN_MORE_LINK" /></translation>
+<translation id="6130552322943775714">Pasmaak MDR Browser om dit ’n nuwe voorkoms te gee</translation>
+<translation id="887173923547940699">Wanneer jy iets in die adresbalk of soekkassie tik, stuur MDR Browser wat jy tik na jou versteksoekenjin toe om beter voorstelle te kry. Dit is af in Incognito.</translation>
+<translation id="6309706589701930303">MDR Browser kon nie na die nuutste weergawe opdateer nie en daarom het jy nie nuwe kenmerke en sekuriteitregstellings nie.</translation>
+<translation id="7154970008175314888"><ph name="BEGIN_LINK" />Vee die MDR Browser-data in jou rekening uit<ph name="END_LINK" /> indien jy jou wagfrase vergeet het of hierdie instelling wil verander.</translation>
+<translation id="5349171780545442367">Maak Gemini vinnig in MDR Browser oop wanneer jy dit ook al nodig het</translation>
+<translation id="6787216941289152671">MDR Browser gradeer onveilige verbindings aan HTTPS outomaties op, wanneer moontlik</translation>
+<translation id="173486121211570381">Jy was as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aangemeld. Gebruik asseblief dieselfde rekening om weer aan te meld.</translation>
+<translation id="1017449543232563287"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou boekmerke en meer op al jou toestelle kry.</translation>
+<translation id="7947655529129620297">Jy kan Search in die kantpaneel vasspeld om vrae te vra terwyl jy blaai</translation>
+<translation id="6466067279795015102">Dit is 'n sekondêre installering van MDR Browser en kan nie jou verstekblaaier gemaak word nie.</translation>
+<translation id="6825461767064464026">Uitbreidings, programme en temas van onbekende bronne af kan jou toestel beskadig. MDR Browser beveel aan dat hulle net uit die <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /> geïnstalleer word</translation>
+<translation id="8004582292198964060">Blaaier</translation>
+<translation id="8008233848513969696">Maak Search-kantpaneel toe</translation>
+<translation id="2923810244423700839">Sodra MDR Browser toegang het, sal webwerwe jou kan vra vir toegang.</translation>
+<translation id="8014387184082426885">Sukses! Jy kan nou maklik vrae vra terwyl jy met die Search-paneel blaai</translation>
+<translation id="5563864125405153735">Speld MDR Browser vas op jou taakbalk om enige tyd vinnig daarby uit te kom</translation>
+<translation id="80471789339884597">Dankie dat jy geïnstalleer het. Jy moet al jou blaaiers herbegin voordat jy <ph name="BUNDLE_NAME" /> gebruik.</translation>
+<translation id="8054112667659782652">Wys altyd kortpad vir Prentsoektog</translation>
+<translation id="7038390827375361759">Deaktiveer MDR Browser wat op die agtergrond vir apps loop</translation>
+<translation id="80790299200510644">Prentsoektog</translation>
+<translation id="8086881907087796310">Installering het misluk omdat jou rekenaar nie aan die minimum hardewarevereistes voldoen nie.</translation>
+<translation id="8095439028686936591">ChromeOS is bygewerk</translation>
+<translation id="8096472344908884505"><ph name="PAGE_TITLE" /> - Google Chrome-toetsweergawe</translation>
+<translation id="1553416481296587462">MDR Browser het liggingtoestemming vir hierdie werf nodig</translation>
+<translation id="8878092982409633084">Jy sal ’n porboodskap sien om prysnasporingopletberigte te aktiveer wanneer jy volgende keer MDR Browser op jou <ph name="DEVICE_TYPE" /> oopmaak.</translation>
+<translation id="8118331347066725040">Stuur terugvoer vir soektog met Lens</translation>
+<translation id="1552613220356016930">Maak MDR Browser joune</translation>
+<translation id="813913629614996137">Inisialiseer tans …</translation>
+<translation id="8158143604667288086">Jy kan Search in Chrome vasspeld om vrae te vra terwyl jy blaai</translation>
+<translation id="7908047018987419103">Maak Gemini in MDR Browser met ’n kortpadsleutel oop.</translation>
+<translation id="6348771637869869957">MDR Browser se bykomende diensbepalings</translation>
+<translation id="4426268083350164505">{COUNT,plural, =1{Jou admin vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. ’n Incognito- of geïsoleerde venster is oop. Dit sal nie weer oopmaak nadat jy herbegin het nie.}other{Jou admin vereis dat jy MDR Browser herbegin om ’n opdatering toe te pas. # Incognito- en geïsoleerde vensters is in alle profiele oop. Hulle sal nie weer oopmaak nadat jy herbegin het nie.}}</translation>
+<translation id="1237511813905132100">Hierdie lêer is gevaarlik en daarom het MDR Browser dit geblokkeer.</translation>
+<translation id="8177472873527554730">Kan nie inhoud op die bladsy vind nie</translation>
+<translation id="3599972261725377445">Voer jou wagfrase in om MDR Browser-data in jou rekening, <ph name="USER_EMAIL" />, te gebruik en te stoor</translation>
+<translation id="820759916613250543">Soek hierdie prent met prentsoektog</translation>
+<translation id="8221491193165283816">Jy blokkeer gewoonlik kennisgewings. Klik hier sodat dié werf jou in kennis kan stel.</translation>
+<translation id="3440832554399680443">Jy moet vir MDR Browser toegang in <ph name="BEGIN_LINK" />stelselinstellings<ph name="END_LINK" /> gee om jou kamera te gebruik</translation>
+<translation id="7951297055478539774">MDR Browser kan nie verifieer waar hierdie uitbreiding vandaan kom nie, en dit kan dalk onveilig wees. Verwyder dit uit MDR Browser sodat dit nie meer jou data, insluitend persoonlike inligting, op werwe wat jy besoek kan sien en verander nie.</translation>
+<translation id="7333991270711747561">As 'n prent nie 'n nuttige beskrywing het nie, sal MDR Browser probeer om een vir jou te verskaf. Prente word na Google toe gestuur om beskrywings te skep. Jy kan dit enige tyd in instellings afskakel.</translation>
+<translation id="4125899189859431324">Meld in ’n nuwe profiel by MDR Browser aan?</translation>
+<translation id="7097486903562784703"><ph name="EXISTING_USER" /> is reeds aangemeld. Meld in jou eie profiel as <ph name="USER_EMAIL_ADDRESS" /> by MDR Browser aan om jou blaai-aktiwiteit apart te hou. Jy sal ook jou wagwoorde en meer van <ph name="DEVICE" /> af kry.</translation>
+<translation id="6011370388116014695">Wys Gemini in MDR Browser in stelsellaai en skakel kortpadsleutel aan</translation>
+<translation id="6210523691880111619"><ph name="BEGIN_LINK" />MDR Browser waarsku jou<ph name="END_LINK" /> oor onveilige werwe en aflaaie</translation>
+<translation id="3863132796450960981">Jy het nie onlangs die webwerf besoek nie. MDR Browser het <ph name="PERMISSION" /> verwyder.</translation>
+<translation id="3923496961072685889">Koop, vertaal en identifiseer wat jy sien met jou kamera in die MDR Browser iOS-app</translation>
+<translation id="8947378795159963634">QR-kode om as <ph name="USER_NAME" /> by MDR Browser aan te meld</translation>
+<translation id="8313851650939857356">Aanskakelingfout: <ph name="STARTUP_ERROR" />.</translation>
+<translation id="2159252406472825353">Jou organisasie maak MDR Browser toe wanneer dit <ph name="TIMEOUT_DURATION" /> lank nie gebruik is nie.</translation>
+<translation id="8083205815092186347"><ph name="USER_EMAIL_ADDRESS" /> het voorheen MDR Browser gebruik</translation>
+<translation id="7064111455461742009">Aktiveer Vaardighede in MDR Browser</translation>
+<translation id="6464876008415374025">Dateer MDR Browser op om aan te hou om die MDR Browser-data in jou Google-rekening, <ph name="ACCOUNT_EMAIL" />, te gebruik</translation>
+<translation id="7017563325084612354">Jy het Windows 10 of nuwer nodig om in die toekoms MDR Browser-opdaterings te kry. Hierdie rekenaar gebruik Windows 8.</translation>
+<translation id="8362914115861174987">Vertaal in</translation>
+<translation id="8370517070665726704">Kopiereg <ph name="YEAR" /> Google LLC. Alle regte voorbehou.</translation>
+<translation id="225449948267550543">Meld aan by MDR Browser om jou wagwoorde en meer op al jou toestelle te kry. Hierdie wagwoord sal in jou Google-rekening gestoor word nadat jy aangemeld het.</translation>
+<translation id="7958494144380612519">Jy sal dan MDR Browser moet herbegin.</translation>
+<translation id="271124670300149591">MDR Browser beveel aan dat jy dit verwyder. <ph name="BEGIN_LINK" />Kry meer inligting oor gesteunde uitbreidings<ph name="END_LINK" /></translation>
+<translation id="3890938092188227804">Die ontwikkelaar van hierdie uitbreiding het dit gedepubliseer, en dit kan onveilig wees. Verwyder dit uit MDR Browser sodat dit nie meer jou data, insluitend jou persoonlike inligting, op werwe wat jy besoek kan sien en verander nie.</translation>
+<translation id="771080512245588564">MDR Browser moet verifieer dat dit jy is voordat sommige data in jou Google-rekening gestoor kan word en op al jou toestelle gebruik kan word. As jy nou afmeld, sal hierdie data uitgevee word.</translation>
+<translation id="3661110425581093859">{0,plural, =1{Herbegin MDR Browser binne 'n dag}other{Herbegin MDR Browser binne # dae}}</translation>
+<translation id="8438543370129609977">Wanneer jy Prentsoektog gebruik, word die bladsytitel, URL en inhoud, insluitend PDF’s, na die bediener toe gestuur. <ph name="LEARN_MORE" /></translation>
+<translation id="8486274301140718517">Kry meer inligting oor hoe om met Prentsoektog in MDR Browser te soek</translation>
+<translation id="4978787386255679457">Die installeerderargief is korrup of ongeldig. Laai MDR Browser asseblief weer af.</translation>
+<translation id="5378463125013952491">Verifieer dis jy om MDR Browser-data in jou Google-rekening te gebruik en te stoor</translation>
+<translation id="8738413285522962871">Wys porboodskappe om by MDR Browser aan te meld</translation>
+<translation id="4618144777066638659">MDR Browser is verouderd</translation>
+<translation id="6721877385433506872">Dankie dat jy MDR Browser as jou verstekblaaier gekies het!</translation>
+<translation id="7844707161641251594">MDR Browser kan jou wagwoorde nagaan wanneer jy hulle stoor</translation>
+<translation id="8525579356836940628">Installering is gestop</translation>
+<translation id="8555465886620020932">Diensfout: <ph name="SERVICE_ERROR" />.</translation>
+<translation id="7585133349770714896">Sommige MDR Browser-kenmerke en -uitbreidings kom met kortpaaie. Jy kan kies om hulle weer aan te skakel.</translation>
+<translation id="8556420416730706394">Jy kan Prentsoektog vir vinnige toegang vasspeld; klik die Speld Vas-knoppie boaan die kantpaneel</translation>
+<translation id="856656450041460113">Deursoek lys tale</translation>
+<translation id="8570178520132427425">{NUM_TABS,plural, =1{Ontdeel oortjie met Search}other{Ontdeel # oortjies met Search}}</translation>
+<translation id="4244106580955441131">Veelvuldige organisasies bestuur MDR Browser</translation>
+<translation id="8586442755830160949">Kopiereg <ph name="YEAR" /> Die Chromium-outeurs. Alle regte voorbehou.</translation>
+<translation id="6068565345594004897">Begin tans MDR Browser …</translation>
+<translation id="8624541899164515475">Instellings; maak in nuwe oortjie oop.</translation>
+<translation id="8647316383949836607">Sukses! Jy kan nou maklik vrae vra terwyl jy met Search in die kantpaneel blaai</translation>
+<translation id="8648201657708811153">Google Chrome-toetsweergawe kan nie jou verstekblaaier gemaak word nie.</translation>
+<translation id="1972372103392424183">Soek met MDR Browser van enige plek af</translation>
+<translation id="1933269241094983930">Dit beheer ook watter bladsy gewys word wanneer jy MDR Browser begin of vanuit die omnikassie soek.</translation>
+<translation id="2980667808817952765">Om hierdie oortjie na ’n ander toestel toe te stuur, moet jy daar by MDR Browser aanmeld</translation>
+<translation id="8712637175834984815">Het dit</translation>
+<translation id="4248319187888492693">Meld by MDR Browser aan?</translation>
+<translation id="8747073452963259673">onderste linkerhoek van soekgebied: links <ph name="LEFT" />%, onder <ph name="BOTTOM" />%</translation>
+<translation id="878572486461146056">Installeerfout: Jou netwerkadmin het ’n groepbeleid toegepas wat installasie verhinder: <ph name="INSTALL_ERROR" /></translation>
+<translation id="8813277370772331957">Herinner my later</translation>
+<translation id="3674652007550383894">Deel hierdie dokument met Gemini in MDR Browser om ’n vinnige oorsig te kry en opvolgvrae te vra</translation>
+<translation id="5969842258749871505">Meld aan by MDR Browser?</translation>
+<translation id="8826492472752484139">Klik “Wagwoordbestuurder”</translation>
+<translation id="2906751572619665054">Hierdie taal word gebruik om kieslyste, instellings, opletberigte en ander teks in MDR Browser te vertoon</translation>
+<translation id="8862326446509486874">Jy het nie die gepaste regte vir stelselvlak-installering nie. Probeer om die installeerder weer te laat loop as Administrateur.</translation>
+<translation id="6597656615718771171">Voeg MDR Browser-profiel by</translation>
+<translation id="7158150121834287713">Jou organisasie vereis dat jy by MDR Browser aanmeld</translation>
+<translation id="8005471285199690251">MDR Browser vereis Windows 10-weergawe 1809 of nuwer.</translation>
+<translation id="5275300997017481059">MDR Browser probeer tans om wagwoorde te wys. Tik jou Windows-wagwoord in om dit toe te laat.</translation>
+<translation id="8910309838319708610">Sukses! Jy kan nou maklik vrae vra terwyl jy met Search-KI-modus blaai</translation>
+<translation id="584716268658074392">MDR Browser is nie meer jou verstekblaaier nie. Maak MDR Browser die verstekblaaier?</translation>
+<translation id="5204627297514505979">Kry MDR Browser se beste veiligheidkenmerke met MDR Browser terwyl jy aan die beweeg is</translation>
+<translation id="8992964100686160326">Kan nie MDR Browser opdateer nie</translation>
+<translation id="8944232836376404813">Hierdie handeling sal:
+          <ph name="LINE_BREAKS" />
+            • Jou afskopbladsy, Nuwe Oortjie-bladsy, soekenjin en vasgespelde oortjies terugstel
+            <ph name="LINE_BREAK" />
+            • Uitbreidings deaktiveer
+            <ph name="LINE_BREAK" />
+            • Webkoekies en ander tydelike werfdata uitvee
+            <ph name="LINE_BREAKS" />
+            Boekmerke, geskiedenis en gestoorde wagwoorde sal nie geraak word nie.</translation>
+<translation id="2252754842741314409">Wys MDR Browser-werfkortpaaie</translation>
+<translation id="4901678967723454772">MDR Browser Enterprise-logo</translation>
+<translation id="5835587107155392454">Kan nie MDR Browser begin nie omdat iets skeefgeloop het toe jou profiel oopgemaak is. Probeer om MDR Browser te herbegin.</translation>
+<translation id="2405163265479832196">om met MDR Browser te soek of in <ph name="BEGIN_LINK" />Instellings<ph name="END_LINK" /> te pasmaak</translation>
+<translation id="7910405459297039092">Bestuur MDR Browser-profiele</translation>
+<translation id="3018348487152426112">Gebruik jou sleutelbord om tussen Gemini in MDR Browser en jou oop oortjie te navigeer.</translation>
+<translation id="5877903563528657501">MDR Browser sal KI-modelle van hierdie toestel verwyder. Sommige werwe en MDR Browser-kenmerke sal dalk nie werk nie.</translation>
+<translation id="9018218886431812662">Installering is voltooi</translation>
+<translation id="349398458773184868">Meld by MDR Browser aan</translation>
+<translation id="5248220586226899390">Wys Soek met MDR Browser in Mac-kieslysbalk en skakel kortpadsleutel aan</translation>
+<translation id="6191293790399519785">MDR Browser het hierdie aflaai geblokkeer omdat die argieflêer ander lêers insluit wat wanware kan versteek</translation>
+<translation id="5552718908531824742">Hou jou wagwoorde, boekmerke en geskiedenis perfek gesinkroniseer op alle toestelle. Kry maklik toegang tot die kenmerke wat jy ken en van hou deur jou verstekblaaier na MDR Browser op te dateer. MDR Browser sal vir kitstoegang op jou taakbalk vasgespeld word.</translation>
+<translation id="5756564865895503303">Meld aan by MDR Browser om jou wagwoorde en meer van <ph name="DEVICE" /> af te kry</translation>
+<translation id="7685885458209637136">Meld aan by MDR Browser wanneer jy by ander Google-dienste aanmeld</translation>
+<translation id="6731586938795224195">MDR Browser is outomaties toegemaak</translation>
+<translation id="3266787419781006418">MDR Browser is verouderd</translation>
+<translation id="5800872577277878419">{0,plural, =1{MDR Browser sal oor 'n uur herbegin}other{MDR Browser sal oor # uur herbegin}}</translation>
+<translation id="9106236359747881194">Kies teks om te soek</translation>
+<translation id="7260170448058109008">Jy het Windows 10 of nuwer nodig om in die toekoms MDR Browser-opdaterings te kry. Hierdie rekenaar gebruik Windows 8.1.</translation>
+<translation id="6902550128286929043">Maak skakel in 'n nuwe MDR Browser-oortjie oop</translation>
+<translation id="911206726377975832">Vee ook jou blaaidata uit?</translation>
+<translation id="9118146721060781133">Die “Kontekstuele Take”-knoppie op die nutsbalk het ’n nuwe ikoon. Klik dit om vrae te vra terwyl jy met Kontekstuele Take blaai.</translation>
+<translation id="9148058034647219655">Gaan uit</translation>
+<translation id="2639644736950441120">Gaan voort waar jy opgehou het: MDR Browser kan elke keer as jy herbegin, jou oortjies terugstel. Om dit aan te skakel, gaan na</translation>
+<translation id="1319596100618508536">Jou stelseladministrateur het MDR Browser opgestel om 'n alternatiewe blaaier oop te maak om na <ph name="TARGET_URL_HOSTNAME" /> toe te gaan.</translation>
+<translation id="9165824416732784256">Sukses! Jy kan nou maklik vrae vra terwyl jy met Search in Chrome blaai</translation>
+<translation id="2206783927387257719">Begin weer om &amp;MDR Browser op te dateer</translation>
+<translation id="5567404689183880288">MDR Browser (mDNS-In)</translation>
+<translation id="4147012910056709958">Maak MDR Browser jou eie</translation>
+<translation id="8422421721161951566">MDR Browser sal dalk nie reg werk nie omdat dit nie meer in Windows XP en Windows Vista gesteun word nie</translation>
+<translation id="945522503751344254">Stuur terugvoer</translation>
+<translation id="1287537360488082646">Wie gebruik tans MDR Browser?</translation>
+<translation id="3878333146968184065">Kry MDR Browser se sterkste sekuriteit</translation>
+<translation id="983803489796659991">Installering het misluk omdat die opdateringbediener nie enige hutsdata vir die app het nie.</translation>
+<translation id="2011887200709891219">Gebruik MDR Browser sonder ’n rekening</translation>
+<translation id="985602178874221306">Die Chromium-outeurs</translation>
+<translation id="989970834842471429">Kies enige teks of prent om met Prentsoektog te soek</translation>
+<translation id="622709967264914410">Jy moet vir MDR Browser toegang in <ph name="BEGIN_LINK" />stelselinstellings<ph name="END_LINK" /> gee om jou ligging te gebruik</translation>
+</translationbundle>

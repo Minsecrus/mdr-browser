@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="hy">
+<translation id="130631256467250065">Ձեր փոփոխություններն ուժի մեջ կմտնեն հաջորդ անգամ, երբ վերագործարկեք սարքը:</translation>
+<translation id="4510386375760545721">MDR Browser-ի հետ աշխատելու խորհուրդ․ պահեք գաղտնաբառերը</translation>
+<translation id="3406301702272718267">Բացեք
+          MDR Browser-ի ընտրացանկը &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          և համոզվեք, որ ձեր կազմաձևի համար սահմանված է «առանց պրոքսի սերվերի» կամ «ուղիղ» պարամետրը։</translation>
+<translation id="100998174468990691">Խափանումների մասին հաղորդումը մատչելի չէ MDR Browser-ում:</translation>
+<translation id="1837347351914624083">Ցուցադրվող MDR Browser էջն անվտանգ է</translation>
+<translation id="3337265182819501558">MDR Browser-ը փորձում է փոխել վճարման եղանակների լրացման կարգավորումները։</translation>
+<translation id="1532389757857838362">MDR Browser-ի պատկերանշանը</translation>
+<translation id="204792206127756647">MDR Browser-ի հետ աշխատելու խորհուրդ․ օգտագործեք բարելավված Ապահով դիտարկումը</translation>
+<translation id="4217664567383622017">MDR Browser-ը փորձում է փոփոխել վճարման եղանակները։</translation>
+<translation id="1424172518872979763">MDR Browser-ը ստեղծվել է շնորհիվ <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> բաց կոդով նախագծի և այլ <ph name="BEGIN_LINK_OSS" />բաց կոդով ծրագրակազմերի<ph name="END_LINK_OSS" />:</translation>
+<translation id="7363149582962612626">Այս էջն արգելափակվել է MDR Browser-ի կողմից</translation>
+<translation id="4338946081076619459">Հրապատի կամ հակավիրուսային ծրագրի կարգավորումներում
+       թույլատրեք MDR Browser-ին միանալ ցանցին:</translation>
+<translation id="4949828774841497663">Գնացեք Հավելվածներ &gt; Համակարգի կարգավորումներ &gt; Ցանց, ընտրեք
+         ակտիվ ցանցը, սեղմեք Մանրամասներ... կոճակը և չեղարկեք ցանկացած                              պրոքսի սերվերի ընտրությունը։</translation>
+<translation id="3539274324104543820">Հիշեցում․ MDR Browser-ի անվտանգության լավագույն գործառույթները ձեր գրպանում</translation>
+<translation id="6219641124884660544">Բացեք
+          MDR Browser-ի ընտրացանկը &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Ցանց և ինտերնետ &gt; Պրոքսի սերվեր
+          և անջատեք «Ավտոմատ որոշել կարգավորումները» պարամետրը։</translation>
+<translation id="7867798721740330933">Այս էջերը, որոնք նախատեսված են MDR Browser-ի մշակողների համար, չեն կարող պարբերաբար փորձարկվել կամ մշակվել։ Միացնելու համար անցեք <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" /> էջ, սեղմեք կոճակը՝ վրիպազերծման էջերը միացնելու համար, այնուհետև վերադարձեք այստեղ։</translation>
+<translation id="5536886810970174710">MDR Browser-ը նաև աշխատում է այլ <ph name="BEGIN_LINK_OSS" />բաց կոդով ծրագրակազմի<ph name="END_LINK_OSS" /> շնորհիվ։</translation>
+<translation id="266420772504160836">Փոփոխություններն ուժի մեջ կմտնեն MDR Browser-ը հաջորդ անգամ գործարկելիս:</translation>
+<translation id="2433193051349535249">Զուգակցումը շարունակելու համար MDR Browser-ին հասանելի դարձրեք Bluetooth-ը։ <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Օգտագործեք MDR Browser-ի անվտանգության գործառույթները MDR Browser հավելվածի հետ ձեր շարժական սարքում</translation>
+<translation id="3445560605800983931">MDR Browser-ը ստեղծվել է <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" />-ի բաց կոդով նախագծի հիման վրա։</translation>
+<translation id="8898696938778252876">Անցեք
+          MDR Browser ընտրացանկ &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          և ապանշեք «<ph name="NO_PREFETCH_DESCRIPTION" />»-ը:
+          Եթե խնդիրը չվերանա, խորհուրդ ենք տալիս կրկին ընտրել այս տարբերակը՝
+          արդյունավետությունը բարձրացնելու համար:</translation>
+<translation id="8597726643333341451">Դուք դիտում եք Chrome for Testing-ի անվտանգ էջ</translation>
+<translation id="7649008147306903635">MDR Browser-ը ճիշտ չի փակվել:</translation>
+<translation id="48736535231418350">Խորհուրդ MDR Browser-ից․ որոնեք Տեսապակու միջոցով</translation>
+</translationbundle>

@@ -1,0 +1,11 @@
+* text=auto
+# Keep original bytes when replaying the upstream overlay.
+chromium/src/** -text
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.ttf binary
+*.woff2 binary
+*.wasm binary
+*.png binary
+*.ico binary

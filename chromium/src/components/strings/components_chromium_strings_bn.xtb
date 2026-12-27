@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="bn">
+<translation id="130631256467250065">পরের বার আপনি আপনার ডিভাইস পুনরারম্ভ করলে আপনার পরিবর্তনগুলি প্রভাবী হবে৷</translation>
+<translation id="4510386375760545721">MDR Browser সম্পর্কিত পরামর্শ: পাসওয়ার্ড সেভ করুন</translation>
+<translation id="3406301702272718267">MDR Browser
+          মেনু &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          বিকল্পে যান এবং কনফিগারেশন "কোনও প্রক্সি নয়" বা "সরাসরি" বিকল্পে সেট করা আছে কিনা দেখুন।</translation>
+<translation id="100998174468990691">MDR Browser-এ ক্র্যাশ প্রতিবেদন উপলব্ধ নেই৷</translation>
+<translation id="1837347351914624083">আপনি একটি নিরাপদ MDR Browser পৃষ্ঠা  দেখছেন</translation>
+<translation id="3337265182819501558">পেমেন্ট পদ্ধতি পূরণের জন্য MDR Browser চেষ্টা করছে সেটিংস পরিবর্তন করার।</translation>
+<translation id="1532389757857838362">MDR Browser লোগো</translation>
+<translation id="204792206127756647">MDR Browser সম্পর্কিত পরামর্শ: উন্নত Safe Browsing</translation>
+<translation id="4217664567383622017">MDR Browser পেমেন্ট পদ্ধতি এডিট করার চেষ্টা করছে।</translation>
+<translation id="1424172518872979763">MDR Browser  <ph name="BEGIN_LINK_CHROMIUM" /> Chromium<ph name="END_LINK_CHROMIUM" /> ওপেন সোর্স প্রকল্প এবং অন্যান্য <ph name="BEGIN_LINK_OSS" />ওপেন সোর্স সফ্টওয়্যার<ph name="END_LINK_OSS" /> দিয়ে করা সম্ভব হয়েছে৷</translation>
+<translation id="7363149582962612626">MDR Browser ব্রাউজারে এই পৃষ্ঠা ব্লক করা হয়েছে</translation>
+<translation id="4338946081076619459">আপনার ফায়ারওয়াল বা অ্যান্টিভাইরাস সেটিংসে MDR Browser কে নেটওয়ার্ক অ্যাক্সেস 
+        করতে অনুমতি দিন।</translation>
+<translation id="4949828774841497663">'অ্যাপ্লিকেশন &gt; সিস্টেম সেটিংস &gt; নেটওয়ার্ক'-এ যান, চালু নেটওয়ার্ক
+          বেছে নিন, 'বিবরণ'... বোতামে ক্লিক করুন এবং যেকোনও প্রক্সি যা হয়ত বেছে নেওয়া হয়েছে সেটির
+          থেকে টিকচিহ্ন সরান।</translation>
+<translation id="3539274324104543820">রিমাইন্ডার: MDR Browser-এর সেরা নিরাপত্তা ফিচার এখন আপনার হাতের মুঠোয়</translation>
+<translation id="6219641124884660544">MDR Browser
+          মেনু &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          নেটওয়ার্ক ও ইন্টারনেট &gt; প্রক্সি
+          বিকল্পে যান এবং "সেটিংস অটোমেটিক শনাক্ত করো" বিকল্প থেকে টিকচিহ্ন সরিয়ে দিন।</translation>
+<translation id="7867798721740330933">এইসব পৃষ্ঠা MDR Browser ডেভেলপারদের ব্যবহার করার উদ্দেশ্যে তৈরি এবং এগুলি হয়ত সক্রিয়ভাবে রক্ষণাবেক্ষণ বা পরীক্ষা করা হয় না। এগুলি চালু করতে <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" /> লিঙ্কে যান, ডিবাগ পৃষ্ঠা চালু করতে বোতামে ক্লিক করে আবার এই পৃষ্ঠায় নেভিগেট করুন।</translation>
+<translation id="5536886810970174710">এছাড়াও MDR Browser অন্য <ph name="BEGIN_LINK_OSS" />ওপেন সোর্স সফ্টওয়্যার<ph name="END_LINK_OSS" /> দ্বারা পরিচালিত।</translation>
+<translation id="266420772504160836">আপনার পরিবর্তনগুলি পরবর্তী সময় আপনি MDR Browser আবার চালু হলে ফলপ্রদ হবে৷</translation>
+<translation id="2433193051349535249">অন্য ডিভাইসের সাথে কানেক্ট করার জন্য MDR Browser-কে ব্লুটুথের অ্যাক্সেস দিতে 
+হবে। <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">যেকোনও সময় ও জায়গায় MDR Browser-এর নিরাপত্তা পেতে MDR Browser অ্যাপ ব্যবহার করুন</translation>
+<translation id="3445560605800983931">এছাড়াও MDR Browser <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> ওপেন সোর্স প্রোজেক্ট দ্বারা পরিচালিত।</translation>
+<translation id="8898696938778252876">MDR Browser মেনুতে
+        যান &gt;
+        <ph name="SETTINGS_TITLE" />
+        &gt;
+        <ph name="ADVANCED_TITLE" />
+        এবং অনির্বাচন করুন "<ph name="NO_PREFETCH_DESCRIPTION" />৷"
+        যদি এটি সমস্যাটির সমাধান না করে, তাহলে উন্নত কার্য সম্পাদনার জন্য আবার এই বিকল্পটি নির্বাচন করা সুপারিশ আমরা করি৷</translation>
+<translation id="8597726643333341451">আপনি নিরাপদ Chrome for Testing পৃষ্ঠা দেখছেন</translation>
+<translation id="7649008147306903635">MDR Browser সঠিকভাবে বন্ধ হয়নি৷</translation>
+<translation id="48736535231418350">MDR Browser সম্পর্কিত পরামর্শ: Lens-এর মাধ্যমে সার্চ করুন</translation>
+</translationbundle>

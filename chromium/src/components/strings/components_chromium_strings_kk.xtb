@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="kk">
+<translation id="130631256467250065">Өзгерістеріңіз құрылғыңызды келесі қайта іске қосқанда күшіне енеді.</translation>
+<translation id="4510386375760545721">MDR Browser-мен жұмыс істеу бойынша кеңес: құпия сөздерді сақтаңыз</translation>
+<translation id="3406301702272718267">"MDR Browser мәзірі &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />"
+          тармағына өтіп, конфигурация "прокси-серверсіз" немесе "тікелей" күйіне орнатылғанын тексеріңіз.</translation>
+<translation id="100998174468990691">Бұзылу туралы хабарлау мүмкіндігі MDR Browser қызметінде қолжетімді емес.</translation>
+<translation id="1837347351914624083">Қауіпсіз MDR Browser бетін көрудесіз</translation>
+<translation id="3337265182819501558">MDR Browser төлеу әдістерін толтыру параметрлерін өзгерткісі келеді.</translation>
+<translation id="1532389757857838362">MDR Browser логотипі</translation>
+<translation id="204792206127756647">MDR Browser-мен жұмыс істеу бойынша кеңес: Күшейтілген Safe Browsing</translation>
+<translation id="4217664567383622017">MDR Browser төлеу әдістерін өзгерткісі келеді.</translation>
+<translation id="1424172518872979763">MDR Browser қолданбасына <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> ашық бастапқы код жобасы мен басқа <ph name="BEGIN_LINK_OSS" />ашық бастапқы код бағдарламалық жасақтамасы<ph name="END_LINK_OSS" /> арқылы қол жеткізілді.</translation>
+<translation id="7363149582962612626">Бұл бетке MDR Browser тарапынан тыйым салынған.</translation>
+<translation id="4338946081076619459">Брандмауэр немесе антивирус параметрлерінде MDR Browser жүйесіне
+          желіге кіруге рұқсат беріңіз.</translation>
+<translation id="4949828774841497663">"Қолданбалар &gt; Жүйе параметрлері &gt; Желі" тармағына өтіп, белсенді желіні таңдаңыз да, "Мәліметтер..." түймесін басып, бұрын таңдалған прокси-серверлерді таңдаудан алыңыз.</translation>
+<translation id="3539274324104543820">Еске салғыш: MDR Browser-нің ең үздік қауіпсіздік функциялары жаныңыздан табылады</translation>
+<translation id="6219641124884660544">"MDR Browser мәзірі &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Желі және интернет &gt; Прокси-сервер"
+          тармағына өтіп, "Параметрлерді автоматты түрде анықтау" опциясын таңдаудан алыңыз.</translation>
+<translation id="7867798721740330933">Бұл беттер MDR Browser әзірлеушілерінің қолданысына арналған және белсенді түрде жүргізілмеуі не сыналмауы мүмкін. Оларды қосу үшін <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" /> сайтына өтіп, түзету беттерін қосатын түймені басып, осы бетке қайтып келіңіз.</translation>
+<translation id="5536886810970174710">Сонымен қатар MDR Browser басқа <ph name="BEGIN_LINK_OSS" />ашық кодты бағдарламалық құрал<ph name="END_LINK_OSS" /> арқылы қолжетімді болады.</translation>
+<translation id="266420772504160836">Өзгертулеріңіз MDR Browser келесі рет қайта іске қосылғанда күшіне енеді.</translation>
+<translation id="2433193051349535249">Жұптауды жалғастыру үшін MDR Browser-ге Bluetooth-ты пайдалану рұқсаты керек. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">MDR Browser қауіпсіздігін жол-жөнекей қамтамасыз ету үшін MDR Browser қолданбасын пайдаланыңыз.</translation>
+<translation id="3445560605800983931">MDR Browser браузері <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> ашық кодты бағдарлама жобасы арқылы қолжетімді болады.</translation>
+<translation id="8898696938778252876">MDR Browser мәзірі &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="ADVANCED_TITLE" />
+          тармағына өтіп, "<ph name="NO_PREFETCH_DESCRIPTION" />" таңдауын алып тастаңыз.
+          Бұл мәселені шешпесе, өнімділікті жақсарту үшін осы опцияны қайта
+          таңдауды ұсынамыз.</translation>
+<translation id="8597726643333341451">Қауіпсіз Chrome for Testing бетін көріп отырсыз.</translation>
+<translation id="7649008147306903635">MDR Browser дұрыс өшірілмеді.</translation>
+<translation id="48736535231418350">MDR Browser кеңесі: Lens арқылы іздеңіз</translation>
+</translationbundle>

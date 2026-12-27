@@ -1,0 +1,35 @@
+Rave
+Copyright (c) 2026 Sensnology AB, Henrik Ekblad and the Rave contributors
+
+Rave (formerly Rav) is a fork of oxi (https://github.com/c0h1b4/oxi),
+created by c0h1b4 and licensed under the MIT License. It has since been
+substantially rewritten and extended (multi-account mail, calendar and
+contacts, tasks, Files, Notes, chat, MCP and more).
+
+The licence of Rave and of the oxi code it contains is in LICENSE.
+Third-party components keep their own licences, listed where they are
+bundled (for example deploy/office/NOTICE.txt).
+
+backend/crates/smime/roots/mozilla-email.pem holds the root certificates
+Mozilla trusts for email, made from NSS's certdata.txt
+(https://hg.mozilla.org/projects/nss), under the Mozilla Public License 2.0
+(https://mozilla.org/MPL/2.0/); its header names the NSS release.
+
+frontend/public/fonts/signature/ holds Dancing Script (Copyright 2016 The Dancing
+Script Project Authors) and Caveat (Copyright 2014 The Caveat Project Authors),
+Latin and Latin Extended subsets as Google Fonts serves them, under the SIL Open
+Font License 1.1 (OFL-DancingScript.txt and OFL-Caveat.txt beside them), for
+typed signatures when signing a PDF.
+
+backend/crates/itinerary/fixtures/ holds test samples adapted from KDE Itinerary's
+test data (https://invent.kde.org/pim/kitinerary, autotests/extractordata/), which
+is under CC0-1.0; each has a .license file naming its source (fixtures/README.md).
+
+backend/crates/itinerary/asn/ holds the UIC's ASN.1 modules for the Flexible
+Content Barcode (uicRailTicketData, versions 1.3.5, 2.0.3 and 3.0.7), and
+backend/crates/itinerary/fixtures/uic/ three of the UIC's encoded test
+tickets, from https://github.com/UnionInternationalCheminsdeFer/UIC-barcode
+(Copyright Union Internationale des Chemins de fer), offered there under the
+EUPL-1.2 or the Apache License 2.0 and used here under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0); the modules are unchanged, each
+file has a .license file naming its source.

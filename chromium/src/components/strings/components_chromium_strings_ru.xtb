@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="ru">
+<translation id="130631256467250065">Изменения вступят в силу после перезагрузки устройства.</translation>
+<translation id="4510386375760545721">Совет по работе с MDR Browser: сохраняйте пароли</translation>
+<translation id="3406301702272718267">Откройте
+          меню MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          и убедитесь, что в конфигурации отключено использование прокси-сервера или выбрано подключение напрямую.</translation>
+<translation id="100998174468990691">В MDR Browser отсутствует функция отчета об ошибках.</translation>
+<translation id="1837347351914624083">Вы просматриваете безопасную страницу MDR Browser</translation>
+<translation id="3337265182819501558">MDR Browser пытается изменить настройки заполнения способов оплаты.</translation>
+<translation id="1532389757857838362">Логотип MDR Browser</translation>
+<translation id="204792206127756647">Совет по работе с MDR Browser: используйте улучшенный Безопасный просмотр</translation>
+<translation id="4217664567383622017">MDR Browser пытается изменить способы оплаты.</translation>
+<translation id="1424172518872979763">MDR Browser обязан своим появлением проекту с открытым исходным кодом <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> и другому <ph name="BEGIN_LINK_OSS" />программному обеспечению с открытым исходным кодом<ph name="END_LINK_OSS" />.</translation>
+<translation id="7363149582962612626">Эта страница была заблокирована браузером MDR Browser.</translation>
+<translation id="4338946081076619459">Разрешите доступ к сети для MDR Browser
+          в настройках брандмауэра или антивируса.</translation>
+<translation id="4949828774841497663">Перейдите в раздел "Приложения &gt; Системные настройки &gt; Сеть", выберите активную сеть, нажмите "Подробнее" и снимите флажки напротив всех прокси-серверов, которые используются.</translation>
+<translation id="3539274324104543820">Напоминание: лучшие функции безопасности MDR Browser в вашем телефоне</translation>
+<translation id="6219641124884660544">Откройте
+          меню MDR Browser &gt;
+          <ph name="SETTINGS_TITLE" />
+          &gt;
+          <ph name="SYSTEM_TITLE" />
+          &gt;
+          <ph name="PROXIES_TITLE" />
+          &gt;
+          Сеть и интернет &gt; Прокси-сервер
+          и отключите параметр "Определять параметры автоматически".</translation>
+<translation id="7867798721740330933">Эти страницы, предназначенные для разработчиков MDR Browser, могут тестироваться или поддерживаться нерегулярно. Чтобы включить их, перейдите по адресу <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, нажмите на кнопку включения отладочных страниц, а затем вернитесь сюда.</translation>
+<translation id="5536886810970174710">MDR Browser также работает благодаря <ph name="BEGIN_LINK_OSS" />программному обеспечению с открытым исходным кодом<ph name="END_LINK_OSS" />.</translation>
+<translation id="266420772504160836">Изменения вступят в силу при следующем входе в MDR Browser.</translation>
+<translation id="2433193051349535249">Чтобы продолжить подключение, предоставьте браузеру MDR Browser доступ к Bluetooth. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
+<translation id="6297344421366065347">Пользуйтесь функциями безопасности MDR Browser в приложении MDR Browser на мобильных устройствах.</translation>
+<translation id="3445560605800983931">MDR Browser создан на основе проекта <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> с открытым исходным кодом.</translation>
+<translation id="8898696938778252876">Откройте меню MDR Browser, нажмите "<ph name="SETTINGS_TITLE" />" &gt; "<ph name="ADVANCED_TITLE" />" и снимите флажок "<ph name="NO_PREFETCH_DESCRIPTION" />". Если устранить проблему не удалось, снова установите флажок, чтобы страницы загружались быстрее.</translation>
+<translation id="8597726643333341451">Вы просматриваете безопасную страницу Chrome для тестирования</translation>
+<translation id="7649008147306903635">Работа MDR Browser была завершена некорректно.</translation>
+<translation id="48736535231418350">Совет по работе с MDR Browser: используйте Объектив для поиска информации</translation>
+</translationbundle>
