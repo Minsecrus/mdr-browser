@@ -86,7 +86,7 @@ export async function renderNavigationSection(ctx: SettingsCtx) {
             <option value="classic" ${hitokotoCat === 'classic' ? 'selected' : ''}>${L('古籍诗词', 'Classic')}</option>
             <option value="d" ${hitokotoCat === 'd' ? 'selected' : ''}>${L('文学', 'Literature')}</option>
             <option value="k" ${hitokotoCat === 'k' ? 'selected' : ''}>${L('哲学', 'Philosophy')}</option>
-            <option value="a" ${hitokotoCat === 'a' ? 'selected' : ''}>${L('动画', 'Anime')}</option>
+            <option value="a" ${hitokotoCat === 'a' ? 'selected' : ''}>${L('动画（仅在线）', 'Anime (online only)')}</option>
           </select>
         </div>
         <div class="set-row">
@@ -182,14 +182,22 @@ export async function renderNavigationSection(ctx: SettingsCtx) {
       if (!file) return
       try {
         const parsed = JSON.parse(await file.text())
-        const arr = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.quotes) ? parsed.quotes : []
+        const list: unknown[] = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.quotes) ? parsed.quotes : []
+        const arr = list
+          .map((item) => (typeof item === 'string' ? { text: item } : (item as { text?: unknown; hitokoto?: unknown } | null)))
+          .filter((item) => [item?.text, item?.hitokoto].some((text) => typeof text === 'string' && text.trim()))
+        if (!arr.length) throw new Error('No quotes in the file')
         await mdrBridge.db.preferences.set('mdr.hitokoto.localPack', arr)
+        // Today's quote may be from the file before.
+        await mdrBridge.db.preferences.set('mdr.hitokoto.dailyCache', null)
         packCount = arr.length
         setSettings(await mdrBridge.settings.update({ hitokotoSource: 'local' }))
         draw()
         showToast(`${L('已导入句库', 'Imported')} (${packCount})`)
       } catch {
-        showToast(L('JSON 格式无效', 'Invalid JSON file'))
+        // The same file can be chosen again, once it is corrected.
+        fileInput.value = ''
+        showToast(L('文件中没有可用的语录', 'No quotes found in this file'))
       }
     })
 

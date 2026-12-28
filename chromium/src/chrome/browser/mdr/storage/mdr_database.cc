@@ -1912,9 +1912,13 @@ base::DictValue MdrDatabase::RandomQuote(const std::string& category) {
       d.Set("source", s.ColumnString(4));
       return d;
     }
+    // A category without quotes: one of any category, not always the same one.
+    if (!category.empty()) {
+      return RandomQuote(std::string());
+    }
   }
   base::DictValue fallback;
-  fallback.Set("id", "q1");
+  fallback.Set("id", "q2");
   fallback.Set("text", "Simplicity is prerequisite for reliability.");
   fallback.Set("from", "Edsger W. Dijkstra");
   fallback.Set("category", "cs");

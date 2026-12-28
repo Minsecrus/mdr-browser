@@ -95,7 +95,7 @@ const DEFAULT_SETTINGS_SNAPSHOT: MdrSettingsSnapshot = {
   adaptiveTopbar: true,
   stripTrackingParams: true,
   hitokotoEnabled: true,
-  hitokotoMode: 'daily',
+  hitokotoMode: 'newtab',
   hitokotoSource: 'builtin',
   customFonts: [],
 }
@@ -1091,6 +1091,8 @@ function main() {
   } else {
     hitokotoEl.hidden = true
   }
+  // The last quote may be out of date: it only keeps the place, unseen, until the right one is there.
+  hitokotoEl.classList.add('is-pending')
 
   let hitokotoHandle: HitokotoFooterHandle | null = null
   let hitokotoMounting = false
@@ -1112,7 +1114,7 @@ function main() {
     }
   }
 
-  const mountDeferredHitokoto = async (forceCycle = false) => {
+  const mountDeferredHitokoto = async () => {
     if (hitokotoHandle || hitokotoMounting) return
     hitokotoMounting = true
     try {
@@ -1121,27 +1123,12 @@ function main() {
       observer.observe(hitokotoEl, { childList: true })
       hitokotoHandle = mountHitokotoFooter(hitokotoEl, settings)
       await hitokotoHandle.ready
-      if (forceCycle) await hitokotoHandle.refresh(true)
       syncRenderedQuoteCache()
     } finally {
       hitokotoMounting = false
+      hitokotoEl.classList.remove('is-pending')
     }
   }
-
-  // Handle early clicks on the instant-hydrated Hitokoto footer before idle mount completes
-  hitokotoEl.addEventListener('click', (e) => {
-    if (hitokotoHandle) return
-    const target = e.target as Element | null
-    if (!target) return
-    if (target.closest('[data-hitokoto-copy]') && cachedQuote) {
-      void mdrBridge.fs.copyText(`「${cachedQuote.text}」— ${cachedQuote.from}`)
-      showToast(L('已复制', 'Copied'))
-      return
-    }
-    if (target.closest('[data-hitokoto-cycle]')) {
-      void mountDeferredHitokoto(true)
-    }
-  })
 
   const applyLocaleDependentUi = () => {
     queryInput.placeholder = L('搜索或输入网址', 'Search or enter URL')

@@ -899,7 +899,6 @@ button.mdr-kbd:hover {
 }
 
 .mdr-quote-btn {
-  max-width: 680px;
   border: 0;
   background: transparent;
   color: var(--md-sys-color-on-surface-variant);

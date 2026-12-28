@@ -1282,7 +1282,11 @@ body {
 
 /* ── Layer 5: Serene Hitokoto Footer ─────────────────────────────────────── */
 
+/* As wide as the window, past the column of the page: a quote is one line. */
 .home-footer {
+  align-self: center;
+  width: max-content;
+  max-width: calc(100vw - 48px);
   margin-top: 0;
   opacity: 0.78;
   transition: opacity 200ms ease;
@@ -1291,6 +1295,11 @@ body {
 .home-footer:hover,
 .home-footer:focus-within {
   opacity: 1;
+}
+
+.home-footer.is-pending {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* ── Whole-Page Luminous Drag-Drop Frame ─────────────────────────────────── */

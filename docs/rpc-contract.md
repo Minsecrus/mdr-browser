@@ -122,7 +122,7 @@ Which invokes `window.cr.webUIListenerCallback('mdr.event', { channel, payload }
 | `db.workspaces.*` | `list`, `save`, `remove` | Course Workspace tab/book/folder CRUD |
 | `db.roadmap.*` | `getGraph`, `setNodeStatus`, `upsertNode` | CS Roadmap DAG CRUD |
 | `db.books.*` | `list`, `upsert`, `remove` | Reader library shelf & reading progress (`cfi`, `fraction`) |
-| `db.quotes.*` | `list`, `add`, `random` | Builtin + user + clipping quotes for Hitokoto |
+| `db.quotes.*` | `list`, `add`, `random` | Quotes for Hitokoto: the user's own, and a few built-in ones for callers other than the WebUI, whose library is `mdr-ui/src/shared/hitokoto-library.ts` |
 | `db.pad.*` | `list`, `upsert`, `remove` | Scratchpad / Markdown notes |
 | `db.glossary.*` | `list`, `upsert`, `remove` | Bilingual translation terminology table |
 | `db.preferences.*` | `get`, `set` | Generic JSON key-value store (`{ key }` -> `any`, `{ key, value }` -> `null`) |
