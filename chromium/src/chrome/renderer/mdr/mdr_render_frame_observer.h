@@ -1,6 +1,6 @@
 // Copyright 2026 MDR Browser Authors
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: MIT
+// See the LICENSE file at the root of the MDR Browser repository.
 
 #ifndef CHROME_RENDERER_MDR_MDR_RENDER_FRAME_OBSERVER_H_
 #define CHROME_RENDERER_MDR_MDR_RENDER_FRAME_OBSERVER_H_

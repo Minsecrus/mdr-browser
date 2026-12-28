@@ -1,6 +1,6 @@
 // Copyright 2026 MDR Browser Authors
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: MIT
+// See the LICENSE file at the root of the MDR Browser repository.
 
 #include "chrome/browser/mdr/webui/mdr_web_ui_controller_factory.h"
 

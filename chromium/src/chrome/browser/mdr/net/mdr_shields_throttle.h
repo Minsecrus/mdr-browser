@@ -1,6 +1,6 @@
 // Copyright 2026 MDR Browser Authors
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: MIT
+// See the LICENSE file at the root of the MDR Browser repository.
 
 #ifndef CHROME_BROWSER_MDR_NET_MDR_SHIELDS_THROTTLE_H_
 #define CHROME_BROWSER_MDR_NET_MDR_SHIELDS_THROTTLE_H_

@@ -24,4 +24,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-chrome.ps1 -Targ
 
 - 完整 Chromium、工具链、下载缓存、安装包、个人配置、网桥实际配置和测试服务器数据均保留在本机。
 - 已跟踪的定制文件照常提交。新增 Chromium 文件时，将其相对路径加入清单，再用 `git add -f -- <文件路径>` 单独跟踪。提交前核对清单和暂存区，避免加入整个上游源码树。
-- Chromium 许可见 [LICENSE](chromium/src/LICENSE)。Matrix 客户端的 Rave 改编说明和依赖许可见 [实现与许可](docs/matrix.md#实现与许可)。
+
+## 许可
+
+MDR Browser 自己的代码采用 [MIT 许可证](LICENSE)。以下内容保留各自的许可：
+
+- `chromium/src` 中来自上游的文件使用 [Chromium 许可](chromium/src/LICENSE)，对它们的修改也按该许可提供。
+- Matrix 客户端改编自 Rave 的部分和 SDK 见[实现与许可](docs/matrix.md#实现与许可)，网桥脚本见 [LICENSE.rave](deploy/matrix-bridges/LICENSE.rave)。
+- 电子书阅读使用 [foliate-js](mdr-ui/src/vendor/turn-reader/foliate-js/LICENSE)，图标来自 Material Symbols（Apache-2.0）。
+- `mdr-ui/assets/fonts` 中的字体版权归各自作者所有。HarmonyOS Sans 归华为所有，其余字体使用 SIL Open Font License 1.1。

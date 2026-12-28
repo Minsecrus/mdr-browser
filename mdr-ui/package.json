@@ -1,6 +1,7 @@
 {
   "name": "mdr-ui",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "description": "Self-contained Material 3 WebUI and asset foundry for mdr-browser",
   "type": "module",
