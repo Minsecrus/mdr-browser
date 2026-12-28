@@ -1,91 +1,55 @@
-.mx-modal.mx-voice p {
-  overflow-wrap: anywhere;
+.mx-voice > p {
   max-height: 100px;
   overflow: auto;
 }
-.mx-voice .v-panel {
-  background: var(--pane);
-  padding: 16px;
-  border-radius: 18px;
+.v-panel {
+  padding: 12px 14px;
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-high);
 }
-.mx-voice .v-caption,
-.mx-voice .v-actions,
-.mx-voice .v-player,
-.mx-voice .v-save,
-.mx-voice .v-repeat {
+.v-caption,
+.v-actions,
+.v-player {
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 8px;
 }
-.mx-voice .v-caption {
+.v-caption {
   justify-content: space-between;
-  font-size: 13px;
-  color: var(--sub);
+  color: var(--md-sys-color-on-surface-variant);
 }
-.mx-voice .v-live::before {
+.v-live::before {
   content: '';
   display: inline-block;
-  margin-right: 8px;
   width: 8px;
   height: 8px;
-  background: var(--bad);
+  margin-right: 8px;
   border-radius: 50%;
+  background: var(--md-sys-color-error);
 }
 .mx-voice time {
-  font-size: 18px;
-  font-weight: 650;
+  font: 600 16px var(--mdr-font-numeric);
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  color: var(--md-sys-color-on-surface);
 }
 .mx-voice canvas {
   display: block;
-  margin-top: 12px;
   width: 100%;
   height: 48px;
-  color: var(--ink);
-}
-.mx-voice .v-player {
   margin-top: 10px;
-  gap: 6px;
+  color: var(--md-sys-color-primary);
+}
+.v-player {
+  margin-top: 10px;
 }
 .mx-voice audio {
   flex: 1;
   min-width: 0;
-  height: 46px;
+  height: 40px;
 }
-.mx-voice .v-speed,
-.mx-voice .v-save,
-.mx-voice .v-actions button:not(.primary) {
-  border-radius: 12px;
-  padding: 10px 12px;
-  color: var(--ink);
-  font-weight: 550;
+.v-save {
+  margin: 14px 0 0 auto;
 }
-.mx-voice .v-speed {
-  font-size: 13px;
-  background: var(--tint);
-  min-width: 54px;
-}
-.mx-voice .v-save {
-  margin: 16px auto 0;
-}
-.mx-voice .v-actions {
-  margin-top: 18px;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.mx-voice .v-actions button.primary {
-  margin: 0 0 0 auto;
-  min-height: 42px;
-  width: auto;
-  padding: 10px 16px;
-  font-size: 14px;
-}
-.mx-voice .v-actions .v-cancel {
-  color: var(--sub);
-}
-.mx-voice .v-actions button:not(.primary):enabled:hover,
-.mx-voice .v-save:hover,
-.mx-voice .v-speed:hover {
-  background: var(--hover);
+.v-actions {
+  margin-top: 16px;
 }

@@ -242,6 +242,11 @@ export async function renderAppearanceSection(ctx: SettingsCtx) {
         </div>
 
         <div class="set-row">
+          <span class="set-row-label">${L('关闭窗口后在托盘继续运行', 'Keep Running in Tray')}<small class="mdr-muted" style="display:block">${L('Matrix、代理、专注计时、扫码接力', 'Matrix, proxy, focus timer, phone handoff')}</small></span>
+          <input type="checkbox" class="mdr-switch" id="s-keep-alive" disabled />
+        </div>
+
+        <div class="set-row">
           <span class="set-row-label">${L('精简右键菜单', 'Clean Context Menu')}</span>
           <input type="checkbox" class="mdr-switch" id="s-declutter-cm" ${shell.declutterContextMenu ? 'checked' : ''} />
         </div>
@@ -393,6 +398,15 @@ export async function renderAppearanceSection(ctx: SettingsCtx) {
     })
     host.querySelector<HTMLInputElement>('#s-compact')!.addEventListener('change', (e) => {
       void updateShell({ compactMode: (e.target as HTMLInputElement).checked })
+    })
+    // One switch for everything that may outlive the windows, stored with Mihomo.
+    const keepAlive = host.querySelector<HTMLInputElement>('#s-keep-alive')!
+    void mdrBridge.browser.proxy.coreStatus().then((core) => {
+      keepAlive.checked = core.keepAlive
+      keepAlive.disabled = false
+    })
+    keepAlive.addEventListener('change', () => {
+      void mdrBridge.browser.proxy.coreUpdateSettings({ keepAlive: keepAlive.checked })
     })
     host.querySelector<HTMLInputElement>('#s-declutter-cm')!.addEventListener('change', (e) => {
       void updateShell({ declutterContextMenu: (e.target as HTMLInputElement).checked })

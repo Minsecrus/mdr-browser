@@ -1,10 +1,12 @@
 import type { MatrixEngine, Message, RoomInfo } from './engine'
+import { findOAuth, type OAuthServer } from './engine-oauth'
 import { Accounts, type Account } from './accounts'
 import { openAccounts } from './accounts-ui'
 import { attachLibrary } from './library'
 import { recordVoice, playVoice, closeVoice } from './voice'
 import { canPlayAudio } from './engine-media'
-import { takeDraft, updateUnread } from './native'
+import { followAppearance, openPage, setRunning, takeDraft, updateUnread } from './native'
+import { applyAppearance, type Appearance } from '../../shared/appearance'
 import { attachTrust } from './trust'
 import { filterMessages } from './filters'
 import { openNetworks, networkOf, networkName, networkIcon } from './networks'
@@ -29,6 +31,7 @@ const accounts = new Accounts(sync, notify)
 let engine: MatrixEngine
 let library: ReturnType<typeof attachLibrary> | undefined
 let trust: ReturnType<typeof attachTrust> | undefined
+let signIn: AbortController | undefined
 let current = '',
   filter = '',
   platform = '',
@@ -51,9 +54,8 @@ const input = () => $<HTMLTextAreaElement>('textarea')
 const pref = (id: string) => 'matrix.' + id
 const readPref = (key: string) => localStorage.getItem(pref(key))
 const setPref = (key: string, value: string) => localStorage.setItem(pref(key), value)
-const dark = () =>
-  (readPref('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark'
-const setTheme = () => (document.documentElement.dataset.theme = dark() ? 'dark' : 'light')
+let look: Appearance = { theme: null }
+const setLook = (next: Appearance = {}) => applyAppearance((look = { ...look, ...next }))
 // An asynchronous join or room creation can finish after the account changed.
 const openFor = (owner: MatrixEngine) => (id: string) => {
   if (ready && owner === engine) openRoom(id)
@@ -80,6 +82,7 @@ function detach() {
   // A Matrix forward belongs to the sending account. Only an explicit
   // browser share can follow the user to a different signed-in account.
   forwarding = ''
+  signIn?.abort()
   closeVoice()
   library?.destroy()
   trust?.destroy()
@@ -91,8 +94,15 @@ function detach() {
   searchHits = []
   ready = false
 }
+function usePassword(on: boolean) {
+  const fields = $<HTMLFieldSetElement>('.by-password')
+  fields.hidden = fields.disabled = !on
+  $('#sign-in [type=submit]').textContent = on ? '登录' : '继续'
+  $('[data-act=login-way]').textContent = on ? '使用网页登录' : '使用密码登录'
+}
 function login(error?: string) {
   detach()
+  setRunning(accounts.sessions.size > 0)
   app.innerHTML = loginScreen(accounts.sessions.size > 0)
   const form = $<HTMLFormElement>('#sign-in')
   const issue = $('.issue')
@@ -107,7 +117,7 @@ function login(error?: string) {
   for (const id of accounts.unavailable.keys()) {
     const remove = document.createElement('button')
     remove.type = 'button'
-    remove.className = 'link unavailable'
+    remove.className = 'mdr-btn unavailable'
     remove.textContent = '移除无法恢复的登录 ' + id
     remove.onclick = () => {
       if (form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled) return
@@ -134,22 +144,53 @@ function login(error?: string) {
     const b = form.querySelector<HTMLButtonElement>('[type=submit]')!
     if (b.disabled) return
     const data = new FormData(form)
+    const field = (name: string) => String(data.get(name))
+    const byPassword = data.has('password')
+    const { signal } = (signIn = new AbortController())
     issue.hidden = true
     b.disabled = true
     b.textContent = '正在连接…'
     try {
-      const account = await accounts.add(
-        String(data.get('server')),
-        String(data.get('user')),
-        String(data.get('password')),
-      )
-      form.reset()
-      enter(account)
+      const target = byPassword ? null : await findOAuth(field('server'))
+      signal.throwIfAborted()
+      if (target) {
+        waitForBrowser(target)
+        enter(await accounts.add((engine) => engine.authorize(target, signal)))
+      } else if (byPassword) {
+        const account = await accounts.add((engine) =>
+          engine.login(field('server'), field('user'), field('password')),
+        )
+        form.reset()
+        enter(account)
+      } else {
+        // An older homeserver without a sign-in page of its own.
+        restore(true)
+        $('[name=user]').focus()
+      }
     } catch (err) {
+      if (signal.aborted) return
+      restore(byPassword)
       show(errorText(err))
-      b.disabled = false
-      b.textContent = '登录'
     }
+  }
+  const authorizing = $('.authorizing')
+  const restore = (byPassword: boolean) => {
+    authorizing.hidden = true
+    form.hidden = false
+    form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false
+    usePassword(byPassword)
+  }
+  const waitForBrowser = ({ metadata }: OAuthServer) => {
+    authorizing.querySelector('b')!.textContent = new URL(metadata.authorization_endpoint).host
+    form.hidden = true
+    authorizing.hidden = false
+  }
+  authorizing.onclick = (e) => {
+    const action = (e.target as Element).closest<HTMLElement>('[data-do]')?.dataset.do
+    if (!action) return
+    signIn?.abort()
+    restore(false)
+    if (action === 'reopen') form.requestSubmit()
   }
   if (browserDraft) notify('登录后选择要分享的会话')
 }
@@ -161,6 +202,7 @@ function enter(account: Account) {
   drafts = account.drafts
   pins = account.pins
   setPref('active', engine.userId)
+  setRunning(true)
   filter = platform = ''
   app.innerHTML = workspace()
   trust = attachTrust(account.engine.client, notify)
@@ -268,7 +310,7 @@ function logout(accountId = engine.userId) {
       const next = accounts.first()
       if (next) return enter(next)
       localStorage.removeItem(pref('active'))
-      document.title = 'Matrix · MDR'
+      document.title = 'Matrix · mdr'
       void updateUnread(0, false)
       login()
     },
@@ -284,10 +326,10 @@ function sync() {
   const summary = accounts.summary(engine)
   const total = summary.reduce((n, r) => n + r.unread, 0)
   if (summary.some((a) => a.status === '在线') && unread !== total) {
-    const alert = unread >= 0 && total > unread && readPref('alerts') === 'on'
+    const alert = unread >= 0 && total > unread && readPref('alerts') === 'on' && !document.hasFocus()
     unread = total
     void updateUnread(total, alert)
-    document.title = (total ? '(' + total + ') ' : '') + 'Matrix · MDR'
+    document.title = (total ? '(' + total + ') ' : '') + 'Matrix · mdr'
   }
   $('.status').textContent = engine.status
   $('.status').classList.toggle('online', engine.status === '在线')
@@ -306,8 +348,8 @@ function renderList() {
   const picker = $('.net-pick')
   picker.hidden = keys.size <= 1 && !platform
   picker.title = platform ? networkName(platform) : '按网络筛选'
-  picker.innerHTML = (platform ? networkIcon(platform) : icon('Network', 17)) + icon('ChevronDown', 12)
-  picker.classList.toggle('accent', !!platform)
+  picker.innerHTML = (platform ? networkIcon(platform) : icon('filter', 17)) + icon('chevronDown', 12)
+  picker.setAttribute('aria-pressed', String(!!platform))
   const chips = [
     ['', '全部'],
     ['is:unread', '未读'],
@@ -317,7 +359,7 @@ function renderList() {
 
   const chipsHTML = chips
     .map(
-      ([key, title]) => `<button class="${key === filter ? 'on' : ''}" data-chip="${key}">${title}</button>`,
+      ([key, title]) => `<button type="button" class="mdr-chip" aria-pressed="${key === filter}" data-chip="${key}">${title}</button>`,
     )
     .join('')
   if ($('.chips').innerHTML !== chipsHTML) $('.chips').innerHTML = chipsHTML
@@ -340,7 +382,7 @@ function renderList() {
   renderWithAvatars(
     list,
     html ||
-      `<div class="empty">${icon('MessagesSquare', 28)}${total ? '没有符合条件的会话' : engine.status === '在线' ? '点右上角开始新对话' : '正在同步会话…'}</div>`,
+      `<div class="empty">${icon('forum', 28)}${total ? '没有符合条件的会话' : engine.status === '在线' ? '点右上角开始新对话' : '正在同步会话…'}</div>`,
   )
 }
 
@@ -352,7 +394,7 @@ function chooseNetwork() {
     items
       .map(
         ([key, n]) =>
-          `<button class="option by-net" data-net="${esc(key)}">${key ? networkIcon(key) : icon('Network', 22)}<span>${key ? esc(networkName(key)) : '所有网络'}</span><small>${n}</small>${platform === key ? icon('Check', 16) : ''}</button>`,
+          `<button class="option by-net" data-net="${esc(key)}">${key ? networkIcon(key) : icon('filter', 22)}<span>${key ? esc(networkName(key)) : '所有网络'}</span><small>${n}</small>${platform === key ? icon('check', 16) : ''}</button>`,
       )
       .join(''),
   )
@@ -550,7 +592,7 @@ function updateDraft() {
   const reply = $('.replying')
   reply.hidden = !draft.reply
   reply.innerHTML = draft.reply
-    ? `<div><b>回复 ${esc(draft.reply.name)}</b><span>${esc(draft.reply.body)}</span></div>${button('cancel-reply', '取消回复', 'X')}`
+    ? `<div><b>回复 ${esc(draft.reply.name)}</b><span>${esc(draft.reply.body)}</span></div>${button('cancel-reply', '取消回复', 'close')}`
     : ''
   updateSendButton()
 }
@@ -658,19 +700,16 @@ function preferences() {
   const typing = readPref('typing') !== 'off'
   menu(
     '偏好设置',
-    option('theme', dark() ? 'Sun' : 'Moon', dark() ? '切换到浅色' : '切换到深色') +
+    option('look', 'palette', '主题与字体', '跟随浏览器设置') +
       option(
         'alerts',
-        alerts ? 'Bell' : 'BellOff',
+        alerts ? 'notifications' : 'notificationsOff',
         '桌面消息提醒',
         alerts ? '已开启，仅提示收到消息' : '已关闭',
       ) +
-      option('typing', 'PenLine', '让对方看到我正在输入', typing ? '已开启' : '已关闭'),
+      option('typing', 'edit', '让对方看到我正在输入', typing ? '已开启' : '已关闭'),
     {
-      theme: () => {
-        setPref('theme', dark() ? 'light' : 'dark')
-        setTheme()
-      },
+      look: () => run(openPage('settings')),
       alerts: () => {
         setPref('alerts', alerts ? 'off' : 'on')
         notify(alerts ? '已关闭提醒' : '已开启提醒')
@@ -687,12 +726,12 @@ function account() {
   menu(
     '我的账户',
     `<div class="card-id">${avatar(engine.userId, engine.userId)}<div><b>${esc(engine.userId)}</b><small>${esc(engine.status)}</small></div></div>` +
-      option('accounts', 'UserRoundCog', '管理账户', '添加账户、切换身份或合并列表') +
-      option('saved', 'Bookmark', '收藏夹') +
-      option('net', 'Waypoints', '网络与网桥') +
-      option('trust', 'ShieldCheck', '设备与加密') +
-      option('prefs', 'Settings2', '偏好设置') +
-      option('out', 'LogOut', '退出登录'),
+      option('accounts', 'manageAccounts', '管理账户', '添加账户、切换身份或合并列表') +
+      option('saved', 'bookmark', '收藏夹') +
+      option('net', 'map', '网络与网桥') +
+      option('trust', 'shield', '设备与加密') +
+      option('prefs', 'sliders', '偏好设置') +
+      option('out', 'logout', '退出登录'),
     {
       accounts: manageAccounts,
       saved: () => library?.openSaved(),
@@ -753,12 +792,12 @@ function messageActions(m: Message) {
   const saved = library?.isSaved(source, m)
   menu(
     '消息操作',
-    option('reply', 'CornerUpLeft', '回复') +
-      option('copy', 'Copy', m.file ? '复制文件名' : '复制文字') +
-      option('save', saved ? 'BookmarkCheck' : 'Bookmark', saved ? '取消收藏' : '收藏消息') +
-      (m.canEdit ? option('edit', 'PenLine', '编辑消息') : '') +
-      (m.canRedact ? option('redact', 'Trash2', '撤回消息') : '') +
-      (forward ? option('forward', 'Forward', '转发文字', '仅在当前账户转发，切换账户会取消转发') : ''),
+    option('reply', 'reply', '回复') +
+      option('copy', 'copy', m.file ? '复制文件名' : '复制文字') +
+      option('save', saved ? 'bookmarkFilled' : 'bookmark', saved ? '取消收藏' : '收藏消息') +
+      (m.canEdit ? option('edit', 'edit', '编辑消息') : '') +
+      (m.canRedact ? option('redact', 'trash', '撤回消息') : '') +
+      (forward ? option('forward', 'forward', '转发文字', '仅在当前账户转发，切换账户会取消转发') : ''),
     {
       reply: () => {
         if (current === source) setReply(m)
@@ -818,22 +857,31 @@ app.addEventListener('click', (e) => {
     networks()
     return
   }
+  if (act === 'home' || act === 'settings') {
+    run(openPage(act))
+    return
+  }
   if (act === 'local') {
     const server = $<HTMLInputElement>('#homeserver')
     const useLocal = server.value !== 'http://127.0.0.1:18080'
     server.value = useLocal ? 'http://127.0.0.1:18080' : 'matrix.org'
     $<HTMLInputElement>('[name=user]').value = useLocal ? 'mdr' : ''
     $<HTMLInputElement>('[name=password]').value = ''
+    usePassword(useLocal)
     el.textContent = useLocal ? '使用 matrix.org' : '本机网桥'
     if (useLocal) notify('请先在本机启动 MDR 网桥服务，再使用本机账户登录')
     server.focus()
+    return
+  }
+  if (act === 'login-way') {
+    if (!$<HTMLButtonElement>('#sign-in [type=submit]').disabled) usePassword($('.by-password').hidden)
     return
   }
   if (act === 'reveal') {
     const field = $<HTMLInputElement>('[name=password]')
     const show = field.type === 'password'
     field.type = show ? 'text' : 'password'
-    el.innerHTML = icon(show ? 'EyeOff' : 'Eye')
+    el.innerHTML = icon(show ? 'eyeOff' : 'eye')
     el.title = show ? '隐藏密码' : '显示密码'
     el.setAttribute('aria-label', el.title)
     return
@@ -876,11 +924,6 @@ app.addEventListener('click', (e) => {
       break
     case 'voice':
       voice()
-      break
-    case 'inbox':
-      filter = platform = ''
-      $<HTMLInputElement>('#find').value = ''
-      back()
       break
     case 'filter-net':
       chooseNetwork()
@@ -1023,8 +1066,16 @@ window.addEventListener('focus', () => {
 window.addEventListener('blur', () => {
   if (ready) $('.popup').hidden = true
 })
+// Drafts are kept in memory only. The browser skips this question when the page
+// goes on in the background, so it is asked when drafts would really be lost.
+window.addEventListener('beforeunload', (e) => {
+  if ([...accounts.sessions.values()].some((a) => [...a.drafts.values()].some((d) => d.text.trim())))
+    e.preventDefault()
+})
 window.addEventListener('mdr-matrix-draft', () => run(checkDraft()))
-setTheme()
+setLook()
+void followAppearance(setLook)
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setLook())
 run(checkDraft())
 void accounts
   .restore()

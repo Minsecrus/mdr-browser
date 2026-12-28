@@ -23,7 +23,7 @@ const DEFAULT_WEBPANELS: WebPanelItem[] = [
 
 // ── 7. Web Panels (Persistent Mobile-UA Side Views) ─────────────────────────
 
-// A saved Matrix shortcut targets the profile's window, never an embedded client.
+// A saved Matrix shortcut targets the profile's Matrix tab, never an embedded client.
 function isMatrixShortcut(url: string): boolean {
   return /^mdr:\/\/matrix(?:[/?#]|$)/i.test(url)
 }
@@ -132,7 +132,7 @@ export async function renderWebPanelsPanel(ctx: PanelCtx) {
           !cur
             ? `<div class="sp-empty">${L('暂无网页面板，点右上角 + 添加', 'No web panels yet — click + to add one')}</div>`
             : isMatrixShortcut(cur.url)
-              ? `<div class="sp-empty"><button type="button" id="wp-ext" class="mdr-btn mdr-btn-tonal">${iconSvg('external', 15)} ${L('打开 Matrix 独立窗口', 'Open Matrix window')}</button></div>`
+              ? `<div class="sp-empty"><button type="button" id="wp-ext" class="mdr-btn mdr-btn-tonal">${iconSvg('external', 15)} ${L('打开 Matrix', 'Open Matrix')}</button></div>`
               : `<iframe class="sp-iframe" src="${esc(resolveSrc(cur.url))}" title="${esc(cur.title)}"></iframe>`
         }
       </div>

@@ -151,7 +151,17 @@ async function main() {
   let totalSec = focusMin * 60
   let remainSec = totalSec
   let running = false
-  let tickId = 0
+  let endsAt = 0
+  let ticker: Worker | undefined
+
+  // Page timers slow down to once a minute in the background. A worker keeps
+  // the beat, and the clock decides how much time is left.
+  const startTicker = () => {
+    const url = URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))
+    ticker = new Worker(url)
+    URL.revokeObjectURL(url)
+    return ticker
+  }
 
   const ringEl = document.getElementById('pomo-ring') as unknown as SVGCircleElement
   const timeEl = document.getElementById('pomo-time')!
@@ -194,8 +204,8 @@ async function main() {
 
   const stopPomo = () => {
     running = false
-    window.clearInterval(tickId)
-    tickId = 0
+    ticker?.terminate()
+    ticker = undefined
     renderPomo()
     broadcastTimer()
   }
@@ -206,18 +216,20 @@ async function main() {
     if (!mixer.isMuted()) mixer.activatePreloaded()
     renderPomo()
     broadcastTimer()
-    tickId = window.setInterval(() => {
-      remainSec--
+    endsAt = Date.now() + remainSec * 1000
+    startTicker().onmessage = () => {
+      remainSec = Math.round((endsAt - Date.now()) / 1000)
       if (remainSec <= 0) {
         mixer.playChime()
         phase = phase === 'focus' ? 'break' : 'focus'
         totalSec = (phase === 'focus' ? focusMin : breakMin) * 60
         remainSec = totalSec
+        endsAt = Date.now() + remainSec * 1000
         showToast(phase === 'break' ? L('专注完成，开始休息', 'Focus complete · Break time') : L('休息结束，开始专注', 'Break over · Back to focus'))
       }
       renderPomo()
       broadcastTimer()
-    }, 1000)
+    }
   }
 
   toggleBtn.addEventListener('click', () => (running ? stopPomo() : startPomo()))

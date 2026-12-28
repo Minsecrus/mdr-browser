@@ -1,4 +1,4 @@
-// End-to-end smoke for the packaged native MDR window. Local test accounts only.
+// End-to-end smoke for the packaged mdr://matrix tab. Local test accounts only.
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 import { setTimeout as wait } from 'node:timers/promises'
@@ -105,6 +105,7 @@ async function accountFlow(restart, lastAccount, { evaluate, query, until, click
   await roster([lin])
   await click(panel + ' .ma-add')
   await until('!!' + query('#sign-in'))
+  await click('#sign-in [data-act=login-way]')
   await fill('#sign-in [name=server]', homeserver)
   await fill('#sign-in [name=user]', 'zoe')
   await fill('#sign-in [name=password]', password)
@@ -191,7 +192,7 @@ async function featureFlow({ evaluate, query, until, click, fill, room, snap }) 
     await witness(e => e.content?.['m.relates_to']?.event_id === eventId &&
       e.content['m.relates_to'].rel_type === 'm.replace' && e.content['m.new_content']?.body === edited, 'edit')
     await action('save')
-    await click('.rail [data-act=saved]')
+    await click('.mdr-topbar [data-act=saved]')
     await until(query(results) + '?.innerText.includes(' + quote(edited) + ')')
     assert.equal(await evaluate(query(results + ' [data-do=save]') + '.getAttribute("aria-pressed")'), 'true')
     const refs = await evaluate('localStorage.getItem(' + quote('matrix.saved.@lin:' + host) + ')')
@@ -239,7 +240,7 @@ async function featureFlow({ evaluate, query, until, click, fill, room, snap }) 
     await until(item + '?.innerText.includes("消息已撤回")')
     await witness(e => e.type === 'm.room.redaction' && (e.redacts ?? e.content?.redacts) === eventId, 'redaction')
     await snap('features-redacted')
-    await click('.rail [data-act=saved]')
+    await click('.mdr-topbar [data-act=saved]')
     await until('!!' + query(results + ' article, ' + results + ' .ml-empty'))
     assert.equal(await evaluate(query(results) + '.innerText.includes(' + quote(edited) + ')'), false)
     console.log('File upload, file library, jump, peer redaction and saved-message privacy OK')
@@ -382,6 +383,7 @@ async function test(restart, lastAccount = false) {
         assert.equal(await evaluate('document.querySelector("[name=user]").value'), 'mdr')
         await click('[data-act=local]')
       }
+      await click('[data-act=login-way]')
       await fill('[name=server]', homeserver)
       await fill('[name=user]', portals ? 'portaltest' : 'lin')
       await fill('[name=password]', password)
@@ -422,12 +424,12 @@ async function test(restart, lastAccount = false) {
       await click('dialog[open] [data-net=whatsapp]')
       assert.equal(await evaluate('document.querySelectorAll(".room").length'), 1)
       assert.match(await evaluate('document.querySelector(".rooms").innerText'), /WhatsApp/)
-      await click('.rail [data-act=networks]')
+      await click('.mdr-topbar [data-act=networks]')
       await snap('all-networks')
       return
     }
     if (bridge) {
-      await click('.rail [data-act=networks]')
+      await click('.mdr-topbar [data-act=networks]')
       await click('dialog[open] button[data-network=whatsapp]')
       await click('.mn-probe')
       await until('!!document.querySelector(".mn-ready")')
@@ -469,26 +471,36 @@ async function test(restart, lastAccount = false) {
     await room('白昼设计室')
     assert.equal(await evaluate('document.querySelector("textarea").value'), draft)
     assert.equal(await evaluate('document.querySelectorAll(".event").length'), n)
-    await command('Page.close')
-    await wait(180)
+    // Opening it again from another tab activates the existing one.
+    // Focus emulation hides the real state from the pages. Ask the tab strip.
+    const activeTab = async () => (await rpc('browser.tabs', {})).find((t) => t.active)?.url
+    await page.bringToFront()
+    assert.equal(await activeTab(), 'mdr://home/')
     await launch()
-    await wait(200)
+    assert.equal(await activeTab(), 'mdr://matrix/')
     assert.deepEqual(
       (await targets()).map((t) => t.targetId),
       [targetId],
     )
     assert.equal(await evaluate('document.querySelector("textarea").value'), draft)
-    console.log('Reply, drafts, explicit sharing and native singleton OK')
-    await click('[data-act=prefs]')
-    await click('[data-opt=theme]')
+    console.log('Reply, drafts, explicit sharing and single tab OK')
+    // The page has no theme of its own. Change the browser's.
+    await rpc('settings.setTheme', { theme: { mode: 'dark' } })
+    await until('document.documentElement.dataset.theme === "dark"')
     await size(390, 780)
     await wait(3500)
     assert.ok(await evaluate('document.querySelector("#composer textarea").scrollHeight <= document.querySelector("#composer textarea").clientHeight + 1'),
       'Narrow composer must grow when the same draft wraps after a resize')
     await snap('compact')
     await size(1120, 760)
-    await click('[data-act=prefs]')
-    await click('[data-opt=theme]')
+    await snap('dark')
+    await rpc('settings.setTheme', { theme: { mode: 'paper', seedColor: '#2e7d32' } })
+    await until('document.documentElement.dataset.theme === "paper"')
+    const primary = 'getComputedStyle(document.documentElement).getPropertyValue("--md-sys-color-primary")'
+    assert.equal(await evaluate(primary), await page.evaluate(primary))
+    await rpc('settings.setTheme', { theme: { mode: 'light', seedColor: null } })
+    await until('document.documentElement.dataset.theme === "light"')
+    console.log('Theme and accent follow the browser')
     if (basic) return
     await room('棱镜')
     await new Promise((resolve, reject) => {

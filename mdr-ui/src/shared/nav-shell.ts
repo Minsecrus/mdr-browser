@@ -3,27 +3,10 @@
  * Strictly follows ui-style.md: clean icons + 1-3 word labels + progressive disclosure, zero fluff.
  */
 
-import './fonts.css'
-import './m3-tokens.css'
-import './m3-components.css'
-import {
-  applyMdrFonts,
-  applyMdrTheme,
-  resolveMdrThemeMode,
-  type MdrThemeConfig,
-  type MdrThemeMode,
-} from './hct-theme'
+import { applyAppearance, normalizeThemeConfig } from './appearance'
+import { applyMdrTheme, resolveMdrThemeMode, type MdrThemeMode } from './hct-theme'
 import { mdrBridge, type MdrSettingsSnapshot } from './mdr-bridge'
 import { iconSvg, type IconName } from './icons'
-
-// Load canonical self-contained @font-face rules from /assets/fonts/fonts.css
-if (typeof document !== 'undefined' && !document.getElementById('mdr-curated-fonts-css')) {
-  const fontLink = document.createElement('link')
-  fontLink.id = 'mdr-curated-fonts-css'
-  fontLink.rel = 'stylesheet'
-  fontLink.href = '/assets/fonts/fonts.css'
-  document.head.prepend(fontLink)
-}
 
 export type MdrPageId =
   | 'home'
@@ -74,7 +57,7 @@ export const MDR_PAGE_META: Record<MdrPageId, PageMeta> = {
   settings: { id: 'settings', titleZh: '设置', titleEn: 'Settings', icon: 'settings' },
   overlay: { id: 'overlay', titleZh: '命令面板', titleEn: 'Commands', icon: 'command' },
   sync: { id: 'sync', titleZh: '多端同步', titleEn: 'Sync', icon: 'sync' },
-  matrix: { id: 'matrix', titleZh: 'Matrix', titleEn: 'Matrix', icon: 'send' },
+  matrix: { id: 'matrix', titleZh: 'Matrix', titleEn: 'Matrix', icon: 'forum' },
 }
 
 const DICT: Record<string, { zh: string; en: string }> = {
@@ -121,29 +104,6 @@ export function t(key: string, fallback?: string): string {
 // ── Unified Material Symbols Rounded icons live in ./icons.ts ───────────────
 export { iconSvg, mdrLogoSvg, type IconName } from './icons'
 
-function normalizeThemeConfig(theme?: Partial<MdrThemeConfig> | null): MdrThemeConfig {
-  const rawMode = theme?.mode as string | undefined
-  const mode: MdrThemeMode =
-    rawMode === 'light' || rawMode === 'dark' || rawMode === 'paper' || rawMode === 'auto'
-      ? rawMode
-      : 'auto'
-  return {
-    mode,
-    seedColor: theme?.seedColor ?? null,
-    siteAccentColor: theme?.siteAccentColor ?? null,
-  }
-}
-
-export function applyMdrChromeColors(
-  colors?: { toolbar?: string } | null,
-  root: HTMLElement = document.documentElement,
-): void {
-  const toolbar = colors?.toolbar?.trim()
-  if (toolbar && /^#[0-9a-f]{6}$/i.test(toolbar)) {
-    root.style.setProperty('--mdr-chrome-toolbar-bg', toolbar)
-  }
-}
-
 /**
  * Boots any `mdr://*` page: loads persisted Material 3 theme + 4-slot font config,
  * syncs live changes from Chromium or other tabs, and tracks system color scheme.
@@ -165,9 +125,7 @@ export async function bootMdrPage(pageId: MdrPageId): Promise<MdrSettingsSnapsho
 
   const settings = await mdrBridge.settings.getAll()
   setLocale(settings.locale)
-  applyMdrTheme(normalizeThemeConfig(settings.theme))
-  applyMdrChromeColors(settings.chromeColors)
-  applyMdrFonts(settings.fonts)
+  applyAppearance({ ...settings, theme: settings.theme ?? null })
 
   const meta = MDR_PAGE_META[pageId]
   document.title = `${settings.locale === 'zh' ? meta.titleZh : meta.titleEn} · mdr`
@@ -185,12 +143,10 @@ export async function bootMdrPage(pageId: MdrPageId): Promise<MdrSettingsSnapsho
   mdrBridge.on<MdrSettingsSnapshot>('settings:changed', (next) => {
     if (!next || typeof next !== 'object') return
     if (next.locale) setLocale(next.locale)
-    if (next.theme) applyMdrTheme(normalizeThemeConfig(next.theme))
-    if (next.chromeColors) applyMdrChromeColors(next.chromeColors)
-    if (next.fonts) applyMdrFonts(next.fonts)
+    applyAppearance(next)
   })
-  mdrBridge.on<{ toolbar?: string }>('theme:chromeColors', (colors) => {
-    applyMdrChromeColors(colors)
+  mdrBridge.on<{ toolbar?: string }>('theme:chromeColors', (chromeColors) => {
+    applyAppearance({ chromeColors })
   })
 
   return settings

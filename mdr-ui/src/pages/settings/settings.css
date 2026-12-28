@@ -253,6 +253,122 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
 }
 
+/* Panel Layout: the same four columns as the Hub panel */
+.set-hub-bar {
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+}
+
+.set-hub-moves {
+  display: inline-flex;
+}
+
+.set-hub-count {
+  margin-left: 8px;
+  font-weight: 450;
+}
+
+.set-hub-zone {
+  min-height: 92px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container-low);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 0;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+.set-hub-zone[data-hub-zone='more'],
+.set-hub-zone[data-hub-zone='hidden'] {
+  max-width: none;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+}
+
+.set-hub-empty {
+  grid-column: 1 / -1;
+  margin: auto;
+  font-size: 12.5px;
+}
+
+.set-hub-tile {
+  position: relative;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  cursor: grab;
+}
+
+.set-hub-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.set-hub-name {
+  max-width: 100%;
+  padding: 0 4px;
+  box-sizing: border-box;
+  font-size: 11.5px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.set-hub-tile:hover .set-hub-circle {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, var(--md-sys-color-surface));
+}
+
+.set-hub-tile.selected .set-hub-circle {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.set-hub-tile:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+}
+
+.set-hub-tile.dragging {
+  opacity: 0.4;
+}
+
+.set-hub-tile.drop-before::before,
+.set-hub-tile.drop-after::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--md-sys-color-primary);
+}
+
+.set-hub-tile.drop-before::before {
+  left: -1.5px;
+}
+
+.set-hub-tile.drop-after::after {
+  right: -1.5px;
+}
+
 /* Font Preview Box */
 .set-font-preview {
   margin: 10px 0 4px;

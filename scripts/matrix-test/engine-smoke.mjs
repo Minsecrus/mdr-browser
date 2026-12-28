@@ -66,7 +66,13 @@ async function start(name) {
 async function restart(page) {
   // In Vite the native store is deliberately transient. Carry it in memory
   // across one reload; the encrypted IndexedDB remains in the browser.
-  const saved = await page.evaluate(async () => (await import('/src/pages/matrix/native.ts')).loadSession())
+  // Also give the device its old name, which other clients show as unknown.
+  const saved = await page.evaluate(async () => {
+    const id = engine.client.getDeviceId()
+    if ((await engine.client.getDevice(id)).display_name !== 'MDR Browser (Windows)') throw Error('Device name')
+    await engine.client.setDeviceDetails(id, { display_name: 'MDR Browser' })
+    return (await import('/src/pages/matrix/native.ts')).loadSession()
+  })
   assert.ok(saved)
   await page.reload()
   assert.ok(await page.evaluate(async ({session, homeserver, password}) => {
@@ -94,8 +100,10 @@ async function restart(page) {
     window.engine = new MatrixEngine(() => {}, () => {})
     return engine.restore()
   }, { session: saved, homeserver, password }))
-  console.log('PASS · legacy session / missing device preserved until explicit removal')
   await page.waitForFunction(() => engine.status === '在线')
+  await page.waitForFunction(async () =>
+    (await engine.client.getDevice(engine.client.getDeviceId())).display_name === 'MDR Browser (Windows)')
+  console.log('PASS · legacy session and device name / missing device preserved until explicit removal')
 }
 
 async function clean(page) {
@@ -237,7 +245,7 @@ async function run() {
   assert.ok(await a.evaluate(async () => {
     const duplicate = new engine.constructor(() => {}, () => {})
     try { await duplicate.restore(); return false }
-    catch (error) { return error.message.includes('另一个窗口') }
+    catch (error) { return error.message.includes('另一个标签页') }
   }))
   await restart(a)
   await a.waitForFunction(({ room, phrase }) => engine.messages(room).some(m => m.body === phrase), { room, phrase })

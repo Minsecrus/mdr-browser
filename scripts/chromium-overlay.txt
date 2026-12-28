@@ -12,6 +12,7 @@ chromium/src/cc/paint/filter_operations.cc
 chromium/src/cc/paint/render_surface_filters.cc
 chromium/src/chrome/VERSION
 chromium/src/chrome/app/chrome_command_ids.h
+chromium/src/chrome/app/chrome_main_delegate.cc
 chromium/src/chrome/app/chromium_strings.grd
 chromium/src/chrome/app/password_manager_ui_strings.grdp
 chromium/src/chrome/app/resources/chromium_strings_af.xtb
@@ -202,12 +203,16 @@ chromium/src/chrome/browser/BUILD.gn
 chromium/src/chrome/browser/autocomplete/BUILD.gn
 chromium/src/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
 chromium/src/chrome/browser/autocomplete/chrome_autocomplete_provider_client.h
+chromium/src/chrome/browser/background/extensions/background_mode_manager.cc
+chromium/src/chrome/browser/background/extensions/background_mode_manager.h
 chromium/src/chrome/browser/chrome_browser_main.cc
 chromium/src/chrome/browser/chrome_content_browser_client.cc
 chromium/src/chrome/browser/chrome_content_browser_client_navigation_throttles.cc
 chromium/src/chrome/browser/file_select_helper.cc
 chromium/src/chrome/browser/file_select_helper.h
 chromium/src/chrome/browser/mdr/BUILD.gn
+chromium/src/chrome/browser/mdr/mdr_background_pages.cc
+chromium/src/chrome/browser/mdr/mdr_background_pages.h
 chromium/src/chrome/browser/mdr/mdr_core_service.cc
 chromium/src/chrome/browser/mdr/mdr_core_service.h
 chromium/src/chrome/browser/mdr/mdr_core_service_factory.cc
@@ -267,8 +272,6 @@ chromium/src/chrome/browser/mdr/ui/mdr_hub_bubble.cc
 chromium/src/chrome/browser/mdr/ui/mdr_hub_bubble.h
 chromium/src/chrome/browser/mdr/ui/mdr_kernel_bridge.cc
 chromium/src/chrome/browser/mdr/ui/mdr_kernel_bridge.h
-chromium/src/chrome/browser/mdr/ui/mdr_matrix_window.cc
-chromium/src/chrome/browser/mdr/ui/mdr_matrix_window.h
 chromium/src/chrome/browser/mdr/ui/mdr_screenshot_controller.cc
 chromium/src/chrome/browser/mdr/ui/mdr_screenshot_controller.h
 chromium/src/chrome/browser/mdr/ui/mdr_side_sheet.cc
@@ -333,6 +336,7 @@ chromium/src/chrome/browser/ui/tabs/tab_strip_model.cc
 chromium/src/chrome/browser/ui/toolbar/pinned_toolbar/pinned_toolbar_actions_model.cc
 chromium/src/chrome/browser/ui/toolbar/toolbar_pref_names.cc
 chromium/src/chrome/browser/ui/toolbar/toolbar_pref_names.h
+chromium/src/chrome/browser/ui/unload_controller.cc
 chromium/src/chrome/browser/ui/views/bookmarks/bookmark_page_action_controller.cc
 chromium/src/chrome/browser/ui/views/frame/BUILD.gn
 chromium/src/chrome/browser/ui/views/frame/browser_view.cc

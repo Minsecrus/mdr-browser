@@ -21,6 +21,7 @@ import {
   SetupError,
   type Setup,
 } from './trust-setup'
+import { iconSvg } from '../../shared/icons'
 import './trust.css'
 
 const SAS = 'm.sas.v1'
@@ -34,7 +35,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className 
 }
 
 function button(text: string, run: () => void, className = '') {
-  const b = el('button', text, className)
+  const b = el('button', text, 'mdr-btn ' + (className || 'mdr-btn-tonal'))
   b.type = 'button'
   b.onclick = run
   return b
@@ -90,7 +91,10 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
   const header = el('header')
   const title = el('div')
   title.append(el('h2', '设备与加密'), el('p', user))
-  const close = button('×', () => dialog.close(), 'mt-close')
+  const close = el('button', '', 'mdr-icon-btn')
+  close.type = 'button'
+  close.onclick = () => dialog.close()
+  close.innerHTML = iconSvg('close')
   close.setAttribute('aria-label', '关闭')
   header.append(title, close)
   const pairing = el('section', '', 'mt-pair')
@@ -138,7 +142,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
       if (disposed || deviceRev !== rev) return
       const others = all.filter((d) => d.device_id !== device)
       if (others.length && !mine?.crossSigningVerified)
-        summary.append(button('验证此设备', () => void start(), 'mt-main'))
+        summary.append(button('验证此设备', () => void start(), 'mdr-btn-filled'))
       if (!others.length) list.append(el('p', '暂无其他已登录的设备'))
       for (const d of others) {
         const row = el('div', '', 'mt-row')
@@ -203,7 +207,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
               ? '首次设置会为此账户创建加密身份，把会话密钥加密后备份到你的 Matrix 服务器。'
               : '已有加密身份。可以为此账户开启首次密钥备份。',
           ),
-          button(mode === 'fresh' ? '设置身份与备份' : '开启首次备份', () => beginSetup(mode), 'mt-main'),
+          button(mode === 'fresh' ? '设置身份与备份' : '开启首次备份', () => beginSetup(mode), 'mdr-btn-filled'),
         )
         return
       }
@@ -231,10 +235,10 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
         warning.setAttribute('role', 'alert')
         backup.append(warning)
         if (canRepair)
-          backup.append(button('补存备份密钥', () => beginSetup({ version: info.version }), 'mt-main'))
+          backup.append(button('补存备份密钥', () => beginSetup({ version: info.version }), 'mdr-btn-filled'))
         if (!trust.matchesDecryptionKey) return
       }
-      const input = el('input')
+      const input = el('input', '', 'mdr-input')
       input.type = 'password'
       input.autocomplete = 'off'
       input.spellcheck = false
@@ -296,7 +300,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
           if (current()) void refreshBackup()
         }
       }
-      backup.append(button('恢复密钥', () => void restore(), 'mt-main'))
+      backup.append(button('恢复密钥', () => void restore(), 'mdr-btn-filled'))
       input.onkeydown = (e) => {
         if (e.key === 'Enter' && !e.isComposing) {
           e.preventDefault()
@@ -314,9 +318,9 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
     ++backupRev
     let recovery: GeneratedSecretStorageKey | undefined
     let rejectPassword: (() => void) | undefined
-    const key = el('input', '', 'mt-key')
-    const confirm = el('input')
-    const password = el('input')
+    const key = el('input', '', 'mdr-input mt-key')
+    const confirm = el('input', '', 'mdr-input')
+    const password = el('input', '', 'mdr-input')
     for (const field of [key, confirm, password]) {
       field.type = 'password'
       field.spellcheck = false
@@ -385,7 +389,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
             password.value = ''
             loading('正在验证身份…')
           },
-          'mt-main',
+          'mdr-btn-filled',
         )
         backup.replaceChildren(
           el('h3', '确认账户身份'),
@@ -435,7 +439,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
     const submit = button(
       repair ? '确认补存' : existing ? '开启备份' : '已保存，开启备份',
       () => void create(),
-      'mt-main',
+      'mdr-btn-filled',
     )
     submit.disabled = true
     confirm.oninput = () => {
@@ -549,7 +553,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
               }
             })
         },
-        'mt-main',
+        'mdr-btn-filled',
       )
       actions.append(accept)
     } else if (req.phase === Phase.Ready && !comparing) {
@@ -573,7 +577,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
                 if (request === req && !verifier) finish('无法发起表情核对，请重新验证。')
               })
           },
-          'mt-main',
+          'mdr-btn-filled',
         ),
       )
     } else if (req.phase === Phase.Started && req.verifier && req.chosenMethod === SAS) {
@@ -624,7 +628,7 @@ export function attachTrust(client: MatrixClient, notify: (text: string) => void
               if (request === req) finish('确认失败，请重新验证。')
             })
           },
-          'mt-main',
+          'mdr-btn-filled',
         ),
       )
     } else note.textContent = '请在另一台设备上继续验证…'

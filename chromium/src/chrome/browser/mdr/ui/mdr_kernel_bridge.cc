@@ -19,9 +19,10 @@
 #include "build/build_config.h"
 #include "cc/debug/layer_tree_debug_state.h"
 #include "chrome/browser/bookmarks/bookmark_model_factory.h"
-#include "chrome/browser/lifetime/termination_notification.h"
+#include "chrome/browser/mdr/mdr_background_pages.h"
 #include "chrome/browser/mdr/mdr_core_service.h"
 #include "chrome/browser/mdr/mdr_core_service_factory.h"
+#include "chrome/browser/mdr/mdr_matrix_session.h"
 #include "chrome/browser/mdr/mdr_prefs.h"
 #include "chrome/browser/mdr/ui/mdr_command_palette_overlay.h"
 #include "chrome/browser/mdr/ui/mdr_container_manager.h"
@@ -29,7 +30,6 @@
 #include "chrome/browser/mdr/ui/mdr_font_manager.h"
 #include "chrome/browser/mdr/ui/mdr_glance_overlay.h"
 #include "chrome/browser/mdr/ui/mdr_hub_bubble.h"
-#include "chrome/browser/mdr/ui/mdr_matrix_window.h"
 #include "chrome/browser/mdr/ui/mdr_screenshot_controller.h"
 #include "chrome/browser/mdr/ui/mdr_side_sheet.h"
 #include "chrome/browser/mdr/ui/mdr_split_sync_controller.h"
@@ -39,6 +39,7 @@
 #include "chrome/browser/mdr/ui/mdr_web_panel_manager.h"
 #include "chrome/browser/mdr/ui/mdr_win11_shell.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
@@ -202,10 +203,7 @@ MdrKernelBridge* MdrKernelBridge::GetInstance() {
   return instance.get();
 }
 
-MdrKernelBridge::MdrKernelBridge()
-    : matrix_shutdown_(browser_shutdown::AddAppTerminatingCallback(
-          base::BindOnce(&MdrKernelBridge::ShutdownMatrix,
-                         base::Unretained(this)))) {}
+MdrKernelBridge::MdrKernelBridge() = default;
 MdrKernelBridge::~MdrKernelBridge() = default;
 
 // static
@@ -512,26 +510,13 @@ void MdrKernelBridge::OpenSideSheet(Profile* profile,
 }
 
 bool MdrKernelBridge::ShowMatrix(Profile* profile, std::string draft) {
-  if (matrix_stopping_ || !profile || !profile->IsRegularProfile() ||
-      profile->IsOffTheRecord() || profile->ShutdownStarted()) {
+  if (!OpenUrlSmart(profile, GURL(kMdrMatrixUrl), /*foreground=*/true)) {
     return false;
   }
-  // A Views window may synchronously dispatch messages during initialization.
-  // Reserve the profile slot before creating it to avoid a second client.
-  auto [it, inserted] = matrix_windows_.try_emplace(profile);
-  if (inserted) {
-    it->second = std::make_unique<MdrMatrixWindow>(profile);
+  if (!draft.empty()) {
+    SetMatrixDraft(profile, std::move(draft));
   }
-  if (!it->second) {
-    return false;
-  }
-  it->second->Show(std::move(draft));
   return true;
-}
-
-void MdrKernelBridge::ShutdownMatrix() {
-  matrix_stopping_ = true;
-  matrix_windows_.clear();
 }
 
 void MdrKernelBridge::OpenWebPanel(Profile* profile,
@@ -632,8 +617,32 @@ bool MdrKernelBridge::OpenUrlSmart(Profile* profile,
   if (!profile || !target.is_valid()) {
     return false;
   }
-  if (target.SchemeIs(kMdrScheme) && target.host() == kMdrMatrixHost) {
-    return ShowMatrix(profile, {});
+  // Bring back the live page of a feature that kept running without a tab.
+  if (MdrCoreService* core = MdrCoreServiceFactory::GetForProfile(profile);
+      core && IsMdrUrl(target) &&
+      core->background_pages()->Find(target.host())) {
+    BrowserWindowInterface* browser = FindActiveBrowser(profile);
+    if (!browser) {
+      browser = chrome::OpenEmptyWindow(
+          profile, /*should_trigger_session_restore=*/false);
+    }
+    auto page = browser ? core->background_pages()->Take(target.host())
+                        : nullptr;
+    if (!page) {
+      return false;
+    }
+    browser->GetTabStripModel()->AppendWebContents(std::move(page), foreground);
+    if (foreground) {
+      browser->GetWindow()->Show();
+      browser->GetWindow()->Activate();
+    }
+    return true;
+  }
+  // Matrix keeps its device keys in a regular profile.
+  if (IsMatrixURL(target) &&
+      (!profile->IsRegularProfile() || profile->IsOffTheRecord() ||
+       profile->ShutdownStarted())) {
+    return false;
   }
 
   BrowserWindowInterface* active_browser = FindActiveBrowser(profile);
@@ -1116,35 +1125,27 @@ void MdrKernelBridge::EnsureTrayController(Profile* profile) {
   if (!profile || profile->IsOffTheRecord()) {
     return;
   }
-  if (tray_controller_ && tray_controller_->profile() == profile) {
-    return;
-  }
   MdrCoreService* core = MdrCoreServiceFactory::GetForProfile(profile);
   if (!core) {
     return;
   }
-  if (tray_controller_) {
-    tray_controller_->Shutdown();
-    tray_controller_.reset();
+  if (!tray_controller_) {
+    tray_controller_ = std::make_unique<MdrTrayController>();
   }
-  tray_controller_ = std::make_unique<MdrTrayController>(profile, core);
-  tray_controller_->SyncNow();
+  tray_controller_->AddProfile(profile, core);
 }
 
 void MdrKernelBridge::SyncProxyTray(Profile* profile) {
   EnsureTrayController(profile);
-  if (tray_controller_) {
-    tray_controller_->SyncNow();
-  }
 }
 
 void MdrKernelBridge::OnCoreServiceShutdown(Profile* profile) {
-  matrix_windows_.erase(profile);
   eye_dropper_session_.reset();
-  if (tray_controller_ &&
-      (!profile || tray_controller_->profile() == profile)) {
-    tray_controller_->Shutdown();
-    tray_controller_.reset();
+  if (tray_controller_) {
+    tray_controller_->RemoveProfile(profile);
+    if (tray_controller_->empty()) {
+      tray_controller_.reset();
+    }
   }
 }
 

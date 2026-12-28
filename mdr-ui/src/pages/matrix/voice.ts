@@ -1,11 +1,9 @@
-import { createElement, Mic, Square, RotateCcw, type IconNode } from 'lucide'
 import { modal, errorText, download } from './dialogs'
 import { icon } from './view'
 import { audioType, canPlayAudio, MAX_VOICE_BYTES, MAX_VOICE_MS, voiceFile } from './engine-media'
 import type { RoomInfo, Message } from './model'
 import './voice.css'
 
-const glyph = (node: IconNode) => createElement(node, { width: 18, height: 18 }).outerHTML
 const clock = (ms: number) =>
   Math.floor(ms / 60000) + ':' + String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')
 let dismiss: (() => void) | undefined
@@ -13,8 +11,8 @@ export function closeVoice() {
   dismiss?.()
 }
 
-// A single playback/recording surface. Release the input even when the native
-// window is hidden without unloading the renderer, or permission arrives late.
+// A single playback/recording surface. Release the input as soon as the tab is
+// in the background, or when permission arrives late.
 function surface(title: string, body: string) {
   closeVoice()
   const dialog = modal(title, body + '<div class="issue" role="alert" hidden></div>', 'mx-voice')
@@ -78,7 +76,7 @@ function surface(title: string, body: string) {
 }
 
 const controls =
-  '<div class="v-player" hidden><audio controls controlslist="nodownload noremoteplayback" preload="metadata"></audio><button class="v-speed" title="播放速度" aria-label="播放速度">1×</button></div>'
+  '<div class="v-player" hidden><audio controls controlslist="nodownload noremoteplayback" preload="metadata"></audio><button class="mdr-btn mdr-btn-tonal v-speed" title="播放速度" aria-label="播放速度">1×</button></div>'
 
 // Check the container header before assigning a local blob URL to the player.
 async function audioHeader(blob: Blob) {
@@ -108,8 +106,8 @@ export function playVoice(file: NonNullable<Message['file']>, load: () => Promis
     '播放语音',
     '<p dir="auto"></p>' +
       controls +
-      '<button class="v-save" hidden>' +
-      icon('Download', 18) +
+      '<button class="mdr-btn mdr-btn-tonal v-save" hidden>' +
+      icon('download', 18) +
       '保存音频</button>',
   )
   const label = ui.find('p')
@@ -185,12 +183,12 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
       '<canvas width="576" height="96" aria-hidden="true"></canvas>' +
       controls +
       '</div>' +
-      '<div class="v-actions"><button class="v-cancel">取消</button><button class="v-repeat" hidden>' +
-      glyph(RotateCcw) +
-      '重录</button><button class="primary" disabled>等待授权</button></div>',
+      '<div class="v-actions"><button class="mdr-btn mdr-btn-text v-cancel">取消</button><span class="spacer"></span><button class="mdr-btn v-repeat" hidden>' +
+      icon('restart', 16) +
+      '重录</button><button class="mdr-btn mdr-btn-filled v-main" disabled>等待授权</button></div>',
   )
   ui.find('p').textContent = '发送到「' + room.name + '」' + (room.encrypted ? ' · 已加密' : ' · 未加密')
-  const action = ui.find<HTMLButtonElement>('.primary')
+  const action = ui.find<HTMLButtonElement>('.v-main')
   const cancel = ui.find<HTMLButtonElement>('.v-cancel')
   const repeat = ui.find<HTMLButtonElement>('.v-repeat')
   const status = ui.find('[role=status]')
@@ -229,7 +227,7 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
     ui.issue(message)
     canvas.hidden = true
     action.disabled = false
-    action.innerHTML = glyph(Mic) + '重新录制'
+    action.innerHTML = icon('mic', 16) + '重新录制'
     action.onclick = begin
   }
   const ready = (file: File) => {
@@ -238,7 +236,7 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
     ui.preview(file)
     repeat.hidden = false
     action.disabled = false
-    action.innerHTML = icon('Send', 17) + '发送语音'
+    action.innerHTML = icon('send', 16) + '发送语音'
     action.onclick = async () => {
       if (action.disabled || !ui.active()) return
       ui.player.pause()
@@ -272,7 +270,7 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
       ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus'].find((t) => MediaRecorder.isTypeSupported(t))
     if (!mime || !navigator.mediaDevices?.getUserMedia) return fail('当前环境不支持麦克风录音')
     try {
-      // Stay on the trusted click stack for the native one-use permission prompt.
+      // Stay on the trusted click stack for the browser's permission prompt.
       requesting = true
       stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
       requesting = false
@@ -316,7 +314,7 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
         action.disabled = true
       }
       action.disabled = false
-      action.innerHTML = glyph(Square) + '停止录音'
+      action.innerHTML = icon('stop', 16) + '停止录音'
       action.onclick = stop
       timer = window.setInterval(() => {
         const elapsed = performance.now() - start

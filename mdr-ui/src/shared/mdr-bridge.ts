@@ -17,6 +17,7 @@ import {
   type MdrThemeConfig,
   type MdrThemeMode,
 } from './hct-theme'
+import type { HubLayout } from './hub-layout'
 
 // ── Chromium WebUI Global Declarations ──────────────────────────────────────
 
@@ -99,6 +100,7 @@ export interface MdrSettingsSnapshot {
   hitokotoSource: 'builtin' | 'online' | 'quotes' | 'local'
   customFonts: { name: string; path: string }[]
   chromeColors?: { toolbar?: string }
+  hubLayout?: HubLayout
 }
 
 export interface AnnotationRecord {

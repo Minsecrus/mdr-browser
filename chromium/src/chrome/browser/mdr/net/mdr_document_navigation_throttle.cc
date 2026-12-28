@@ -13,6 +13,7 @@
 #include "base/strings/escape.h"
 #include "base/strings/string_util.h"
 #include "base/task/sequenced_task_runner.h"
+#include "chrome/browser/mdr/mdr_background_pages.h"
 #include "chrome/browser/mdr/mdr_core_service.h"
 #include "chrome/browser/mdr/mdr_core_service_factory.h"
 #include "chrome/browser/mdr/mdr_matrix_session.h"
@@ -22,6 +23,7 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/common/mdr/mdr_file_extensions.h"
 #include "chrome/common/mdr/mdr_url_constants.h"
+#include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/navigation_throttle_registry.h"
@@ -40,11 +42,8 @@ namespace mdr {
 
 namespace {
 
-bool IsMatrixURL(const GURL& url) {
-  return url.SchemeIs(kMdrScheme) && url.host() == kMdrMatrixHost;
-}
-
-void RouteToMatrix(base::WeakPtr<content::WebContents> wc) {
+// Shows the one running copy of |url| instead of loading another in |wc|.
+void RouteToPage(base::WeakPtr<content::WebContents> wc, const GURL& url) {
   if (!wc || wc->IsBeingDestroyed()) {
     return;
   }
@@ -52,20 +51,24 @@ void RouteToMatrix(base::WeakPtr<content::WebContents> wc) {
   if (!profile || profile->ShutdownStarted()) {
     return;
   }
+  auto* core = MdrCoreServiceFactory::GetForProfile(profile);
+  const bool shown = core && core->shell_delegate() &&
+                     core->shell_delegate()->OpenUrlSmart(
+                         profile, url, /*foreground=*/true);
   // Do not replace an existing tab (including a partially filled form).
   // Startup/new-tab navigations have no previous document to fall back to.
-  if (wc->GetController().IsInitialNavigation() && !wc->IsLoading()) {
+  // A duplicated or restored second copy just closes.
+  if (!wc->GetController().IsInitialNavigation()) {
+    return;
+  }
+  auto* tab = tabs::TabInterface::MaybeGetFromContents(wc.get());
+  if (shown && tab) {
+    tab->Close();
+  } else if (!wc->IsLoading()) {
     content::NavigationController::LoadURLParams home{GURL(kMdrHomeUrl)};
     home.transition_type = ui::PAGE_TRANSITION_AUTO_TOPLEVEL;
     home.should_replace_current_entry = true;
     wc->GetController().LoadURLWithParams(home);
-  }
-  if (!profile->IsRegularProfile() || profile->IsOffTheRecord()) {
-    return;
-  }
-  auto* core = MdrCoreServiceFactory::GetForProfile(profile);
-  if (core && core->shell_delegate()) {
-    core->shell_delegate()->ShowMatrix(profile, {});
   }
 }
 
@@ -110,11 +113,10 @@ void MdrDocumentNavigationThrottle::MaybeCreateAndAdd(
     content::NavigationThrottleRegistry& registry) {
   content::NavigationHandle& handle = registry.GetNavigationHandle();
   content::WebContents* wc = handle.GetWebContents();
-  const bool matrix_window = IsMatrixWindow(wc);
-  if (wc && !matrix_window) {
+  if (wc) {
     MdrTabHelper::CreateForWebContents(wc);
   }
-  if (!handle.IsInPrimaryMainFrame() && !matrix_window &&
+  if (!handle.IsInPrimaryMainFrame() && !IsMatrixPage(wc) &&
       !IsMatrixURL(handle.GetURL())) {
     return;
   }
@@ -133,21 +135,51 @@ MdrDocumentNavigationThrottle::WillStartRequest() {
   content::NavigationHandle* handle = navigation_handle();
   const GURL& url = handle->GetURL();
   content::WebContents* contents = handle->GetWebContents();
-  if (IsMatrixWindow(contents)) {
-    return handle->IsInPrimaryMainFrame() && url == GURL(kMdrMatrixUrl)
-               ? PROCEED
-               : CANCEL_AND_IGNORE;
+  // The user can leave Matrix like any other page. Its own document may only
+  // reload itself: links open in new tabs, and it has no frames. Navigations
+  // by a WebUI document count as browser-initiated, so check the initiator.
+  const bool from_matrix = handle->GetInitiatorOrigin() &&
+                           IsMatrixOrigin(*handle->GetInitiatorOrigin());
+  if (IsMatrixPage(contents) &&
+      (!handle->IsInPrimaryMainFrame() ||
+       (from_matrix && url != GURL(kMdrMatrixUrl)))) {
+    return CANCEL_AND_IGNORE;
+  }
+  if (handle->IsInPrimaryMainFrame() && FinishMatrixSignIn(contents, url)) {
+    return CANCEL_AND_IGNORE;
   }
   if (IsMatrixURL(url)) {
-    if (contents && handle->IsInPrimaryMainFrame() &&
-        (!handle->IsRendererInitiated() || handle->HasUserGesture())) {
-      base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-          FROM_HERE, base::BindOnce(&RouteToMatrix, contents->GetWeakPtr()));
+    if (!contents || !handle->IsInPrimaryMainFrame() ||
+        (handle->IsRendererInitiated() && !handle->HasUserGesture() &&
+         !from_matrix)) {
+      return CANCEL_AND_IGNORE;
     }
+    Profile* profile =
+        Profile::FromBrowserContext(contents->GetBrowserContext());
+    content::WebContents* existing = GetMatrixTab(profile);
+    if (url == GURL(kMdrMatrixUrl) && profile->IsRegularProfile() &&
+        !profile->IsOffTheRecord() && (!existing || existing == contents)) {
+      SetMatrixTab(contents);
+      return PROCEED;
+    }
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(&RouteToPage, contents->GetWeakPtr(),
+                                  GURL(kMdrMatrixUrl)));
     return CANCEL_AND_IGNORE;
   }
   if (!url.is_valid()) {
     return PROCEED;
+  }
+  // A page still running without a tab returns with its state.
+  if (IsMdrUrl(url) && contents && handle->IsInPrimaryMainFrame()) {
+    auto* core = MdrCoreServiceFactory::GetForBrowserContext(
+        contents->GetBrowserContext());
+    auto* running = core ? core->background_pages()->Find(url.host()) : nullptr;
+    if (running && running != contents) {
+      base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+          FROM_HERE, base::BindOnce(&RouteToPage, contents->GetWeakPtr(), url));
+      return CANCEL_AND_IGNORE;
+    }
   }
 
   // Multi-Account Container domain auto-routing for HTTP(S) navigations.
@@ -223,6 +255,15 @@ MdrDocumentNavigationThrottle::WillStartRequest() {
       FROM_HERE, base::BindOnce(&NavigateWebContentsToReader, wc->GetWeakPtr(),
                                 GURL(reader_spec)));
   return CANCEL_AND_IGNORE;
+}
+
+content::NavigationThrottle::ThrottleCheckResult
+MdrDocumentNavigationThrottle::WillRedirectRequest() {
+  content::NavigationHandle* handle = navigation_handle();
+  return handle->IsInPrimaryMainFrame() &&
+                 FinishMatrixSignIn(handle->GetWebContents(), handle->GetURL())
+             ? CANCEL_AND_IGNORE
+             : PROCEED;
 }
 
 content::NavigationThrottle::ThrottleCheckResult

@@ -6,7 +6,6 @@
 #define CHROME_BROWSER_MDR_UI_MDR_KERNEL_BRIDGE_H_
 
 #include <cstdint>
-#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -26,7 +25,6 @@ class BrowserWindowInterface;
 namespace mdr {
 
 class MdrTrayController;
-class MdrMatrixWindow;
 
 // Singleton implementation of MdrShellDelegate that bridges MdrMessageHandler
 // / MdrTabHelper / MdrDocumentNavigationThrottle RPCs directly to Chromium
@@ -126,7 +124,6 @@ class MdrKernelBridge : public MdrShellDelegate {
   ~MdrKernelBridge() override;
 
   void EnsureTrayController(Profile* profile);
-  void ShutdownMatrix();
   void LaunchNativeEyeDropperNow(base::WeakPtr<Profile> profile);
   void OnNativeEyeDropperFinished();
 
@@ -149,10 +146,8 @@ class MdrKernelBridge : public MdrShellDelegate {
   float last_v8_heap_mb_ = 0.0f;
   uint32_t last_long_tasks_ = 0;
 
+  // One icon for all profiles.
   std::unique_ptr<MdrTrayController> tray_controller_;
-  std::map<Profile*, std::unique_ptr<MdrMatrixWindow>> matrix_windows_;
-  base::CallbackListSubscription matrix_shutdown_;
-  bool matrix_stopping_ = false;
   std::unique_ptr<NativeEyeDropperSession> eye_dropper_session_;
 };
 

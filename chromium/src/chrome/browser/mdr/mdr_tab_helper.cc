@@ -19,6 +19,7 @@
 #include "base/values.h"
 #include "chrome/browser/mdr/mdr_core_service.h"
 #include "chrome/browser/mdr/mdr_core_service_factory.h"
+#include "chrome/browser/mdr/mdr_matrix_session.h"
 #include "chrome/browser/mdr/mdr_shell_delegate.h"
 #include "chrome/browser/mdr/services/mdr_file_watcher_service.h"
 #include "chrome/browser/mdr/services/mdr_http_gateway.h"
@@ -29,6 +30,8 @@
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_handle.h"
 #include "content/public/browser/render_frame_host.h"
+#include "content/public/browser/security_principal.h"
+#include "content/public/browser/site_instance.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/isolated_world_ids.h"
 #include "net/base/filename_util.h"
@@ -60,6 +63,13 @@ MdrCoreService* MdrTabHelper::GetCoreService() const {
 mojo::AssociatedRemote<mojom::MdrRenderFrame>
 MdrTabHelper::GetRenderFrameRemote(content::RenderFrameHost* rfh) {
   mojo::AssociatedRemote<mojom::MdrRenderFrame> remote;
+  // Page tools (text extraction, scripts, selection actions) never reach into
+  // private conversations. The site is known before the document commits.
+  if (rfh && rfh->GetSiteInstance()->GetSecurityPrincipal().SchemeIs(kMdrScheme) &&
+      rfh->GetSiteInstance()->GetSecurityPrincipal().GetHost() ==
+          kMdrMatrixHost) {
+    return remote;
+  }
   if (rfh && rfh->IsRenderFrameLive() && rfh->GetRemoteAssociatedInterfaces()) {
     rfh->GetRemoteAssociatedInterfaces()->GetInterface(&remote);
   }

@@ -18,7 +18,15 @@ import {
   type Room,
 } from 'matrix-js-sdk'
 import { Feature, ServerSupport } from 'matrix-js-sdk/lib/feature.js'
-import { acquireSessionLock, closeSession, loginSession, openSession, storedSession } from './engine-session'
+import {
+  acquireSessionLock,
+  closeSession,
+  loginSession,
+  openSession,
+  renameLegacyDevice,
+  storedSession,
+} from './engine-session'
+import { oauthSession, type OAuthServer } from './engine-oauth'
 import { annotations, messageActions, messageContent, projectMessages, projectRooms } from './engine-timeline'
 import { avatarBlob, mediaBlob, uploadFile } from './engine-media'
 import type { Message, RoomInfo, Session } from './model'
@@ -71,6 +79,10 @@ export class MatrixEngine {
     await this.connect(() => loginSession(server, user, password), true)
   }
 
+  async authorize(server: OAuthServer, signal: AbortSignal) {
+    await this.connect(() => oauthSession(server, signal), true)
+  }
+
   private async connect(getSession: () => Promise<Session | null>, fresh: boolean) {
     if (this.busy || this.client) throw new Error('请先退出当前 Matrix 会话')
     this.busy = true
@@ -85,6 +97,7 @@ export class MatrixEngine {
       this.expired = false
       this.subscribe(client)
       await client.startClient({ initialSyncLimit: 30, disablePresence: true })
+      if (!fresh) void renameLegacyDevice(client)
       this.change()
       return true
     } catch (error) {

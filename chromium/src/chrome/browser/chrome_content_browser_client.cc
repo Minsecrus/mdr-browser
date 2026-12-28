@@ -7193,7 +7193,7 @@ void ChromeContentBrowserClient::WillCreateURLLoaderFactory(
   }
 
   mdr::MdrProxyingURLLoaderFactory::MaybeProxyRequest(
-      browser_context, frame, type, factory_builder);
+      browser_context, frame, type, request_initiator, factory_builder);
 
   signin::ProxyingURLLoaderFactory::MaybeProxyRequest(
       frame, type == URLLoaderFactoryType::kNavigation, request_initiator,

@@ -20,7 +20,7 @@ const server = await createServer({
   server: { host: '127.0.0.1', port: 5538, hmr: false },
   optimizeDeps: {
     entries: ['src/pages/matrix/voice.ts', 'src/pages/matrix/engine.ts'],
-    include: ['matrix-js-sdk', 'lucide'],
+    include: ['matrix-js-sdk'],
     exclude: ['@matrix-org/matrix-sdk-crypto-wasm'],
   },
   plugins: [

@@ -40,4 +40,6 @@ export interface Session {
   accessToken: string
   storageKey: string
   database: string
+  /** Present for browser sign-in. Access tokens then expire within minutes. */
+  oauth?: { clientId: string; refreshToken?: string }
 }

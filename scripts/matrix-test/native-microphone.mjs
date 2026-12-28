@@ -3,7 +3,7 @@
 // node scripts/matrix-test/native-microphone.mjs
 //
 // Use the packaged Matrix document and both of its CSPs. Only the microphone
-// is simulated. Every eligible recording must show the native consent dialog.
+// is simulated. Chromium's own permission prompt decides, as for any site.
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
@@ -12,6 +12,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
+import { useOwnDesktop } from './desktop.mjs'
+
+useOwnDesktop()
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const { chromium } = createRequire(join(root, '.matrix-test/package.json'))('playwright-core')
@@ -53,10 +56,10 @@ async function openMatrix(page) {
   }, matrixUrl)
 }
 
-// The dedicated WebContents is not a browser tab. Talk to its target without
-// navigating the login form, changing its CSP or granting browser permissions.
+// Talk to the Matrix tab without navigating the login form, changing its CSP
+// or granting browser permissions.
 async function attach(browser) {
-  const targetId = await until('single Matrix window', async () => {
+  const targetId = await until('single Matrix tab', async () => {
     const { targetInfos } = await browser.send('Target.getTargets')
     const targets = targetInfos.filter((t) => t.url === matrixUrl)
     assert.ok(targets.length <= 1, 'More than one Matrix WebContents')
@@ -99,7 +102,7 @@ async function attach(browser) {
 }
 
 // UI DevTools is bound to a temporary loopback port for this test process.
-// Only target a named button inside its native consent dialog.
+// Only target a named button inside its permission prompt.
 function dialogDriver(socket) {
   let serial = 0
   async function send(method, params = {}) {
@@ -124,26 +127,9 @@ function dialogDriver(socket) {
     for (let i = 0; i < attrs.length; i += 2) node[attrs[i]] = attrs[i + 1]
     return [node, ...(element.children ?? []).flatMap(nodes)]
   }
-  async function hideWindow() {
-    // Widget::Hide() is the real close-button behavior. CDP Page.close would
-    // dispatch beforeunload and permanently tear down the page lifecycle.
-    const tree = nodes((await send('DOM.getDocument')).root)
-    const widgets = tree.filter((n) => n.type === 'Widget' && n.name === 'MdrMatrixWindow')
-    assert.equal(widgets.length, 1)
-    const { matchedCSSRules } = await send('CSS.getMatchedStylesForNode', { nodeId: widgets[0].id })
-    // Widget metadata exposes "visible". The UI DevTools CSS parser accepts
-    // the numeric edit "visibility: 0" and calls WidgetElement::SetVisible.
-    const { styleSheetId } = matchedCSSRules.find(({ rule }) =>
-      rule.style.cssProperties.some((property) => property.name === 'visible'),
-    ).rule.style
-    const range = { startLine: 0, startColumn: 0, endLine: 0, endColumn: 0 }
-    await send('CSS.setStyleTexts', { edits: [{ styleSheetId, range, text: 'visibility: 0' }] })
-  }
   async function choose(label) {
     const nodeId = await until('microphone dialog button ' + label, async () => {
       const tree = nodes((await send('DOM.getDocument')).root)
-      assert.equal(tree.filter((n) => n.type === 'Widget' && n.name === 'MdrMatrixWindow').length, 1)
-      if (!tree.some((n) => n.class === 'DialogClientView')) return
       for (const button of tree.filter((n) => n.class === 'MdTextButton')) {
         const properties = await send('CSS.getMatchedStylesForNode', { nodeId: button.id })
         if (JSON.stringify(properties).includes(label)) return button.id
@@ -158,7 +144,7 @@ function dialogDriver(socket) {
       })
     }
   }
-  return { choose, hideWindow }
+  return { choose }
 }
 
 // These two helpers run inside the isolated Matrix renderer.
@@ -200,7 +186,7 @@ async function preview() {
   }
 }
 
-async function test(context, profile) {
+async function test(context, profile, allow) {
   const page = context.pages()[0] ?? (await context.newPage())
   const browser = await context.browser().newBrowserCDPSession()
   const { arguments: args } = await browser.send('Browser.getBrowserCommandLine')
@@ -219,9 +205,8 @@ async function test(context, profile) {
   const socket = new WebSocket('ws://127.0.0.1:' + port + '/0')
   try {
     await once(socket, 'open', { signal: AbortSignal.timeout(5000) })
-    const { choose, hideWindow } = dialogDriver(socket)
-    const start = (gesture, video = false) =>
-      evaluate('void (' + record.toString() + ')({ audio: true, video: ' + video + ' })', gesture)
+    const { choose } = dialogDriver(socket)
+    const start = () => evaluate('void (' + record.toString() + ')({ audio: true, video: false })', true)
     const state = (expected) =>
       until('recording state ' + expected, async () => {
         const current = await evaluate('window.voice.state')
@@ -231,39 +216,22 @@ async function test(context, profile) {
       })
     const permission = () => evaluate('navigator.permissions.query({name:"microphone"}).then(p => p.state)')
     assert.equal(await permission(), 'prompt')
-    await start(false)
-    await state('NotAllowedError')
-    await start(true, true)
-    await state('NotAllowedError')
-    await start(true)
-    await choose('取消')
-    await state('NotAllowedError')
-    console.log('No gesture, video and cancelled recording all rejected')
-
-    await start(true)
-    await choose('允许这一次')
+    await start()
+    if (!allow) {
+      await choose('一律不允许')
+      await state('NotAllowedError')
+      await until('the choice to be stored', async () => (await permission()) === 'denied')
+      console.log('Refused in the browser prompt, nothing recorded')
+      return
+    }
+    await choose('仅此一次')
     await state('recording')
     await wait(950)
     await evaluate('voice.recorder.stop(); voice.stream.getTracks().forEach(track => track.stop())')
     await state('stopped')
     const result = await evaluate('(' + preview.toString() + ')()', true)
     assert.ok(result.bytes > 100 && result.seconds > 0, 'Expected nonempty, playable WebM/Opus audio')
-    assert.equal(await permission(), 'prompt')
-    console.log('Recorded and played a local audio blob under Matrix CSP', result)
-
-    await start(true)
-    await choose('允许这一次')
-    await state('recording')
-    await hideWindow()
-    await until('microphone track to end while hidden', () =>
-      evaluate('document.hidden && voice.stream.getAudioTracks()[0].readyState === "ended"'),
-    )
-    await evaluate('if (voice.recorder.state !== "inactive") voice.recorder.stop()')
-    await openMatrix(page)
-    await until('same Matrix window to reopen', () => evaluate('!document.hidden && document.hasFocus()'))
-    await state('stopped')
-    assert.equal(await permission(), 'prompt')
-    console.log('Repeated consent, capture stopped on hide, same window reopened')
+    console.log('Allowed once, recorded and played a local audio blob under Matrix CSP', result)
   } finally {
     socket.close()
   }
@@ -272,25 +240,28 @@ async function test(context, profile) {
 const dir = mkdtempSync(join(tmpdir(), 'mdr-native-microphone-'))
 try {
   copyBrowser(dir)
-  const profile = join(dir, 'test-profile')
-  const context = await chromium.launchPersistentContext(profile, {
-    executablePath: join(dir, 'chrome.exe'),
-    headless: true,
-    args: [
-      fakeDevice,
-      '--enable-automation',
-      '--mute-audio',
-      '--enable-ui-devtools=0',
-      '--enable-features=ui-debug-tools-enable-synthetic-events',
-      '--disable-sync',
-      '--disable-component-update',
-      '--host-resolver-rules=MAP * ~NOTFOUND',
-    ],
-  })
-  try {
-    await test(context, profile)
-  } finally {
-    await context.close()
+  for (const allow of [false, true]) {
+    const profile = join(dir, 'test-profile-' + allow)
+    const context = await chromium.launchPersistentContext(profile, {
+      executablePath: join(dir, 'chrome.exe'),
+      // Headless Chromium refuses every prompt.
+      headless: false,
+      args: [
+        fakeDevice,
+        '--enable-automation',
+        '--mute-audio',
+        '--enable-ui-devtools=0',
+        '--enable-features=ui-debug-tools-enable-synthetic-events',
+        '--disable-sync',
+        '--disable-component-update',
+        '--host-resolver-rules=MAP * ~NOTFOUND',
+      ],
+    })
+    try {
+      await test(context, profile, allow)
+    } finally {
+      await context.close()
+    }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 })

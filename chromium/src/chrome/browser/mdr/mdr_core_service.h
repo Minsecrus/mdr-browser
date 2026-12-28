@@ -42,6 +42,7 @@ class MdrMihomoService;
 class MdrSecretStore;
 class MdrShellDelegate;
 class MdrShieldsEngine;
+class MdrBackgroundPages;
 class MdrSyncService;
 class MdrXrayTelemetryService;
 
@@ -76,6 +77,7 @@ class MdrCoreService : public KeyedService {
   MdrFileRegistry* file_registry() { return file_registry_.get(); }
   MdrShieldsEngine* shields_engine() { return shields_engine_.get(); }
   MdrSyncService* sync_service() { return sync_service_.get(); }
+  MdrBackgroundPages* background_pages() { return background_pages_.get(); }
   MdrXrayTelemetryService* xray_telemetry() { return xray_telemetry_.get(); }
 
   // Synchronizes MdrShieldsEngine runtime state from Profile Prefs.
@@ -196,6 +198,7 @@ class MdrCoreService : public KeyedService {
   std::unique_ptr<MdrFileRegistry> file_registry_;
   std::unique_ptr<MdrShieldsEngine> shields_engine_;
   std::unique_ptr<MdrSyncService> sync_service_;
+  std::unique_ptr<MdrBackgroundPages> background_pages_;
   std::unique_ptr<MdrXrayTelemetryService> xray_telemetry_;
   PrefChangeRegistrar shields_pref_registrar_;
 

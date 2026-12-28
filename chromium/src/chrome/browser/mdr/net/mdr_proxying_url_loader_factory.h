@@ -57,6 +57,7 @@ class MdrProxyingURLLoaderFactory
       content::BrowserContext* browser_context,
       content::RenderFrameHost* frame,
       content::ContentBrowserClient::URLLoaderFactoryType type,
+      const url::Origin& request_initiator,
       network::URLLoaderFactoryBuilder& factory_builder);
 
   MdrProxyingURLLoaderFactory(

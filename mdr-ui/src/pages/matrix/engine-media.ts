@@ -52,12 +52,11 @@ async function download(
   limit = thumbnail ? AVATAR_BYTES : MAX_BYTES,
 ) {
   const px = thumbnail ? 96 : undefined
-  const token = client.getAccessToken()
   const url = client.mxcUrlToHttp(mxc, px, px, thumbnail ? 'crop' : undefined, false, false, true)
-  if (!token || !url || new URL(url).origin !== new URL(client.baseUrl).origin)
+  if (!url || new URL(url).origin !== new URL(client.baseUrl).origin)
     throw new Error('附件地址无效')
-  const response = await fetch(url, {
-    headers: { Authorization: 'Bearer ' + token },
+  // Also refreshes an expired OAuth access token and retries once.
+  const response = await client.http.authedFetch(url, {
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
     cache: 'no-store',

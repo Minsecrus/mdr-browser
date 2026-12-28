@@ -25,8 +25,11 @@
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/dialog_button.mojom.h"
+#include "ui/display/display.h"
+#include "ui/display/screen.h"
 #include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/views/animation/ink_drop.h"
@@ -48,7 +51,8 @@ constexpr char kMdrHubUrl[] = "mdr://overlay/?mode=hub";
 constexpr int kHubMinWidth = 356;
 constexpr int kHubMaxWidth = 376;
 constexpr int kHubMinHeight = 220;
-constexpr int kHubMaxHeight = 620;
+// Kept free below the panel.
+constexpr int kHubScreenMargin = 24;
 constexpr int kHubInitialHeight = 400;
 constexpr int kHubCornerRadius = 20;
 
@@ -180,7 +184,7 @@ MdrHubBubble::MdrHubBubble(BrowserWindowInterface* browser,
   web_view->SetPreferredSize(gfx::Size(kHubMinWidth, kHubInitialHeight));
   web_view->EnableSizingFromWebContents(
       gfx::Size(kHubMinWidth, kHubMinHeight),
-      gfx::Size(kHubMaxWidth, kHubMaxHeight));
+      gfx::Size(kHubMaxWidth, GetMaxHeight()));
 
   web_view_ = container->AddChildView(std::move(web_view));
   if (content::WebContents* wc = web_view_->GetWebContents()) {
@@ -198,6 +202,19 @@ MdrHubBubble::~MdrHubBubble() {
   web_view_ = nullptr;
   widget_.reset();
   ResetAnchorInkDrop();
+}
+
+int MdrHubBubble::GetMaxHeight() {
+  // The user can add any number of tiles. Use the screen, then scroll.
+  const views::View* anchor = anchor_tracker_.view();
+  if (!anchor || !anchor->GetWidget()) {
+    return kHubInitialHeight;
+  }
+  const gfx::Rect bounds = anchor->GetBoundsInScreen();
+  const int available =
+      display::Screen::Get()->GetDisplayMatching(bounds).work_area().bottom() -
+      bounds.bottom() - kHubScreenMargin;
+  return std::max(available, kHubInitialHeight);
 }
 
 void MdrHubBubble::NotifyAnchorRepaint() {
@@ -229,7 +246,7 @@ void MdrHubBubble::ResizeDueToAutoResize(content::WebContents* source,
   }
   const gfx::Size clamped(
       std::clamp(new_size.width(), kHubMinWidth, kHubMaxWidth),
-      std::clamp(new_size.height(), kHubMinHeight, kHubMaxHeight));
+      std::clamp(new_size.height(), kHubMinHeight, GetMaxHeight()));
   web_view_->SetPreferredSize(clamped);
   if (GetWidget() && !GetWidget()->IsClosed()) {
     SizeToContents();

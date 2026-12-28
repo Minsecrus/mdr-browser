@@ -1,11 +1,16 @@
 import './hub.css'
 import { openMatrix, shareToMatrix } from '@shared/matrix-actions'
 import {
+  HUB_MORE_ID,
+  HUB_PAGES,
+  HUB_TILES,
   MDR_SHADER_IDS,
   bootMdrPage,
   iconSvg,
   mdrBridge,
   mdrLogoSvg,
+  normalizeHubLayout,
+  type HubTile,
   type IconName,
   type MdrShaderPreset,
 } from '@shared/index'
@@ -42,24 +47,29 @@ interface HubVariantItem {
   tooltipZh?: string
   tooltipEn?: string
   isActive?: (s: HubState) => boolean
+  /** Opens its own variants in the same drawer. */
+  nested?: boolean
   run: () => void | Promise<void>
 }
 
-interface HubActionItem {
-  id: string
-  row: 0 | 1 | 2
-  col: 0 | 1 | 2 | 3
-  zh: string
-  en: string
+/** What a tile of the shared HUB_TILES does. The layout decides where it is. */
+interface HubBehavior {
   drawerTitleZh?: string
   drawerTitleEn?: string
   drawerMeta?: (s: HubState, L: (zh: string, en: string) => string) => string
-  icon: IconName
+  /** False hides the tile for now. */
+  available?: boolean
+  tooltipZh?: string
+  tooltipEn?: string
   isActive?: (s: HubState) => boolean
   badge?: (s: HubState) => string | null
   variants?: HubVariantItem[]
   run?: () => void | Promise<void>
 }
+
+interface HubActionItem extends HubBehavior, HubTile {}
+
+const COLUMNS = 4
 
 function presetFromId(presetId: number): MdrShaderPreset {
   for (const [key, id] of Object.entries(MDR_SHADER_IDS) as [MdrShaderPreset, number][]) {
@@ -224,19 +234,12 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
     return pair ? L(pair[0], pair[1]) : preset
   }
 
-  // ── 12 Curated Core Actions (3 rows × 4 columns) ──────────────────────────
+  // ── What Each Tile Does ───────────────────────────────────────────────────
 
-  const ACTIONS: HubActionItem[] = [
-    // Row 0
-    {
-      id: 'capture',
-      row: 0,
-      col: 0,
-      zh: '截图/录屏',
-      en: 'Capture',
+  const BEHAVIORS: Record<string, HubBehavior> = {
+    capture: {
       drawerTitleZh: '截图与录屏',
       drawerTitleEn: 'Capture & Record',
-      icon: 'screenshot',
       variants: [
         {
           id: 'area',
@@ -303,16 +306,10 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         },
       ],
     },
-    {
-      id: 'split',
-      row: 0,
-      col: 1,
-      zh: '分屏',
-      en: 'Split',
+    split: {
       drawerTitleZh: '分屏与同步',
       drawerTitleEn: 'Split View',
       drawerMeta: (_s, t) => t('双窗联动', 'Dual Pane'),
-      icon: 'splitView',
       variants: [
         {
           id: 'side',
@@ -379,16 +376,10 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         },
       ],
     },
-    {
-      id: 'shader',
-      row: 0,
-      col: 2,
-      zh: '画面滤镜',
-      en: 'Filter',
+    shader: {
       drawerTitleZh: '画面滤镜',
       drawerTitleEn: 'Display Filters',
       drawerMeta: (s) => shaderLabel(s.shader),
-      icon: 'contrast',
       isActive: (s) => s.shader !== 'none',
       variants: [
         {
@@ -453,16 +444,10 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         },
       ],
     },
-    {
-      id: 'dilation',
-      row: 0,
-      col: 3,
-      zh: '时间流速',
-      en: 'Speed',
+    dilation: {
       drawerTitleZh: '时间流速',
       drawerTitleEn: 'Time Dilation',
       drawerMeta: (s) => formatRate(s.dilation),
-      icon: 'speed',
       isActive: (s) => Math.abs(s.dilation - 1) > 0.01,
       badge: (s) => (Math.abs(s.dilation - 1) > 0.01 ? formatRate(s.dilation) : null),
       variants: [
@@ -508,15 +493,7 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         },
       ],
     },
-
-    // Row 1
-    {
-      id: 'godMode',
-      row: 1,
-      col: 0,
-      zh: '解除限制',
-      en: 'Unlock',
-      icon: 'bolt',
+    godMode: {
       isActive: (s) => s.godMode,
       run: () => {
         state.godMode = !state.godMode
@@ -526,13 +503,7 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         syncVisualState()
       },
     },
-    {
-      id: 'hud',
-      row: 1,
-      col: 1,
-      zh: '性能浮窗',
-      en: 'Stats',
-      icon: 'gauge',
+    hud: {
       isActive: (s) => s.hud,
       run: () => {
         state.hud = !state.hud
@@ -541,17 +512,11 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         syncVisualState()
       },
     },
-    {
-      id: 'audio',
-      row: 1,
-      col: 2,
-      zh: '音量增强',
-      en: 'Audio',
+    audio: {
       drawerTitleZh: '音量增强',
       drawerTitleEn: 'Tab Audio',
       drawerMeta: (s, t) =>
         `${Math.round(s.audioGain * 100)}%${s.voiceBoost ? ` · ${t('人声', 'Voice')}` : ''}`,
-      icon: 'volume',
       isActive: (s) => s.audioGain > 1.05 || s.voiceBoost,
       badge: (s) =>
         s.audioGain > 1.05
@@ -596,19 +561,13 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         },
       ],
     },
-    {
-      id: 'inspect',
-      row: 1,
-      col: 3,
-      zh: '页面检查',
-      en: 'Inspect',
+    inspect: {
       drawerTitleZh: '页面检查',
       drawerTitleEn: 'Page Inspector',
       drawerMeta: (s, t) => {
         const activeCount = Number(s.inspect.redline) + Number(s.inspect.a11y) + Number(s.inspect.tabOrder)
         return activeCount > 0 ? `${activeCount} ${t('项已开启', 'active')}` : ''
       },
-      icon: 'inspect',
       isActive: (s) => s.inspect.redline || s.inspect.a11y || s.inspect.tabOrder,
       variants: [
         {
@@ -668,92 +627,25 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
       ],
     },
 
-    // Row 2
-    {
-      id: 'reader',
-      row: 2,
-      col: 0,
-      zh: '阅读器',
-      en: 'Reader',
-      icon: 'book',
-      run: () => runOpenUrl('mdr://reader'),
+    qrHandoff: {
+      tooltipZh: '手机扫码打开当前网页',
+      tooltipEn: 'Scan QR to open on phone',
+      run: () => runOpenUrl('mdr://sync/#mobile'),
     },
-    {
-      id: 'lab',
-      row: 2,
-      col: 1,
-      zh: '更多工具',
-      en: 'Tools',
-      drawerTitleZh: '更多工具',
-      drawerTitleEn: 'More Tools',
-      icon: 'cpu',
-      variants: [
-        {
-          id: 'lab',
-          zh: 'CS 沙盒',
-          en: 'CS Lab',
-          icon: 'cpu',
-          run: () => runOpenUrl('mdr://lab'),
-        },
-        {
-          id: 'xray',
-          zh: '网络',
-          en: 'Network',
-          icon: 'activity',
-          run: () => runOpenUrl('mdr://xray'),
-        },
-        {
-          id: 'scripts',
-          zh: '脚本',
-          en: 'Scripts',
-          icon: 'code',
-          run: () => runOpenUrl('mdr://scripts'),
-        },
-        {
-          id: 'ai',
-          zh: 'AI 助手',
-          en: 'AI',
-          icon: 'sparkles',
-          run: () => runOpenUrl('mdr://ai'),
-        },
-        {
-          id: 'qrHandoff',
-          zh: '扫码接力',
-          en: 'QR Share',
-          icon: 'qrCode',
-          tooltipZh: '手机扫码打开当前网页',
-          tooltipEn: 'Scan QR to open on phone',
-          run: () => runOpenUrl('mdr://sync/#mobile'),
-        },
-        ...(state.activeHost ? [{
-          id: 'shareToMatrix',
-          zh: '分享到 Matrix',
-          en: 'To Matrix',
-          icon: 'link' as const,
-          tooltipZh: '将当前网页带入 Matrix，选择会话后确认发送',
-          tooltipEn: 'Draft a Matrix message with the current page',
-          run: async () => {
-            if (await shareToMatrix()) closeHub()
-          },
-        }] : []),
-      ],
+    shareToMatrix: {
+      available: Boolean(state.activeHost),
+      tooltipZh: '将当前网页带入 Matrix，选择会话后确认发送',
+      tooltipEn: 'Draft a Matrix message with the current page',
+      run: async () => {
+        if (await shareToMatrix()) closeHub()
+      },
     },
-    {
-      id: 'focus',
-      row: 2,
-      col: 2,
-      zh: '专注',
-      en: 'Focus',
-      icon: 'target',
-      run: () => runOpenUrl('mdr://focus'),
+    matrix: {
+      run: async () => {
+        if (await openMatrix()) closeHub()
+      },
     },
-    {
-      id: 'sidepanel',
-      row: 2,
-      col: 3,
-      zh: '侧栏',
-      en: 'Panel',
-      icon: 'sidebarRight',
+    sidepanel: {
       run: async () => {
         try {
           await mdrBridge.browser.runCommand('open.sidepanel')
@@ -764,9 +656,43 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         }
       },
     },
-  ]
+  }
+  for (const id of HUB_PAGES) BEHAVIORS[id] = { run: () => runOpenUrl(`mdr://${id}`) }
 
-  const actionById = new Map<string, HubActionItem>(ACTIONS.map((a) => [a.id, a]))
+  // ── Arranged by the User in mdr://settings/#hub ───────────────────────────
+
+  const layout = normalizeHubLayout(settings.hubLayout)
+  const actionById = new Map<string, HubActionItem>()
+  for (const [id, tile] of HUB_TILES) {
+    const behavior = BEHAVIORS[id]
+    if (behavior && behavior.available !== false) actionById.set(id, { ...tile, ...behavior })
+  }
+  const pick = (ids: string[]) => ids.map((id) => actionById.get(id)).filter((a) => a !== undefined)
+
+  const moreActions = pick(layout.more)
+  if (moreActions.length > 0) {
+    actionById.set(HUB_MORE_ID, {
+      ...HUB_TILES.get(HUB_MORE_ID)!,
+      isActive: (s) => moreActions.some((a) => a.isActive?.(s)),
+      variants: moreActions.map((a) => ({
+        id: a.id,
+        zh: a.zh,
+        en: a.en,
+        icon: a.icon,
+        tooltipZh: a.tooltipZh,
+        tooltipEn: a.tooltipEn,
+        isActive: a.isActive,
+        nested: Boolean(a.variants),
+        run: () => (a.variants ? openNested(a) : a.run?.()),
+      })),
+    })
+  }
+  const ACTIONS = pick(layout.panel)
+  const rows = Array.from({ length: Math.ceil(ACTIONS.length / COLUMNS) }, (_, row) =>
+    ACTIONS.slice(row * COLUMNS, (row + 1) * COLUMNS),
+  )
+  const rowOf = (id: string) => Math.floor(ACTIONS.findIndex((a) => a.id === id) / COLUMNS)
+  const columnOf = (id: string) => ACTIONS.findIndex((a) => a.id === id) % COLUMNS
 
   // ── Mount Static Skeleton Once ────────────────────────────────────────────
 
@@ -779,13 +705,6 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
         <span class="hub-live-dot" id="hub-live-dot" aria-hidden="true"></span>
       </div>
       <div class="hub-topbar-actions">
-        <button
-          type="button"
-          class="hub-top-btn"
-          id="hub-btn-matrix"
-          title="${L('打开 Matrix', 'Open Matrix')}"
-          aria-label="${L('打开 Matrix', 'Open Matrix')}"
-        >${iconSvg('send', 15)}</button>
         <button
           type="button"
           class="hub-top-btn"
@@ -810,16 +729,15 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
       </div>
     </header>
     <main class="hub-grid" id="hub-grid" role="region" aria-label="${L('MDR 快捷功能', 'MDR Quick Actions')}">
-      ${([0, 1, 2] as const)
-        .map((rowIdx) => {
-          const rowActions = ACTIONS.filter((a) => a.row === rowIdx)
+      ${rows
+        .map((rowActions, rowIdx) => {
           return `
             <section class="hub-row-group" data-row="${rowIdx}">
               <div class="hub-row">
                 ${rowActions
                   .map(
                     (a) => `
-                      <div class="hub-cell" data-action-id="${a.id}" data-row="${a.row}" data-col="${a.col}">
+                      <div class="hub-cell" data-action-id="${a.id}">
                         <div class="hub-circle-wrap">
                           <button
                             type="button"
@@ -852,8 +770,10 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
                     </div>
                     <div class="hub-drawer-surface">
                       <div class="hub-drawer-head">
+                        <button type="button" class="hub-drawer-back" data-drawer-back hidden>${iconSvg('arrowBack', 14)}</button>
                         <span class="hub-drawer-title" data-drawer-title="${rowIdx}"></span>
                         <span class="hub-drawer-meta" data-drawer-meta="${rowIdx}"></span>
+                        <button type="button" class="hub-drawer-arrange" data-drawer-arrange hidden></button>
                       </div>
                       <div class="hub-variants" data-drawer-variants="${rowIdx}"></div>
                     </div>
@@ -869,7 +789,6 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
 
   const gridEl = container.querySelector<HTMLElement>('#hub-grid')!
   const liveDotEl = container.querySelector<HTMLElement>('#hub-live-dot')!
-  const btnMatrix = container.querySelector<HTMLButtonElement>('#hub-btn-matrix')!
   const btnSync = container.querySelector<HTMLButtonElement>('#hub-btn-sync')!
   const btnPalette = container.querySelector<HTMLButtonElement>('#hub-btn-palette')!
   const btnSettings = container.querySelector<HTMLButtonElement>('#hub-btn-settings')!
@@ -879,7 +798,7 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
   const drawerMetas = new Map<number, HTMLElement>()
   const drawerVariants = new Map<number, HTMLElement>()
 
-  for (const rowIdx of [0, 1, 2]) {
+  for (const rowIdx of rows.keys()) {
     drawers.set(rowIdx, container.querySelector<HTMLElement>(`[data-drawer-row="${rowIdx}"]`)!)
     drawerTitles.set(rowIdx, container.querySelector<HTMLElement>(`[data-drawer-title="${rowIdx}"]`)!)
     drawerMetas.set(rowIdx, container.querySelector<HTMLElement>(`[data-drawer-meta="${rowIdx}"]`)!)
@@ -888,23 +807,35 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
 
   let expandedId: string | null = null
   let expandedRow: number | null = null
+  // A tile inside "More tools" whose variants replace the drawer's content.
+  let nestedId: string | null = null
+  const drawerAction = () => actionById.get(nestedId ?? expandedId ?? '')
 
   // ── Variant Drawer Content Rendering (Only on Open / Action Switch) ───────
 
-  const renderDrawerVariants = (action: HubActionItem, animateSwap: boolean) => {
-    const variants = action.variants
-    if (!variants) return
-    const rowIdx = action.row
+  const renderDrawerVariants = (animateSwap: boolean) => {
+    const action = drawerAction()
+    const variants = action?.variants
+    if (!variants || expandedId === null || expandedRow === null) return
+    const rowIdx = expandedRow
     const drawer = drawers.get(rowIdx)!
     const titleEl = drawerTitles.get(rowIdx)!
     const metaEl = drawerMetas.get(rowIdx)!
     const listEl = drawerVariants.get(rowIdx)!
 
-    drawer.style.setProperty('--col', String(action.col))
+    drawer.style.setProperty('--col', String(columnOf(expandedId)))
+    const backEl = drawer.querySelector<HTMLButtonElement>('[data-drawer-back]')!
+    backEl.hidden = nestedId === null
+    backEl.title = L('返回更多工具', 'Back to tools')
+    backEl.setAttribute('aria-label', backEl.title)
+    const arrangeEl = drawer.querySelector<HTMLButtonElement>('[data-drawer-arrange]')!
+    arrangeEl.hidden = action.id !== HUB_MORE_ID
+    arrangeEl.textContent = L('编排', 'Arrange')
     titleEl.textContent = L(action.drawerTitleZh ?? action.zh, action.drawerTitleEn ?? action.en)
     metaEl.textContent = action.drawerMeta ? action.drawerMeta(state, L) : ''
 
-    listEl.dataset.count = String(variants.length)
+    // "More tools" can hold any number, so it keeps the panel's columns.
+    listEl.dataset.count = action.id === HUB_MORE_ID ? String(COLUMNS) : String(variants.length)
     listEl.dataset.parentId = action.id
 
     if (animateSwap) {
@@ -929,7 +860,7 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
               title="${tip}"
               aria-label="${label}"
               ${v.isActive ? `aria-pressed="${active ? 'true' : 'false'}"` : ''}
-            >${inner}</button>
+            >${inner}${v.nested ? `<span class="hub-chevron-badge" aria-hidden="true">${iconSvg('chevronRight', 11)}</span>` : ''}</button>
             <span class="hub-var-label">${label}</span>
           </div>
         `
@@ -990,7 +921,7 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
 
     // 4. Open drawer's variant active states & live meta text (in place!)
     if (expandedId !== null && expandedRow !== null) {
-      const action = actionById.get(expandedId)
+      const action = drawerAction()
       if (action?.variants) {
         const titleEl = drawerTitles.get(expandedRow)!
         const metaEl = drawerMetas.get(expandedRow)!
@@ -1023,10 +954,22 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
     }
     expandedId = null
     expandedRow = null
+    nestedId = null
     syncVisualState()
     if (restoreFocus && prevId) {
       gridEl.querySelector<HTMLButtonElement>(`[data-trigger="${prevId}"]`)?.focus()
     }
+  }
+
+  /** Shows the variants of a tile in "More tools", or that list again. */
+  const openNested = (action: HubActionItem | null) => {
+    const previous = nestedId
+    nestedId = action?.id ?? null
+    renderDrawerVariants(true)
+    syncVisualState()
+    const listEl = expandedRow === null ? undefined : drawerVariants.get(expandedRow)
+    const next = action ? '.hub-var-circle' : `[data-variant-id="${previous}"]`
+    listEl?.querySelector<HTMLButtonElement>(next)?.focus({ preventScroll: true })
   }
 
   const toggleVariantAction = (action: HubActionItem) => {
@@ -1038,15 +981,17 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
       return
     }
 
-    const sameRow = expandedRow === action.row
+    const row = rowOf(action.id)
+    const sameRow = expandedRow === row
     const prevRow = expandedRow
 
     expandedId = action.id
-    expandedRow = action.row
+    expandedRow = row
+    nestedId = null
 
     if (sameRow) {
       // Morph cleanly inside the already-open row drawer + glide notch to new column
-      renderDrawerVariants(action, true)
+      renderDrawerVariants(true)
       syncVisualState()
       return
     }
@@ -1059,8 +1004,8 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
     }
 
     // Populate new row drawer while closed, reflow, then expand cleanly
-    const nextDrawer = drawers.get(action.row)!
-    renderDrawerVariants(action, false)
+    const nextDrawer = drawers.get(row)!
+    renderDrawerVariants(false)
     void nextDrawer.offsetHeight
     nextDrawer.classList.add('is-open')
     nextDrawer.setAttribute('aria-hidden', 'false')
@@ -1068,10 +1013,6 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
   }
 
   // ── Event Wiring ──────────────────────────────────────────────────────────
-
-  btnMatrix.addEventListener('click', async () => {
-    if (await openMatrix()) closeHub()
-  })
 
   btnSync.addEventListener('click', () => {
     void runOpenUrl('mdr://sync')
@@ -1091,6 +1032,15 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
 
   gridEl.addEventListener('click', (e) => {
     const target = e.target as Element
+
+    if (target.closest('[data-drawer-back]')) {
+      openNested(null)
+      return
+    }
+    if (target.closest('[data-drawer-arrange]')) {
+      void runOpenUrl('mdr://settings/#hub')
+      return
+    }
 
     // Variant item click inside an open drawer
     const varBtn = target.closest<HTMLButtonElement>('[data-variant-id]')
@@ -1117,10 +1067,14 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
     }
   })
 
-  // Escape: first collapses an open variant drawer, second closes the bubble
+  // Escape: first steps back in an open variant drawer, then closes the bubble
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return
-    if (expandedId !== null) {
+    if (nestedId !== null) {
+      e.preventDefault()
+      e.stopPropagation()
+      openNested(null)
+    } else if (expandedId !== null) {
       e.preventDefault()
       e.stopPropagation()
       collapseDrawer(true)
@@ -1170,16 +1124,11 @@ export async function mountMdrHub(container: HTMLElement): Promise<void> {
     if (next?.locale && next.locale !== state.locale) {
       state.locale = next.locale
       document.title = L('MDR 功能中心', 'MDR Hub')
-      btnMatrix.title = L('打开 Matrix', 'Open Matrix')
-      btnMatrix.setAttribute('aria-label', btnMatrix.title)
       btnPalette.title = L('命令面板', 'Command Palette')
       btnPalette.setAttribute('aria-label', L('命令面板', 'Command Palette'))
       btnSettings.title = L('设置', 'Settings')
       btnSettings.setAttribute('aria-label', L('设置', 'Settings'))
-      if (expandedId !== null) {
-        const activeAction = actionById.get(expandedId)
-        if (activeAction) renderDrawerVariants(activeAction, false)
-      }
+      renderDrawerVariants(false)
       syncVisualState()
     }
   })

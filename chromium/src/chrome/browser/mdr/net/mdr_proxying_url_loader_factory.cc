@@ -474,11 +474,11 @@ void MdrProxyingURLLoaderFactory::MaybeProxyRequest(
     content::BrowserContext* browser_context,
     content::RenderFrameHost* frame,
     content::ContentBrowserClient::URLLoaderFactoryType type,
+    const url::Origin& request_initiator,
     network::URLLoaderFactoryBuilder& factory_builder) {
   // Matrix requests can contain credentials and private conversation metadata.
   // Never attach the MDR debugging, recording, or mock-response factory.
-  if (!browser_context ||
-      (frame && IsMatrixWindow(content::WebContents::FromRenderFrameHost(frame)))) {
+  if (!browser_context || IsMatrixOrigin(request_initiator)) {
     return;
   }
   if (type != content::ContentBrowserClient::URLLoaderFactoryType::kNavigation &&

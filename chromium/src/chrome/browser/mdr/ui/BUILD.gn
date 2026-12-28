@@ -257,8 +257,6 @@ source_set("ui") {
   sources = [
     "mdr_kernel_bridge.cc",
     "mdr_kernel_bridge.h",
-    "mdr_matrix_window.cc",
-    "mdr_matrix_window.h",
     "mdr_side_sheet.cc",
     "mdr_side_sheet.h",
     "mdr_split_sync_controller.cc",

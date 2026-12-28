@@ -6,10 +6,10 @@ This document is the single source of truth for the bidirectional JSON RPC & Eve
 
 ## 1. Transport Layer
 
-### Dedicated Matrix window
+### Isolated Matrix tab
 
 `mdr://matrix/` uses a separate WebUI controller. The shared `mdr.rpc` handler is unavailable there.
-Only the main frame of the native Matrix window in a regular profile can call
+Only the main frame of the profile's one Matrix tab, in a regular profile, can call
 `chrome.send('mdr.matrix', [callbackId, action, value])`. All three arguments are strings.
 Responses use the same `webUIResponse` callback as other WebUI requests.
 
@@ -18,7 +18,11 @@ Responses use the same `webUIResponse` callback as other WebUI requests.
 | `load` | Empty string | Decrypted session JSON or null when signed out |
 | `save` | Session JSON up to 65,536 bytes | Stores an OSCrypt-protected local profile preference |
 | `clear` | Empty string | Clears that preference |
+| `appearance` | Empty string | JSON with only `theme`, `fonts` and `chromeColors` from the settings snapshot. Later changes arrive as the WebUI event `mdr.appearance` |
+| `open` | `home` or `settings` | Opens that built-in page. Any other value is rejected |
+| `running` | `1` or `0` | Signed in. Keeps the live page after its tab or the last window is closed, if the shared keep-in-tray switch is on |
 | `draft` | Empty string | Consumes the pending browser share once, or returns an empty string |
+| `oauth` | Authorization URL with a `state`, or an empty string to cancel | Opens the page in a new tab. Resolves with the redirect URL once the user finishes. A new request replaces a pending one |
 | `unread`, `notify` | Nonnegative decimal count | Updates the profile badge. Only `notify` requests a desktop alert |
 
 The renderer reads both a legacy device object and an array of devices. Changes
@@ -26,9 +30,16 @@ to that array use a profile-local Web Lock. Each device owns a distinct crypto
 database and a separate exclusive lock. Signing out of the last account clears
 the preference. The native side treats the sealed JSON as opaque.
 
-The native window signals incoming drafts with a payload-free `mdr-matrix-draft` event.
-The renderer also checks for a draft on startup and focus. Opening the URL with
-`browser.openUrl` or `browser.webPanels.open` activates the existing profile window, creating it if needed.
+OAuth uses the loopback redirect `http://127.0.0.1/mdr-matrix/callback`. A navigation throttle
+cancels a main-frame navigation to it in the same regular profile, before any request is sent,
+if its `state` matches the pending sign-in. That tab is then closed and the Matrix tab activated.
+No local port is opened. The renderer keeps the PKCE verifier and checks `state` again.
+
+The browser signals incoming drafts with a payload-free `mdr-matrix-draft` event.
+The renderer also checks for a draft on startup and focus. Opening the URL in any way
+activates the profile's existing Matrix tab, or loads it if there is none. A duplicated or
+restored second copy closes itself. The page cannot navigate its own tab or embed frames,
+and page tools (text extraction, user scripts, X-Ray, mock rules) do not reach it.
 
 ### Request (WebUI -> C++ Browser Process)
 
@@ -87,7 +98,7 @@ Which invokes `window.cr.webUIListenerCallback('mdr.event', { channel, payload }
 | Method | Params | Returns | Notes |
 |---|---|---|---|
 | `settings.getAll` | `{}` | `MdrSettingsSnapshot` | Theme, 4-slot fonts, locale, adaptiveTopbar, stripTrackingParams, hitokoto*, customFonts |
-| `settings.update` | `{ patch: Partial<MdrSettingsSnapshot> }` | `MdrSettingsSnapshot` | Deep-merges `theme` & `fonts`, persists to Profile `PrefService`, broadcasts `settings:changed` |
+| `settings.update` | `{ patch: Partial<MdrSettingsSnapshot> }` | `MdrSettingsSnapshot` | Deep-merges `theme` & `fonts`, persists to Profile `PrefService`, broadcasts `settings:changed`. `hubLayout` is `{ panel, more, hidden }`, ordered tile ids from `mdr-ui/src/shared/hub-layout.ts` |
 | `settings.getTheme` | `{}` | `MdrThemeConfig` | Returns current theme config |
 | `settings.setTheme` | `{ theme: Partial<MdrThemeConfig> }` | `MdrThemeConfig` | Updates & persists theme config |
 | `settings.getFonts` | `{}` | `MdrFontConfig` | Returns 4-slot font config (`uiSans`, `readingBody`, `cjk`, `mono`, sizes, ligatures) |
@@ -169,7 +180,7 @@ API keys are NEVER returned in plaintext to WebUI; they are encrypted at rest vi
 | `proxy.core.stop` | `{}` | `MihomoCoreStatus` (stops managed core, restores Browser/Windows System proxy) |
 | `proxy.core.restart` | `{}` | `MihomoCoreStatus` |
 | `proxy.core.applyYaml` | `{ yaml: string, startIfStopped?: boolean }` | `{ ok, status, error?, coreStatus }` (persists profile, merges runtime overrides, hot-reloads or starts core) |
-| `proxy.core.updateSettings` | `MihomoCoreSettingsPatch` | `MihomoCoreStatus` (live updates coreMode, ports, browserProxy, systemProxy, tunEnabled, allowLan, autoStart, keepAlive) |
+| `proxy.core.updateSettings` | `MihomoCoreSettingsPatch` | `MihomoCoreStatus` (live updates coreMode, ports, browserProxy, systemProxy, tunEnabled, allowLan, autoStart, keepAlive. `keepAlive` is the shared keep-in-tray switch for Mihomo, Matrix, the focus timer and the LAN handoff) |
 | `proxy.core.logs` | `{}` | `{ logs: string }` (tail of `<ProfileDir>/MDR/mihomo/mihomo.log`) |
 | `proxy.core.copyEnv` | `{ shell?: 'powershell'\|'cmd'\|'bash' }` | `{ command: string }` (copies terminal proxy export command to clipboard) |
 | `rss.refresh` | `{ feedId?: string }` | `{ fetchedFeeds, addedItems }` |
@@ -181,7 +192,7 @@ API keys are NEVER returned in plaintext to WebUI; they are encrypted at rest vi
 |---|---|---|
 | `browser.tabs` | `{}` | `BrowserTabInfo[]` (all tabs in current Profile windows) |
 | `browser.openUrl` | `{ url, background?, glance?, split? }` | `null` |
-| `browser.shareToMatrix` | `{ text? }` | Opens the Matrix window with a draft up to 16 KiB. Empty text uses the active HTTP(S) page title and URL. Requires a regular profile and a URL without embedded credentials for page sharing. No message is sent. |
+| `browser.shareToMatrix` | `{ text? }` | Opens the Matrix tab with a draft up to 16 KiB. Empty text uses the active HTTP(S) page title and URL. Requires a regular profile and a URL without embedded credentials for page sharing. No message is sent. |
 | `browser.commands` | `{}` | `{ id, label, shortcut?, category }[]` |
 | `browser.runCommand` | `{ commandId, args? }` | `null` |
 | `browser.capture` | `{ mode: 'full'\|'visible'\|'area'\|'allTabs', format?: 'png'\|'pdf' }` | `{ ok, path?, dataUrl? }` |

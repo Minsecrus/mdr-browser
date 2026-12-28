@@ -31,6 +31,7 @@
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "chrome/browser/mdr/mdr_background_pages.h"
 #include "chrome/browser/mdr/mdr_core_service.h"
 #include "chrome/browser/mdr/mdr_core_service_factory.h"
 #include "chrome/browser/mdr/mdr_prefs.h"
@@ -83,11 +84,6 @@
 
 namespace mdr {
 
-namespace {
-
-constexpr size_t kMaxTextReadBytes = 16 * 1024 * 1024;
-constexpr size_t kMaxDirEntries = 500;
-
 void AttachChromeColors(base::DictValue& snapshot, content::WebUI* web_ui) {
   if (!web_ui || !web_ui->GetWebContents()) {
     return;
@@ -100,6 +96,11 @@ void AttachChromeColors(base::DictValue& snapshot, content::WebUI* web_ui) {
                                 SkColorGetG(toolbar), SkColorGetB(toolbar)));
   snapshot.Set("chromeColors", std::move(colors));
 }
+
+namespace {
+
+constexpr size_t kMaxTextReadBytes = 16 * 1024 * 1024;
+constexpr size_t kMaxDirEntries = 500;
 
 std::string FindStr(const base::DictValue& d,
                     std::string_view key,
@@ -4103,6 +4104,12 @@ bool MdrMessageHandler::HandleBrowserRpc(const std::string& callback_id,
   }
 
   if (method == "browser.setFocusTimer") {
+    // A running timer goes on after its tab was closed.
+    if (auto* contents = web_ui() ? web_ui()->GetWebContents() : nullptr;
+        contents && contents->GetLastCommittedURL().host() == kMdrFocusHost) {
+      core->background_pages()->SetRunning(
+          contents, params.FindBool("running").value_or(false));
+    }
     core->SetFocusTimerState(std::move(params));
     Resolve(callback_id, base::Value());
     return true;

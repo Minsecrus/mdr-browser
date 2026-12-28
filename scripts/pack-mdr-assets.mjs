@@ -62,7 +62,6 @@ const REQUIRED_ENTRIES = [
   'assets/licenses/rave/NOTICE.txt',
   'assets/licenses/matrix-js-sdk.txt',
   'assets/licenses/matrix-crypto.txt',
-  'assets/licenses/lucide.txt',
 ]
 
 function walkFiles(dir, prefix = '') {

@@ -74,9 +74,9 @@ export class Accounts {
   first(): Account | undefined {
     return this.sessions.values().next().value
   }
-  async add(server: string, id: string, password: string) {
+  async add(signIn: (engine: MatrixEngine) => Promise<void>) {
     const client = this.makeEngine()
-    await client.login(server, id, password)
+    await signIn(client)
     const account = new Account(client)
     this.sessions.set(client.userId, account)
     return account

@@ -17,7 +17,8 @@ import {
   type CourseWorkspace,
   type MdrSettingsSnapshot,
 } from '@shared/mdr-bridge'
-import { MDR_PAGE_META, applyMdrChromeColors, bootMdrPage, setLocale, showToast, type MdrPageId } from '@shared/nav-shell'
+import { applyMdrChromeColors } from '@shared/appearance'
+import { MDR_PAGE_META, bootMdrPage, setLocale, showToast, type MdrPageId } from '@shared/nav-shell'
 import type { HitokotoFooterHandle } from '@shared/hitokoto'
 
 const DOCK_GROUPS: readonly (readonly MdrPageId[])[] = [
@@ -474,7 +475,7 @@ function main() {
         if (q && MATRIX_KEYWORDS.includes(q)) {
           items.push({
             title: L('打开 Matrix', 'Open Matrix'),
-            sub: L('独立窗口', 'Separate window'),
+            sub: 'mdr://matrix',
             badge: L('聊天', 'Chat'),
             run: () => void openMatrix(),
           })

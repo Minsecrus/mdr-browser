@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Check, ChevronRight, LockKeyhole, X, createElement, type IconNode } from 'lucide'
+import { iconSvg, type IconName } from '../../shared/icons'
 import type { MatrixEngine } from './engine'
 import type { RoomInfo } from './model'
 import {
@@ -42,8 +42,10 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''
   return el
 }
 
-function glyph(icon: IconNode, size = 18) {
-  return createElement(icon, { width: size, height: size, 'aria-hidden': 'true' })
+function glyph(name: IconName, size = 18) {
+  const el = node('span', 'mn-glyph')
+  el.innerHTML = iconSvg(name, size)
+  return el
 }
 
 function button(cls: string, label: string, onClick: () => void) {
@@ -103,11 +105,11 @@ export function openNetworks(
   const title = node('h2')
   title.id = 'mn-title'
   title.tabIndex = -1
-  const back = button('mn-icon', '', () => showList(true))
+  const back = button('mdr-icon-btn', '', () => showList(true))
   back.setAttribute('aria-label', '返回聊天网络')
-  back.append(glyph(ArrowLeft, 20))
-  const close = button('mn-icon', '', () => dialog.close())
-  close.append(glyph(X, 20))
+  back.append(glyph('arrowBack'))
+  const close = button('mdr-icon-btn', '', () => dialog.close())
+  close.append(glyph('close'))
   close.setAttribute('aria-label', '关闭')
   header.append(back, title, close)
   const content = node('div', 'mn-body')
@@ -147,13 +149,13 @@ export function openNetworks(
         )
         label.append(status)
       }
-      row.append(label, glyph(ChevronRight, 16))
+      row.append(label, glyph('chevronRight', 16))
       list.append(row)
       if (key === focused) focusTarget = row
     }
     const foot = node('div', 'mn-foot')
     foot.append(
-      glyph(LockKeyhole, 16),
+      glyph('lock', 16),
       node('span', '', '网桥可读取和转发跨平台消息。只使用你信任的服务器，登录和同步能力取决于网桥配置。'),
     )
     content.append(matrix, list, foot)
@@ -178,7 +180,7 @@ export function openNetworks(
           dialog.close()
           onOpen(room.id)
         })
-        open.append(glyph(ArrowUpRight, 16))
+        open.append(glyph('external', 16))
         panel.append(open)
       }
       content.append(panel)
@@ -196,7 +198,7 @@ export function openNetworks(
     if (!client || !engine) {
       content.append(
         guide,
-        button('mn-action', '返回登录', () => dialog.close()),
+        button('mdr-btn mdr-btn-filled mn-action', '返回登录', () => dialog.close()),
       )
       return
     }
@@ -207,7 +209,7 @@ export function openNetworks(
     const controls = node('div', 'mn-controls')
     const label = node('label', '', '机器人 Matrix ID')
     label.htmlFor = 'mn-bot'
-    const input = node('input', 'mn-address')
+    const input = node('input', 'mdr-input mn-address')
     input.id = label.htmlFor
     input.autocomplete = 'off'
     input.spellcheck = false
@@ -219,11 +221,11 @@ export function openNetworks(
     input.value = existing || (local ? suggestion : '')
     const result = node('div', 'mn-result')
     result.setAttribute('role', 'status')
-    const probe = button('mn-probe', '检查地址', check)
+    const probe = button('mdr-btn mdr-btn-tonal mn-probe', '检查地址', check)
     const row = node('div', 'mn-input-row')
     row.append(input, probe)
     const addressTitle = node('div', 'mn-address-title')
-    const forget = button('mn-forget', '移除已保存地址', async () => {
+    const forget = button('mdr-btn mdr-btn-sm mn-forget', '移除已保存地址', async () => {
       if (!current() || forget.disabled) return
       forget.disabled = probe.disabled = input.disabled = open.disabled = true
       try {
@@ -247,8 +249,8 @@ export function openNetworks(
     remember.type = 'checkbox'
     remember.checked = !!existing
     rememberRow.append(remember, node('span', '', '在 Matrix 账号中记住机器人地址'))
-    const open = button('mn-action', '打开管理对话', connect)
-    open.append(glyph(ArrowUpRight))
+    const open = button('mdr-btn mdr-btn-filled mn-action', '打开管理对话', connect)
+    open.append(glyph('external', 16))
     const proceed = node('div', 'mn-proceed')
     proceed.append(rememberRow, open)
     proceed.hidden = true
@@ -269,7 +271,7 @@ export function openNetworks(
     function status(text: string, kind = '') {
       result.className = 'mn-result ' + kind
       result.textContent = text
-      if (kind === 'mn-ready') result.prepend(glyph(Check, 16))
+      if (kind === 'mn-ready') result.prepend(glyph('check', 16))
     }
 
     async function check() {

@@ -16,6 +16,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "chrome/browser/browser_process.h"
+#include "chrome/browser/mdr/mdr_background_pages.h"
 #include "chrome/browser/mdr/mdr_prefs.h"
 #include "chrome/browser/mdr/net/mdr_proxying_url_loader_factory.h"
 #include "chrome/browser/mdr/net/mdr_shields_engine.h"
@@ -57,6 +58,7 @@ MdrCoreService::MdrCoreService(Profile* profile)
       file_registry_(std::make_unique<MdrFileRegistry>()),
       shields_engine_(std::make_unique<MdrShieldsEngine>()),
       sync_service_(std::make_unique<MdrSyncService>(profile, this)),
+      background_pages_(std::make_unique<MdrBackgroundPages>(profile)),
       xray_telemetry_(std::make_unique<MdrXrayTelemetryService>(
           base::BindRepeating(&MdrCoreService::OnXrayEvent,
                               base::Unretained(this)))) {
@@ -134,6 +136,7 @@ void MdrCoreService::Shutdown() {
   if (shell_delegate_) {
     shell_delegate_->OnCoreServiceShutdown(profile_);
   }
+  background_pages_->Shutdown();
   if (sync_service_) {
     sync_service_->Shutdown();
   }

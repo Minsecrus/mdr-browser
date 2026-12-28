@@ -168,8 +168,7 @@ void MdrMockURLLoaderRequestInterceptor::MaybeCreateLoader(
   if (!browser_context ||
       !tentative_resource_request.url.SchemeIsHTTPOrHTTPS() ||
       (tentative_resource_request.request_initiator &&
-       IsMatrixOrigin(*tentative_resource_request.request_initiator)) ||
-      IsMatrixWindow(content::WebContents::FromFrameTreeNodeId(frame_tree_node_id_))) {
+       IsMatrixOrigin(*tentative_resource_request.request_initiator))) {
     std::move(callback).Run({});
     return;
   }

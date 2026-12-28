@@ -10,11 +10,13 @@ import {
   type MdrThemeMode,
 } from '@shared/index'
 import { renderAppearanceSection, renderTypographySection, type SettingsCtx } from './sections-core'
+import { renderHubSection } from './sections-hub'
 import { renderPerformanceSection, renderShieldsSection, renderSyncLaunchSection } from './sections-modern'
 import { renderChainsSection, renderContainersSection, renderNavigationSection } from './sections-power'
 
 type SectionId =
   | 'appearance'
+  | 'hub'
   | 'shields'
   | 'performance'
   | 'sync'
@@ -25,6 +27,7 @@ type SectionId =
 
 const SECTIONS: { id: SectionId; zh: string; en: string; icon: IconName }[] = [
   { id: 'appearance', zh: '外观', en: 'Appearance', icon: 'sun' },
+  { id: 'hub', zh: '面板编排', en: 'Panel Layout', icon: 'grid' },
   { id: 'shields', zh: '隐私与拦截', en: 'Privacy & Shields', icon: 'shield' },
   { id: 'performance', zh: '性能', en: 'Performance', icon: 'gauge' },
   { id: 'sync', zh: '同步与接力', en: 'Sync & Handoff', icon: 'sync' },
@@ -95,6 +98,9 @@ async function main() {
     switch (id) {
       case 'appearance':
         await renderAppearanceSection(ctx)
+        break
+      case 'hub':
+        renderHubSection(ctx)
         break
       case 'shields':
         await renderShieldsSection(ctx)

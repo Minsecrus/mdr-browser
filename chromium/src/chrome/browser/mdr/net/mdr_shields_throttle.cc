@@ -198,7 +198,7 @@ class MdrShieldsSubresourceFactory : public network::mojom::URLLoaderFactory {
 std::unique_ptr<MdrShieldsThrottle> MdrShieldsThrottle::MaybeCreate(
     MdrShieldsEngine* engine,
     content::WebContents* web_contents) {
-  if (!engine || !engine->IsGlobalEnabled() || IsMatrixWindow(web_contents)) {
+  if (!engine || !engine->IsGlobalEnabled() || IsMatrixPage(web_contents)) {
     return nullptr;
   }
   int tab_id = 0;

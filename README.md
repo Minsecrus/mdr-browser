@@ -6,7 +6,7 @@
 - [内置 Matrix 使用指南](docs/matrix.md)、[自托管网桥](deploy/matrix-bridges/README.md)与[本机验收](scripts/matrix-test/README.md)
 - [WebUI 与原生接口](docs/rpc-contract.md)
 
-![Matrix 单窗口与多账户会话](docs/matrix/merged.png)
+![Matrix 标签页与多账户会话](docs/matrix/merged.png)
 
 ## 构建
 
@@ -18,7 +18,7 @@ if ($LASTEXITCODE -ne 0) { throw "前端依赖安装失败" }
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-chrome.ps1 -Target mini_installer -Jobs 12
 ```
 
-默认构建非 Official 的 `out/Release`，生成 `dist/MDR-Browser-Setup-<版本>-x64.exe`。仅需要开发版浏览器时使用 `-Target chrome`。单独修改前端时可以执行 `npm run pack --prefix mdr-ui`，重启开发版浏览器以加载新资源。访问 `mdr://matrix/` 打开聊天窗口。
+默认构建非 Official 的 `out/Release`，生成 `dist/MDR-Browser-Setup-<版本>-x64.exe`。仅需要开发版浏览器时使用 `-Target chrome`。单独修改前端时可以执行 `npm run pack --prefix mdr-ui`，重启开发版浏览器以加载新资源。访问 `mdr://matrix/` 打开聊天。
 
 ## 源码管理
 

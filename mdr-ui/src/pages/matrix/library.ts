@@ -1,5 +1,4 @@
 import { EventTimeline } from 'matrix-js-sdk'
-import { Bookmark, BookmarkCheck, FolderOpen, Film, Music, createElement } from 'lucide'
 import { filterChats, filterMessages } from './filters'
 import { networkOf } from './networks'
 import { avatar, esc, icon } from './view'
@@ -29,11 +28,6 @@ interface Result {
   message?: Message
 }
 
-const glyph = (shape: typeof Bookmark, size = 18) =>
-  createElement(shape, { width: size, height: size, 'stroke-width': 1.85, 'aria-hidden': 'true' }).outerHTML
-
-const mark = glyph(Bookmark)
-const marked = glyph(BookmarkCheck)
 const headings = { search: '搜索消息', files: '会话文件', saved: '收藏夹' }
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' })
 const clockFormat = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -89,10 +83,10 @@ function fileSize(size: number) {
 }
 
 function fileIcon(file: NonNullable<Message['file']>) {
-  if (file.type.startsWith('image/')) return icon('Photo', 20)
-  if (file.type.startsWith('video/')) return glyph(Film, 20)
-  if (file.type.startsWith('audio/')) return glyph(Music, 20)
-  return icon('FileText', 20)
+  if (file.type.startsWith('image/')) return icon('image', 20)
+  if (file.type.startsWith('video/')) return icon('videocam', 20)
+  if (file.type.startsWith('audio/')) return icon('music', 20)
+  return icon('file', 20)
 }
 
 // Only insert fixed markup. Even an exact match from an untrusted chat is escaped.
@@ -177,23 +171,22 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
     const multiple = accounts.length > 1
     const tabs =
       mode === 'files' ? ['全部', '图片', '文档', '音视频'] : ['全部', '图片', '附件', '链接', '我发的']
-    const titleIcon =
-      mode === 'files' ? glyph(FolderOpen, 22) : mode === 'saved' ? glyph(Bookmark, 22) : icon('Search', 22)
+    const emptyIcon = icon(mode === 'files' ? 'folder' : mode === 'saved' ? 'bookmark' : 'search', 32)
     const placeholder = mode === 'files' ? '搜索文件名或输入 from:…' : '搜索正文、文件名或输入 from:…'
     dialog.innerHTML = `
-      <header><span class="ml-symbol">${titleIcon}</span>
+      <header>
         <div><h2 id="ml-heading">${headings[mode]}</h2><small class="ml-context"></small></div>
-        <button class="tool" data-action="close" title="关闭" aria-label="关闭">${icon('X')}</button>
+        <button class="mdr-icon-btn" data-action="close" title="关闭" aria-label="关闭">${icon('close')}</button>
       </header>
-      <div class="field"><span>${icon('Search', 17)}</span>
+      <div class="field"><span>${icon('search', 17)}</span>
         <input type="search" aria-label="${headings[mode]}" autocomplete="off" spellcheck="false" maxlength="512" placeholder="${placeholder}" autofocus>
-        <button class="tool" data-action="tips" aria-label="筛选提示" title="筛选提示" aria-expanded="false">${icon('Info', 17)}</button>
+        <button class="mdr-icon-btn" data-action="tips" aria-label="筛选提示" title="筛选提示" aria-expanded="false">${icon('info', 17)}</button>
       </div>
       <p class="ml-tips" hidden>${mode === 'search' ? 'in:"项目群" 限定会话，net:telegram 限定网络。' : ''}from:小林 按发件人，filename:pdf 按文件名。after:2026-01-01 包含当天，before:2026-02-01 不含当天。用减号排除条件。</p>
-      <nav aria-label="筛选">${tabs.map((tab) => `<button data-tab="${tab}" aria-pressed="${tab === '全部'}">${tab}</button>`).join('')}
+      <nav aria-label="筛选">${tabs.map((tab) => `<button class="mdr-chip" data-tab="${tab}" aria-pressed="${tab === '全部'}">${tab}</button>`).join('')}
         ${
           multiple
-            ? `<select aria-label="搜索账户"><option value="">所有账户</option>${accounts
+            ? `<select class="mdr-select" aria-label="搜索账户"><option value="">所有账户</option>${accounts
                 .map(({ id }, i) => `<option value="${i}">${esc(id)}</option>`)
                 .join('')}</select>`
             : ''
@@ -201,7 +194,7 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
       </nav>
       <div class="ml-report" role="status"></div>
       <div class="ml-results" aria-label="结果"></div>
-      <footer><small></small><button data-action="history"></button></footer>`
+      <footer><small></small><button class="mdr-btn" data-action="history"></button></footer>`
 
     const field = dialog.querySelector('input')!
     const accountPicker = dialog.querySelector('select')
@@ -262,7 +255,7 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
       const showSaved = source?.owner === engine || mode === 'saved'
       const savedHere = saved.has(key(roomId, eventId))
       const bookmark = savedHere ? '取消收藏' : '收藏消息'
-      const image = file ? fileIcon(file) : available ? avatar(m.name, m.sender) : icon('Clock3', 18)
+      const image = file ? fileIcon(file) : available ? avatar(m.name, m.sender) : icon('schedule', 18)
       const load = !m && source && earlier(source)
       const action = file ? '打开附件' : load ? '查找原消息' : '定位消息'
       return `<article data-index="${i}">
@@ -274,8 +267,8 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
             ${file || !meta ? '' : `<small dir="auto">${esc(meta)}</small>`}
           </span>
         </button>
-        ${file || load ? `<button class="tool" data-do="${load ? 'load' : 'jump'}" title="${load ? '加载更早消息' : '定位消息'}" aria-label="${load ? '加载更早消息' : '定位消息'}">${icon(load ? 'RotateCw' : 'MessageCircle', 17)}</button>` : ''}
-        ${showSaved && (available || savedHere) ? `<button class="tool" data-do="save" title="${bookmark}" aria-label="${bookmark}" aria-pressed="${savedHere}">${savedHere ? marked : mark}</button>` : ''}
+        ${file || load ? `<button class="mdr-icon-btn" data-do="${load ? 'load' : 'jump'}" title="${load ? '加载更早消息' : '定位消息'}" aria-label="${load ? '加载更早消息' : '定位消息'}">${icon(load ? 'refresh' : 'chat', 17)}</button>` : ''}
+        ${showSaved && (available || savedHere) ? `<button class="mdr-icon-btn" data-do="save" title="${bookmark}" aria-label="${bookmark}" aria-pressed="${savedHere}">${icon(savedHere ? 'bookmarkFilled' : 'bookmark', 17)}</button>` : ''}
       </article>`
     }
 
@@ -355,9 +348,9 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
             .map((result, i) => row(result, i, word))
             .join('') +
           (more > 0
-            ? `<button class="ml-more" data-action="more">再显示 ${Math.min(more, 60)} 条</button>`
+            ? `<button class="mdr-btn ml-more" data-action="more">再显示 ${Math.min(more, 60)} 条</button>`
             : '')
-        : `<div class="ml-empty">${titleIcon}<strong>${empty}</strong><small>${query ? '试试其他关键词，或放宽筛选条件' : mode === 'saved' ? '本机只保存消息位置' : '可以尝试加载更早的消息'}</small></div>`
+        : `<div class="ml-empty">${emptyIcon}<strong>${empty}</strong><small>${query ? '试试其他关键词，或放宽筛选条件' : mode === 'saved' ? '本机只保存消息位置' : '可以尝试加载更早的消息'}</small></div>`
       if (html !== lastPaint) {
         list.innerHTML = lastPaint = html
       }
@@ -545,7 +538,7 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
       queryTimer = window.setTimeout(reset, 90)
     }
     list.onkeydown = (event) => {
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+      if (event.key !== 'arrowDown' && event.key !== 'ArrowUp') return
       const row = (event.target as HTMLElement).closest('article')
       if (!row) return
       const entries = Array.from(list.querySelectorAll<HTMLButtonElement>('.ml-content:not(:disabled)'))
@@ -557,14 +550,14 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
     }
     field.onkeydown = (event) => {
       if (event.isComposing) return
-      if (event.key === 'Enter' || event.key === 'ArrowDown') {
+      if (event.key === 'Enter' || event.key === 'arrowDown') {
         event.preventDefault()
         clearTimeout(queryTimer)
         reset()
         const first = list.querySelector<HTMLButtonElement>('.ml-content:not(:disabled)')
         // Enter selects the source message. Files and history loads need
         // their own explicit action rather than triggering on search submit.
-        if (event.key === 'ArrowDown' || first?.dataset.do !== 'jump') first?.focus()
+        if (event.key === 'arrowDown' || first?.dataset.do !== 'jump') first?.focus()
         else first?.click()
       }
     }

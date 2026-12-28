@@ -21,11 +21,15 @@ class Profile;
 
 namespace content {
 class WebContents;
+class WebUI;
 }
 
 namespace mdr {
 
 class MdrCoreService;
+
+// Adds the toolbar color of the window showing |web_ui|.
+void AttachChromeColors(base::DictValue& snapshot, content::WebUI* web_ui);
 
 // Bidirectional JSON RPC & event bridge for all mdr://* and lab://* WebUI
 // pages. Supports chrome.send('mdr.rpc', [callbackId, method, params]) as well

@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; media-src blob:" />
-    <title>Matrix · MDR</title>
+    <title>Matrix · mdr</title>
   </head>
   <body>
     <main id="app"><p class="loading">正在打开 Matrix…</p></main>
-    <output id="notice" role="status" hidden></output>
+    <output id="notice" class="mdr-toast" role="status" hidden></output>
     <script type="module" src="/src/pages/matrix/main.ts"></script>
   </body>
 </html>

@@ -4,6 +4,8 @@
 
 source_set("mdr") {
   sources = [
+    "mdr_background_pages.cc",
+    "mdr_background_pages.h",
     "mdr_core_service.cc",
     "mdr_core_service.h",
     "mdr_core_service_factory.cc",
@@ -79,6 +81,7 @@ source_set("mdr") {
     "//chrome/browser:browser_process",
     "//chrome/browser/bookmarks",
     "//chrome/browser/lifetime:termination_notification",
+    "//chrome/browser/notifications",
     "//chrome/browser/performance_manager/public/user_tuning",
     "//chrome/browser/profiles:profile",
     "//chrome/browser/resource_coordinator",
@@ -107,6 +110,7 @@ source_set("mdr") {
     "//ui/base",
     "//ui/base/clipboard",
     "//ui/gfx/codec",
+    "//ui/message_center/public/cpp",
   ]
 
   if (is_win) {

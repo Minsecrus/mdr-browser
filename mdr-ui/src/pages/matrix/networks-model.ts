@@ -1,22 +1,8 @@
-// Network list, issue markers, names and icon definitions adapted from Rave
+// Network list, issue markers, names and colors adapted from Rave
 // a9253418 (MIT), frontend/src/components/settings/bridgeNetworks.ts,
 // frontend/src/lib/chat.ts and frontend/src/components/chat/NetworkIcon.tsx.
 // See assets/licenses/rave/LICENSE.txt for the copyright and license.
-import {
-  AtSign,
-  BriefcaseBusiness,
-  Camera,
-  Cloud,
-  Hash,
-  MessageCircle,
-  MessageCircleMore,
-  MessageSquareText,
-  MessagesSquare,
-  Send,
-  Shield,
-  createElement,
-  type IconNode,
-} from 'lucide'
+import { MDR_ICON_BODIES, type IconName } from '../../shared/icons.ts'
 import type { MatrixEngine } from './engine'
 
 export const STACK_NETWORKS = [
@@ -49,18 +35,18 @@ const NETWORK_NAMES: Record<Network, string> = {
   twitter: 'X',
 }
 
-const NETWORK_ICONS: Record<Network, { icon: IconNode; color: string }> = {
-  whatsapp: { icon: MessageCircle, color: '#25D366' },
-  signal: { icon: Shield, color: '#3A76F0' },
-  telegram: { icon: Send, color: '#229ED9' },
-  gmessages: { icon: MessageSquareText, color: '#1A73E8' },
-  facebook: { icon: MessageCircleMore, color: '#0866FF' },
-  instagram: { icon: Camera, color: '#E1306C' },
-  slack: { icon: Hash, color: '#4A154B' },
-  linkedin: { icon: BriefcaseBusiness, color: '#0A66C2' },
-  bluesky: { icon: Cloud, color: '#1185FE' },
-  twitter: { icon: AtSign, color: '#000000' },
-  matrix: { icon: MessagesSquare, color: '#0DBD8B' },
+const NETWORK_ICONS: Record<Network, { icon: IconName; color: string }> = {
+  whatsapp: { icon: 'chat', color: '#25D366' },
+  signal: { icon: 'shield', color: '#3A76F0' },
+  telegram: { icon: 'send', color: '#229ED9' },
+  gmessages: { icon: 'sms', color: '#1A73E8' },
+  facebook: { icon: 'bolt', color: '#0866FF' },
+  instagram: { icon: 'camera', color: '#E1306C' },
+  slack: { icon: 'tag', color: '#4A154B' },
+  linkedin: { icon: 'work', color: '#0A66C2' },
+  bluesky: { icon: 'cloud', color: '#1185FE' },
+  twitter: { icon: 'at', color: '#000000' },
+  matrix: { icon: 'forum', color: '#0DBD8B' },
 }
 
 // Port of canonical_network in Rave's backend/crates/chat/src/rooms.rs.
@@ -106,10 +92,9 @@ export function networkIcon(key: string): string {
   const cached = marks.get(network)
   if (cached) return cached
   const { icon, color } = NETWORK_ICONS[network]
-  const glyph = createElement(icon, { x: 8, y: 8, width: 24, height: 24, 'stroke-width': 2.5 })
   // SVG presentation attributes work with a restrictive style-src. Every
   // interpolated value here is from the local allowlist, never room data.
-  const html = `<span class="mx-net-mark" data-network="${network}" aria-hidden="true"><svg viewBox="0 0 40 40" width="100%" height="100%" color="white"><circle cx="20" cy="20" r="20" fill="${color}"/>${glyph.outerHTML}</svg></span>`
+  const html = `<span class="mx-net-mark" data-network="${network}" aria-hidden="true"><svg viewBox="0 0 40 40" width="100%" height="100%" color="white"><circle cx="20" cy="20" r="20" fill="${color}"/><g transform="translate(8 8)">${MDR_ICON_BODIES[icon]}</g></svg></span>`
   marks.set(network, html)
   return html
 }

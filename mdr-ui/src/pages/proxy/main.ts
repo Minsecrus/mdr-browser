@@ -524,7 +524,7 @@ function renderConfigDrawer(): string {
         </form>
         <div class="proxy-cfg-checks">
           <label><input type="checkbox" data-core-pref="autoStart" ${core.autoStart ? 'checked' : ''} /> ${L('启动浏览器时自动开启内置 Mihomo', 'Auto-start core on browser launch')}</label>
-          <label><input type="checkbox" data-core-pref="keepAlive" ${core.keepAlive ? 'checked' : ''} /> ${L('关闭窗口时保留在托盘后台运行', 'Keep running in tray when windows close')}</label>
+          <label><input type="checkbox" data-core-pref="keepAlive" ${core.keepAlive ? 'checked' : ''} /> ${L('关闭窗口时保留在托盘后台运行（与 Matrix 等功能共用）', 'Keep running in tray when windows close (shared with Matrix and others)')}</label>
           <label><input type="checkbox" data-core-pref="allowLan" ${core.allowLan ? 'checked' : ''} /> ${L('允许局域网设备连接 (allow-lan)', 'Allow LAN connections')}</label>
           <label><input type="checkbox" data-core-pref="ipv6" ${core.ipv6 ? 'checked' : ''} /> ${L('启用 IPv6 代理（关闭可避免地区误判与泄露）', 'Enable IPv6 proxy (off avoids region/leak issues)')}</label>
         </div>

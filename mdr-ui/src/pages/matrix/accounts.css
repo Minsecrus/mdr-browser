@@ -1,171 +1,117 @@
-dialog.mx-accounts {
-  width: min(456px, 94vw);
+.mx-accounts {
+  width: 420px;
 }
-.mx-accounts[open] {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow: hidden;
-}
-.mx-accounts.mx-modal header {
-  padding-bottom: 0;
-}
-.mx-accounts :is(header, .ma-scope, .ma-add) {
-  flex: none;
-}
-.mx-accounts .ma-scope,
-.mx-accounts .ma-account,
-.mx-accounts .ma-pick {
+.ma-scope,
+.ma-account,
+.ma-pick {
   display: flex;
   align-items: center;
-  gap: 11px;
-  text-align: left;
+  gap: 10px;
 }
-.mx-accounts .ma-scope {
+.ma-scope {
+  width: 100%;
   justify-content: space-between;
-  padding: 13px 15px;
-  border-radius: 15px;
-  background: var(--pane);
 }
-.mx-accounts .ma-scope:hover {
-  background: var(--hover);
-}
-.mx-accounts .ma-scope small {
+.ma-scope b,
+.ma-scope small {
   display: block;
-  margin-top: 3px;
 }
-.mx-accounts .ma-track {
-  width: 40px;
-  padding: 3px;
+/* Same shape as .mdr-switch, on a button that carries role="switch". */
+.ma-track {
+  position: relative;
   flex: none;
-  background: var(--hint);
-  border-radius: 12px;
+  width: 42px;
+  height: 24px;
+  border: 1.5px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  transition: background-color 160ms ease;
 }
-.mx-accounts .ma-track::after {
+.ma-track::after {
   content: '';
-  display: block;
-  width: 18px;
-  height: 18px;
-  background: white;
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
+  background: var(--md-sys-color-outline);
+  transform: translateY(-50%);
+  transition: transform 180ms var(--md-sys-motion-enter-easing);
 }
-.mx-accounts [aria-checked='true'] .ma-track {
-  background: var(--accent);
+[aria-checked='true'] .ma-track {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary);
 }
-.mx-accounts [aria-checked='true'] .ma-track::after {
-  transform: translateX(16px);
+[aria-checked='true'] .ma-track::after {
+  width: 16px;
+  height: 16px;
+  background: var(--md-sys-color-on-primary);
+  transform: translate(17px, -50%);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .mx-accounts .ma-track::after {
-    transition: transform 150ms ease;
-  }
-}
-.mx-accounts .ma-list {
-  margin: 0 -3px;
-  padding: 3px;
+.ma-list {
+  margin: 12px -10px 0;
+  padding: 0;
   list-style: none;
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
-.mx-accounts .ma-account {
-  gap: 4px;
+.ma-account {
+  gap: 0;
   padding-right: 6px;
-  border-radius: 15px;
+  border-radius: var(--md-sys-shape-corner-md);
 }
-.mx-accounts .ma-account + .ma-account {
-  margin-top: 4px;
+.ma-account + .ma-account {
+  margin-top: 2px;
 }
-.mx-accounts .ma-current {
-  background: var(--tint);
+.ma-account:hover {
+  background: var(--mx-hover);
 }
-.mx-accounts .ma-pick {
-  flex: 1;
-  padding: 11px 7px 11px 11px;
-  border-radius: 15px;
+.ma-current {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
-.mx-accounts .ma-account:not(.ma-current) .ma-pick:hover {
-  background: var(--hover);
-}
-.mx-accounts .ma-pick .avatar {
-  width: 38px;
-  height: 38px;
-  font-size: 14px;
-}
-.mx-accounts .ma-info {
+.ma-pick {
   flex: 1;
   min-width: 0;
-  font-weight: 550;
+  padding: 8px 10px !important;
+}
+.ma-pick .avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+.ma-info {
+  flex: 1;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
-.mx-accounts .ma-state,
-.mx-accounts .ma-selected {
+.ma-state,
+.ma-selected {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
-.mx-accounts .ma-state {
-  margin-top: 3px;
-  flex-wrap: wrap;
-  font-weight: 400;
-  color: color-mix(in srgb, var(--sub), var(--fg) 28%);
-}
-.mx-accounts .ma-state::before {
+.ma-state::before {
   content: '';
-  width: 7px;
-  height: 7px;
-  flex: none;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--hint);
+  background: var(--md-sys-color-warning);
 }
-.mx-accounts .ma-state[data-mode='online']::before {
-  background: #23ad81;
+.ma-state[data-mode='online']::before {
+  background: var(--md-sys-color-success);
 }
-.mx-accounts .ma-state[data-mode='offline']::before {
-  background: var(--bad);
+.ma-state[data-mode='offline']::before {
+  background: var(--md-sys-color-error);
 }
-.mx-accounts .ma-selected {
-  margin-left: 5px;
-  gap: 3px;
-  color: var(--ink);
-  font-weight: 600;
+.ma-selected {
+  margin-left: 4px;
 }
-.mx-accounts .ma-unread {
-  min-width: 20px;
-  padding: 0 6px;
-  border-radius: 12px;
+.ma-unread {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font: 600 11px/18px var(--mdr-font-numeric);
   text-align: center;
-  font: 600 11px/20px Inter, sans-serif;
-  color: white;
-  background: var(--accent);
-}
-.mx-accounts .ma-out:hover {
-  background: color-mix(in srgb, var(--bad) 11%, var(--bg));
-  color: var(--bad);
-}
-.mx-accounts .ma-add.primary {
-  margin-top: 0;
-}
-@media (max-width: 390px) {
-  dialog.mx-accounts {
-    padding-inline: 12px;
-  }
-  .mx-accounts .ma-pick {
-    gap: 7px;
-    padding-inline: 8px 0;
-  }
-  .mx-accounts .ma-pick .avatar {
-    width: 32px;
-    height: 32px;
-    font-size: 12px;
-  }
-}
-@media (max-height: 420px) {
-  .mx-accounts[open] {
-    display: block;
-    overflow-y: auto;
-  }
-  .mx-accounts .ma-scope {
-    width: 100%;
-    margin-block: 8px;
-  }
 }

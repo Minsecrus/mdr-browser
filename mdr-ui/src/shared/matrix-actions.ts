@@ -3,7 +3,7 @@ import { getLocale, showToast } from './nav-shell'
 
 export const MATRIX_KEYWORDS = 'matrix 矩阵 聊天 消息 通讯 chat messages'
 
-// Let overlays close only after the native window accepts the request.
+// Let overlays close only after the browser accepts the request.
 export async function openMatrix(): Promise<boolean> {
   try {
     await mdrBridge.browser.openUrl('mdr://matrix/')

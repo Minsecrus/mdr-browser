@@ -49,9 +49,13 @@ try {
     if(await call('load')!=='mdr-demo-credential') throw new Error('load mismatch');
     await call('clear');
     if(await call('load')!==null) throw new Error('clear mismatch');
+    const look=Object.keys(JSON.parse(await call('appearance'))).sort().join();
+    if(look!=='chromeColors,fonts,theme') throw new Error('appearance '+look);
+    if(await call('open','http://127.0.0.1:${port}/').then(()=>true,()=>false)) throw new Error('open is not restricted');
     document.title='storage';
     await indexedDB.databases();
     await call('unread','23');
+    await call('notify','23');
     await call('unread','0');
     document.title='network';
     if((await (await fetch('http://127.0.0.1:${port}/matrix-private')).text())!=='localhost-ok') throw new Error('fetch mismatch');
@@ -126,6 +130,15 @@ try {
     await normal.evaluate(() => fetch('/normal-xray-control'))
     await normal.close()
     const url = { url: 'mdr://matrix/' }
+    // Typed into a tab while no Matrix is open: an ordinary page load.
+    const typed = await ctx.newPage()
+    await typed.goto('mdr://matrix/')
+    await awaitTitle('ready')
+    assert.equal(typed.url(), 'mdr://matrix/')
+    await typed.goto('mdr://home/')
+    assert.equal((await targets()).length, 0)
+    await typed.close()
+    console.log('Opens in the current tab and can be left like any page OK')
     assert.equal((await rpc(page, 'browser.shareToMatrix', { text: 'x'.repeat(16385) }))[0], false)
     assert.equal((await rpc(page, 'browser.shareToMatrix', {}))[0], false)
     assert.equal((await rpc(page, 'browser.shareToMatrix', { text: 'startup' }))[0], true)
@@ -153,7 +166,13 @@ try {
     await page.goto('mdr://matrix/', { timeout: 1600 }).catch(() => {})
     assert.equal(page.url(), 'mdr://home/')
     assert.equal(await awaitTitle('draft-ok'), id)
-    console.log('Omnibox routing OK')
+    // A second copy, as from a duplicated or restored tab, closes itself.
+    const before = ctx.pages().length
+    await cdp.send('Target.createTarget', { url: 'mdr://matrix/' })
+    for (let n = 0; n < 40 && ctx.pages().length > before; n++) await page.waitForTimeout(50)
+    assert.equal(ctx.pages().length, before)
+    assert.equal(await awaitTitle('draft-ok'), id)
+    console.log('Omnibox routing and single tab OK')
     const b = await ctx.browser().newBrowserCDPSession()
     const { sessionId } = await b.send('Target.attachToTarget', { targetId: id, flatten: false })
     let serial = 0
@@ -182,6 +201,12 @@ try {
       await command('Runtime.evaluate', { expression, returnByValue: true, userGesture: true })
     assert.equal((await evaluate('startupDraft')).result.value, 'startup')
     const external = 'http://127.0.0.1:' + port + '/outside'
+    await evaluate(`location.href='${external}'`)
+    await evaluate(`document.body.append(Object.assign(document.createElement('iframe'),{src:'${external}'}))`)
+    await page.waitForTimeout(300)
+    assert.equal(await awaitTitle('draft-ok'), id)
+    assert.equal((await evaluate('frames.length ? typeof frames[0].location.href : ""')).result.value, 'string')
+    console.log('Page cannot navigate itself or a frame away OK')
     const tab = ctx.waitForEvent('page', { timeout: 3500 })
     await evaluate(
       `const link=document.createElement('a');link.href='${external}';link.target='_blank';link.rel='noreferrer noopener';document.body.append(link);link.click()`,
@@ -197,16 +222,11 @@ try {
     assert.equal(await awaitTitle('page-draft'), id)
     console.log('Active page URL and title captured OK')
     await opened.close()
-    await command('Page.close')
-    await page.waitForTimeout(200)
+    await ctx.pages().find((p) => p.url() === 'mdr://matrix/').close()
+    assert.equal((await targets()).length, 0)
     assert.equal((await rpc(page, 'browser.openUrl', url))[0], true)
-    assert.equal(await awaitTitle('page-draft'), id)
-    console.log('Close and reopen preserve live session OK')
-    const result = command('Page.crash').catch(() => {})
-    await page.waitForTimeout(600)
-    assert.equal(await awaitTitle('ready'), id)
-    await result
-    console.log('Automatic renderer crash recovery OK')
+    assert.notEqual(await awaitTitle('ready'), id)
+    console.log('Closed tab reopens as a new one OK')
   } finally {
     await ctx.close()
   }

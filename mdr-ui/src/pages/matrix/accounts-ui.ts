@@ -22,12 +22,12 @@ function accountRow({ id, current, status, unread }: AccountsOptions['accounts']
       <span class="ma-info">
         <bdi dir="ltr">${esc(id)}</bdi>
         <small class="ma-state" data-mode="${mode}">
-          ${esc(status)}${current ? `<span class="ma-selected">${icon('Check', 13)}当前账户</span>` : ''}
+          ${esc(status)}${current ? `<span class="ma-selected">${icon('check', 13)}当前账户</span>` : ''}
         </small>
       </span>
       ${count ? `<span class="ma-unread" aria-label="${count} 条未读" title="${count} 条未读">${count > 999 ? '999+' : count}</span>` : ''}
     </button>
-    <button type="button" class="tool ma-out" aria-label="退出 ${esc(id)}" title="退出 ${esc(id)}">${icon('LogOut', 18)}</button>
+    <button type="button" class="mdr-icon-btn ma-out" aria-label="退出 ${esc(id)}" title="退出 ${esc(id)}">${icon('logout', 18)}</button>
   </li>`
 }
 
@@ -43,7 +43,7 @@ export function openAccounts(options: AccountsOptions) {
       <span class="ma-track" aria-hidden="true"></span>
     </button>
     ${accounts.length ? `<ul class="ma-list" aria-label="已添加的账户">${accounts.map(accountRow).join('')}</ul>` : '<p>暂无已登录的账户</p>'}
-    <button type="button" class="primary ma-add">${icon('Plus', 18)}添加账户</button>`,
+    <div class="actions"><button type="button" class="mdr-btn mdr-btn-tonal ma-add">${icon('plus', 16)}添加账户</button></div>`,
     'mx-accounts',
   )
   dialog.setAttribute('aria-label', '管理账户')

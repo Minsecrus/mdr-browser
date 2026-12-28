@@ -59,8 +59,7 @@ def main():
             entries = bundle.namelist()
             check(bundle.testzip() is None, 'Asset CRC failed')
             for entry in ('matrix.html', 'assets/licenses/rave/LICENSE.txt', 'assets/licenses/rave/NOTICE.txt',
-                          'assets/licenses/matrix-js-sdk.txt', 'assets/licenses/matrix-crypto.txt',
-                          'assets/licenses/lucide.txt'):
+                          'assets/licenses/matrix-js-sdk.txt', 'assets/licenses/matrix-crypto.txt'):
                 check(entry in entries, f'Missing {entry}')
             for pattern in (r'^static/matrix-[\w-]+\.js$', r'/matrix_sdk_crypto_wasm_bg-[\w-]+\.wasm$'):
                 check(any(re.search(pattern, e) for e in entries), 'Missing ' + pattern)
@@ -72,8 +71,8 @@ def main():
             print('PASS: extracted executable, libraries, Mihomo and', len(entries), 'WebUI assets', flush=True)
         if args.client:
             env = dict(os.environ, MDR_MATRIX_TEST_BROWSER=str(root / 'chrome.exe'))
-            for flags in (['--accounts'], [], ['--features']):
-                subprocess.run(['node', 'scripts/matrix-test/client.mjs', *flags],
+            for test in (['client.mjs', '--accounts'], ['client.mjs'], ['client.mjs', '--features'], ['oauth.mjs'], ['background.mjs']):
+                subprocess.run(['node', 'scripts/matrix-test/' + test[0], *test[1:]],
                                cwd=ROOT, env=env, check=True)
 
 

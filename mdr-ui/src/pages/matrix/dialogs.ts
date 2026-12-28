@@ -1,11 +1,12 @@
-import { button, esc, icon, avatar, type SymbolName } from './view'
+import type { IconName } from '../../shared/icons'
+import { button, esc, icon, avatar } from './view'
 import type { MatrixEngine, RoomInfo } from './engine'
 import { networkName, networkOf } from './networks'
 
 export function modal(title: string, body: string, cls = '') {
   const d = document.createElement('dialog')
   d.className = 'mx-modal ' + cls
-  d.innerHTML = `<header><h2>${esc(title)}</h2>${button('close', '关闭', 'X')}</header>${body}`
+  d.innerHTML = `<header><h2>${esc(title)}</h2>${button('close', '关闭', 'close')}</header>${body}`
   document.body.append(d)
   d.addEventListener('click', (e) => {
     if ((e.target as Element).closest('[data-act="close"]')) d.close()
@@ -20,8 +21,8 @@ export function modal(title: string, body: string, cls = '') {
   return d
 }
 
-export function option(action: string, sym: SymbolName, label: string, details = '') {
-  return `<button class="option" data-opt="${action}">${icon(sym)}<span>${label}${details ? `<small>${esc(details)}</small>` : ''}</span>${icon('ChevronRight', 16)}</button>`
+export function option(action: string, sym: IconName, label: string, details = '') {
+  return `<button class="option" data-opt="${action}">${icon(sym)}<span>${label}${details ? `<small>${esc(details)}</small>` : ''}</span>${icon('chevronRight', 16)}</button>`
 }
 export function menu(title: string, body: string, options: Record<string, () => void>) {
   const d = modal(title, body)
@@ -44,7 +45,7 @@ export function formDialog(
   const d = modal(
     title,
     `<form>${body}${label ? `<label>${esc(label)}<div class="field"><input name="text" required autofocus autocomplete="off" spellcheck="false" maxlength="1024" placeholder="${esc(hint)}"></div></label>` : ''}
-    <div class="issue" role="alert" hidden></div><button class="primary" type="submit">${esc(submit)}</button></form>`,
+    <div class="issue" role="alert" hidden></div><div class="actions"><button class="mdr-btn mdr-btn-filled" type="submit">${esc(submit)}</button></div></form>`,
   )
   const form = d.querySelector('form')!
   const commit = form.querySelector<HTMLButtonElement>('[type=submit]')!
@@ -76,10 +77,10 @@ export const errorText = (err: unknown) =>
 export function startChat(engine: MatrixEngine, open: (id: string) => void, networks: () => void) {
   menu(
     '新对话',
-    option('private', 'MessageCircle', '发起私聊', '通过 Matrix ID 建立加密对话') +
-      option('group', 'Users', '创建加密群聊') +
-      option('join', 'Hash', '加入房间') +
-      option('bridge', 'Waypoints', '连接其他网络'),
+    option('private', 'chat', '发起私聊', '通过 Matrix ID 建立加密对话') +
+      option('group', 'group', '创建加密群聊') +
+      option('join', 'tag', '加入房间') +
+      option('bridge', 'map', '连接其他网络'),
     {
       private: () =>
         formDialog('发起私聊', '对方的 Matrix ID', '@name:matrix.org', '开始对话', async (id) =>
@@ -113,11 +114,11 @@ export function roomInfo(
   menu(
     '会话信息',
     info +
-      option('copy', 'Copy', '复制房间 ID', r.id) +
-      (!r.invite ? option('files', 'FolderOpen', '会话文件') : '') +
-      option('pin', pinned ? 'PinOff' : 'Pin', pinned ? '取消置顶' : '置顶会话') +
-      (!r.invite ? option('invite', 'UserRoundPlus', '邀请成员') : '') +
-      option('trust', 'ShieldCheck', '设备与加密'),
+      option('copy', 'copy', '复制房间 ID', r.id) +
+      (!r.invite ? option('files', 'folder', '会话文件') : '') +
+      option('pin', pinned ? 'pinOff' : 'pin', pinned ? '取消置顶' : '置顶会话') +
+      (!r.invite ? option('invite', 'personAdd', '邀请成员') : '') +
+      option('trust', 'shield', '设备与加密'),
     {
       copy: () =>
         void navigator.clipboard.writeText(r.id).then(
@@ -150,7 +151,7 @@ export function tips(fill: (v: string) => void) {
       examples
         .map(
           ([q, t]) =>
-            `<button class="option"><span>${t}<small>${esc(q)}</small></span>${icon('ChevronRight', 16)}</button>`,
+            `<button class="option"><span>${t}<small>${esc(q)}</small></span>${icon('chevronRight', 16)}</button>`,
         )
         .join(''),
   )
@@ -185,7 +186,7 @@ export function download(blob: Blob, name: string) {
     link.click()
   }
   if (blob.type.startsWith('image/')) {
-    const d = menu(name, `<img class="preview" alt="" src="${url}">` + option('save', 'Download', '保存图片'), {
+    const d = menu(name, `<img class="preview" alt="" src="${url}">` + option('save', 'download', '保存图片'), {
       save,
     })
     d.addEventListener('close', () => window.setTimeout(() => URL.revokeObjectURL(url), 30000), { once: true })

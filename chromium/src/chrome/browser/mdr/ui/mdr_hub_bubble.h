@@ -55,6 +55,9 @@ class MdrHubBubble : public views::BubbleDialogDelegate,
  private:
   MdrHubBubble(BrowserWindowInterface* browser, views::View* anchor_view);
 
+  // Down to the bottom of the screen.
+  int GetMaxHeight();
+
   void NotifyAnchorRepaint();
   void ResetAnchorInkDrop();
 

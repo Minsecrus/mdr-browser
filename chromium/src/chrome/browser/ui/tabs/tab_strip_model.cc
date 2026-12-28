@@ -47,6 +47,7 @@
 #include "chrome/browser/extensions/tab_helper.h"
 #include "chrome/browser/glic/public/glic_enabling.h"
 #include "chrome/browser/lifetime/browser_shutdown.h"
+#include "chrome/browser/mdr/mdr_background_pages.h"
 #include "chrome/browser/mdr/ui/mdr_tab_feature.h"
 #include "chrome/browser/metrics/critical_user_journeys/features.h"
 #include "chrome/browser/profiles/profile.h"
@@ -1257,6 +1258,11 @@ void TabStripModel::SendDetachWebContentsNotifications(
     if (TabRemoveReasonUtils::WillDeleteWebContents(dt->remove_reason)) {
       // This destroys the WebContents, which will also send
       // WebContentsDestroyed notifications.
+      if (mdr::ShouldKeepRunning(dt->tab->GetContents())) {
+        mdr::KeepRunning(
+            tabs::TabModel::DestroyAndTakeWebContents(std::move(dt->tab)));
+        continue;
+      }
       dt->tab.reset();
     }
   }
@@ -4494,13 +4500,16 @@ void TabStripModel::WriteIntoTrace(perfetto::TracedValue context) const {
 
 bool TabStripModel::RunUnloadListenerBeforeClosing(
     content::WebContents* contents) {
-  return delegate_->RunUnloadListenerBeforeClosing(contents);
+  // The page is not unloaded, only its tab goes away.
+  return !mdr::ShouldKeepRunning(contents) &&
+         delegate_->RunUnloadListenerBeforeClosing(contents);
 }
 
 bool TabStripModel::ShouldRunUnloadListenerBeforeClosing(
     content::WebContents* contents) {
-  return contents->NeedToFireBeforeUnloadOrUnloadEvents() ||
-         delegate_->ShouldRunUnloadListenerBeforeClosing(contents);
+  return !mdr::ShouldKeepRunning(contents) &&
+         (contents->NeedToFireBeforeUnloadOrUnloadEvents() ||
+          delegate_->ShouldRunUnloadListenerBeforeClosing(contents));
 }
 
 int TabStripModel::ConstrainInsertionIndex(int index, bool pinned_tab) const {
@@ -4942,7 +4951,8 @@ bool TabStripModel::CloseWebContentses(
     // closing.
     base::flat_map<content::RenderProcessHost*, size_t> processes;
     for (content::WebContents* contents : items) {
-      if (ShouldRunUnloadListenerBeforeClosing(contents)) {
+      if (ShouldRunUnloadListenerBeforeClosing(contents) ||
+          mdr::ShouldKeepRunning(contents)) {
         continue;
       }
       content::RenderProcessHost* process =

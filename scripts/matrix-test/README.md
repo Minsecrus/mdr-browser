@@ -29,15 +29,23 @@ node scripts/matrix-test/native-microphone.mjs
 node scripts/matrix-test/client.mjs --accounts
 node scripts/matrix-test/client.mjs
 node scripts/matrix-test/client.mjs --features
+node scripts/matrix-test/oauth.mjs
+node scripts/matrix-test/background.mjs
 ```
 
-`native.mjs` 在临时目录复制程序并嵌入最小测试页，检查窗口复用、无痕隔离、X-Ray 排除、OSCrypt、草稿消费、外链和崩溃恢复。它不需要 Dendrite。原有 Release 资源包保持不变。
+`native.mjs` 在临时目录复制程序并嵌入最小测试页，检查单个标签页、无痕隔离、X-Ray 排除、OSCrypt、草稿消费、外链、页面跳转限制和关闭后重开。它不需要 Dendrite。原有 Release 资源包保持不变。
 
-`native-microphone.mjs` 使用 Release 登录页、虚拟音频源和原生授权框，检查无用户操作时拒绝录制、拒绝摄像头、允许一次、录音回放、隐藏窗口释放音轨和重开。不会使用真实麦克风。
+`native-microphone.mjs` 使用 Release 登录页、虚拟音频源和浏览器自己的权限提示，检查拒绝会被记住，以及仅允许一次时的录音回放。无头模式会拒绝所有权限提示，因此会在独立的 Windows 桌面上打开真实窗口。不会使用真实麦克风。
 
-`client.mjs` 用临时浏览器配置启动 Release，通过独立窗口登录、转发文字、分享网页、检查草稿和单实例，随后和本机第二个 SDK 设备进行加密对话，重启浏览器检查历史解密并退出登录。截图保存在 `.matrix-test/captures`。测试账号没有建立密钥备份，查询 `room_keys/version` 返回 404 属于预期。多次运行时，新设备可能没有之前其他测试设备的历史密钥。需要全新会话时重新启动测试服务器。
+`client.mjs` 用临时浏览器配置启动 Release，在标签页中登录、转发文字、分享网页、检查草稿、单个标签页和主题跟随，随后和本机第二个 SDK 设备进行加密对话，重启浏览器检查历史解密并退出登录。截图保存在 `.matrix-test/captures`。测试账号没有建立密钥备份，查询 `room_keys/version` 返回 404 属于预期。多次运行时，新设备可能没有之前其他测试设备的历史密钥。需要全新会话时重新启动测试服务器。
 
 `--accounts` 检查双账号添加、相同房间的草稿隔离、切换账号取消转发、全局搜索定位、合并列表开关、两次重启和单独退出。`--features` 发送测试消息并由另一账户核对服务器事件，检查编辑、收藏、跨房间搜索、文件库、撤回与收藏隐私。两种模式请分别执行。测试会修改本机演示数据。
+
+`oauth.mjs` 在 Dendrite 前启动一个只监听本机的 OAuth 服务器，按 matrix.org 的规则检查客户端登记和 PKCE。访问令牌 4 秒到期，更新令牌只能使用一次。脚本检查拒绝授权、伪造和过期的回调、到期后的消息与附件、重启恢复、添加第二个账户后回到 Matrix，以及退出时撤销令牌。本机 80 端口空闲时还会确认回调没有发出网络请求。
+
+`background.mjs` 在独立的 Windows 桌面上打开真实窗口，检查 Matrix 和专注计时在关闭标签页与所有窗口后继续运行、重新打开时保留原页面和草稿、标签页打开别的网页后重新启动、共用开关关闭后停止，以及暂停计时、退出账户或退出浏览器后进程正常结束。它还核对两个浏览器配置和后台扩展始终只产生一个托盘图标，以及提示中的未读数和点击图标的结果。
+
+这两项测试由 `desktop.mjs` 转到自己的桌面上运行，窗口和托盘图标不会出现在当前屏幕。`desktop.ps1` 在那里代替任务栏接收并记录图标。右键菜单需要前台权限，在独立桌面上无法打开，请手动检查。
 
 ### 直接验收安装包
 
@@ -47,7 +55,7 @@ node scripts/matrix-test/client.mjs --features
 python scripts/matrix-test/verify-installer.py --client
 ```
 
-脚本在临时目录解出安装包，核对内层归档、浏览器、Mihomo、界面和许可证，随后使用解出的 `Chrome-bin/chrome.exe` 运行上述三组客户端测试。请使用新启动的 `serve.mjs`，且不要事先运行其他会发送消息的测试。省略 `--client` 时只校验文件。整个过程不会安装浏览器。
+脚本在临时目录解出安装包，核对内层归档、浏览器、Mihomo、界面和许可证，随后使用解出的 `Chrome-bin/chrome.exe` 运行 `client.mjs` 的三组测试、`oauth.mjs` 和 `background.mjs`。请使用新启动的 `serve.mjs`，且不要事先运行其他会发送消息的测试。省略 `--client` 时只校验文件。整个过程不会安装浏览器。
 
 ### 语音、设备验证和备份
 
