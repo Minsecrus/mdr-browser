@@ -7,13 +7,13 @@ import { createRequire } from 'node:module'
 import os from 'node:os'
 import path from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
-import { clickTrayIcon, mostTrayIcons, trayIcons, useOwnDesktop } from './desktop.mjs'
+import { clickTrayIcon, mostTrayIcons, ownBrowser, trayIcons, useOwnDesktop } from './desktop.mjs'
 import { homeserver, login, password } from './seed.mjs'
 
 useOwnDesktop()
 
 const { chromium } = createRequire(path.resolve('.matrix-test/package.json'))('playwright-core')
-const executablePath = path.resolve(process.env.MDR_MATRIX_TEST_BROWSER || 'chromium/src/out/Release/chrome.exe')
+const executablePath = ownBrowser(path.resolve(process.env.MDR_MATRIX_TEST_BROWSER || 'chromium/src/out/Release/chrome.exe'))
 const temp = mkdtempSync(path.join(os.tmpdir(), 'mdr-background-'))
 function makeExtension(name, permissions) {
   const dir = path.join(temp, name)

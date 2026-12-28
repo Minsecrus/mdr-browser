@@ -24,6 +24,10 @@ export function modal(title: string, body: string, cls = '') {
 export function option(action: string, sym: IconName, label: string, details = '') {
   return `<button class="option" data-opt="${action}">${icon(sym)}<span>${label}${details ? `<small>${esc(details)}</small>` : ''}</span>${icon('chevronRight', 16)}</button>`
 }
+/** An option that switches something and stays open. */
+export function toggle(action: string, sym: IconName, label: string, on: boolean) {
+  return `<button class="option" role="switch" aria-checked="${on}" data-toggle="${action}">${icon(sym)}<span>${label}</span><i class="ma-track"></i></button>`
+}
 export function menu(title: string, body: string, options: Record<string, () => void>) {
   const d = modal(title, body)
   d.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((b) => {
@@ -77,7 +81,7 @@ export const errorText = (err: unknown) =>
 export function startChat(engine: MatrixEngine, open: (id: string) => void, networks: () => void) {
   menu(
     '新对话',
-    option('private', 'chat', '发起私聊', '通过 Matrix ID 建立加密对话') +
+    option('private', 'chat', '发起私聊') +
       option('group', 'group', '创建加密群聊') +
       option('join', 'tag', '加入房间') +
       option('bridge', 'map', '连接其他网络'),
@@ -109,12 +113,11 @@ export function roomInfo(
   files: () => void,
 ) {
   const net = networkName(networkOf(engine, r.id))
-  const info = `<div class="card-id">${avatar(r.name, r.id)}<div><b dir="auto">${esc(r.name)}</b><small>${esc(net)} · ${r.members} 位成员</small></div></div>
-    <p>${r.encrypted ? '消息启用了 Matrix 端到端加密。' : '此会话未启用端到端加密，请谨慎分享敏感内容。'}${net !== 'Matrix' ? '网桥可以读取经过它转发的内容。' : ''}</p>`
+  const info = `<div class="card-id">${avatar(r.name, r.id)}<div><b dir="auto">${esc(r.name)}</b><small>${esc(net)} · ${r.members} 位成员 · ${r.encrypted ? '已加密' : '未加密'}</small></div></div>`
   menu(
     '会话信息',
     info +
-      option('copy', 'copy', '复制房间 ID', r.id) +
+      option('copy', 'copy', '复制房间 ID') +
       (!r.invite ? option('files', 'folder', '会话文件') : '') +
       option('pin', pinned ? 'pinOff' : 'pin', pinned ? '取消置顶' : '置顶会话') +
       (!r.invite ? option('invite', 'personAdd', '邀请成员') : '') +
@@ -147,13 +150,12 @@ export function tips(fill: (v: string) => void) {
   ]
   const d = modal(
     '筛选会话',
-    '<p>选择示例填入搜索框。可组合多个条件，减号表示排除。</p>' +
-      examples
-        .map(
-          ([q, t]) =>
-            `<button class="option"><span>${t}<small>${esc(q)}</small></span>${icon('chevronRight', 16)}</button>`,
-        )
-        .join(''),
+    examples
+      .map(
+        ([q, t]) =>
+          `<button class="option"><span>${t}<small>${esc(q)}</small></span>${icon('chevronRight', 16)}</button>`,
+      )
+      .join(''),
   )
   d.querySelectorAll<HTMLButtonElement>('.option').forEach(
     (b, i) =>
@@ -164,34 +166,52 @@ export function tips(fill: (v: string) => void) {
   )
 }
 
-export function chooseFile(file: File, room: RoomInfo, submit: () => Promise<void>) {
-  const preview = /^image\/(jpeg|jpg|png|webp|gif|avif)$/i.test(file.type) ? URL.createObjectURL(file) : ''
-  const d = formDialog(
-    '发送附件',
-    '',
-    '',
-    '发送到「' + room.name + '」',
-    submit,
-    `${preview ? `<img class="preview" src="${preview}" alt="">` : ''}<p>${esc(file.name)} · ${(file.size / 1024).toFixed(1)} KB</p>`,
-  )
-  if (preview) d.addEventListener('close', () => URL.revokeObjectURL(preview), { once: true })
-}
-
 export function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob)
-  const save = () => {
-    const link = document.createElement('a')
-    link.href = url
-    link.download = name.replace(/[\\/:*?"<>|\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, '_') || 'attachment'
-    link.click()
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name.replace(/[\\/:*?"<>|\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, '_') || 'attachment'
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000)
+}
+
+/** Fills the window. The thumbnail stands in until the original has arrived. */
+export function viewPicture(name: string, thumbnail: HTMLImageElement | undefined, load: () => Promise<Blob>) {
+  const d = modal(name, '<div class="stage"></div><div class="issue" role="alert" hidden></div>', 'mx-view')
+  const stage = d.querySelector<HTMLElement>('.stage')!
+  d.querySelector('[data-act="close"]')!.insertAdjacentHTML('beforebegin', button('save', '保存图片', 'download'))
+  const save = d.querySelector<HTMLButtonElement>('[data-act="save"]')!
+  const image = new Image()
+  image.alt = name
+  image.src = thumbnail?.src ?? ''
+  stage.append(image)
+  save.disabled = true
+  const original = load()
+  original.then(
+    async (blob) => {
+      const url = URL.createObjectURL(blob)
+      d.addEventListener('close', () => URL.revokeObjectURL(url), { once: true })
+      const next = new Image()
+      next.src = url
+      await next.decode()
+      image.src = url
+      save.disabled = false
+      save.onclick = () => download(blob, name)
+    },
+  ).catch((err) => {
+    const issue = d.querySelector<HTMLElement>('.issue')!
+    issue.textContent = errorText(err)
+    issue.hidden = false
+  })
+  // Click the picture for its full size, anything around it to close.
+  stage.onclick = (e) => {
+    if (e.target !== image) return d.close()
+    const box = image.getBoundingClientRect()
+    const x = (e.clientX - box.left) / box.width
+    const y = (e.clientY - box.top) / box.height
+    if (!stage.classList.contains('actual') && image.naturalWidth <= box.width + 1) return
+    stage.classList.toggle('actual')
+    stage.scrollTo(image.offsetWidth * x - stage.clientWidth / 2, image.offsetHeight * y - stage.clientHeight / 2)
   }
-  if (blob.type.startsWith('image/')) {
-    const d = menu(name, `<img class="preview" alt="" src="${url}">` + option('save', 'download', '保存图片'), {
-      save,
-    })
-    d.addEventListener('close', () => window.setTimeout(() => URL.revokeObjectURL(url), 30000), { once: true })
-  } else {
-    save()
-    window.setTimeout(() => URL.revokeObjectURL(url), 30000)
-  }
+  return d
 }

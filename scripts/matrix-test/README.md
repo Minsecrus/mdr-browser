@@ -31,6 +31,7 @@ node scripts/matrix-test/client.mjs
 node scripts/matrix-test/client.mjs --features
 node scripts/matrix-test/oauth.mjs
 node scripts/matrix-test/background.mjs
+node scripts/matrix-test/attachments.mjs
 ```
 
 `native.mjs` 在临时目录复制程序并嵌入最小测试页，检查单个标签页、无痕隔离、X-Ray 排除、OSCrypt、草稿消费、外链、页面跳转限制和关闭后重开。它不需要 Dendrite。原有 Release 资源包保持不变。
@@ -45,7 +46,9 @@ node scripts/matrix-test/background.mjs
 
 `background.mjs` 在独立的 Windows 桌面上打开真实窗口，检查 Matrix 和专注计时在关闭标签页与所有窗口后继续运行、重新打开时保留原页面和草稿、标签页打开别的网页后重新启动、共用开关关闭后停止，以及暂停计时、退出账户或退出浏览器后进程正常结束。它还核对两个浏览器配置和后台扩展始终只产生一个托盘图标，以及提示中的未读数和点击图标的结果。
 
-这两项测试由 `desktop.mjs` 转到自己的桌面上运行，窗口和托盘图标不会出现在当前屏幕。`desktop.ps1` 在那里代替任务栏接收并记录图标。右键菜单需要前台权限，在独立桌面上无法打开，请手动检查。
+`background.mjs` 和 `native-microphone.mjs` 由 `desktop.mjs` 转到自己的桌面上运行，窗口和托盘图标不会出现在当前屏幕。`desktop.ps1` 在那里代替任务栏接收并记录图标。右键菜单需要前台权限，在独立桌面上无法打开，请手动检查。从编译目录直接启动时，网络进程在这个桌面上会反复崩溃，因此测试改从只含程序文件的临时副本启动。
+
+`attachments.mjs` 粘贴真实的图片和文件，检查暂存、按顺序发送、上传失败后退回输入框、缩略图、放大查看，以及文本、表格、PDF、音频和视频在聊天内展开后不会被新消息打断。
 
 ### 直接验收安装包
 
@@ -55,7 +58,7 @@ node scripts/matrix-test/background.mjs
 python scripts/matrix-test/verify-installer.py --client
 ```
 
-脚本在临时目录解出安装包，核对内层归档、浏览器、Mihomo、界面和许可证，随后使用解出的 `Chrome-bin/chrome.exe` 运行 `client.mjs` 的三组测试、`oauth.mjs` 和 `background.mjs`。请使用新启动的 `serve.mjs`，且不要事先运行其他会发送消息的测试。省略 `--client` 时只校验文件。整个过程不会安装浏览器。
+脚本在临时目录解出安装包，核对内层归档、浏览器、Mihomo、界面和许可证，随后使用解出的 `Chrome-bin/chrome.exe` 运行 `client.mjs` 的三组测试、`oauth.mjs`、`background.mjs` 和 `attachments.mjs`。请使用新启动的 `serve.mjs`，且不要事先运行其他会发送消息的测试。省略 `--client` 时只校验文件。整个过程不会安装浏览器。
 
 ### 语音、设备验证和备份
 

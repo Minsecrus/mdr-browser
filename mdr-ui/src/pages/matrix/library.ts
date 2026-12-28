@@ -1,7 +1,8 @@
 import { EventTimeline } from 'matrix-js-sdk'
 import { filterChats, filterMessages } from './filters'
 import { networkOf } from './networks'
-import { avatar, esc, icon } from './view'
+import { avatar, esc, fileSize, icon } from './view'
+import { attachmentIcon } from './expand'
 import type { MatrixEngine, Message, RoomInfo } from './engine'
 import './library.css'
 
@@ -74,19 +75,6 @@ function matchesTab(message: Message, tab: string) {
   if (tab === '链接') return /https?:\/\/\S+/i.test(message.body)
   if (tab === '附件') return !!message.file
   return category(message) === tab
-}
-
-function fileSize(size: number) {
-  if (size > 1024 * 1024) return (size / (1024 * 1024)).toFixed(1) + ' MB'
-  if (size > 1024) return Math.ceil(size / 1024) + ' KB'
-  return size ? size + ' B' : ''
-}
-
-function fileIcon(file: NonNullable<Message['file']>) {
-  if (file.type.startsWith('image/')) return icon('image', 20)
-  if (file.type.startsWith('video/')) return icon('videocam', 20)
-  if (file.type.startsWith('audio/')) return icon('music', 20)
-  return icon('file', 20)
 }
 
 // Only insert fixed markup. Even an exact match from an untrusted chat is escaped.
@@ -255,7 +243,7 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
       const showSaved = source?.owner === engine || mode === 'saved'
       const savedHere = saved.has(key(roomId, eventId))
       const bookmark = savedHere ? '取消收藏' : '收藏消息'
-      const image = file ? fileIcon(file) : available ? avatar(m.name, m.sender) : icon('schedule', 18)
+      const image = file ? icon(attachmentIcon(file), 20) : available ? avatar(m.name, m.sender) : icon('schedule', 18)
       const load = !m && source && earlier(source)
       const action = file ? '打开附件' : load ? '查找原消息' : '定位消息'
       return `<article data-index="${i}">
@@ -350,16 +338,12 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
           (more > 0
             ? `<button class="mdr-btn ml-more" data-action="more">再显示 ${Math.min(more, 60)} 条</button>`
             : '')
-        : `<div class="ml-empty">${emptyIcon}<strong>${empty}</strong><small>${query ? '试试其他关键词，或放宽筛选条件' : mode === 'saved' ? '本机只保存消息位置' : '可以尝试加载更早的消息'}</small></div>`
+        : `<div class="ml-empty">${emptyIcon}<strong>${empty}</strong></div>`
       if (html !== lastPaint) {
         list.innerHTML = lastPaint = html
       }
       context.textContent =
-        mode === 'files'
-          ? sources[0]?.room.name || '会话不可用'
-          : mode === 'saved'
-            ? account + ' · 本机只保存消息位置'
-            : `${filtered.length} 个会话 · 仅搜索本机已加载的内容`
+        mode === 'files' ? sources[0]?.room.name || '会话不可用' : mode === 'saved' && multiple ? account : ''
       report.textContent =
         feedback ||
         `${rows.length} ${mode === 'files' ? '个文件' : '条结果'}${locked ? ' · ' + locked + ' 条暂时无法解密' : ''}`
@@ -371,9 +355,7 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
         status.textContent =
           mode === 'saved' && pending.size
             ? `${pending.size} 条原消息尚未加载`
-            : count
-              ? '向服务器请求更早的记录'
-              : '已显示当前可用记录'
+            : ''
       }
     }
 
@@ -566,7 +548,7 @@ export function attachLibrary(engine: MatrixEngine, actions: LibraryActions) {
     panel = { close, refresh }
     document.body.append(dialog)
     dialog.showModal()
-    report.textContent = '正在整理已同步的消息…'
+    report.textContent = '正在搜索…'
     void scan()
   }
 

@@ -85,6 +85,8 @@ function displayName(event: MatrixEvent) {
   return text(event.sender?.name) || text(event.getSender())
 }
 
+const edge = (n: unknown) => Number.isSafeInteger(n) && Number(n) > 0 && Number(n) <= 65535
+
 function attachment(event: MatrixEvent, data: ReturnType<typeof messageContent>['data']): Message['file'] {
   if (!data.file?.url && !data.url) return
   if (
@@ -99,6 +101,8 @@ function attachment(event: MatrixEvent, data: ReturnType<typeof messageContent>[
     ),
     type: text(data.info?.mimetype) || 'application/octet-stream',
     size: Number.isSafeInteger(data.info?.size) ? Math.max(0, data.info.size) : 0,
+    key: text(data.file?.url ?? data.url),
+    ...(edge(data.info?.w) && edge(data.info?.h) ? { width: data.info.w, height: data.info.h } : {}),
   }
 }
 

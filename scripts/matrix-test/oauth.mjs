@@ -279,7 +279,8 @@ async function session(task) {
       await evaluate(`(()=>{const x=${query('textarea')};x.value=${quote(body)};x.dispatchEvent(new Event('input',{bubbles:true}))})()`)
       await click('[data-act=send]')
       const last = query('.event:last-child')
-      await until(`${last}?.innerText.includes(${quote(body)}) && !${query('.event:last-child .retry')}`)
+      // Shown at once. The server has it when the event has its final ID.
+      await until(`${last}?.innerText.includes(${quote(body)}) && ${last}.dataset.id.startsWith('$')`)
     }
     await task({ ctx, home, evaluate, until, query, click, visible, snap, openTab, begin, approve, send })
   } finally {
@@ -353,12 +354,12 @@ try {
       data.items.add(new File([await new Promise(r=>c.toBlob(r))],'oauth.png',{type:'image/png'}))
       const picker=${query('#files')};picker.files=data.files;picker.dispatchEvent(new Event('change'))
     })()`)
-    await until(visible('dialog[open] [type=submit]'))
-    await click('dialog[open] [type=submit]')
-    await until(query('.event:last-child .file-item b') + "?.textContent === 'oauth.png' && !" + query('dialog[open]'))
+    await until('!!' + query('.staged img'))
+    await click('[data-act=send]')
+    await until(query('.event:last-child') + "?.dataset.id.startsWith('$') && !!" + query('.event:last-child .picture img'))
     await wait(lifetime * 1000 + 500)
-    await click('.event:last-child .file-item')
-    await until(query('dialog[open] img') + '?.naturalWidth === 8')
+    await click('.event:last-child .picture')
+    await until(query('dialog[open] [data-act=save]') + '?.disabled === false && ' + query('dialog[open] img') + '.naturalWidth === 8')
     await evaluate(query('dialog[open]') + '.close()')
     console.log('PASS · messages, upload and download with expired tokens,', seen.refreshed, 'refreshes')
   })

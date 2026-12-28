@@ -1,13 +1,22 @@
-import { MatrixEngine, type Message } from './engine'
+import { MatrixEngine } from './engine'
 import { discardUnavailableSession, storedSessions } from './engine-session'
 import { filterChats } from './filters'
+import { Outbox, type Draft } from './outbox'
+import { Pictures } from './pictures'
 import { networkOf, type Network } from './networks-model'
 
 export class Account {
-  drafts = new Map<string, { text: string; reply?: Message }>()
+  drafts = new Map<string, Draft>()
   pins = new Set<string>()
   avatars = new Map<string, Promise<string>>()
-  constructor(readonly engine: MatrixEngine) {
+  pictures: Pictures
+  outbox: Outbox
+  constructor(
+    readonly engine: MatrixEngine,
+    changed: () => void,
+  ) {
+    this.pictures = new Pictures(engine)
+    this.outbox = new Outbox(engine, (key, file) => this.pictures.sent(key, file), changed)
     try {
       const list = JSON.parse(localStorage.getItem('matrix.pins.' + engine.userId) || '[]')
       if (Array.isArray(list)) for (const id of list) if (typeof id === 'string') this.pins.add(id)
@@ -19,6 +28,7 @@ export class Account {
         if (v) URL.revokeObjectURL(v)
       })
     this.avatars.clear()
+    this.pictures.clear()
     this.drafts.clear()
     this.pins.clear()
   }
@@ -50,7 +60,7 @@ export class Accounts {
       const engine = this.makeEngine()
       try {
         await engine.restore(session)
-        this.sessions.set(engine.userId, new Account(engine))
+        this.sessions.set(engine.userId, new Account(engine, this.changed))
       } catch {
         this.unavailable.set(session.userId, session.database)
       }
@@ -77,7 +87,7 @@ export class Accounts {
   async add(signIn: (engine: MatrixEngine) => Promise<void>) {
     const client = this.makeEngine()
     await signIn(client)
-    const account = new Account(client)
+    const account = new Account(client, this.changed)
     this.sessions.set(client.userId, account)
     return account
   }

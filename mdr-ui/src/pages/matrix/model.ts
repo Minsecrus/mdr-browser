@@ -29,7 +29,15 @@ export interface Message {
   status: 'sending' | 'failed' | 'sent' | 'read' | 'locked' | 'deleted'
   reply?: { id: string; name: string; body: string }
   reactions: { emoji: string; count: number; mine: boolean }[]
-  file?: { name: string; type: string; size: number }
+  file?: {
+    name: string
+    type: string
+    size: number
+    key: string // mxc://... address, empty until uploaded
+    width?: number
+    height?: number
+    local?: File // still on its way to the server
+  }
 }
 
 /** Stored only in the native protected credential store. */

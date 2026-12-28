@@ -127,6 +127,7 @@
 #include "chrome/browser/mdr/net/mdr_tracking_strip_throttle.h"
 #include "chrome/browser/mdr/webui/mdr_file_url_loader_factory.h"
 #include "chrome/browser/media/audio_service_util.h"
+#include "chrome/common/mdr/mdr_file_extensions.h"
 #include "chrome/common/mdr/mdr_url_constants.h"
 #include "chrome/browser/media/autoplay_policy_status_observer.h"
 #include "chrome/browser/media/media_engagement_service.h"
@@ -7596,6 +7597,13 @@ bool ChromeContentBrowserClient::ShouldForceDownloadResource(
     }
   }
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE) && BUILDFLAG(IS_CHROMEOS)
+  // Many servers do not know saved web pages (.mht) and send them as text.
+  // Download them like the ones with a proper type.
+  if (mime_type == "text/plain" && url.SchemeIsHTTPOrHTTPS() &&
+      mdr::IsWebArchiveExtension(
+          mdr::ExtractNormalizedExtensionFromPath(url.GetPath()))) {
+    return true;
+  }
   return false;
 }
 

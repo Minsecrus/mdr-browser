@@ -4,15 +4,17 @@ import { Accounts, type Account } from './accounts'
 import { openAccounts } from './accounts-ui'
 import { attachLibrary } from './library'
 import { recordVoice, playVoice, closeVoice } from './voice'
-import { canPlayAudio } from './engine-media'
+import { canPlayAudio, isPicture } from './engine-media'
+import { History } from './history'
+import { hasContent, Unsent, type Draft } from './outbox'
+import { copyPicture, forgetLocal, localPicture, showPicture } from './pictures'
 import { followAppearance, openPage, setRunning, takeDraft, updateUnread } from './native'
 import { applyAppearance, type Appearance } from '../../shared/appearance'
 import { attachTrust } from './trust'
 import { filterMessages } from './filters'
 import { openNetworks, networkOf, networkName, networkIcon } from './networks'
-import { avatar, button, esc, icon, loginScreen, message, roomHeader, tile, when, workspace } from './view'
+import { avatar, button, esc, fileSize, icon, loginScreen, message, roomHeader, tile, when, workspace } from './view'
 import {
-  chooseFile,
   download,
   errorText,
   formDialog,
@@ -22,6 +24,8 @@ import {
   roomInfo,
   startChat,
   tips,
+  toggle,
+  viewPicture,
 } from './dialogs'
 import './style.css'
 
@@ -46,8 +50,11 @@ let unread = -1,
   refreshQueued = false
 let searchHits: Message[] = [],
   cursor = 0
+let user: Account
 let drafts: Account['drafts']
 let pins: Account['pins']
+let nearPictures: IntersectionObserver | undefined
+let timeline: History | undefined
 const rendered = new WeakMap<HTMLElement, string>()
 let streamResize: ResizeObserver | undefined
 const input = () => $<HTMLTextAreaElement>('textarea')
@@ -63,7 +70,7 @@ const openFor = (owner: MatrixEngine) => (id: string) => {
 const networks = () => openNetworks(ready && engine?.client ? engine : null, openFor(engine), notify)
 const openTrust = () => trust?.open()
 const selected = () => rooms.find((r) => r.id === current)
-const chatDraft = () => drafts.get(current) ?? { text: '' }
+const chatDraft = (): Draft => drafts.get(current) ?? { text: '' }
 const searchInput = () => $<HTMLInputElement>('#within input')
 const nearEnd = (s: HTMLElement) => s.scrollHeight - s.clientHeight - s.scrollTop < 80
 
@@ -88,6 +95,8 @@ function detach() {
   trust?.destroy()
   library = trust = undefined
   streamResize?.disconnect()
+  nearPictures?.disconnect()
+  timeline?.clear()
   current = ''
   rooms = []
   events = []
@@ -198,6 +207,7 @@ function login(error?: string) {
 function enter(account: Account) {
   if (!account.engine.client) return
   detach()
+  user = account
   engine = account.engine
   drafts = account.drafts
   pins = account.pins
@@ -232,6 +242,21 @@ function enter(account: Account) {
     bottom.hidden = nearEnd(stream)
   })
   streamResize.observe(stream)
+  streamResize.observe($('.history'))
+  timeline = new History($('.history'))
+  nearPictures = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        const m = isIntersecting && messageOf(target)
+        if (!m) continue
+        nearPictures!.unobserve(target)
+        void account.pictures.load(current, m).then((news) => {
+          if (news && user === account) showPictures()
+        })
+      }
+    },
+    { root: stream, rootMargin: '600px 0px' },
+  )
   stream.onscroll = () => {
     bottom.hidden = nearEnd(stream)
     markRead()
@@ -253,21 +278,21 @@ function enter(account: Account) {
     }
   }
   editor.onpaste = (e) => {
-    const file = e.clipboardData?.files[0]
-    if (file) {
-      e.preventDefault()
-      sendAttachment(file)
-    }
+    // Office programs add a picture of copied text. The text is meant then.
+    const data = e.clipboardData
+    if (!data?.files.length || data.getData('text/plain')) return
+    e.preventDefault()
+    stage(data.files)
   }
   const picker = $<HTMLInputElement>('#files')
   picker.onchange = () => {
-    if (picker.files?.[0]) sendAttachment(picker.files[0])
+    if (picker.files) stage(picker.files)
     picker.value = ''
   }
   $('#chat').ondragover = (e) => e.preventDefault()
   $('#chat').ondrop = (e) => {
     e.preventDefault()
-    if (e.dataTransfer?.files[0]) sendAttachment(e.dataTransfer.files[0])
+    if (e.dataTransfer) stage(e.dataTransfer.files)
   }
   sync()
   showShare()
@@ -340,6 +365,9 @@ function sync() {
   else if (room) renderRoom(room)
 }
 
+const draftTeaser = (draft?: Draft) =>
+  draft?.text || draft?.files?.map((file) => file.name).join('、') || ''
+
 function renderList() {
   if (!ready) return
   const query = $<HTMLInputElement>('#find').value
@@ -373,7 +401,7 @@ function renderList() {
         account.engine === engine && r.id === current,
         pinned,
         network,
-        account.drafts.get(r.id)?.text,
+        draftTeaser(account.drafts.get(r.id)),
         account.engine.userId,
         showOwner ? accounts.label(account.engine.userId) : '',
       ),
@@ -503,6 +531,7 @@ function openRoom(id: string) {
       notify('已放入草稿，确认后再发送')
     }
   }
+  user.pictures.retryBroken()
   renderList()
   updateDraft()
   renderRoom(r, true)
@@ -530,22 +559,22 @@ function renderRoom(r: RoomInfo, reset = false) {
   const height = stream.scrollHeight
   const y = stream.scrollTop
   const first = events[0]?.id
-  const next = engine.messages(r.id)
+  const next = [...engine.messages(r.id), ...user.outbox.messages(r.id)]
   if (!reset && JSON.stringify(next) === JSON.stringify(events)) return
   events = next
   let previous: Message | undefined
-  const nodes = events.map((m) => {
+  const parts: [string, string][] = r.invite
+    ? []
+    : [['earlier', '<button class="earlier" data-act="history">查看更早消息</button>']]
+  for (const m of events) {
     const newDay = !previous || new Date(previous.time).toDateString() !== new Date(m.time).toDateString()
-    const html =
-      (newDay ? `<div class="day">${esc(when(m.time, true))}</div>` : '') +
-      message(m, newDay ? undefined : previous)
+    if (newDay) parts.push(['day ' + m.id, `<div class="day">${esc(when(m.time, true))}</div>`])
+    parts.push([m.id, message(m, newDay ? undefined : previous)])
     previous = m
-    return html
-  })
-  $('.history').innerHTML =
-    (r.invite ? '' : '<button class="earlier" data-act="history">查看更早消息</button>') +
-    (nodes.join('') ||
-      `<div class="day">${r.invite ? '接受邀请后可查看消息' : r.encrypted ? '已启用端到端加密' : '还没有消息'}</div>`)
+  }
+  if (reset) timeline!.clear()
+  timeline!.render(parts)
+  showPictures()
   if (reset || keep) stream.scrollTop = stream.scrollHeight
   else if (first && events.findIndex((m) => m.id === first) > 0)
     stream.scrollTop = y + stream.scrollHeight - height
@@ -553,6 +582,30 @@ function renderRoom(r: RoomInfo, reset = false) {
   $('.bottom').hidden = nearEnd(stream)
   if (!$('#within').hidden) search(false)
   markRead()
+}
+function messageOf(el: Element) {
+  const id = el.closest<HTMLElement>('[data-id]')?.dataset.id
+  return id ? events.find((m) => m.id === id) : undefined
+}
+function showPictures() {
+  document.querySelectorAll<HTMLElement>('.history .picture').forEach((slot) => {
+    const file = !slot.querySelector('img') && messageOf(slot)?.file
+    if (!file) return
+    const image = user.pictures.get(file)
+    showPicture(slot, file, image)
+    if (!image) nearPictures?.observe(slot)
+  })
+}
+async function expand(m: Message) {
+  const room = current
+  const owner = engine
+  const file = m.file!
+  // Stay with this message instead of following the end of the conversation.
+  $('.bottom').hidden = false
+  await timeline!.toggle(m.id, file, async () => file.local ?? owner.media(room, m.id))
+  if (owner !== engine || room !== current) return
+  document.querySelector(`.event[data-id="${CSS.escape(m.id)}"]`)?.scrollIntoView({ block: 'nearest' })
+  $('.bottom').hidden = nearEnd($('#stream'))
 }
 function markRead() {
   if (
@@ -576,7 +629,7 @@ function back() {
   $('.chat-app').classList.remove('reading')
   $('#chat').hidden = true
   $('.blank').hidden = false
-  $('.history').replaceChildren()
+  timeline?.clear()
   renderList()
 }
 function stopTyping() {
@@ -584,7 +637,7 @@ function stopTyping() {
   nextTyping = 0
 }
 function updateSendButton() {
-  $<HTMLButtonElement>('[data-act=send]').disabled = !input().value.trim()
+  $<HTMLButtonElement>('[data-act=send]').disabled = !hasContent(chatDraft())
 }
 function updateDraft() {
   const draft = chatDraft()
@@ -594,7 +647,46 @@ function updateDraft() {
   reply.innerHTML = draft.reply
     ? `<div><b>回复 ${esc(draft.reply.name)}</b><span>${esc(draft.reply.body)}</span></div>${button('cancel-reply', '取消回复', 'close')}`
     : ''
+  const staged = $('.staged')
+  const files = draft.files ?? []
+  staged.hidden = !files.length
+  staged.replaceChildren(
+    ...files.map((file, i) => {
+      const item = document.createElement('div')
+      const picture = isPicture(file.type)
+      item.title = file.name + ' · ' + fileSize(file.size)
+      item.className = picture ? 'staged-picture' : ''
+      item.innerHTML =
+        (picture ? '' : icon('file', 20) + `<b>${esc(file.name)}</b>`) + button('unstage', '移除 ' + file.name, 'close')
+      item.dataset.index = String(i)
+      if (picture) item.prepend(localPicture(file))
+      return item
+    }),
+  )
   updateSendButton()
+}
+function stage(added: Iterable<File>) {
+  const room = selected()
+  if (!room || room.invite) return
+  const files = [...added].filter((file) => {
+    if (file.size && file.size <= 32 * 1024 * 1024) return true
+    notify(file.size ? '附件不能超过 32 MiB' : '无法发送空文件或文件夹')
+    return false
+  })
+  if (!files.length) return
+  const draft = chatDraft()
+  drafts.set(current, { ...draft, files: [...(draft.files ?? []), ...files] })
+  updateDraft()
+  input().focus()
+}
+function unstage(index: number) {
+  const draft = chatDraft()
+  const files = draft.files?.filter((_, i) => i !== index)
+  const removed = draft.files?.[index]
+  if (removed) forgetLocal(removed)
+  drafts.set(current, { ...draft, files })
+  updateDraft()
+  input().focus()
 }
 function setReply(value?: Message) {
   drafts.set(current, { ...chatDraft(), reply: value })
@@ -603,51 +695,40 @@ function setReply(value?: Message) {
 }
 async function send() {
   const id = current
-  const owner = engine,
-    outgoing = drafts
+  const from = user
   const draft = chatDraft()
-  const text = draft.text.trim()
-  if (!text || !id) return
+  if (!id || !hasContent(draft)) return
   stopTyping()
   drafts.delete(id)
   updateDraft()
   input().focus()
+  const sent = from.outbox.send(id, draft)
+  $('#stream').scrollTop = $('#stream').scrollHeight
+  $('.bottom').hidden = true
   try {
-    await owner.send(id, text, draft.reply?.id)
-    if (owner === engine && id === current) $('#stream').scrollTop = $('#stream').scrollHeight
+    await sent
   } catch (e) {
-    if (
-      owner.client &&
-      !outgoing.has(id) &&
-      !owner.messages(id).some((m) => m.status === 'failed' && m.body === text)
-    ) {
-      outgoing.set(id, draft)
-      if (owner === engine && id === current) updateDraft()
+    if (!(e instanceof Unsent)) throw e
+    // Put back what is left, before anything written since.
+    const { text, reply, files = [] } = e.draft
+    const now = from.drafts.get(id)
+    if (from.engine.client && (text || files.length)) {
+      from.drafts.set(id, {
+        text: [text, now?.text].filter(Boolean).join('\n\n'),
+        reply: now?.reply ?? reply,
+        files: [...files, ...(now?.files ?? [])],
+      })
+      if (from === user && id === current) updateDraft()
     }
-    throw e
+    throw e.reason
   }
-}
-function sendAttachment(file: File) {
-  const room = selected()
-  if (!room || room.invite) return
-  if (file.size > 32 * 1024 * 1024) {
-    notify('附件不能超过 32 MiB')
-    return
-  }
-  const reply = chatDraft().reply?.id,
-    owner = engine
-  chooseFile(file, room, async () => {
-    if (owner !== engine || room.id !== current) throw new Error('会话已更改')
-    await owner.sendFile(room.id, file, reply)
-    if (owner === engine && current === room.id) setReply()
-  })
 }
 function voice() {
   const room = selected(),
     owner = engine,
     reply = chatDraft().reply?.id
   if (!room || room.invite) return
-  recordVoice(room, async (file) => {
+  recordVoice(async (file) => {
     if (owner !== engine || current !== room.id) throw new Error('会话已更改')
     await owner.sendFile(room.id, file, reply)
     if (owner === engine && current === room.id) setReply()
@@ -656,8 +737,9 @@ function voice() {
 function openFile(roomId: string, m: Message, owner = engine) {
   if (!m.file) return
   const file = m.file
-  const load = () => owner.media(roomId, m.id)
+  const load = async () => file.local ?? owner.media(roomId, m.id)
   if (canPlayAudio(file)) playVoice(file, load)
+  else if (isPicture(file.type)) viewPicture(file.name, accounts.sessions.get(owner.userId)?.pictures.get(file), load)
   else run(load().then((blob) => download(blob, file.name)))
 }
 function togglePin() {
@@ -700,33 +782,24 @@ function preferences() {
   const typing = readPref('typing') !== 'off'
   menu(
     '偏好设置',
-    option('look', 'palette', '主题与字体', '跟随浏览器设置') +
-      option(
-        'alerts',
-        alerts ? 'notifications' : 'notificationsOff',
-        '桌面消息提醒',
-        alerts ? '已开启，仅提示收到消息' : '已关闭',
-      ) +
-      option('typing', 'edit', '让对方看到我正在输入', typing ? '已开启' : '已关闭'),
-    {
-      look: () => run(openPage('settings')),
-      alerts: () => {
-        setPref('alerts', alerts ? 'off' : 'on')
-        notify(alerts ? '已关闭提醒' : '已开启提醒')
-      },
-      typing: () => {
-        stopTyping()
-        setPref('typing', typing ? 'off' : 'on')
-        notify(typing ? '已关闭输入提示' : '已开启输入提示')
-      },
-    },
-  )
+    option('look', 'palette', '主题与字体') +
+      toggle('alerts', 'notifications', '桌面消息提醒', alerts) +
+      toggle('typing', 'edit', '让对方看到我正在输入', typing),
+    { look: () => run(openPage('settings')) },
+  ).addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-toggle]')
+    if (!el) return
+    const on = el.getAttribute('aria-checked') !== 'true'
+    el.setAttribute('aria-checked', String(on))
+    if (el.dataset.toggle === 'typing') stopTyping()
+    setPref(el.dataset.toggle!, on ? 'on' : 'off')
+  })
 }
 function account() {
   menu(
     '我的账户',
-    `<div class="card-id">${avatar(engine.userId, engine.userId)}<div><b>${esc(engine.userId)}</b><small>${esc(engine.status)}</small></div></div>` +
-      option('accounts', 'manageAccounts', '管理账户', '添加账户、切换身份或合并列表') +
+    `<div class="card-id">${avatar(engine.userId, engine.userId)}<div><b>${esc(engine.userId)}</b></div></div>` +
+      option('accounts', 'manageAccounts', '管理账户') +
       option('saved', 'bookmark', '收藏夹') +
       option('net', 'map', '网络与网桥') +
       option('trust', 'shield', '设备与加密') +
@@ -770,12 +843,18 @@ function picker(el: HTMLElement, id?: string) {
 }
 
 function copyMessage(m: Message) {
-  run(navigator.clipboard.writeText(m.file?.name ?? m.body).then(() => notify('已复制')))
+  const owner = engine
+  const room = current
+  const copied =
+    m.file && isPicture(m.file.type)
+      ? copyPicture(() => owner.media(room, m.id))
+      : navigator.clipboard.writeText(m.file?.name ?? m.body)
+  run(copied.then(() => notify('已复制')))
 }
 
 app.addEventListener('contextmenu', (e) => {
   const target = e.target as HTMLElement
-  if (!ready || target.closest('a,button') || !window.getSelection()?.isCollapsed) return
+  if (!ready || target.closest('a,button:not(.picture),.expanded') || !window.getSelection()?.isCollapsed) return
   const bubble = target.closest('.bubble')
   const id = bubble?.closest<HTMLElement>('[data-id]')?.dataset.id
   const m = events.find((event) => event.id === id)
@@ -793,11 +872,11 @@ function messageActions(m: Message) {
   menu(
     '消息操作',
     option('reply', 'reply', '回复') +
-      option('copy', 'copy', m.file ? '复制文件名' : '复制文字') +
+      option('copy', 'copy', !m.file ? '复制文字' : isPicture(m.file.type) ? '复制图片' : '复制文件名') +
       option('save', saved ? 'bookmarkFilled' : 'bookmark', saved ? '取消收藏' : '收藏消息') +
       (m.canEdit ? option('edit', 'edit', '编辑消息') : '') +
       (m.canRedact ? option('redact', 'trash', '撤回消息') : '') +
-      (forward ? option('forward', 'forward', '转发文字', '仅在当前账户转发，切换账户会取消转发') : ''),
+      (forward ? option('forward', 'forward', '转发文字') : ''),
     {
       reply: () => {
         if (current === source) setReply(m)
@@ -830,7 +909,6 @@ function messageActions(m: Message) {
           async () => {
             await owner.redact(source, m.id)
           },
-          '<p>对方可能已经看到或保存这条消息。部分服务器仍会保留修改历史。</p>',
         ),
       forward: () => {
         if (forwarding || browserDraft) return notify('请先完成或取消待分享的内容')
@@ -980,7 +1058,13 @@ app.addEventListener('click', (e) => {
     case 'copy':
       if (event) copyMessage(event)
       break
-    case 'play':
+    case 'unstage':
+      unstage(Number(el.closest<HTMLElement>('[data-index]')?.dataset.index))
+      break
+    case 'expand':
+      if (event?.file) run(expand(event))
+      break
+    case 'view':
     case 'download':
       if (event?.file) openFile(current, event)
       break
@@ -1034,7 +1118,7 @@ app.addEventListener('click', (e) => {
 app.addEventListener('dblclick', (e) => {
   const target = e.target as HTMLElement
   const bubble = target.closest('.bubble')
-  if (!bubble || target.closest('button,a')) return
+  if (!bubble || target.closest('button,a,.expanded')) return
   const id = bubble.closest<HTMLElement>('[data-id]')?.dataset.id
   if (id && events.some((m) => m.id === id && ['sent', 'read'].includes(m.status)))
     run(engine.react(current, id, '❤️'))
@@ -1063,13 +1147,17 @@ window.addEventListener('focus', () => {
   run(checkDraft())
   markRead()
 })
+// Also when the tab was closed and the page goes on without it.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) timeline?.pause()
+})
 window.addEventListener('blur', () => {
   if (ready) $('.popup').hidden = true
 })
 // Drafts are kept in memory only. The browser skips this question when the page
 // goes on in the background, so it is asked when drafts would really be lost.
 window.addEventListener('beforeunload', (e) => {
-  if ([...accounts.sessions.values()].some((a) => [...a.drafts.values()].some((d) => d.text.trim())))
+  if ([...accounts.sessions.values()].some((a) => a.outbox.busy || [...a.drafts.values()].some(hasContent)))
     e.preventDefault()
 })
 window.addEventListener('mdr-matrix-draft', () => run(checkDraft()))

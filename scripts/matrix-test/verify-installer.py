@@ -71,7 +71,7 @@ def main():
             print('PASS: extracted executable, libraries, Mihomo and', len(entries), 'WebUI assets', flush=True)
         if args.client:
             env = dict(os.environ, MDR_MATRIX_TEST_BROWSER=str(root / 'chrome.exe'))
-            for test in (['client.mjs', '--accounts'], ['client.mjs'], ['client.mjs', '--features'], ['oauth.mjs'], ['background.mjs']):
+            for test in (['client.mjs', '--accounts'], ['client.mjs'], ['client.mjs', '--features'], ['oauth.mjs'], ['background.mjs'], ['attachments.mjs']):
                 subprocess.run(['node', 'scripts/matrix-test/' + test[0], *test[1:]],
                                cwd=ROOT, env=env, check=True)
 

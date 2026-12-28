@@ -12,10 +12,6 @@
   width: 100%;
   justify-content: space-between;
 }
-.ma-scope b,
-.ma-scope small {
-  display: block;
-}
 /* Same shape as .mdr-switch, on a button that carries role="switch". */
 .ma-track {
   position: relative;
@@ -84,8 +80,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.ma-state,
-.ma-selected {
+.ma-state {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -102,9 +97,6 @@
 }
 .ma-state[data-mode='offline']::before {
   background: var(--md-sys-color-error);
-}
-.ma-selected {
-  margin-left: 4px;
 }
 .ma-unread {
   min-width: 18px;

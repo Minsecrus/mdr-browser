@@ -208,6 +208,7 @@ chromium/src/chrome/browser/background/extensions/background_mode_manager.h
 chromium/src/chrome/browser/chrome_browser_main.cc
 chromium/src/chrome/browser/chrome_content_browser_client.cc
 chromium/src/chrome/browser/chrome_content_browser_client_navigation_throttles.cc
+chromium/src/chrome/browser/download/chrome_download_manager_delegate.cc
 chromium/src/chrome/browser/file_select_helper.cc
 chromium/src/chrome/browser/file_select_helper.h
 chromium/src/chrome/browser/mdr/BUILD.gn
@@ -380,6 +381,7 @@ chromium/src/chrome/common/mdr/mdr_url_constants.h
 chromium/src/chrome/install_static/chromium_install_modes.h
 chromium/src/chrome/installer/mini_installer/chrome.release
 chromium/src/chrome/installer/mini_installer/mini_installer_constants.cc
+chromium/src/chrome/installer/util/shell_util.h
 chromium/src/chrome/renderer/BUILD.gn
 chromium/src/chrome/renderer/chrome_content_renderer_client.cc
 chromium/src/chrome/renderer/mdr/BUILD.gn

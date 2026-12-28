@@ -8,6 +8,7 @@ import {
   type MdrThemeConfig,
   type MdrThemeMode,
 } from '@shared/hct-theme'
+import { isWebArchive } from '@shared/file-types'
 import { iconSvg } from '@shared/icons'
 import { MATRIX_KEYWORDS, openMatrix } from '@shared/matrix-actions'
 import {
@@ -655,7 +656,7 @@ function main() {
 
   // ── Continue Reading ──────────────────────────────────────────────────────
   const openLocalBookDialog = async () => {
-    const path = await mdrBridge.fs.openFileDialog(['epub', 'pdf', 'md', 'txt', 'cbz', 'mobi', 'azw3'])
+    const path = await mdrBridge.fs.openFileDialog(['epub', 'pdf', 'md', 'txt', 'cbz', 'mobi', 'azw3', 'mht', 'mhtml'])
     if (path) {
       openBookInReader(path)
     } else {
@@ -1025,12 +1026,14 @@ function main() {
 
   window.addEventListener('drop', (e) => {
     if (!hasFilePayload(e.dataTransfer)) return
-    e.preventDefault()
     dragDepth = 0
     app.classList.remove('dragover')
 
     const dt = e.dataTransfer
     const file = dt?.files?.[0] as (File & { path?: string }) | undefined
+    // Not handled here, so the browser opens the dropped file itself.
+    if (file && isWebArchive(file.name)) return
+    e.preventDefault()
     if (file?.path) {
       openBookInReader(file.path)
       return

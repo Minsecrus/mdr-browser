@@ -28,7 +28,7 @@ import {
 } from './engine-session'
 import { oauthSession, type OAuthServer } from './engine-oauth'
 import { annotations, messageActions, messageContent, projectMessages, projectRooms } from './engine-timeline'
-import { avatarBlob, mediaBlob, uploadFile } from './engine-media'
+import { avatarBlob, mediaBlob, pictureBlob, uploadFile } from './engine-media'
 import type { Message, RoomInfo, Session } from './model'
 
 export type { Message, RoomInfo, Session } from './model'
@@ -268,7 +268,14 @@ export class MatrixEngine {
         // here so previews and quotes hide the text until the sync arrives.
         const pending = room.getEventForTxnId(txnId)
         if (pending && !event.isRedacted()) event.markLocallyRedacted(pending)
-        await sending
+        const { event_id: redactionId } = await sending
+        // The SDK undoes the redaction when its echo arrived before this
+        // answer and without a transaction ID. Apply it again.
+        const redaction = room.findEventById(redactionId)
+        if (redaction && !event.isRedacted()) {
+          event.makeRedacted(redaction, room)
+          this.change()
+        }
       }
     } catch (error) {
       // Remove only this failed local echo. The SDK reselects the previous
@@ -282,20 +289,31 @@ export class MatrixEngine {
     }
   }
 
-  async sendFile(roomId: string, file: File, replyTo?: string) {
+  /** `uploaded` runs right before the message appears in the timeline. */
+  async sendFile(roomId: string, file: File, replyTo?: string, uploaded?: (key: string) => void) {
     const { client, room } = this.joined(roomId)
     const reply = replyContent(replyTo)
     const content = await uploadFile(client, room, file)
     if (this.joined(roomId).client !== client) throw new Error('会话已更改')
+    uploaded?.('file' in content ? content.file.url : content.url)
     await client.sendMessage(roomId, { ...content, ...reply })
   }
 
-  async media(roomId: string, eventId: string): Promise<Blob> {
+  media(roomId: string, eventId: string) {
+    return this.load(roomId, eventId, mediaBlob)
+  }
+
+  /** Small enough for the timeline. */
+  picture(roomId: string, eventId: string) {
+    return this.load(roomId, eventId, pictureBlob)
+  }
+
+  private async load(roomId: string, eventId: string, get: typeof mediaBlob): Promise<Blob> {
     const { client, room } = this.joined(roomId)
     const event = room.findEventById(eventId)
     if (!event || event.isRedacted() || (event.replacingEvent() && !messageContent(event).edited))
       throw new Error('找不到附件')
-    const blob = await mediaBlob(client, event)
+    const blob = await get(client, event)
     if (this.client !== client) throw new Error('会话已更改')
     if (event.isRedacted()) throw new Error('附件已撤回')
     return blob

@@ -4,7 +4,10 @@ const MAX_BYTES = 32 * 1024 * 1024
 const AVATAR_BYTES = 2 * 1024 * 1024
 export const MAX_VOICE_BYTES = 8 * 1024 * 1024
 export const MAX_VOICE_MS = 5 * 60 * 1000
+const PICTURE_BYTES = 4 * 1024 * 1024
+const PICTURE_EDGE = 800
 const safeImage = /^image\/(?:jpeg|png|gif|webp|avif)$/i
+export const isPicture = (type: string) => safeImage.test(type)
 const tooLarge = () => new Error('附件超过大小限制（32 MiB）')
 
 // Keep the voice marker tied to this exact local recording. A manually picked
@@ -48,11 +51,11 @@ export function canPlayAudio(file: { type: string; size: number }) {
 async function download(
   client: MatrixClient,
   mxc: string,
-  thumbnail = false,
-  limit = thumbnail ? AVATAR_BYTES : MAX_BYTES,
+  limit = MAX_BYTES,
+  thumbnail?: { edge: number; method: 'crop' | 'scale' },
 ) {
-  const px = thumbnail ? 96 : undefined
-  const url = client.mxcUrlToHttp(mxc, px, px, thumbnail ? 'crop' : undefined, false, false, true)
+  const { edge, method } = thumbnail ?? {}
+  const url = client.mxcUrlToHttp(mxc, edge, edge, method, false, false, true)
   if (!url || new URL(url).origin !== new URL(client.baseUrl).origin)
     throw new Error('附件地址无效')
   // Also refreshes an expired OAuth access token and retries once.
@@ -83,7 +86,7 @@ async function download(
 }
 
 export async function avatarBlob(client: MatrixClient, mxc: string) {
-  const blob = await download(client, mxc, true)
+  const blob = await download(client, mxc, AVATAR_BYTES, { edge: 96, method: 'crop' })
   if (!safeImage.test(blob.type)) throw new Error('头像格式不支持')
   return blob
 }
@@ -94,18 +97,16 @@ export async function mediaBlob(client: MatrixClient, event: MatrixEvent) {
   if (data.info?.size > MAX_BYTES) throw tooLarge()
   const audio = audioType(data.info?.mimetype)
   const preview = audio && !(data.info?.size > MAX_VOICE_BYTES)
-  const blob = await download(
-    client,
-    file ? file.url : data.url,
-    false,
-    preview ? MAX_VOICE_BYTES : MAX_BYTES,
-  )
+  const blob = await download(client, file ? file.url : data.url, preview ? MAX_VOICE_BYTES : MAX_BYTES)
   const type = preview
     ? audio
     : safeImage.test(data.info?.mimetype)
       ? data.info.mimetype
       : 'application/octet-stream'
-  if (!file) return blob.slice(0, blob.size, type)
+  return file ? decrypt(blob, file, type) : blob.slice(0, blob.size, type)
+}
+
+async function decrypt(blob: Blob, file: object, type: string) {
   const { Attachment, EncryptedAttachment } = await import('@matrix-org/matrix-sdk-crypto-wasm')
   const encrypted = new EncryptedAttachment(new Uint8Array(await blob.arrayBuffer()), JSON.stringify(file))
   try {
@@ -116,9 +117,59 @@ export async function mediaBlob(client: MatrixClient, event: MatrixEvent) {
   }
 }
 
+// A server may answer with the original while it has no thumbnail yet.
+export const pictureBlob = async (client: MatrixClient, event: MatrixEvent) => shrink(await smallest(client, event))
+
+async function smallest(client: MatrixClient, event: MatrixEvent) {
+  const data = event.getContent()
+  const { thumbnail_file: small, thumbnail_info: about } = data.info ?? {}
+  try {
+    if (data.url) {
+      const blob = await download(client, data.url, PICTURE_BYTES, { edge: PICTURE_EDGE, method: 'scale' })
+      if (safeImage.test(blob.type)) return blob
+    } else if (small?.url && safeImage.test(about?.mimetype)) {
+      return await decrypt(await download(client, small.url, PICTURE_BYTES), small, about.mimetype)
+    }
+  } catch {
+    // Not every server or sender provides a thumbnail.
+  }
+  return mediaBlob(client, event)
+}
+
+// A photo takes about 50 MB once it is decoded. Animations stay as they are.
+async function shrink(blob: Blob) {
+  if (blob.type === 'image/gif' || blob.size < 512 * 1024) return blob
+  const bitmap = await createImageBitmap(blob)
+  try {
+    const scale = PICTURE_EDGE / Math.max(bitmap.width, bitmap.height)
+    if (scale >= 1) return blob
+    const canvas = new OffscreenCanvas(Math.ceil(bitmap.width * scale), Math.ceil(bitmap.height * scale))
+    const context = canvas.getContext('2d')!
+    context.imageSmoothingQuality = 'high'
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    return await canvas.convertToBlob({ type: 'image/webp', quality: 0.85 })
+  } finally {
+    bitmap.close()
+  }
+}
+
+async function pictureSize(file: File) {
+  if (!safeImage.test(file.type)) return {}
+  try {
+    const { width: w, height: h } = await createImageBitmap(file)
+    return { w, h }
+  } catch {
+    return {}
+  }
+}
+
 export async function uploadFile(client: MatrixClient, room: Room, file: File) {
   if (file.size > MAX_BYTES) throw tooLarge()
-  const info = { mimetype: file.type || 'application/octet-stream', size: file.size }
+  const info = {
+    mimetype: file.type || 'application/octet-stream',
+    size: file.size,
+    ...(await pictureSize(file)),
+  }
   const msgtype: MsgType.Image | MsgType.File = safeImage.test(info.mimetype) ? MsgType.Image : MsgType.File
   const voice = recordings.get(file)
   const content = voice

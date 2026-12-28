@@ -32,11 +32,14 @@
 #include "content/public/browser/site_instance.h"
 #include "content/public/browser/storage_partition_config.h"
 #include "content/public/browser/web_contents.h"
+#include "extensions/common/constants.h"
 #include "net/base/filename_util.h"
+#include "net/base/url_util.h"
 #include "net/http/http_content_disposition.h"
 #include "net/http/http_response_headers.h"
 #include "ui/base/page_transition_types.h"
 #include "url/gurl.h"
+#include "url/origin.h"
 
 namespace mdr {
 
@@ -72,12 +75,42 @@ void RouteToPage(base::WeakPtr<content::WebContents> wc, const GURL& url) {
   }
 }
 
-void NavigateWebContentsToReader(base::WeakPtr<content::WebContents> wc,
-                                 const GURL& reader_url) {
-  if (!wc || !reader_url.is_valid()) {
+// The document of an attachment that Matrix holds in memory, and the viewer.
+bool IsPdfFrame(const GURL& url) {
+  return url.SchemeIsBlob()
+             ? IsMatrixOrigin(url::Origin::Create(url))
+             : url.SchemeIs(extensions::kExtensionScheme) &&
+                   url.host() == extension_misc::kPdfExtensionId;
+}
+
+// Where a reader URL for a saved web page (.mht) should go instead: the local
+// file, which Chromium shows itself, or the link, which it downloads.
+GURL GetWebArchiveUrl(const GURL& reader_url) {
+  std::string value;
+  if (net::GetValueForKeyInQuery(reader_url, "path", &value)) {
+    const base::FilePath path = base::FilePath::FromUTF8Unsafe(value);
+    return path.IsAbsolute() &&
+                   IsWebArchiveExtension(ExtractNormalizedExtension(path))
+               ? net::FilePathToFileURL(path)
+               : GURL();
+  }
+  if (net::GetValueForKeyInQuery(reader_url, "remote", &value)) {
+    const GURL remote(value);
+    return remote.SchemeIsHTTPOrHTTPS() &&
+                   IsWebArchiveExtension(
+                       ExtractNormalizedExtensionFromPath(remote.GetPath()))
+               ? remote
+               : GURL();
+  }
+  return GURL();
+}
+
+void ReplaceNavigation(base::WeakPtr<content::WebContents> wc,
+                       const GURL& url) {
+  if (!wc || !url.is_valid()) {
     return;
   }
-  content::NavigationController::LoadURLParams params(reader_url);
+  content::NavigationController::LoadURLParams params(url);
   params.transition_type = ui::PAGE_TRANSITION_AUTO_TOPLEVEL;
   params.should_replace_current_entry = true;
   wc->GetController().LoadURLWithParams(params);
@@ -136,13 +169,15 @@ MdrDocumentNavigationThrottle::WillStartRequest() {
   const GURL& url = handle->GetURL();
   content::WebContents* contents = handle->GetWebContents();
   // The user can leave Matrix like any other page. Its own document may only
-  // reload itself: links open in new tabs, and it has no frames. Navigations
-  // by a WebUI document count as browser-initiated, so check the initiator.
+  // reload itself: links open in new tabs, and its only frames are received
+  // PDFs in Chromium's viewer. Navigations by a WebUI document count as
+  // browser-initiated, so check the initiator.
   const bool from_matrix = handle->GetInitiatorOrigin() &&
                            IsMatrixOrigin(*handle->GetInitiatorOrigin());
   if (IsMatrixPage(contents) &&
-      (!handle->IsInPrimaryMainFrame() ||
-       (from_matrix && url != GURL(kMdrMatrixUrl)))) {
+      (handle->IsInPrimaryMainFrame()
+           ? from_matrix && url != GURL(kMdrMatrixUrl)
+           : !IsPdfFrame(url))) {
     return CANCEL_AND_IGNORE;
   }
   if (handle->IsInPrimaryMainFrame() && FinishMatrixSignIn(contents, url)) {
@@ -169,6 +204,14 @@ MdrDocumentNavigationThrottle::WillStartRequest() {
   }
   if (!url.is_valid()) {
     return PROCEED;
+  }
+  if (IsMdrUrl(url) && url.host() == kMdrReaderHost && contents) {
+    if (const GURL archive = GetWebArchiveUrl(url); archive.is_valid()) {
+      base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+          FROM_HERE, base::BindOnce(&ReplaceNavigation, contents->GetWeakPtr(),
+                                    archive));
+      return CANCEL_AND_IGNORE;
+    }
   }
   // A page still running without a tab returns with its state.
   if (IsMdrUrl(url) && contents && handle->IsInPrimaryMainFrame()) {
@@ -252,7 +295,7 @@ MdrDocumentNavigationThrottle::WillStartRequest() {
       base::EscapeQueryParamValue(file_path.AsUTF8Unsafe(), /*use_plus=*/false);
 
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-      FROM_HERE, base::BindOnce(&NavigateWebContentsToReader, wc->GetWeakPtr(),
+      FROM_HERE, base::BindOnce(&ReplaceNavigation, wc->GetWeakPtr(),
                                 GURL(reader_spec)));
   return CANCEL_AND_IGNORE;
 }
@@ -302,6 +345,11 @@ MdrDocumentNavigationThrottle::WillProcessResponse() {
       !filename.empty() ? ExtractNormalizedExtensionFromPath(filename)
                         : ExtractNormalizedExtensionFromPath(url.GetPath());
 
+  // Mail and web archives share a MIME type.
+  if (IsWebArchiveExtension(ext)) {
+    return PROCEED;
+  }
+
   const bool should_preview =
       IsMdrOnlinePreviewMimeType(mime_type) ||
       (!ext.empty() && IsMdrOnlinePreviewExtension(ext) &&
@@ -335,7 +383,7 @@ MdrDocumentNavigationThrottle::WillProcessResponse() {
       base::EscapeQueryParamValue(filename, /*use_plus=*/false);
 
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-      FROM_HERE, base::BindOnce(&NavigateWebContentsToReader, wc->GetWeakPtr(),
+      FROM_HERE, base::BindOnce(&ReplaceNavigation, wc->GetWeakPtr(),
                                 GURL(reader_spec)));
   return CANCEL_AND_IGNORE;
 }

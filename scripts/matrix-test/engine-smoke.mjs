@@ -270,6 +270,39 @@ async function run() {
   await redacted(a)
   console.log('PASS · edited message replay / owner redaction / redacted quote after reload')
 
+  // The echo of a redaction can arrive before the server answers the request,
+  // and without its transaction ID. The SDK then drops the redaction again.
+  const sent = (page, body) => page.waitForFunction(({ room, body }) =>
+    engine.messages(room).find(m => m.body === body && m.id.startsWith('$'))?.id, { room, body }).then(id => id.jsonValue())
+  await a.evaluate(room => engine.send(room, '回声先到'), room)
+  const early = await sent(a, '回声先到')
+  await a.route(/\/sync\?/, async route => {
+    const response = await route.fetch({ timeout: 0 })
+    const json = await response.json()
+    for (const joined of Object.values(json.rooms?.join ?? {}))
+      for (const event of joined.timeline?.events ?? [])
+        if (event.type === 'm.room.redaction') delete event.unsigned?.transaction_id
+    await route.fulfill({ response, json }).catch(() => {})
+  })
+  await a.route(/\/redact\//, async route => {
+    const response = await route.fetch()
+    await new Promise(done => setTimeout(done, 1500))
+    await route.fulfill({ response })
+  })
+  // Ends the sync request that started before these routes.
+  await a.evaluate(room => engine.send(room, '换一次同步'), room)
+  await sent(a, '换一次同步')
+  await new Promise(done => setTimeout(done, 600))
+  await a.evaluate(({ room, id }) => engine.redact(room, id), { room, id: early })
+  await new Promise(done => setTimeout(done, 300))
+  assert.equal(await a.evaluate(({ room, id }) => {
+    const m = engine.messages(room).find(m => m.id === id)
+    return m.status + ' ' + m.body
+  }, { room, id: early }), 'deleted 消息已撤回')
+  await a.unroute(/\/sync\?/)
+  await a.unroute(/\/redact\//)
+  console.log('PASS · redaction survives an early echo without transaction ID')
+
   const route = '**/_matrix/client/v3/rooms/**/send/**'
   await a.route(route, deny)
   const failed = await a.evaluate(async id => {

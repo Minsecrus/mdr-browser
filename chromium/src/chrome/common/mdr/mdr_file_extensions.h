@@ -28,6 +28,10 @@ std::string ExtractNormalizedExtensionFromPath(std::string_view url_path);
 // explicitly opened inside mdr://reader.
 bool IsMdrLocalInterceptExtension(std::string_view normalized_ext);
 
+// Returns true for saved web pages (.mht, .mhtml). Chromium shows local ones
+// itself and downloads the rest, so they never go to mdr://reader.
+bool IsWebArchiveExtension(std::string_view normalized_ext);
+
 // Returns true if an online download/navigation response with this extension
 // should be previewed in mdr://reader instead of directly polluting Downloads.
 bool IsMdrOnlinePreviewExtension(std::string_view normalized_ext);

@@ -150,6 +150,7 @@ const ICON_MAP = {
   starFilled: ['star-rounded'],
   zoomIn: ['zoom-in-rounded'],
   zoomOut: ['zoom-out-rounded'],
+  expand: ['open-in-full-rounded', 'fullscreen-rounded'],
   fitScreen: ['fit-screen-outline-rounded', 'center-focus-weak-rounded'],
   terminal: ['terminal-rounded'],
   database: ['database-outline-rounded', 'storage-rounded'],

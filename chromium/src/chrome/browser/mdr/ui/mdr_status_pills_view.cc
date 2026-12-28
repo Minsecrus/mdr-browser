@@ -90,6 +90,7 @@ END_METADATA
 //   Left  : 6px live status dot (emerald proxy / violet TUN / sky direct / muted off)
 //   Top   : Active Mihomo node name (Medium 11.5px, HarfBuzz grapheme-safe elision)
 //   Bottom: Live upload & download speeds (Regular 9.5px numeric, tabular figures)
+// Without a bottom line, the top one is centered.
 class MdrProxyCapsuleButton : public views::Button {
   METADATA_HEADER(MdrProxyCapsuleButton, views::Button)
 
@@ -164,6 +165,7 @@ class MdrProxyCapsuleButton : public views::Button {
     const bool node_changed = (node_label_->GetText() != node_text);
     const bool mode_changed = (show_speed_icons_ != show_speed_icons);
     const bool up_changed = (up_speed_label_->GetText() != up_text);
+    const bool status_changed = (speed_label_->GetText() != status_text);
     visual_state_ = state;
     show_speed_icons_ = show_speed_icons;
     if (node_changed) {
@@ -176,7 +178,7 @@ class MdrProxyCapsuleButton : public views::Button {
       if (down_speed_label_->GetText() != down_text) {
         down_speed_label_->SetText(down_text);
       }
-    } else if (speed_label_->GetText() != status_text) {
+    } else if (status_changed) {
       speed_label_->SetText(status_text);
     }
     speed_label_->SetVisible(!show_speed_icons_);
@@ -190,7 +192,8 @@ class MdrProxyCapsuleButton : public views::Button {
     if (node_changed) {
       UpdatePreferredWidth();
     }
-    if (node_changed || mode_changed || (show_speed_icons_ && up_changed)) {
+    if (node_changed || mode_changed || status_changed ||
+        (show_speed_icons_ && up_changed)) {
       InvalidateLayout();
       SchedulePaint();
     }
@@ -226,7 +229,8 @@ class MdrProxyCapsuleButton : public views::Button {
         std::clamp(node_label_->GetLineHeight(), 13, 17);
     const int bot_h =
         std::clamp(speed_label_->GetLineHeight(), 11, 14);
-    const int total_h = top_h + bot_h;
+    const bool two_lines = show_speed_icons_ || !speed_label_->GetText().empty();
+    const int total_h = two_lines ? top_h + bot_h : top_h;
     const int start_y = std::max(2, (height() - total_h) / 2);
 
     const int bot_y = start_y + top_h;
@@ -1513,7 +1517,7 @@ void MdrStatusPillsView::UpdateProxyLabel() {
   } else if (!proxy_running_) {
     visual_state = MdrProxyCapsuleButton::VisualState::kStopped;
     top_text = u"代理未开启";
-    bottom_text = u"点击开启";
+    bottom_text = u"";
     tooltip = u"代理未开启";
   } else {
     if (proxy_tun_) {

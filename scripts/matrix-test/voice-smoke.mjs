@@ -90,7 +90,7 @@ async function connect(name) {
       return s
     }
     document.querySelector('#mic').onclick = () =>
-      voice.recordVoice(testRoom, async (file) => {
+      voice.recordVoice(async (file) => {
         if (window.rejectSend) throw new Error('模拟发送失败')
         ballot++
         return engine.sendFile(testRoom.id, file)

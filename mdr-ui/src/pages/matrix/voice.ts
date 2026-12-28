@@ -1,7 +1,7 @@
 import { modal, errorText, download } from './dialogs'
 import { icon } from './view'
 import { audioType, canPlayAudio, MAX_VOICE_BYTES, MAX_VOICE_MS, voiceFile } from './engine-media'
-import type { RoomInfo, Message } from './model'
+import type { Message } from './model'
 import './voice.css'
 
 const clock = (ms: number) =>
@@ -176,10 +176,10 @@ function trace(stream: MediaStream, canvas: HTMLCanvasElement) {
   }
 }
 
-export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>) {
+export function recordVoice(send: (file: File) => Promise<void>) {
   const ui = surface(
     '语音消息',
-    '<p dir="auto"></p><div class="v-panel"><div class="v-caption"><span role="status"></span><time>0:00</time></div>' +
+    '<div class="v-panel"><div class="v-caption"><span role="status"></span><time>0:00</time></div>' +
       '<canvas width="576" height="96" aria-hidden="true"></canvas>' +
       controls +
       '</div>' +
@@ -187,7 +187,6 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
       icon('restart', 16) +
       '重录</button><button class="mdr-btn mdr-btn-filled v-main" disabled>等待授权</button></div>',
   )
-  ui.find('p').textContent = '发送到「' + room.name + '」' + (room.encrypted ? ' · 已加密' : ' · 未加密')
   const action = ui.find<HTMLButtonElement>('.v-main')
   const cancel = ui.find<HTMLButtonElement>('.v-cancel')
   const repeat = ui.find<HTMLButtonElement>('.v-repeat')
@@ -303,7 +302,7 @@ export function recordVoice(room: RoomInfo, send: (file: File) => Promise<void>)
       sampling = trace(stream, canvas)
       rec.start(500)
       const start = performance.now()
-      status.textContent = '正在录音 · 最长 5 分钟'
+      status.textContent = '正在录音'
       status.classList.add('v-live')
       stop = () => {
         if (!stop || rec !== recorder) return

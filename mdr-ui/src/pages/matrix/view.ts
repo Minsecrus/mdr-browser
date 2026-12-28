@@ -1,6 +1,7 @@
 import { iconSvg, type IconName } from '../../shared/icons'
 import type { Message, RoomInfo } from './model'
-import { canPlayAudio } from './engine-media'
+import { isPicture } from './engine-media'
+import { attachmentIcon, kindOf } from './expand'
 import { networkIcon, networkName } from './networks'
 import type { Network as NetworkId } from './networks-model'
 
@@ -88,8 +89,9 @@ export function workspace() {
           <div class="bottom">${button('bottom', '跳到最新消息', 'arrowDown')}</div>
           <footer id="composer">
             <div class="replying" hidden></div>
+            <div class="staged" hidden></div>
             <div class="compose-line">
-              <input type="file" id="files" hidden>
+              <input type="file" id="files" multiple hidden>
               ${button('file', '发送附件', 'attach')}
               <textarea rows="1" maxlength="16000" placeholder="输入消息…" aria-label="输入消息"></textarea>
               ${button('emoji', '插入表情', 'mood')}
@@ -138,7 +140,7 @@ export function tile(
       ? r.typing + ' 正在输入…'
       : draft
         ? '草稿 · ' + draft
-        : r.preview || '暂无消息'
+        : r.preview
   return `<button class="room${selected ? ' selected' : ''}" data-room="${esc(r.id)}" data-owner="${esc(owner)}">
     <span class="portrait">${avatar(r.name, r.id, r.avatar)}${network === 'matrix' ? '' : `<i title="${esc(networkName(network))}">${networkIcon(network)}</i>`}</span>
     <span class="lines"><span class="subject"><b dir="auto">${esc(r.name)}</b>${r.encrypted ? icon('lock', 12) : ''}<time>${when(r.time)}</time></span>
@@ -148,15 +150,10 @@ export function tile(
 }
 
 export function roomHeader(r: RoomInfo, network: NetworkId, pinned: boolean, owner = '') {
-  const line = [
-    r.encrypted ? '端到端加密' : '未加密',
-    ...(owner ? [owner] : []),
-    networkName(network),
-    r.direct ? '私聊' : r.members + ' 位成员',
-  ].join('  ·  ')
+  const line = r.typing ? r.typing + ' 正在输入…' : owner
   return `${button('back', '返回会话', 'arrowBack', 'compact')}${avatar(r.name, r.id, r.avatar)}
-    <button class="identity" data-act="details" title="${esc(line)}"><b dir="auto">${esc(r.name)}</b>
-    <small class="${r.typing ? 'accent' : ''}">${r.encrypted ? icon('lock', 12) : ''}${esc(r.typing ? r.typing + ' 正在输入…' : line)}</small></button>
+    <button class="identity" data-act="details" title="会话信息"><span class="subject"><b dir="auto">${esc(r.name)}</b>${r.encrypted ? icon('lock', 13) : ''}${network === 'matrix' ? '' : `<i title="${esc(networkName(network))}">${networkIcon(network)}</i>`}</span>
+    ${line ? `<small class="${r.typing ? 'accent' : ''}">${esc(line)}</small>` : ''}</button>
     ${button('search', '查找消息', 'search')}${button('room-files', '会话文件', 'folder', 'wide')}${button('pin', pinned ? '取消置顶' : '置顶会话', pinned ? 'pinOff' : 'pin', 'wide')}
     ${button('details', '会话信息', 'moreVert')}`
 }
@@ -192,6 +189,22 @@ function messageText(m: Message) {
     .join('\n')
 }
 
+export function fileSize(size: number) {
+  if (size >= 1024 * 1024) return (size / (1024 * 1024)).toFixed(1) + ' MB'
+  if (size >= 1024) return Math.ceil(size / 1024) + ' KB'
+  return size ? size + ' B' : ''
+}
+
+function fileCard(file: NonNullable<Message['file']>) {
+  const kind = kindOf(file)
+  const label = `${icon(attachmentIcon(file), 24)}<span><b>${esc(file.name)}</b>${kind === 'audio' ? '' : `<small>${fileSize(file.size)}</small>`}</span>`
+  return `<div class="file-item">${
+    kind
+      ? `<button data-act="expand" aria-expanded="false">${label}${icon('chevronDown', 16)}</button>${button('download', '下载', 'download')}`
+      : `<button data-act="download" title="下载">${label}${icon('download', 17)}</button>`
+  }</div>`
+}
+
 export function message(m: Message, previous?: Message) {
   const group = previous && previous.sender === m.sender && m.time - previous.time < 180000
   const actions =
@@ -207,13 +220,12 @@ export function message(m: Message, previous?: Message) {
   const reply = m.reply
     ? `<button class="quote" data-jump="${esc(m.reply.id)}"><b>${esc(m.reply.name)}</b><span>${esc(m.reply.body)}</span></button>`
     : ''
-  const preview = m.file && /^image\/(?:jpeg|png|gif|webp|avif)$/i.test(m.file.type)
-  const file =
-    m.file && canPlayAudio(m.file)
-      ? `<button class="file-item" data-act="play">${icon('play', 22)}<span><b>播放语音</b><small>${esc(m.file.name)}</small></span>${icon('mic', 16)}</button>`
-      : m.file
-        ? `<button class="file-item" data-act="download">${icon(preview ? 'image' : 'file', 24)}<span><b>${esc(m.file.name)}</b><small>${preview ? '预览图片' : '下载附件'}${m.file.size ? ' · ' + (m.file.size / 1024).toFixed(1) + ' KiB' : ''}</small></span>${icon(preview ? 'eye' : 'download', 17)}</button>`
-        : ''
+  const picture = m.file && isPicture(m.file.type)
+  const file = picture
+    ? `<button class="picture" data-act="view" aria-label="放大 ${esc(m.file!.name)}">${icon('image', 28)}<span class="expand">${icon('expand', 16)}</span></button>`
+    : m.file
+      ? fileCard(m.file)
+      : ''
   const reacts = m.reactions
     .map(
       (r) =>
@@ -222,7 +234,7 @@ export function message(m: Message, previous?: Message) {
     .join('')
   return `<div class="event${m.mine ? ' mine' : ''}${group ? ' grouped' : ''}" data-id="${esc(m.id)}">
     ${m.mine ? '' : group ? '<span class="space-avatar"></span>' : avatar(m.name, m.sender)}
-    <div class="payload"><div class="bubble">
+    <div class="payload"><div class="bubble${picture ? ' with-picture' : ''}">
       ${!group && !m.mine ? `<strong dir="auto" title="${esc(m.sender)}">${esc(m.name)}</strong>` : ''}
       ${reply}${file || `<span dir="auto" class="message-text">${messageText(m)}</span>`}
       <span class="stamp">${m.edited ? '已编辑 ' : ''}${when(m.time, true) === '今天' ? when(m.time) : timeFormat.format(m.time || 0)}${state}</span>

@@ -212,8 +212,8 @@ async function featureFlow({ evaluate, query, until, click, fill, room, snap }) 
     assert.ok(await evaluate(query('.identity') + '.innerText.includes("白昼设计室")'))
     console.log('Text, remote edit, bookmark and jump from a different conversation OK')
 
-    // Supply an in-memory fixture to the real file input. The user-facing
-    // confirmation, SDK upload, message and homeserver are not mocked.
+    // Supply an in-memory fixture to the real file input. The staged file,
+    // SDK upload, message and homeserver are not mocked.
     await evaluate(`(() => {
       const data = new DataTransfer()
       data.items.add(new File(["星空封面打样清单\\n封面纸张与色彩校对"], ${quote(fileName)}, {type:"text/plain"}))
@@ -221,8 +221,8 @@ async function featureFlow({ evaluate, query, until, click, fill, room, snap }) 
       picker.files = data.files
       picker.dispatchEvent(new Event("change", {bubbles:true}))
     })()`)
-    assert.ok(await evaluate(query('dialog[open]') + '.innerText.includes(' + quote(fileName) + ')'))
-    await confirm()
+    assert.ok(await evaluate(query('.staged') + '.innerText.includes(' + quote(fileName) + ')'))
+    await click('[data-act=send]')
     await until(query(latest + ' .file-item b') + '?.textContent === ' + quote(fileName))
     await until(query(latest) + '.dataset.id.startsWith("$")')
     const fileId = await evaluate(query(latest) + '.dataset.id')

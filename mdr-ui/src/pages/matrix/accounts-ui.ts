@@ -21,10 +21,9 @@ function accountRow({ id, current, status, unread }: AccountsOptions['accounts']
       ${avatar(id, id)}
       <span class="ma-info">
         <bdi dir="ltr">${esc(id)}</bdi>
-        <small class="ma-state" data-mode="${mode}">
-          ${esc(status)}${current ? `<span class="ma-selected">${icon('check', 13)}当前账户</span>` : ''}
-        </small>
+        ${mode === 'online' ? '' : `<small class="ma-state" data-mode="${mode}">${esc(status)}</small>`}
       </span>
+      ${current ? icon('check', 16) : ''}
       ${count ? `<span class="ma-unread" aria-label="${count} 条未读" title="${count} 条未读">${count > 999 ? '999+' : count}</span>` : ''}
     </button>
     <button type="button" class="mdr-icon-btn ma-out" aria-label="退出 ${esc(id)}" title="退出 ${esc(id)}">${icon('logout', 18)}</button>
@@ -37,9 +36,8 @@ export function openAccounts(options: AccountsOptions) {
   const { accounts } = options
   const dialog = modal(
     '管理账户',
-    `<button type="button" class="ma-scope" role="switch" aria-checked="${options.combined}" aria-labelledby="ma-scope-label" aria-describedby="ma-scope-description">
-      <span><b id="ma-scope-label">合并会话列表</b>
-      <small id="ma-scope-description">在同一列表查看所有账户的对话</small></span>
+    `<button type="button" class="ma-scope" role="switch" aria-checked="${options.combined}" aria-labelledby="ma-scope-label">
+      <b id="ma-scope-label">合并会话列表</b>
       <span class="ma-track" aria-hidden="true"></span>
     </button>
     ${accounts.length ? `<ul class="ma-list" aria-label="已添加的账户">${accounts.map(accountRow).join('')}</ul>` : '<p>暂无已登录的账户</p>'}

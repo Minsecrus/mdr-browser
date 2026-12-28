@@ -593,9 +593,13 @@ small {
   font-size: 12px;
 }
 
-.identity small svg {
-  margin-right: 3px;
-  vertical-align: -1px !important;
+.identity i {
+  display: flex;
+  font-size: 15px;
+}
+
+.status.online {
+  display: none;
 }
 
 .compact {
@@ -838,9 +842,29 @@ small {
 .file-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   max-width: 100%;
+}
+
+.file-item > button:first-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
   padding: 6px 4px !important;
+}
+
+.file-item > .mdr-icon-btn {
+  color: inherit;
+}
+
+[data-act='expand'] > svg:last-child {
+  transition: transform 160ms ease;
+}
+
+[data-act='expand'][aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
 }
 
 .file-item b {
@@ -848,6 +872,76 @@ small {
 }
 
 .mine .file-item small {
+  color: inherit;
+}
+
+.with-picture {
+  position: relative;
+  padding: 4px;
+}
+
+.with-picture > :is(strong, .quote) {
+  margin: 3px 8px 6px;
+}
+
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  min-height: 64px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: zoom-in;
+}
+
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.picture:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* On top of any picture, so the colors do not follow the theme. */
+.picture .expand,
+.with-picture .stamp {
+  position: absolute;
+  background: rgb(0 0 0 / 52%);
+  color: #fff !important;
+}
+
+.picture .expand {
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.picture:hover .expand {
+  background: rgb(0 0 0 / 72%);
+}
+
+.with-picture .stamp {
+  right: 11px;
+  bottom: 11px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  line-height: 20px;
+}
+
+.with-picture .retry {
   color: inherit;
 }
 
@@ -878,6 +972,67 @@ small {
 
 .replying div {
   min-width: 0;
+}
+
+.staged {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 168px;
+  margin: 5px 6px 7px;
+  overflow: auto;
+}
+
+.staged[hidden] {
+  display: none;
+}
+
+.staged > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  height: 64px;
+  padding: 0 32px 0 12px;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-high);
+  overflow: hidden;
+}
+
+.staged b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.staged > .staged-picture {
+  width: 64px;
+  padding: 0;
+}
+
+.staged img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.staged .mdr-icon-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+}
+
+.staged .mdr-icon-btn svg {
+  width: 13px;
+}
+
+.staged .staged-picture .mdr-icon-btn {
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
 }
 
 .bottom {
@@ -1076,12 +1231,72 @@ dialog header {
   font-size: 22px;
 }
 
-.preview {
-  display: block;
+/* Fills the window, dark in every theme like the pictures' own controls. */
+dialog.mx-view {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border-radius: 0;
+  background: rgb(0 0 0 / 88%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.mx-view[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mx-view header {
+  flex: none;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 12px 8px 20px;
+}
+
+.mx-view h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.mx-view .mdr-icon-btn {
+  color: inherit;
+}
+
+.mx-view .stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 20px 20px;
+  overflow: hidden;
+}
+
+.mx-view img {
   max-width: 100%;
-  max-height: 56vh;
-  margin: 8px auto 12px;
-  border-radius: var(--md-sys-shape-corner-md);
+  max-height: calc(100dvh - 72px);
+  cursor: zoom-in;
+}
+
+.mx-view .actual {
+  place-items: safe center;
+  overflow: auto;
+}
+
+.mx-view .actual img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.mx-view .issue {
+  margin: 0 20px 20px;
 }
 
 /* Split view and narrow windows show one pane at a time. */

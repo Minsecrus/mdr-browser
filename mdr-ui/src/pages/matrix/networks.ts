@@ -120,15 +120,7 @@ export function openNetworks(
   function showList(returning = false) {
     back.hidden = true
     title.textContent = '聊天网络'
-    content.replaceChildren(
-      node(
-        'p',
-        'mn-intro',
-        client
-          ? '选择一个网络，查看已同步的会话或设置网桥机器人。'
-          : '登录 Matrix 后，可以通过服务器上的网桥收发其他平台的消息。选择网络查看接入方式。',
-      ),
-    )
+    content.replaceChildren()
     const matrix = node('div', 'mn-own')
     matrix.append(brand('matrix'))
     const account = node('span', '', client ? engine!.userId : '尚未登录')
@@ -141,24 +133,12 @@ export function openNetworks(
       const row = button('mn-row', '', () => showNetwork(key))
       row.dataset.network = key
       const label = brand(key)
-      if (client) {
-        const status = node(
-          'span',
-          'mn-status',
-          count ? count + ' 个会话' : saved(key) ? '已保存地址' : '设置网桥',
-        )
-        label.append(status)
-      }
+      if (count) label.append(node('span', 'mn-status', count + ' 个会话'))
       row.append(label, glyph('chevronRight', 16))
       list.append(row)
       if (key === focused) focusTarget = row
     }
-    const foot = node('div', 'mn-foot')
-    foot.append(
-      glyph('lock', 16),
-      node('span', '', '网桥可读取和转发跨平台消息。只使用你信任的服务器，登录和同步能力取决于网桥配置。'),
-    )
-    content.append(matrix, list, foot)
+    content.append(matrix, list)
     content.scrollTop = 0
     if (returning) focusTarget?.focus()
   }

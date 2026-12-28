@@ -209,6 +209,10 @@ std::string ExtractNormalizedExtension(const base::FilePath& path) {
   return ExtractNormalizedExtensionFromPath(path.AsUTF8Unsafe());
 }
 
+bool IsWebArchiveExtension(std::string_view normalized_ext) {
+  return normalized_ext == "mht" || normalized_ext == "mhtml";
+}
+
 bool IsMdrLocalInterceptExtension(std::string_view normalized_ext) {
   return kLocalInterceptExtensions.contains(base::ToLowerASCII(normalized_ext));
 }

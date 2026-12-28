@@ -1,0 +1,121 @@
+/* Attachments opened inside a message */
+.event:has(.expanded) .payload {
+  width: min(76%, 620px);
+}
+
+.event:has(.expanded) .bubble {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.event:has(.expanded) .stamp {
+  align-self: flex-end;
+  order: 1;
+}
+
+.expanded {
+  min-height: 40px;
+  margin: 4px 0 2px;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  overflow: hidden;
+}
+
+.expanded:has(audio) {
+  background: none;
+}
+
+.expanded :is(pre, .as-table) {
+  max-height: min(420px, 56vh);
+  margin: 0;
+  padding: 10px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.expanded pre {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
+.expanded .as-code {
+  font-family: var(--mdr-font-mono);
+  font-size: 12px;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.expanded .as-table {
+  padding: 0;
+}
+
+.expanded table {
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.expanded :is(th, td) {
+  max-width: 320px;
+  padding: 5px 12px;
+  border: 1px solid var(--mx-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.expanded th {
+  position: sticky;
+  top: 0;
+  background: var(--md-sys-color-surface-container);
+  font-weight: 600;
+}
+
+.expanded iframe {
+  display: block;
+  width: 100%;
+  height: min(560px, 68vh);
+  border: 0;
+}
+
+.expanded :is(video, img) {
+  display: block;
+  max-width: 100%;
+  max-height: min(480px, 60vh);
+  margin: auto;
+}
+
+.expanded audio {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.expanded > small {
+  display: block;
+  padding: 6px 14px 8px;
+}
+
+.expanded .issue {
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.expanded .busy {
+  width: 18px;
+  height: 18px;
+  margin: 11px auto;
+  border: 2px solid var(--md-sys-color-primary);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mx-turn 0.8s linear infinite;
+}
+
+@keyframes mx-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

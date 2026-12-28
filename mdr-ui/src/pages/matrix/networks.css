@@ -38,7 +38,6 @@
 }
 .mn-intro,
 .mn-guide p,
-.mn-foot,
 .mn-status,
 .mn-result {
   color: var(--md-sys-color-on-surface-variant);
@@ -109,13 +108,11 @@
   grid-column: 2 / -1;
   font-size: 12px;
 }
-.mn-foot,
 .mn-result {
   display: flex;
   gap: 6px;
   font-size: 12.5px;
 }
-.mn-foot .mn-glyph,
 .mn-result .mn-glyph {
   margin-top: 1px;
 }

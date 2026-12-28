@@ -1,7 +1,7 @@
 // Restarts a test on a desktop of its own. Tests with real windows would
 // otherwise put them, and their tray icons, in front of the user.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, linkSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -21,6 +21,26 @@ export function useOwnDesktop(seconds = 90) {
   )
   rmSync(temp, { recursive: true, force: true, maxRetries: 5 })
   process.exit(status ?? 1)
+}
+
+/**
+ * The browser to start on that desktop. Started from the build folder, its
+ * network process keeps crashing there: Windows then fails to load ole32.dll.
+ * From a folder with only the program files, as after installation, it runs.
+ */
+export function ownBrowser(executable) {
+  const build = path.dirname(executable)
+  if (!existsSync(path.join(build, 'args.gn'))) return executable
+  // Links, so on the same drive.
+  const copy = mkdtempSync(path.join(build, '../mdr-test-browser-'))
+  process.on('exit', () => rmSync(copy, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }))
+  for (const { name } of readdirSync(build, { withFileTypes: true })) {
+    if (/^(chrome\.exe|mdr_assets\.zip|(v8_context_snapshot|snapshot_blob)\.bin|(chrome|d3d|dxc|vk_sw|vulkan).*\.dll|.+\.(pak|dat|manifest)|vk_swiftshader_icd\.json)$/.test(name))
+      linkSync(path.join(build, name), path.join(copy, name))
+    else if (/^(locales|MEIPreload|IwaKeyDistribution|mihomo)$/i.test(name))
+      cpSync(path.join(build, name), path.join(copy, name), { recursive: true })
+  }
+  return path.join(copy, 'chrome.exe')
 }
 
 function history(pid) {

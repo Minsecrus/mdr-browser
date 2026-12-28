@@ -4,6 +4,7 @@ import {
   applyMdrTheme,
   bootMdrPage,
   iconSvg,
+  isWebArchive,
   mdrBridge,
   mountHitokotoFooter,
   showToast,
@@ -918,6 +919,10 @@ async function main() {
   const triggerFileOpen = async () => {
     if (mdrBridge.isNative()) {
       const picked = await mdrBridge.fs.openFileDialog()
+      if (picked && isWebArchive(picked)) {
+        window.location.assign(`mdr://reader/?path=${encodeURIComponent(picked)}`)
+        return
+      }
       if (picked) {
         const src = await openSourceFromQuery(new URLSearchParams({ path: picked }))
         if (src) await openDocument(src)
@@ -1008,9 +1013,11 @@ async function main() {
     stage.querySelector('#shelf-drop')?.classList.remove('dragover')
   })
   window.addEventListener('drop', (e) => {
-    e.preventDefault()
     stage.querySelector('#shelf-drop')?.classList.remove('dragover')
     const files = Array.from(e.dataTransfer?.files ?? [])
+    // Not handled here, so the browser opens the dropped file itself.
+    if (files[0] && isWebArchive(files[0].name)) return
+    e.preventDefault()
     if (files.length === 0) return
     const sources = files.map((f) => new BlobFileSource(f, f.name))
     void openDocument(sources[0], undefined, false, sources.length > 1 ? sources : undefined)
