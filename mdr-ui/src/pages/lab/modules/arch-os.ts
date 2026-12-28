@@ -1,24 +1,19 @@
 /**
- * Module 3: Computer Architecture & Operating Systems
- * - Real RV32I RISC-V Assembler + Single-Step CPU Emulator (32 regs, 5-stage pipeline, stack/mem)
- * - Set-Associative CPU Cache Simulator (1/2/4-way LRU, Tag/Index/Offset, Hit/Miss)
- * - Multi-Level Page Table + TLB Bit-by-Bit VA -> PA Translator
- * - OS Scheduler (RR / MLFQ / SJF) Gantt Chart + Deadlock Cycle / Banker's Algorithm
+ * Computer architecture and operating systems: a RISC-V pipeline, a CPU cache,
+ * address translation with a TLB, and scheduling and deadlock.
  */
 
 import {
-  createSubTabs,
   el,
-  escHtml,
   getThemePalette,
-  observeHiDpiCanvas,
   resolveCanvasFont,
-  setupCanvas,
   type LabContext,
   type LabModuleDefinition,
   type LabModuleInstance,
 } from '../shared'
-import { ABI_NAMES, RV_PRESETS, runRv32i, type RvProgramResult } from './rv32i'
+import { button, choice, examples, facts, field, form, gap, heading, L, note, panel, picture, slider, split, status, table, toggle } from '../ui'
+import { ABI_NAMES, RV_PRESETS, RV_STAGES, runRv32i, type RvCycle, type RvProgramResult, type RvStage } from './rv32i'
+import './arch-os.css'
 
 type ArchSub = 'riscv' | 'cache' | 'vm' | 'os'
 
@@ -28,7 +23,6 @@ interface CacheLine {
   valid: boolean
   tag: number
   lruStamp: number
-  lastAddr: number
 }
 
 interface CacheStep {
@@ -42,7 +36,6 @@ interface CacheStep {
   sets: CacheLine[][]
   hits: number
   misses: number
-  note: string
 }
 
 function simulateCache(
@@ -57,7 +50,7 @@ function simulateCache(
   const tagBits = 16 - offsetBits - indexBits
 
   const sets: CacheLine[][] = Array.from({ length: numSets }, () =>
-    Array.from({ length: ways }, () => ({ valid: false, tag: 0, lruStamp: -1, lastAddr: 0 })),
+    Array.from({ length: ways }, () => ({ valid: false, tag: 0, lruStamp: -1 })),
   )
   const cloneSets = () => sets.map((s) => s.map((l) => ({ ...l })))
 
@@ -79,7 +72,6 @@ function simulateCache(
       hit = true
       hits++
       set[way].lruStamp = tick
-      set[way].lastAddr = addr
     } else {
       misses++
       way = set.findIndex((l) => !l.valid)
@@ -93,7 +85,7 @@ function simulateCache(
           }
         }
       }
-      set[way] = { valid: true, tag, lruStamp: tick, lastAddr: addr }
+      set[way] = { valid: true, tag, lruStamp: tick }
     }
 
     steps.push({
@@ -107,14 +99,47 @@ function simulateCache(
       sets: cloneSets(),
       hits,
       misses,
-      note: `0x${addr.toString(16).toUpperCase().padStart(4, '0')} → Set ${setIdx} Way ${way}: ${hit ? 'HIT' : evicted ? 'MISS (LRU Evict)' : 'MISS (Cold)'}`,
     })
   })
 
   return { steps, offsetBits, indexBits, tagBits, numSets }
 }
 
+const hex = (n: number, digits: number) => '0x' + (n >>> 0).toString(16).toUpperCase().padStart(digits, '0')
+
+/** The addresses of a list, or the first part of it that is no address of 16 bits. */
+function parseAddresses(text: string): number[] | string {
+  const parts = text.split(/[\s,，]+/).filter(Boolean)
+  const wrong = parts.find((part) => !/^(0x[0-9a-f]+|\d+)$/i.test(part) || Number(part) > 0xffff)
+  return wrong ?? parts.map(Number)
+}
+
+const CACHE_LINES = 8
+const CACHE_BLOCK = 4
+const MIXED_TRACE = '0x0000, 0x0004, 0x0010, 0x0020, 0x0000, 0x0014, 0x0030, 0x0000, 0x0010, 0x0040, 0x0004, 0x0020'
+
+// ── Address translation ─────────────────────────────────────────────────────
+
+interface TlbEntry {
+  vpn: number
+  ppn: number
+}
+
+/** What a translation found. The TLB is kept as it was before and after it. */
+interface Translation {
+  va: number
+  hit: TlbEntry | undefined
+  secondTable: Map<number, { ppn: number; perms: string }> | undefined
+  page: { ppn: number; perms: string } | undefined
+  before: TlbEntry[]
+  after: TlbEntry[]
+}
+
+const TLB_SIZE = 4
+
 // ── OS Scheduler Engine ─────────────────────────────────────────────────────
+
+type SchedAlgo = 'rr' | 'mlfq' | 'sjf'
 
 interface ProcSpec {
   id: string
@@ -128,20 +153,17 @@ interface GanttSlice {
   start: number
   end: number
   queue: number
-  color: string
 }
 
 function runScheduler(
   procs: ProcSpec[],
-  algo: 'rr' | 'mlfq' | 'sjf',
+  algo: SchedAlgo,
   quantum: number,
 ): { slices: GanttSlice[]; stats: { pid: string; finish: number; turnaround: number; waiting: number }[] } {
   const rem = new Map(procs.map((p) => [p.id, p.burst]))
   const finish = new Map<string, number>()
-  const colorBy = new Map(procs.map((p) => [p.id, p.color]))
   const slices: GanttSlice[] = []
 
-  const totalBurst = procs.reduce((s, p) => s + p.burst, 0)
   let t = 0
   let safety = 0
 
@@ -155,7 +177,7 @@ function runScheduler(
       }
       avail.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival)
       const p = avail[0]
-      slices.push({ pid: p.id, start: t, end: t + p.burst, queue: 0, color: p.color })
+      slices.push({ pid: p.id, start: t, end: t + p.burst, queue: 0 })
       t += p.burst
       done.add(p.id)
       finish.set(p.id, t)
@@ -181,7 +203,7 @@ function runScheduler(
       const pid = q.shift()!
       const r = rem.get(pid)!
       const run = Math.min(r, quantum)
-      slices.push({ pid, start: t, end: t + run, queue: 0, color: colorBy.get(pid)! })
+      slices.push({ pid, start: t, end: t + run, queue: 0 })
       t += run
       rem.set(pid, r - run)
       enqueueArrivals()
@@ -189,7 +211,7 @@ function runScheduler(
       else finish.set(pid, t)
     }
   } else {
-    // 3-level MLFQ: Q0(q=quantum), Q1(q=quantum*2), Q2(q=quantum*4)
+    // Three queues, each with twice the quantum of the one above it.
     const qs: string[][] = [[], [], []]
     const added = new Set<string>()
     const quanta = [quantum, quantum * 2, quantum * 4]
@@ -211,8 +233,10 @@ function runScheduler(
       }
       const pid = qs[level].shift()!
       const r = rem.get(pid)!
-      const run = Math.min(r, quanta[level])
-      slices.push({ pid, start: t, end: t + run, queue: level, color: colorBy.get(pid)! })
+      // A new process starts at the top, and takes over from one of a lower queue.
+      const next = Math.min(...procs.filter((p) => !added.has(p.id)).map((p) => p.arrival))
+      const run = Math.min(r, quanta[level], level ? next - t : Infinity)
+      slices.push({ pid, start: t, end: t + run, queue: level })
       t += run
       rem.set(pid, r - run)
       enqueueArrivals()
@@ -225,7 +249,6 @@ function runScheduler(
     }
   }
 
-  void totalBurst
   const stats = procs.map((p) => {
     const fin = finish.get(p.id) ?? t
     const tat = fin - p.arrival
@@ -241,35 +264,30 @@ export const archOsModule: LabModuleDefinition = {
   titleEn: 'Arch & OS',
   titleZh: '计组与系统',
   aliases: ['arch', 'riscv', 'rv32i', 'cpu', 'pipeline', 'cache', 'os', 'vm', 'tlb', 'pagetable', 'scheduler', 'deadlock'],
-  iconSvg:
-    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>',
   mount(ctx: LabContext): LabModuleInstance {
     let activeSub: ArchSub = 'riscv'
     if (ctx.initialSub === 'cache' || ctx.initialSub === 'vm' || ctx.initialSub === 'os' || ctx.initialSub === 'riscv') {
       activeSub = ctx.initialSub
     }
 
-    // RV32I state
-    let rvPreset = 'fib'
-    let rvCode = ctx.initialInput?.includes('addi') || ctx.initialInput?.includes('li ')
-      ? ctx.initialInput
-      : RV_PRESETS.fib.code
+    // Pipeline: an example, or code from a link. A link may also have just the name of a topic.
+    let rvCode = /^\s*[a-z]+\s+\w+\s*,/im.test(ctx.initialInput ?? '') ? ctx.initialInput! : RV_PRESETS.fib.code
     let rvForwarding = true
     let rvRes: RvProgramResult = runRv32i(rvCode, { forwarding: rvForwarding })
-    let rvStep = 0
+    let rvCycle = 0
 
     // Cache state
     let cacheWays = 2
-    let cacheLines = 8
-    let cacheBlock = 4
-    let cacheTrace = '0x0000, 0x0004, 0x0010, 0x0020, 0x0000, 0x0014, 0x0030, 0x0000, 0x0010, 0x0040, 0x0004, 0x0020'
+    let cacheTrace = MIXED_TRACE
 
-    // VM / Page Table / TLB state
-    let vmVaHex = '0x004021A8'
-    let tlbEntries: { vpn: number; ppn: number; age: number }[] = [
-      { vpn: 0x00401, ppn: 0x1a20, age: 1 },
-      { vpn: 0x10000, ppn: 0x2f10, age: 2 },
+    // Address translation: two tables of 1024 entries, and pages of 4 KB.
+    const CODE_PAGE_2 = '0x004021A8'
+    const START_TLB = [
+      { vpn: 0x00401, ppn: 0x1a20 },
+      { vpn: 0x10000, ppn: 0x2f10 },
     ]
+    let tlb = START_TLB
+    let translation: Translation | null = null
     const pageTableL1 = new Map<number, Map<number, { ppn: number; perms: string }>>([
       [
         0x001,
@@ -293,7 +311,7 @@ export const archOsModule: LabModuleDefinition = {
     ])
 
     // OS Scheduler & Deadlock state
-    let osAlgo: 'rr' | 'mlfq' | 'sjf' = 'mlfq'
+    let osAlgo: SchedAlgo = 'mlfq'
     let osQuantum = 2
     const procs: ProcSpec[] = [
       { id: 'P1', arrival: 0, burst: 7, color: '#0b57d0' },
@@ -303,701 +321,660 @@ export const archOsModule: LabModuleDefinition = {
     ]
     let deadlockCycle = true
 
-    const bodyEl = el('div', { style: 'display:flex;flex-direction:column;gap:12px;' })
-    let subCleanups: (() => void)[] = []
-    const clearSubCleanups = () => {
-      for (const fn of subCleanups) fn()
-      subCleanups = []
-    }
-
+    const body = ctx.container
     const render = () => {
-      clearSubCleanups()
       ctx.timeline.clear()
-      bodyEl.innerHTML = ''
-      if (activeSub === 'riscv') renderRiscv()
-      else if (activeSub === 'cache') renderCache()
-      else if (activeSub === 'vm') renderVm()
-      else renderOs()
+      ;({ riscv: renderRiscv, cache: renderCache, vm: renderVm, os: renderOs })[activeSub]()
     }
 
-    // ── 1. RV32I CPU + 5-Stage Pipeline ───────────────────────────────────
+    // ── 1. RISC-V pipeline ────────────────────────────────────────────────
+    const STAGE_NAMES: Record<RvStage, string> = {
+      IF: L('取指', 'Fetch'),
+      ID: L('译码', 'Decode'),
+      EX: L('执行', 'Execute'),
+      MEM: L('访存', 'Memory'),
+      WB: L('写回', 'Write back'),
+    }
+
     const renderRiscv = () => {
-      bodyEl.innerHTML = ''
+      const code = el('textarea', { class: 'lab-code lab-arch-code', spellcheck: 'false', 'aria-label': L('汇编代码', 'Assembly code') })
+      code.addEventListener('input', () => (rvCode = code.value))
+      const program = panel()
+      const pipeline = panel()
+      const registers = el('div', { class: 'lab-arch-regs' })
+      const memory = panel()
+      const output = panel()
 
-      const whatIf = el('div', { class: 'lab-toolbar' })
-      const fwdChip = el('button', {
-        class: `mdr-chip${rvForwarding ? ' selected' : ''}`,
-        text: rvForwarding ? 'Forwarding: ON' : 'Forwarding: OFF',
-      })
-      fwdChip.addEventListener('click', () => {
-        rvForwarding = !rvForwarding
-        rvRes = runRv32i(rvCode, { forwarding: rvForwarding })
-        rvStep = Math.min(rvStep, Math.max(0, rvRes.snapshots.length - 1))
-        renderRiscv()
-      })
-      whatIf.appendChild(fwdChip)
-      ctx.timeline.setWhatIf(whatIf)
-
-      const grid = el('div', { class: 'lab-grid-side-main' })
-
-      // Left: Assembly Editor + Presets
-      const left = el('div', { class: 'lab-box' })
-      const bar = el('div', { class: 'lab-toolbar' })
-      for (const [key, p] of Object.entries(RV_PRESETS)) {
-        const chip = el('button', { class: `mdr-chip${rvPreset === key ? ' selected' : ''}`, style: 'height:26px;font-size:11.5px;', text: p.label })
-        chip.addEventListener('click', () => {
-          rvPreset = key
-          rvCode = p.code
-          rvRes = runRv32i(rvCode, { forwarding: rvForwarding })
-          rvStep = 0
-          renderRiscv()
-        })
-        bar.appendChild(chip)
-      }
-
-      const editor = el('textarea', { class: 'lab-code', rows: 16 }) as HTMLTextAreaElement
-      editor.value = rvCode
-      const runRow = el('div', { class: 'mdr-between' })
-      const asmBtn = el('button', { class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Assemble & Run' })
-      asmBtn.addEventListener('click', () => {
-        rvPreset = ''
-        rvCode = editor.value
-        rvRes = runRv32i(rvCode, { forwarding: rvForwarding })
-        rvStep = 0
-        renderRiscv()
-      })
-      const runEndBtn = el('button', { class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Jump to End' })
-      runEndBtn.addEventListener('click', () => {
-        drawStep(rvRes.snapshots.length - 1)
-      })
-      runRow.append(asmBtn, runEndBtn)
-
-      const errEl = rvRes.error
-        ? el('div', { class: 'lab-tag err', text: rvRes.error })
-        : null
-
-      const instListWrap = el('div', { class: 'lab-table-wrap', style: 'max-height:170px;' })
-
-      left.append(bar, editor, runRow)
-      if (errEl) left.appendChild(errEl)
-      left.appendChild(instListWrap)
-
-      // Right: 5-Stage Pipeline + 32 Regs + Memory/Stack + Stdout
-      const right = el('div', { style: 'display:flex;flex-direction:column;gap:12px;min-width:0;' })
-
-      const pipeBox = el('div', { class: 'lab-box' })
-      const pipeHead = el('div', { class: 'lab-box-head' })
-      const pipeStrip = el('div', { style: 'display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;' })
-      pipeBox.append(pipeHead, pipeStrip)
-
-      const regBox = el('div', { class: 'lab-box' })
-      regBox.appendChild(el('div', { class: 'lab-box-head' }, [el('span', { class: 'lab-box-title', text: 'Registers (x0–x31)' })]))
-      const regGrid = el('div', { class: 'lab-reg-grid' })
-      regBox.appendChild(regGrid)
-
-      const memOutGrid = el('div', { class: 'lab-grid-2' })
-      const memBox = el('div', { class: 'lab-box' })
-      memBox.appendChild(el('div', { class: 'lab-box-head' }, [el('span', { class: 'lab-box-title', text: 'Stack & Memory (Words)' })]))
-      const memTableWrap = el('div', { class: 'lab-table-wrap', style: 'max-height:165px;' })
-      memBox.appendChild(memTableWrap)
-
-      const outBox = el('div', { class: 'lab-box' })
-      outBox.appendChild(el('div', { class: 'lab-box-head' }, [el('span', { class: 'lab-box-title', text: 'ecall Output & CPI' })]))
-      const outPre = el('pre', { class: 'lab-output-pre', style: 'min-height:90px;' })
-      const cpiRow = el('div', { class: 'lab-toolbar' })
-      outBox.append(cpiRow, outPre)
-      memOutGrid.append(memBox, outBox)
-
-      right.append(pipeBox, regBox, memOutGrid)
-      grid.append(left, right)
-      bodyEl.appendChild(grid)
-
-      const drawStep = (idx: number) => {
-        if (rvRes.snapshots.length === 0) return
-        rvStep = Math.max(0, Math.min(idx, rvRes.snapshots.length - 1))
-        const snap = rvRes.snapshots[rvStep]
-        ctx.timeline.update({
-          total: rvRes.snapshots.length,
-          current: rvStep,
-          label: `PC=0x${snap.pc.toString(16).padStart(2, '0')} · ${snap.instText}`,
-        })
-
-        // Instruction table with active PC highlight
-        const itbl = el('table', { class: 'lab-table' })
-        itbl.innerHTML = '<thead><tr><th>Addr</th><th>Instruction</th></tr></thead>'
-        const itb = el('tbody')
-        for (const inst of rvRes.instructions) {
-          const tr = document.createElement('tr')
-          if (inst.addr === snap.executedPc) tr.className = 'active-row'
-          tr.innerHTML = `<td>0x${inst.addr.toString(16).padStart(2, '0')}</td><td>${escHtml(inst.raw)}</td>`
-          itb.appendChild(tr)
-        }
-        itbl.appendChild(itb)
-        instListWrap.innerHTML = ''
-        instListWrap.appendChild(itbl)
-
-        // 5-Stage Pipeline
-        const hClass =
-          snap.hazard.kind === 'none'
-            ? 'ok'
-            : snap.hazard.kind === 'raw-forward'
-              ? 'pri'
-              : 'warn'
-        pipeHead.innerHTML = `<span class="lab-box-title">5-Stage Pipeline</span><span class="lab-tag ${hClass}">${escHtml(snap.hazard.desc)}</span>`
-
-        pipeStrip.innerHTML = ''
-        const stages: (keyof typeof snap.pipeline)[] = ['IF', 'ID', 'EX', 'MEM', 'WB']
-        for (const st of stages) {
-          const text = snap.pipeline[st]
-          const isBubble = text === 'BUBBLE' || text === 'FLUSH'
-          const card = el('div', {
-            style: `padding:8px;border-radius:10px;border:1px solid ${
-              isBubble
-                ? 'var(--md-sys-color-error)'
-                : st === 'EX'
-                  ? 'var(--md-sys-color-primary)'
-                  : 'var(--md-sys-color-outline-variant)'
-            };background:${
-              isBubble
-                ? 'var(--md-sys-color-error-container)'
-                : st === 'EX'
-                  ? 'var(--md-sys-color-primary-container)'
-                  : 'var(--md-sys-color-surface-container)'
-            };`,
-          })
-          card.innerHTML = `<div class="lab-kv-label" style="font-weight:700;">${st}</div><div class="mdr-mono" style="font-size:11px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escHtml(text)}">${escHtml(text)}</div>`
-          pipeStrip.appendChild(card)
-        }
-
-        // 32 Registers
-        regGrid.innerHTML = ''
-        for (let i = 0; i < 32; i++) {
-          const r = el('div', { class: `lab-reg${snap.changedReg === i ? ' changed' : ''}` })
-          r.innerHTML = `<span class="lab-reg-name">x${i}/${ABI_NAMES[i]}</span><span>${snap.regs[i]}</span>`
-          regGrid.appendChild(r)
-        }
-
-        // Memory hex dump
-        const mtbl = el('table', { class: 'lab-table' })
-        mtbl.innerHTML = '<thead><tr><th>Addr</th><th>Hex</th><th>Dec</th><th>Tag</th></tr></thead>'
-        const mtb = el('tbody')
-        if (snap.memSnapshot.length === 0) {
-          mtb.innerHTML = '<tr><td colspan="4" class="mdr-muted">No memory writes yet</td></tr>'
-        } else {
-          for (const m of snap.memSnapshot) {
-            const tr = document.createElement('tr')
-            if (m.changed) tr.className = 'active-row'
-            const tag = m.addr === snap.sp ? '← sp' : m.addr >= 0x380 ? 'stack' : 'data'
-            tr.innerHTML = `<td>0x${m.addr.toString(16).padStart(3, '0')}</td><td>0x${(m.value >>> 0).toString(16).padStart(8, '0')}</td><td>${m.value}</td><td>${tag}</td>`
-            mtb.appendChild(tr)
+      const showPipeline = (now: RvCycle, cycle: number) => {
+        const cells = RV_STAGES.map((stage) => {
+          const holds = now.stages[stage]
+          const remarks = now.forwards.filter((f) => f.from === stage).map((f) => L(`${ABI_NAMES[f.reg]} 转给 ${f.to}`, `${ABI_NAMES[f.reg]} goes to ${f.to}`))
+          let state = holds === 'bubble' ? 'is-bubble' : holds ? '' : 'is-empty'
+          if (stage === 'ID' && now.waitsFor) {
+            state = 'is-stuck'
+            remarks.push(L(`等 ${ABI_NAMES[now.waitsFor]}`, `Waits for ${ABI_NAMES[now.waitsFor]}`))
           }
-        }
-        mtbl.appendChild(mtb)
-        memTableWrap.innerHTML = ''
-        memTableWrap.appendChild(mtbl)
-
-        // CPI + stdout
-        const cpi = snap.step > 0 ? (snap.cycle / snap.step).toFixed(2) : '—'
-        cpiRow.innerHTML = `
-          <span class="lab-tag pri">Cycles: ${snap.cycle}</span>
-          <span class="lab-tag ${snap.stalls > 0 ? 'warn' : 'ok'}">Stalls: ${snap.stalls}</span>
-          <span class="lab-tag">CPI: ${cpi}</span>
-        `
-        outPre.textContent = snap.stdout || '(no ecall stdout yet)'
+          if (stage === 'IF' && now.drops) {
+            state = 'is-stuck'
+            remarks.push(L('作废', 'Dropped'))
+          }
+          if (stage === 'WB' && now.changedReg > 0) {
+            state = 'is-writing'
+            remarks.push(L(`写入 ${ABI_NAMES[now.changedReg]}`, `Writes ${ABI_NAMES[now.changedReg]}`))
+          }
+          return el('div', { class: `lab-arch-stage ${state}` }, [
+            el('div', {}, [el('b', { text: stage }), ` ${STAGE_NAMES[stage]}`]),
+            el('code', { text: holds === 'bubble' ? L('气泡', 'Bubble') : (holds?.raw ?? '') }),
+            el('small', { text: remarks.join(L('，', ', ')) }),
+          ])
+        })
+        const events: string[] = []
+        if (now.waitsFor) events.push(L(`ID 要用的 ${ABI_NAMES[now.waitsFor]} 还没有算好，停一个周期`, `ID needs ${ABI_NAMES[now.waitsFor]}, which is not ready: a cycle is lost`))
+        if (now.drops) events.push(L('跳转成立，IF 取错了指令，损失一个周期', 'The jump is taken, so IF has the wrong instruction: a cycle is lost'))
+        if (!events.length && now.forwards.length) events.push(L('结果还没写回寄存器，先转给要用它的指令', 'A result goes to the instruction that needs it before it is written back'))
+        pipeline.replaceChildren(
+          el('div', { class: 'lab-arch-stages' }, cells),
+          status(events.join(L('；', '; ')) || L('没有冲突', 'No hazard'), now.waitsFor || now.drops ? 'warn' : undefined),
+          facts([
+            { name: L('周期', 'Cycles'), value: String(cycle) },
+            { name: L('完成的指令', 'Finished instructions'), value: String(now.finished) },
+            { name: L('损失的周期', 'Lost cycles'), value: String(now.lost), tone: now.lost ? 'bad' : undefined },
+            { name: 'CPI', value: now.finished ? (cycle / now.finished).toFixed(2) : '–' },
+          ]),
+        )
       }
 
-      ctx.timeline.bind({
-        total: Math.max(1, rvRes.snapshots.length),
-        current: rvStep,
-        onSeek: drawStep,
-        onReset: () => drawStep(0),
-      })
-      drawStep(rvStep)
+      const draw = (index: number) => {
+        rvCycle = Math.max(0, Math.min(index, rvRes.cycles.length - 1))
+        // Nothing runs if the code has a mistake or no instructions.
+        const now: RvCycle = rvRes.cycles[rvCycle] ?? {
+          stages: { IF: null, ID: null, EX: null, MEM: null, WB: null },
+          waitsFor: 0, forwards: [], drops: false, finished: 0, lost: 0, regs: rvRes.finalRegs, changedReg: -1, memory: [], stdout: '',
+        }
+        const cycle = rvRes.cycles.length ? rvCycle + 1 : 0
+        ctx.timeline.update({ total: rvRes.cycles.length, current: rvCycle, label: L(`第 ${cycle} 个周期`, `Cycle ${cycle}`) })
+        showPipeline(now, cycle)
+
+        const newest = RV_STAGES.map((stage) => now.stages[stage]).find((holds) => holds && holds !== 'bubble')
+        const problem = rvRes.error
+          ? status(rvRes.error, 'bad')
+          : rvRes.endless
+            ? status(L(`运行了 ${rvRes.snapshots.length - 1} 条指令还没有结束，后面的不再运行`, `Stopped after ${rvRes.snapshots.length - 1} instructions, as the program did not end`), 'warn')
+            : null
+        program.replaceChildren(
+          code,
+          ...(problem ? [problem] : []),
+          table(
+            [L('地址', 'Address'), L('指令', 'Instruction'), L('在哪一级', 'Stage')],
+            rvRes.instructions.map((inst) => [
+              `0x${inst.addr.toString(16).padStart(2, '0')}`,
+              inst.raw,
+              RV_STAGES.filter((stage) => now.stages[stage] === inst).join(' '),
+            ]),
+            { active: rvRes.instructions.findIndex((inst) => inst === newest), fill: true },
+          ),
+        )
+
+        registers.replaceChildren(
+          ...ABI_NAMES.map((name, i) =>
+            el('div', { class: now.changedReg === i ? 'is-changed' : undefined, title: `x${i} = ${now.regs[i]} = 0x${(now.regs[i] >>> 0).toString(16)}` }, [
+              el('small', { text: name }),
+              String(now.regs[i]).replace('-', '−'),
+            ]),
+          ),
+        )
+
+        memory.replaceChildren(
+          heading(L('内存', 'Memory')),
+          now.memory.length
+            ? table(
+                [L('地址', 'Address'), L('数值', 'Value'), L('十六进制', 'Hexadecimal'), ''],
+                now.memory.map((word) => [
+                  `0x${word.addr.toString(16).padStart(3, '0')}`,
+                  String(word.value).replace('-', '−'),
+                  `0x${(word.value >>> 0).toString(16).padStart(8, '0')}`,
+                  word.addr === now.regs[2] ? L('栈顶 sp', 'sp') : word.addr >= 0x380 ? L('栈', 'Stack') : L('数据', 'Data'),
+                ]),
+                { active: now.memory.findIndex((word) => word.changed), fill: true },
+              )
+            : el('div', { class: 'lab-scroll is-filling' }, [note(L('没有用到', 'Not used'))]),
+        )
+        output.replaceChildren(
+          heading(L('输出', 'Output')),
+          now.stdout ? el('pre', { class: 'lab-output-pre', text: now.stdout }) : note(L('没有输出', 'No output')),
+        )
+      }
+
+      const run = (next: string, index = 0) => {
+        rvCode = next
+        code.value = next
+        rvRes = runRv32i(rvCode, { forwarding: rvForwarding })
+        ctx.timeline.bind({ total: rvRes.cycles.length, current: index, onSeek: draw })
+        draw(index)
+      }
+
+      body.replaceChildren(
+        form(
+          examples(Object.values(RV_PRESETS).map((preset) => [preset.label, () => run(preset.code)] as const)),
+          gap(),
+          toggle(L('转发', 'Forwarding'), rvForwarding, (on) => {
+            rvForwarding = on
+            run(code.value, rvCycle)
+          }),
+          button(L('运行代码', 'Run the code'), () => run(code.value), 'filled'),
+        ),
+        split(
+          program,
+          el('div', { class: 'lab-arch-column' }, [pipeline, panel(heading(L('寄存器', 'Registers')), registers), split(memory, output)]),
+          'right',
+        ),
+      )
+      run(rvCode, rvCycle)
     }
 
-    // ── 2. Set-Associative CPU Cache Simulator ────────────────────────────
+    // ── 2. CPU cache ──────────────────────────────────────────────────────
     const renderCache = () => {
-      ctx.timeline.setWhatIf(null)
-      bodyEl.innerHTML = ''
+      const list = el('input', { class: 'mdr-input lab-input-sm mdr-mono', value: cacheTrace, spellcheck: 'false' })
+      const accesses = panel()
+      const cache = panel()
 
-      const box = el('div', { class: 'lab-box' })
-      const bar = el('div', { class: 'lab-toolbar' })
-      for (const w of [1, 2, 4]) {
-        const chip = el('button', {
-          class: `mdr-chip${cacheWays === w ? ' selected' : ''}`,
-          text: w === 1 ? 'Direct (1-way)' : `${w}-way LRU`,
-        })
-        chip.addEventListener('click', () => {
-          cacheWays = w
-          renderCache()
-        })
-        bar.appendChild(chip)
-      }
+      const use = (next: string) => {
+        list.value = next
+        const addrs = parseAddresses(next)
+        if (typeof addrs === 'string' || !addrs.length) {
+          const problem = typeof addrs === 'string' ? L(`${addrs} 不是 0 到 0xFFFF 的地址`, `${addrs} is no address from 0 to 0xFFFF`) : L('还没有地址', 'There are no addresses')
+          ctx.timeline.clear()
+          accesses.replaceChildren(status(problem, 'bad'))
+          cache.replaceChildren()
+          return
+        }
+        cacheTrace = next
+        const sim = simulateCache(addrs, cacheWays, CACHE_LINES, CACHE_BLOCK)
+        const outcome = (step: CacheStep) => (step.hit ? L('命中', 'Hit') : step.evicted ? L('缺失，替换', 'Miss, evicts') : L('缺失', 'Miss'))
 
-      const traceInp = el('input', { class: 'mdr-input lab-input-sm mdr-mono', value: cacheTrace, style: 'flex:1;min-width:240px;' })
-      const applyBtn = el('button', { class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Simulate' })
-      applyBtn.addEventListener('click', () => {
-        cacheTrace = traceInp.value
-        renderCache()
-      })
-      const thrashBtn = el('button', { class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Conflict Thrash' })
-      thrashBtn.addEventListener('click', () => {
-        cacheTrace = '0x0000, 0x0020, 0x0000, 0x0020, 0x0040, 0x0000, 0x0020, 0x0040'
-        renderCache()
-      })
-      bar.append(traceInp, applyBtn, thrashBtn)
+        const draw = (index: number) => {
+          const step = sim.steps[index]
+          ctx.timeline.update({ current: index, label: `${hex(step.addr, 4)} ${outcome(step)}` })
+          accesses.replaceChildren(
+            table(
+              ['', L('地址', 'Address'), L('标记', 'Tag'), L('组', 'Set'), L('结果', 'Result')],
+              sim.steps.map((s, i) => [
+                String(i + 1),
+                hex(s.addr, 4),
+                hex(s.tag, 1),
+                String(s.setIdx),
+                i <= index ? status(outcome(s), s.hit ? 'good' : 'bad') : '',
+              ]),
+              { active: index, fill: true },
+            ),
+          )
 
-      const addrs = cacheTrace
-        .split(/[\s,]+/)
-        .map((t) => Number(t))
-        .filter((n) => Number.isFinite(n) && n >= 0)
-      const sim = simulateCache(addrs.length ? addrs : [0], cacheWays, cacheLines, cacheBlock)
-
-      const view = el('div', { style: 'display:flex;flex-direction:column;gap:10px;' })
-      box.append(bar, view)
-      bodyEl.appendChild(box)
-
-      const draw = (idx: number) => {
-        const i = Math.max(0, Math.min(idx, sim.steps.length - 1))
-        const st = sim.steps[i]
-        ctx.timeline.update({ total: sim.steps.length, current: i, label: st.note })
-
-        const rate = (((st.hits) / Math.max(1, st.hits + st.misses)) * 100).toFixed(1)
-        const bin = st.addr.toString(2).padStart(16, '0')
-        const tagBin = bin.slice(0, sim.tagBits)
-        const idxBin = bin.slice(sim.tagBits, sim.tagBits + sim.indexBits)
-        const offBin = bin.slice(sim.tagBits + sim.indexBits)
-
-        view.innerHTML = ''
-        view.appendChild(
-          el('div', { class: 'lab-kv-grid' }, [
-            el('div', { class: 'lab-kv' }, [el('span', { class: 'lab-kv-label', text: 'Address Split (Tag|Idx|Off)' }), el('span', { class: 'lab-kv-val', html: `<span style="color:var(--md-sys-color-error)">${tagBin}</span>|<span style="color:var(--md-sys-color-primary)">${idxBin || '—'}</span>|<span style="color:var(--md-sys-color-tertiary)">${offBin}</span>` })]),
-            el('div', { class: 'lab-kv' }, [el('span', { class: 'lab-kv-label', text: 'Outcome' }), el('span', { class: 'lab-kv-val', style: `color:var(--md-sys-color-${st.hit ? 'success' : 'error'});`, text: st.hit ? 'CACHE HIT' : st.evicted ? 'MISS · LRU EVICT' : 'MISS · COLD' })]),
-            el('div', { class: 'lab-kv' }, [el('span', { class: 'lab-kv-label', text: 'Hits / Misses' }), el('span', { class: 'lab-kv-val', text: `${st.hits} / ${st.misses}` })]),
-            el('div', { class: 'lab-kv' }, [el('span', { class: 'lab-kv-label', text: 'Hit Rate' }), el('span', { class: 'lab-kv-val', text: `${rate}%` })]),
-          ]),
-        )
-
-        const tblWrap = el('div', { class: 'lab-table-wrap' })
-        const tbl = el('table', { class: 'lab-table' })
-        let h = '<thead><tr><th>Set</th>'
-        for (let w = 0; w < cacheWays; w++) h += `<th>Way ${w} (V · Tag · LRU)</th>`
-        h += '</tr></thead><tbody>'
-        st.sets.forEach((set, sIdx) => {
-          h += `<tr><th>Set ${sIdx}</th>`
-          set.forEach((line, wIdx) => {
-            const active = sIdx === st.setIdx && wIdx === st.wayUsed
-            const bg = active
-              ? st.hit
-                ? 'var(--md-sys-color-success-container)'
-                : 'var(--md-sys-color-error-container)'
-              : 'transparent'
-            h += `<td style="background:${bg};">${line.valid ? `V=1 · tag=0x${line.tag.toString(16)} · t=${line.lruStamp}` : '<span class="mdr-muted">empty</span>'}</td>`
+          const bits = step.addr.toString(2).padStart(16, '0')
+          const split = sim.tagBits + sim.indexBits
+          const grid = el('div', { class: `lab-arch-cache ways-${cacheWays}`, style: `--ways:${cacheWays}` })
+          grid.append(el('span'), ...Array.from({ length: cacheWays }, (_, way) => el('span', { text: L(`第 ${way} 路`, `Way ${way}`) })))
+          step.sets.forEach((set, s) => {
+            grid.append(el('span', { text: L(`第 ${s} 组`, `Set ${s}`) }))
+            set.forEach((line, way) => {
+              const used = s === step.setIdx && way === step.wayUsed
+              grid.append(
+                el('div', { class: `${line.valid ? '' : 'is-empty'}${used ? (step.hit ? ' is-hit' : ' is-miss') : ''}` }, [
+                  el('b', { text: line.valid ? L(`标记 ${hex(line.tag, 1)}`, `Tag ${hex(line.tag, 1)}`) : L('空', 'Empty') }),
+                  line.valid ? el('small', { text: L(`上次用：第 ${line.lruStamp + 1} 次访问`, `Last used: access ${line.lruStamp + 1}`) }) : null,
+                ]),
+              )
+            })
           })
-          h += '</tr>'
-        })
-        h += '</tbody>'
-        tbl.innerHTML = h
-        tblWrap.appendChild(tbl)
-        view.appendChild(tblWrap)
-      }
+          cache.replaceChildren(
+            facts([
+              { name: L(`标记 · ${sim.tagBits} 位`, `Tag · ${sim.tagBits} bits`), mark: 'is-mant', value: bits.slice(0, sim.tagBits) },
+              { name: L(`组号 · ${sim.indexBits} 位`, `Set · ${sim.indexBits} bits`), mark: 'is-exp', value: bits.slice(sim.tagBits, split) },
+              { name: L(`块内偏移 · ${sim.offsetBits} 位`, `Offset · ${sim.offsetBits} bits`), mark: 'lab-arch-offset', value: bits.slice(split) },
+              {
+                name: L('命中率', 'Hit rate'),
+                value: `${((step.hits / (index + 1)) * 100).toFixed(1)}%`,
+                note: L(`命中 ${step.hits} 次，缺失 ${step.misses} 次`, `${step.hits} hits, ${step.misses} misses`),
+              },
+            ]),
+            grid,
+          )
+        }
 
-      ctx.timeline.bind({ total: sim.steps.length, current: sim.steps.length - 1, onSeek: draw })
-      draw(sim.steps.length - 1)
+        ctx.timeline.bind({ total: sim.steps.length, current: sim.steps.length - 1, onSeek: draw })
+        draw(sim.steps.length - 1)
+      }
+      list.addEventListener('change', () => use(list.value))
+
+      body.replaceChildren(
+        form(
+          el('label', { class: 'lab-field is-wide' }, [el('span', { class: 'lab-field-name', text: L('依次访问', 'Access in turn') }), list]),
+          examples([
+            [L('混合访问', 'Mixed'), () => use(MIXED_TRACE)],
+            [L('反复冲突', 'Conflicts'), () => use('0x0000, 0x0020, 0x0000, 0x0020, 0x0040, 0x0000, 0x0020, 0x0040')],
+            [L('连续的地址', 'One after the other'), () => use(Array.from({ length: 12 }, (_, i) => hex(i, 4)).join(', '))],
+          ]),
+          choice(
+            L('相联度', 'Associativity'),
+            [['1', L('直接映射', 'Direct mapped')], ['2', L('2 路组相联', '2-way')], ['4', L('4 路组相联', '4-way')]],
+            String(cacheWays) as '1' | '2' | '4',
+            (ways) => {
+              cacheWays = Number(ways)
+              use(list.value)
+            },
+          ),
+        ),
+        split(accesses, cache, 'right'),
+      )
+      use(cacheTrace)
     }
 
-    // ── 3. Multi-Level Page Table + TLB ───────────────────────────────────
+    // ── 3. Page tables & TLB ──────────────────────────────────────────────
+    const translate = (va: number): Translation => {
+      const vpn = va >>> 12
+      const secondTable = pageTableL1.get(vpn >>> 10)
+      const page = secondTable?.get(vpn & 0x3ff)
+      const before = tlb
+      const hit = before.find((entry) => entry.vpn === vpn)
+      if (!hit && page) tlb = [{ vpn, ppn: page.ppn }, ...before].slice(0, TLB_SIZE)
+      return { va, hit, secondTable, page, before, after: tlb }
+    }
+
     const renderVm = () => {
-      bodyEl.innerHTML = ''
-      const whatIf = el('div', { class: 'lab-toolbar' })
-      const flushBtn = el('button', { class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Flush TLB' })
-      flushBtn.addEventListener('click', () => {
-        tlbEntries = []
-        renderVm()
-      })
-      whatIf.appendChild(flushBtn)
-      ctx.timeline.setWhatIf(whatIf)
+      const address = el('input', { class: 'mdr-input lab-input-sm mdr-mono', size: 12, spellcheck: 'false' })
+      const fields = panel()
+      const buffer = panel()
+      const first = panel()
+      const second = panel()
 
-      const box = el('div', { class: 'lab-box' })
-      const bar = el('div', { class: 'lab-toolbar' })
-      const inp = el('input', { class: 'mdr-input lab-input-sm mdr-mono', value: vmVaHex, style: 'width:150px;' })
-      const goBtn = el('button', { class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Translate' })
-      goBtn.addEventListener('click', () => {
-        vmVaHex = inp.value.trim()
-        renderVm()
-      })
-      bar.append(el('span', { class: 'lab-field-label', text: '32-bit VA:' }), inp, goBtn)
+      const show = ({ va, hit, secondTable, page, before, after }: Translation, start?: number) => {
+        address.value = hex(va, 8)
+        const vpn = va >>> 12
+        const index1 = vpn >>> 10
+        const index2 = vpn & 0x3ff
+        const offset = va & 0xfff
+        // Only the tables that are asked have a step.
+        const steps = [
+          { at: 'split', label: L('拆开虚拟地址', 'Split the virtual address') },
+          { at: 'tlb', label: hit ? L('TLB 命中', 'The TLB has it') : L('TLB 里没有，去查页表', 'Not in the TLB, so look in the tables') },
+          ...(hit ? [] : [{ at: 'first', label: secondTable ? L('查一级页表', 'Look in the first table') : L('一级页表里是空的：缺页', 'Empty in the first table: page fault') }]),
+          ...(hit || !secondTable ? [] : [{ at: 'second', label: page ? L('查二级页表，装入 TLB', 'Look in the second table, and fill the TLB') : L('二级页表里是空的：缺页', 'Empty in the second table: page fault') }]),
+          ...(page ? [{ at: 'join', label: L('拼出物理地址', 'Make the physical address') }] : []),
+        ]
+        const none = L('空', 'Empty')
 
-      for (const [lbl, hex] of [
-        ['Code (TLB Hit)', '0x00401234'],
-        ['Code (PT Walk)', '0x004021A8'],
-        ['Stack', '0xFFFFF804'],
-        ['Page Fault', '0x01234560'],
-      ]) {
-        const c = el('button', { class: 'mdr-chip', style: 'height:26px;font-size:11.5px;', text: lbl })
-        c.addEventListener('click', () => {
-          vmVaHex = hex
-          renderVm()
-        })
-        bar.appendChild(c)
-      }
+        const draw = (index: number) => {
+          const at = steps[index].at
+          const done = (step: string) => steps.findIndex((s) => s.at === step) <= index && steps.some((s) => s.at === step)
+          ctx.timeline.update({ current: index, label: steps[index].label })
+          for (const [node, step] of [[fields, 'split'], [buffer, 'tlb'], [first, 'first'], [second, 'second']] as const) {
+            node.classList.toggle('lab-arch-now', at === step || (step === 'split' && at === 'join'))
+          }
 
-      const va = (Number(vmVaHex) >>> 0) || 0
-      const vpn1 = (va >>> 22) & 0x3ff
-      const vpn0 = (va >>> 12) & 0x3ff
-      const offset = va & 0xfff
-      const fullVpn = (va >>> 12) & 0xfffff
+          const bits = va.toString(2).padStart(32, '0')
+          const fault = !page && index === steps.length - 1
+          fields.replaceChildren(
+            facts([
+              { name: L('一级页号 · 10 位', 'First index · 10 bits'), mark: 'is-exp', value: bits.slice(0, 10), note: hex(index1, 3) },
+              { name: L('二级页号 · 10 位', 'Second index · 10 bits'), mark: 'is-mant', value: bits.slice(10, 20), note: hex(index2, 3) },
+              { name: L('页内偏移 · 12 位', 'Offset · 12 bits'), mark: 'lab-arch-offset', value: bits.slice(20), note: hex(offset, 3) },
+              { name: L('物理页号', 'Physical page'), value: page && (hit ? done('tlb') : done('second')) ? hex(page.ppn, 5) : '–' },
+              { name: L('权限', 'Permissions'), value: page && (hit ? done('tlb') : done('second')) ? page.perms : '–' },
+            ]),
+            el('div', { class: 'lab-result' }, [
+              L('物理地址  =  ', 'Physical address  =  '),
+              at === 'join' && page
+                ? el('strong', { text: `${hex(page.ppn, 5)} × 4096 + ${hex(offset, 3)}  =  ${hex((page.ppn << 12) | offset, 8)}` })
+                : fault
+                  ? status(L('没有，缺页：这个地址没有对应的内存', 'none. Page fault: this address has no memory'), 'bad')
+                  : '?',
+            ]),
+          )
 
-      const tlbHit = tlbEntries.find((e) => e.vpn === fullVpn)
-      const l2Map = pageTableL1.get(vpn1)
-      const pte = l2Map?.get(vpn0)
-      if (!tlbHit && pte) {
-        tlbEntries = [{ vpn: fullVpn, ppn: pte.ppn, age: Date.now() }, ...tlbEntries].slice(0, 4)
-      }
+          const entries = done('second') ? after : before
+          const looked = done('tlb')
+          buffer.replaceChildren(
+            heading('TLB'),
+            status(!looked ? L('还没有查', 'Not asked yet') : hit ? L('命中，不用查页表', 'Hit: no need for the tables') : done('second') && page ? L('缺失，查到后装入', 'Miss, filled after the look-up') : L('缺失', 'Miss'), !looked ? undefined : hit ? 'good' : 'bad'),
+            entries.length
+              ? table(
+                  [L('虚拟页号', 'Virtual page'), L('物理页号', 'Physical page')],
+                  entries.map((entry) => [hex(entry.vpn, 5), hex(entry.ppn, 5)]),
+                  { active: looked ? entries.findIndex((entry) => entry.vpn === vpn) : -1 },
+                )
+              : note(L('空', 'Empty')),
+          )
 
-      const steps: { stage: number; note: string }[] = [
-        { stage: 0, note: `Split VA 0x${va.toString(16).padStart(8, '0')} → VPN1=${vpn1} | VPN0=${vpn0} | Off=0x${offset.toString(16).padStart(3, '0')}` },
-        { stage: 1, note: tlbHit ? `TLB HIT! VPN 0x${fullVpn.toString(16)} → PPN 0x${tlbHit.ppn.toString(16)}` : `TLB MISS → Start 2-Level Page Walk` },
-      ]
-      if (!tlbHit) {
-        steps.push({ stage: 2, note: l2Map ? `L1 Dir[${vpn1}] → L2 Page Table valid` : `L1 Dir[${vpn1}] empty → PAGE FAULT` })
-        if (l2Map) {
-          steps.push({ stage: 3, note: pte ? `L2 PTE[${vpn0}] → PPN 0x${pte.ppn.toString(16)} (${pte.perms}), refill TLB` : `L2 PTE[${vpn0}] invalid → PAGE FAULT` })
+          /** The entries of a table that are in use, and the one that is looked for. */
+          const rowsOf = <T>(entries: Map<number, T>, wanted: number) =>
+            [...new Set([...entries.keys(), wanted])].sort((a, b) => a - b).map((entry) => [entry, entries.get(entry)] as const)
+
+          const firstRows = rowsOf(pageTableL1, index1)
+          first.replaceChildren(
+            heading(L('一级页表', 'First table')),
+            status(hit ? L('不用查', 'Not needed') : !done('first') ? L('还没有查', 'Not asked yet') : secondTable ? L('找到二级页表', 'Has a second table') : L('空的，缺页', 'Empty: page fault'), !done('first') ? undefined : secondTable ? 'good' : 'bad'),
+            table(
+              [L('第几项', 'Entry'), L('指向', 'Leads to')],
+              firstRows.map(([entry, target]) => [hex(entry, 3), target ? L(`二级页表 ${hex(entry, 3)}`, `Second table ${hex(entry, 3)}`) : none]),
+              { active: done('first') ? firstRows.findIndex(([entry]) => entry === index1) : -1 },
+            ),
+          )
+
+          const secondRows = secondTable && done('first') ? rowsOf(secondTable, index2) : []
+          second.replaceChildren(
+            heading(secondRows.length ? L(`二级页表 ${hex(index1, 3)}`, `Second table ${hex(index1, 3)}`) : L('二级页表', 'Second table')),
+            status(
+              hit ? L('不用查', 'Not needed') : !secondTable && done('first') ? L('没有', 'None') : !done('second') ? L('还没有查', 'Not asked yet') : page ? L('找到物理页', 'Has the physical page') : L('空的，缺页', 'Empty: page fault'),
+              !done('second') ? undefined : page ? 'good' : 'bad',
+            ),
+            ...(secondRows.length
+              ? [
+                  table(
+                    [L('第几项', 'Entry'), L('物理页号', 'Physical page'), L('权限', 'Permissions')],
+                    secondRows.map(([entry, target]) => [hex(entry, 3), target ? hex(target.ppn, 5) : none, target?.perms ?? '']),
+                    { active: done('second') ? secondRows.findIndex(([entry]) => entry === index2) : -1 },
+                  ),
+                ]
+              : []),
+          )
         }
+
+        const from = start ?? steps.length - 1
+        ctx.timeline.bind({ total: steps.length, current: from, onSeek: draw })
+        draw(from)
       }
-      const finalPpn = tlbHit?.ppn ?? pte?.ppn
-      if (finalPpn !== undefined) {
-        const pa = ((finalPpn << 12) | offset) >>> 0
-        steps.push({ stage: 4, note: `PA = (0x${finalPpn.toString(16)} << 12) | 0x${offset.toString(16)} = 0x${pa.toString(16).toUpperCase().padStart(8, '0')}` })
+
+      const run = (text: string, start?: number) => {
+        const wrong = !/^(0x[0-9a-f]+|\d+)$/i.test(text) || Number(text) > 0xffffffff
+        if (wrong) {
+          ctx.timeline.clear()
+          for (const node of [fields, buffer, first, second]) node.classList.remove('lab-arch-now')
+          for (const node of [buffer, first, second]) node.replaceChildren()
+          fields.replaceChildren(status(L('请输入 32 位的地址，比如 0x00401234', 'Enter an address of 32 bits, such as 0x00401234'), 'bad'))
+          return
+        }
+        translation = translate(Number(text))
+        show(translation, start)
+      }
+      address.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') run(address.value.trim())
+      })
+
+      body.replaceChildren(
+        form(
+          field(L('虚拟地址', 'Virtual address'), address),
+          examples(
+            ([
+              [L('代码', 'Code'), '0x00401234'],
+              [L('代码的下一页', 'Next page of the code'), CODE_PAGE_2],
+              [L('数据', 'Data'), '0x10005010'],
+              [L('栈', 'Stack'), '0xFFFFF804'],
+              [L('没有映射的地址', 'Not mapped'), '0x01234560'],
+            ] as const).map(([name, va]) => [`${name} ${va}`, () => run(va)] as const),
+          ),
+          gap(),
+          button(L('清空 TLB', 'Flush the TLB'), () => {
+            tlb = []
+            // The next step is to look into the empty TLB.
+            run(translation ? hex(translation.va, 8) : CODE_PAGE_2, 1)
+          }),
+          button(L('翻译', 'Translate'), () => run(address.value.trim()), 'filled'),
+        ),
+        fields,
+        el('div', { class: 'lab-arch-tables' }, [buffer, first, second]),
+      )
+      // Not translated anew when the tab is opened again: it would be in the TLB by then.
+      if (translation) show(translation)
+      else run(CODE_PAGE_2)
+    }
+
+    // ── 4. Scheduling & deadlock ──────────────────────────────────────────
+    const renderOs = () => {
+      let sim = runScheduler(procs, osAlgo, osQuantum)
+      let end = 1
+      let now = 0
+
+      const chart = picture(L('每个进程什么时候运行、什么时候等待', 'When each process runs and waits'), 200, (c, w, h) => {
+        const pal = getThemePalette()
+        c.clearRect(0, 0, w, h)
+        const left = 44
+        const right = w - 20
+        const x = (t: number) => left + (t / end) * (right - left)
+        const row = Math.min(64, (h - 48) / procs.length)
+        const top = 14 + Math.max(0, h - 48 - row * procs.length) / 2
+        const bottom = top + row * procs.length
+
+        // Ticks: as many as there is room for.
+        const every = [1, 2, 5, 10].find((step) => (step / end) * (right - left) >= 26) ?? 20
+        c.font = resolveCanvasFont('mono', 12)
+        c.textAlign = 'center'
+        c.textBaseline = 'middle'
+        for (let t = 0; t <= end; t += every) {
+          c.strokeStyle = pal.outlineVariant
+          c.globalAlpha = 0.5
+          c.beginPath()
+          c.moveTo(x(t), top)
+          c.lineTo(x(t), bottom + 4)
+          c.stroke()
+          c.globalAlpha = 1
+          c.fillStyle = pal.onSurfaceVariant
+          c.fillText(String(t), x(t), bottom + 16)
+        }
+
+        procs.forEach((proc, i) => {
+          const y = top + i * row
+          const bar = Math.min(34, row - 8)
+          c.fillStyle = pal.onSurface
+          c.font = resolveCanvasFont('mono', 14, 600)
+          c.fillText(proc.id, left / 2, y + row / 2)
+          const block = (from: number, to: number, height: number) => {
+            c.beginPath()
+            c.roundRect(x(from) + 1, y + (row - height) / 2, Math.max(1, x(to) - x(from) - 2), height, 6)
+            c.fill()
+          }
+          const finish = sim.stats[i].finish
+          c.fillStyle = proc.color
+          if (now > proc.arrival) {
+            c.globalAlpha = 0.25
+            block(proc.arrival, Math.min(finish, now), bar / 3)
+            c.globalAlpha = 1
+          }
+          for (const slice of sim.slices) {
+            if (slice.pid !== proc.id || slice.start >= now) continue
+            const until = Math.min(slice.end, now)
+            c.fillStyle = proc.color
+            block(slice.start, until, bar)
+            if (osAlgo === 'mlfq' && x(until) - x(slice.start) > 24) {
+              c.fillStyle = '#fff'
+              c.font = resolveCanvasFont('mono', 12, 600)
+              c.fillText(`Q${slice.queue}`, (x(slice.start) + x(until)) / 2, y + row / 2)
+            }
+          }
+        })
+      })
+
+      const results = el('div')
+      const drawTime = (time: number) => {
+        now = time
+        const running = sim.slices.find((slice) => slice.start <= now && now < slice.end)
+        const what = now >= end ? L('全部完成', 'all are done') : running ? L(`运行 ${running.pid}`, `${running.pid} runs`) : L('没有进程', 'no process')
+        ctx.timeline.update({ current: now, label: L(`时刻 ${now}：${what}`, `Time ${now}: ${what}`) })
+        chart.draw()
+        const average = (key: 'turnaround' | 'waiting') => (now >= end ? (sim.stats.reduce((sum, stat) => sum + stat[key], 0) / sim.stats.length).toFixed(2) : '–')
+        results.replaceChildren(
+          table(
+            [L('进程', 'Process'), L('到达', 'Arrives'), L('需要', 'Needs'), L('完成', 'Finishes'), L('周转', 'Turnaround'), L('等待', 'Waits')],
+            [
+              ...sim.stats.map((stat, i) => {
+                const done = now >= stat.finish
+                return [
+                  el('span', {}, [el('i', { class: 'lab-mark', style: `background:${procs[i].color}` }), stat.pid]),
+                  String(procs[i].arrival),
+                  String(procs[i].burst),
+                  done ? String(stat.finish) : '–',
+                  done ? String(stat.turnaround) : '–',
+                  done ? String(stat.waiting) : '–',
+                ]
+              }),
+              [L('平均', 'Average'), '', '', '', average('turnaround'), average('waiting')].map((text) => el('b', { text })),
+            ],
+          ),
+        )
       }
 
-      const stageView = el('div', { style: 'display:flex;flex-direction:column;gap:10px;' })
-      box.append(bar, stageView)
-      bodyEl.appendChild(box)
-
-      const draw = (idx: number) => {
-        const s = steps[Math.max(0, Math.min(idx, steps.length - 1))]
-        ctx.timeline.update({ total: steps.length, current: idx, label: s.note })
-        const bin = va.toString(2).padStart(32, '0')
-        const b1 = bin.slice(0, 10)
-        const b0 = bin.slice(10, 20)
-        const bo = bin.slice(20)
-
-        stageView.innerHTML = ''
-        // Bit breakdown bar
-        stageView.appendChild(
-          el('div', { class: 'lab-grid-3' }, [
-            el('div', { class: 'lab-kv', style: s.stage === 0 || s.stage === 2 ? 'outline:2px solid var(--md-sys-color-primary);' : '' }, [
-              el('span', { class: 'lab-kv-label', text: 'VPN[1] (bits 31..22)' }),
-              el('span', { class: 'lab-kv-val', text: `${b1} (0x${vpn1.toString(16)})` }),
-            ]),
-            el('div', { class: 'lab-kv', style: s.stage === 0 || s.stage === 3 ? 'outline:2px solid var(--md-sys-color-tertiary);' : '' }, [
-              el('span', { class: 'lab-kv-label', text: 'VPN[0] (bits 21..12)' }),
-              el('span', { class: 'lab-kv-val', text: `${b0} (0x${vpn0.toString(16)})` }),
-            ]),
-            el('div', { class: 'lab-kv', style: s.stage === 4 ? 'outline:2px solid var(--md-sys-color-success);' : '' }, [
-              el('span', { class: 'lab-kv-label', text: 'Offset (bits 11..0)' }),
-              el('span', { class: 'lab-kv-val', text: `${bo} (0x${offset.toString(16)})` }),
-            ]),
-          ]),
+      const quantumSlot = el('div')
+      const schedule = () => {
+        sim = runScheduler(procs, osAlgo, osQuantum)
+        end = Math.max(...sim.slices.map((slice) => slice.end))
+        ctx.timeline.bind({ total: end + 1, current: end, onSeek: drawTime })
+        drawTime(end)
+      }
+      const offerQuantum = () =>
+        quantumSlot.replaceChildren(
+          ...(osAlgo === 'sjf'
+            ? []
+            : [
+                slider(L('时间片', 'Quantum'), { min: 1, max: 6 }, osQuantum, String, (quantum) => {
+                  osQuantum = quantum
+                  schedule()
+                }),
+              ]),
         )
 
-        // TLB + Result Cards
-        const pa = finalPpn !== undefined ? (((finalPpn << 12) | offset) >>> 0) : null
-        const row2 = el('div', { class: 'lab-grid-2' })
-        const tlbBox = el('div', { class: 'lab-box', style: s.stage === 1 ? 'border-color:var(--md-sys-color-primary);' : '' })
-        tlbBox.innerHTML = `<div class="lab-box-head"><span class="lab-box-title">TLB (4-entry Associative)</span><span class="lab-tag ${tlbHit ? 'ok' : 'warn'}">${tlbHit ? 'HIT' : 'MISS'}</span></div>`
-        const tt = el('table', { class: 'lab-table' })
-        tt.innerHTML = `<thead><tr><th>VPN</th><th>PPN</th></tr></thead><tbody>${
-          tlbEntries.length
-            ? tlbEntries.map((e) => `<tr class="${e.vpn === fullVpn ? 'active-row' : ''}"><td>0x${e.vpn.toString(16).padStart(5, '0')}</td><td>0x${e.ppn.toString(16).padStart(4, '0')}</td></tr>`).join('')
-            : '<tr><td colspan="2" class="mdr-muted">TLB Empty</td></tr>'
-        }</tbody>`
-        tlbBox.appendChild(tt)
-
-        const outCard = el('div', { class: 'lab-box' })
-        outCard.innerHTML = `
-          <div class="lab-box-head"><span class="lab-box-title">Physical Address</span><span class="lab-tag ${pa !== null ? 'ok' : 'err'}">${pa !== null ? 'MAPPED' : 'PAGE FAULT'}</span></div>
-          <div class="lab-kv-grid">
-            <div class="lab-kv"><span class="lab-kv-label">PPN</span><span class="lab-kv-val">${finalPpn !== undefined ? '0x' + finalPpn.toString(16).toUpperCase() : '—'}</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">PA</span><span class="lab-kv-val">${pa !== null ? '0x' + pa.toString(16).toUpperCase().padStart(8, '0') : 'SIGSEGV'}</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">Perms</span><span class="lab-kv-val">${pte?.perms ?? '—'}</span></div>
-          </div>
-        `
-        row2.append(tlbBox, outCard)
-        stageView.appendChild(row2)
-      }
-
-      ctx.timeline.bind({ total: steps.length, current: steps.length - 1, onSeek: draw })
-      draw(steps.length - 1)
-    }
-
-    // ── 4. OS Scheduler + Deadlock / Banker ───────────────────────────────
-    const renderOs = () => {
-      clearSubCleanups()
-      bodyEl.innerHTML = ''
-
-      const whatIf = el('div', { class: 'lab-toolbar' })
-      const qLbl = el('span', { class: 'lab-field-label', text: `Quantum: ${osQuantum}` })
-      const qRange = el('input', { type: 'range', min: 1, max: 6, value: String(osQuantum), style: 'width:90px;' }) as HTMLInputElement
-      whatIf.append(qLbl, qRange)
-      ctx.timeline.setWhatIf(whatIf)
-
-      const schedBox = el('div', { class: 'lab-box' })
-      const sBar = el('div', { class: 'lab-toolbar' })
-      const algoChips: [typeof osAlgo, HTMLButtonElement][] = []
-      for (const [k, lbl] of [['rr', 'Round Robin'], ['mlfq', 'MLFQ (3-Queue)'], ['sjf', 'SJF']] as const) {
-        const chip = el('button', { class: `mdr-chip${osAlgo === k ? ' selected' : ''}`, text: lbl }) as HTMLButtonElement
-        algoChips.push([k, chip])
-        sBar.appendChild(chip)
-      }
-
-      const cw = el('div', { class: 'lab-canvas-wrap', style: 'height:140px;' })
-      const cv = el('canvas', { class: 'lab-canvas' })
-      cw.appendChild(cv)
-
-      const statTbl = el('table', { class: 'lab-table' })
-      schedBox.append(sBar, cw, el('div', { class: 'lab-table-wrap' }, [statTbl]))
-
-      // Deadlock & Banker's Algorithm panel
-      const dlBox = el('div', { class: 'lab-box' })
-      const dlHead = el('div', { class: 'lab-box-head' })
-      const toggleDl = el('button', {
-        class: `mdr-chip${deadlockCycle ? ' selected' : ''}`,
-        text: deadlockCycle ? 'Circular Wait: ACTIVE' : 'Circular Wait: BROKEN',
-      })
-      const dlTag = el('span', {
-        class: `lab-tag ${deadlockCycle ? 'err' : 'ok'}`,
-        text: deadlockCycle ? 'DEADLOCK: P1→R2→P2→R1→P1' : 'SAFE SEQ: P2 → P1 → P3',
-      })
-      dlHead.append(
-        el('span', { class: 'lab-box-title', text: "Deadlock RAG & Banker's Safety" }),
-        el('div', { class: 'lab-toolbar' }, [toggleDl, dlTag]),
-      )
-
-      const ragWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:150px;' })
-      const ragCv = el('canvas', { class: 'lab-canvas' })
-      ragWrap.appendChild(ragCv)
-      dlBox.append(dlHead, ragWrap)
-
-      bodyEl.append(schedBox, dlBox)
-
-      let sim = runScheduler(procs, osAlgo, osQuantum)
-      let totalT = Math.max(1, ...sim.slices.map((s) => s.end))
-      let curGanttStep = totalT
-
-      const drawGantt = (stepIdx: number) => {
-        curGanttStep = Math.max(0, Math.min(totalT, stepIdx))
-        const curT = curGanttStep
-        ctx.timeline.update({ total: totalT + 1, current: curT, label: `${osAlgo.toUpperCase()} t=${curT}/${totalT}` })
-        const w = cw.clientWidth || 720
-        const h = 140
-        const c = setupCanvas(cv, w, h)
+      const graph = picture(L('进程和资源：谁占有，谁在等', 'Processes and resources: who holds, who waits'), 240, (c, w, h) => {
         const pal = getThemePalette()
-        c.fillStyle = pal.surface
-        c.fillRect(0, 0, w, h)
-
-        const padL = 44
-        const padR = 16
-        const pw = w - padL - padR
-
-        for (const sl of sim.slices) {
-          const x1 = padL + (sl.start / totalT) * pw
-          const x2 = padL + (Math.min(sl.end, curT) / totalT) * pw
-          if (x2 <= x1) continue
-          const y = osAlgo === 'mlfq' ? 18 + sl.queue * 34 : 36
-          const bh = osAlgo === 'mlfq' ? 26 : 46
-          c.fillStyle = sl.color
-          c.beginPath()
-          c.roundRect(x1 + 1, y, Math.max(2, x2 - x1 - 2), bh, 6)
-          c.fill()
-          if (x2 - x1 > 18) {
-            c.fillStyle = '#fff'
-            c.font = resolveCanvasFont('mono', 11.5, 700)
-            c.textAlign = 'center'
-            c.textBaseline = 'middle'
-            c.fillText(sl.pid, (x1 + x2) / 2, y + bh / 2)
-          }
-        }
-
-        if (osAlgo === 'mlfq') {
-          c.fillStyle = pal.onSurfaceVariant
-          c.font = resolveCanvasFont('mono', 11, 600)
-          c.textAlign = 'right'
-          for (let q = 0; q < 3; q++) c.fillText(`Q${q}`, padL - 8, 31 + q * 34)
-        }
-        // Axis ticks
-        c.fillStyle = pal.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 10)
+        c.clearRect(0, 0, w, h)
+        const size = Math.max(22, Math.min(32, Math.min(w, h) / 9))
+        const dx = Math.min(w / 2 - size - 16, 180)
+        const dy = Math.min(h / 2 - size - 16, 150)
+        const point = (x: number, y: number) => ({ x: w / 2 + x * dx, y: h / 2 + y * dy })
+        const p1 = point(-1, 0)
+        const p2 = point(1, 0)
+        const r1 = point(0, -1)
+        const r2 = point(0, 1)
         c.textAlign = 'center'
-        for (let t = 0; t <= totalT; t += Math.max(1, Math.floor(totalT / 12))) {
-          c.fillText(String(t), padL + (t / totalT) * pw, h - 10)
-        }
-      }
+        c.textBaseline = 'middle'
 
-      const drawRag = () => {
-        const w = ragWrap.clientWidth || 720
-        const h = 150
-        const c = setupCanvas(ragCv, w, h)
-        const pal = getThemePalette()
-        c.fillStyle = pal.surface
-        c.fillRect(0, 0, w, h)
-
-        const p1 = { x: w * 0.25, y: 75 }
-        const p2 = { x: w * 0.75, y: 75 }
-        const r1 = { x: w * 0.5, y: 32 }
-        const r2 = { x: w * 0.5, y: 118 }
-
-        const arrow = (a: { x: number; y: number }, b: { x: number; y: number }, col: string, lbl: string) => {
-          const ang = Math.atan2(b.y - a.y, b.x - a.x)
-          const sx = a.x + Math.cos(ang) * 24
-          const sy = a.y + Math.sin(ang) * 24
-          const ex = b.x - Math.cos(ang) * 24
-          const ey = b.y - Math.sin(ang) * 24
-          c.strokeStyle = col
-          c.lineWidth = 2.2
-          c.beginPath()
-          c.moveTo(sx, sy)
-          c.lineTo(ex, ey)
-          c.stroke()
-          c.fillStyle = col
-          c.beginPath()
-          c.moveTo(ex, ey)
-          c.lineTo(ex - 9 * Math.cos(ang - 0.35), ey - 9 * Math.sin(ang - 0.35))
-          c.lineTo(ex - 9 * Math.cos(ang + 0.35), ey - 9 * Math.sin(ang + 0.35))
-          c.closePath()
-          c.fill()
-          c.font = resolveCanvasFont('mono', 10.5, 600)
-          c.textAlign = 'center'
-          c.fillText(lbl, (sx + ex) / 2, (sy + ey) / 2 - 7)
-        }
-
-        const cCycle = deadlockCycle ? pal.error : pal.primary
-        arrow(r1, p1, pal.success, 'holds')
-        arrow(r2, p2, pal.success, 'holds')
-        arrow(p1, r2, cCycle, 'waits')
-        if (deadlockCycle) arrow(p2, r1, cCycle, 'waits (cycle!)')
-
-        const drawCircle = (pt: { x: number; y: number }, lbl: string) => {
-          c.beginPath()
-          c.arc(pt.x, pt.y, 20, 0, Math.PI * 2)
-          c.fillStyle = pal.primaryContainer
-          c.fill()
-          c.strokeStyle = pal.primary
-          c.lineWidth = 2
-          c.stroke()
-          c.fillStyle = pal.onPrimaryContainer
-          c.font = resolveCanvasFont('mono', 12, 700)
-          c.textAlign = 'center'
-          c.textBaseline = 'middle'
-          c.fillText(lbl, pt.x, pt.y)
-        }
-        const drawRect = (pt: { x: number; y: number }, lbl: string) => {
-          c.fillStyle = pal.secondaryContainer
-          c.strokeStyle = pal.secondary
+        const arrow = (a: typeof p1, b: typeof p1, color: string, label: string) => {
+          const angle = Math.atan2(b.y - a.y, b.x - a.x)
+          const reach = size + 6
+          const from = { x: a.x + Math.cos(angle) * reach, y: a.y + Math.sin(angle) * reach }
+          const to = { x: b.x - Math.cos(angle) * reach, y: b.y - Math.sin(angle) * reach }
+          c.strokeStyle = color
+          c.fillStyle = color
           c.lineWidth = 2
           c.beginPath()
-          c.roundRect(pt.x - 22, pt.y - 16, 44, 32, 6)
-          c.fill()
+          c.moveTo(from.x, from.y)
+          c.lineTo(to.x - Math.cos(angle) * 6, to.y - Math.sin(angle) * 6)
           c.stroke()
-          c.fillStyle = pal.onSurface
-          c.font = resolveCanvasFont('mono', 12, 700)
-          c.textAlign = 'center'
-          c.textBaseline = 'middle'
-          c.fillText(lbl, pt.x, pt.y)
+          c.beginPath()
+          c.moveTo(to.x, to.y)
+          for (const side of [-0.4, 0.4]) c.lineTo(to.x - 11 * Math.cos(angle + side), to.y - 11 * Math.sin(angle + side))
+          c.fill()
+          c.font = resolveCanvasFont('ui', 13, 600)
+          const x = (from.x + to.x) / 2
+          const y = (from.y + to.y) / 2
+          const width = c.measureText(label).width + 10
+          c.clearRect(x - width / 2, y - 10, width, 20)
+          c.fillText(label, x, y)
         }
-        drawCircle(p1, 'P1')
-        drawCircle(p2, 'P2')
-        drawRect(r1, 'R1')
-        drawRect(r2, 'R2')
+        const waits = deadlockCycle ? pal.error : pal.primary
+        arrow(r1, p1, pal.onSurfaceVariant, L('占有', 'Held'))
+        arrow(r2, p2, pal.onSurfaceVariant, L('占有', 'Held'))
+        arrow(p1, r2, waits, L('等待', 'Waits'))
+        if (deadlockCycle) arrow(p2, r1, waits, L('等待', 'Waits'))
+
+        const node = (at: typeof p1, label: string, round: boolean) => {
+          c.beginPath()
+          if (round) c.arc(at.x, at.y, size, 0, Math.PI * 2)
+          else c.roundRect(at.x - size, at.y - size * 0.8, size * 2, size * 1.6, 6)
+          c.fillStyle = round ? pal.primaryContainer : pal.surfaceHigh
+          c.fill()
+          c.fillStyle = round ? pal.onPrimaryContainer : pal.onSurface
+          c.font = resolveCanvasFont('mono', 15, 600)
+          c.fillText(label, at.x, at.y)
+        }
+        node(p1, 'P1', true)
+        node(p2, 'P2', true)
+        node(r1, 'R1', false)
+        node(r2, 'R2', false)
+      })
+      const verdict = el('div')
+      const judge = () => {
+        verdict.replaceChildren(
+          deadlockCycle
+            ? status(L('死锁：P1 等 P2 手里的 R2，P2 等 P1 手里的 R1，谁也不能继续', 'Deadlock: P1 waits for R2, which P2 holds, and P2 for R1, which P1 holds. Neither can go on'), 'bad')
+            : status(L('没有死锁：P2 能运行完并放出 R2，然后轮到 P1', 'No deadlock: P2 can finish and let go of R2, and then P1 goes on'), 'good'),
+        )
+        graph.draw()
       }
 
-      const updateSched = () => {
-        qLbl.textContent = `Quantum: ${osQuantum}`
-        algoChips.forEach(([k, chip]) => chip.classList.toggle('selected', osAlgo === k))
-        sim = runScheduler(procs, osAlgo, osQuantum)
-        totalT = Math.max(1, ...sim.slices.map((s) => s.end))
-        const avgWait = (sim.stats.reduce((s, x) => s + x.waiting, 0) / sim.stats.length).toFixed(2)
-        const avgTat = (sim.stats.reduce((s, x) => s + x.turnaround, 0) / sim.stats.length).toFixed(2)
-        statTbl.innerHTML = `<thead><tr><th>Process</th><th>Finish</th><th>Turnaround</th><th>Waiting</th></tr></thead><tbody>${sim.stats
-          .map((st) => `<tr><td>${st.pid}</td><td>${st.finish}</td><td>${st.turnaround}</td><td>${st.waiting}</td></tr>`)
-          .join('')}<tr><th>Average</th><td>—</td><td>${avgTat}</td><td>${avgWait}</td></tr></tbody>`
-        curGanttStep = totalT
-        ctx.timeline.bind({ total: totalT + 1, current: totalT, onSeek: drawGantt })
-        drawGantt(curGanttStep)
-      }
-
-      const updateDeadlock = () => {
-        toggleDl.className = `mdr-chip${deadlockCycle ? ' selected' : ''}`
-        toggleDl.textContent = deadlockCycle ? 'Circular Wait: ACTIVE' : 'Circular Wait: BROKEN'
-        dlTag.className = `lab-tag ${deadlockCycle ? 'err' : 'ok'}`
-        dlTag.textContent = deadlockCycle ? 'DEADLOCK: P1→R2→P2→R1→P1' : 'SAFE SEQ: P2 → P1 → P3'
-        drawRag()
-      }
-
-      qRange.addEventListener('input', () => {
-        osQuantum = Number(qRange.value)
-        updateSched()
-      })
-      algoChips.forEach(([k, chip]) => {
-        chip.addEventListener('click', () => {
-          osAlgo = k
-          updateSched()
-        })
-      })
-      toggleDl.addEventListener('click', () => {
-        deadlockCycle = !deadlockCycle
-        updateDeadlock()
-      })
-
-      updateSched()
-      subCleanups.push(
-        observeHiDpiCanvas(cw, () => drawGantt(curGanttStep)),
-        observeHiDpiCanvas(ragWrap, drawRag),
+      body.replaceChildren(
+        split(
+          panel(
+            heading(L('进程调度', 'Scheduling')),
+            form(
+              choice<SchedAlgo>(
+                L('调度算法', 'Scheduler'),
+                [['rr', L('时间片轮转', 'Round robin')], ['mlfq', L('多级反馈队列', 'Multilevel feedback queue')], ['sjf', L('短作业优先', 'Shortest job first')]],
+                osAlgo,
+                (algo) => {
+                  osAlgo = algo
+                  offerQuantum()
+                  schedule()
+                },
+              ),
+              quantumSlot,
+            ),
+            chart.node,
+            results,
+          ),
+          panel(
+            heading(L('死锁', 'Deadlock')),
+            form(
+              toggle(L('P2 也要 R1', 'P2 needs R1, too'), deadlockCycle, (on) => {
+                deadlockCycle = on
+                judge()
+              }),
+            ),
+            graph.node,
+            verdict,
+          ),
+          'left',
+        ),
       )
-      requestAnimationFrame(() => {
-        drawGantt(curGanttStep)
-        drawRag()
-      })
+      offerQuantum()
+      schedule()
+      judge()
     }
 
-    const subBar = el('div', { class: 'lab-subbar' }, [
-      createSubTabs<ArchSub>(
-        [
-          { id: 'riscv', label: 'RV32I CPU & Pipeline' },
-          { id: 'cache', label: 'CPU Cache' },
-          { id: 'vm', label: 'Page Table + TLB' },
-          { id: 'os', label: 'Scheduler & Deadlock' },
-        ],
-        activeSub,
-        (sub) => {
-          activeSub = sub
-          render()
-        },
-      ),
-    ])
+    ctx.showTabs<ArchSub>(
+      [
+        { id: 'riscv', title: L('RISC-V 流水线', 'RISC-V pipeline'), hint: L('写一段汇编，逐个周期看指令怎样流过五级流水线。', 'Write some assembly, and see it go through the five stages cycle by cycle.') },
+        { id: 'cache', title: L('CPU 缓存', 'CPU cache'), hint: L('按顺序访问一串地址，看每次是命中、缺失还是替换。', 'Access a list of addresses, and see each one hit, miss or evict.') },
+        { id: 'vm', title: L('页表与 TLB', 'Page table & TLB'), hint: L('把一个虚拟地址翻译成物理地址，看 TLB 和两级页表各做了什么。', 'Translate a virtual address, and see what the TLB and the two page tables do.') },
+        { id: 'os', title: L('调度与死锁', 'Scheduling & deadlock'), hint: L('比较几种调度算法让进程等多久；再看循环等待怎样造成死锁。', 'Compare how long schedulers make processes wait, and see how a circular wait becomes a deadlock.') },
+      ],
+      activeSub,
+      (sub) => {
+        activeSub = sub
+        render()
+      },
+    )
 
-    ctx.container.innerHTML = ''
-    ctx.container.append(subBar, bodyEl)
     render()
 
     return {
-      destroy() {
-        clearSubCleanups()
-      },
       reset() {
-        rvPreset = 'fib'
         rvCode = RV_PRESETS.fib.code
         rvForwarding = true
-        rvRes = runRv32i(rvCode, { forwarding: rvForwarding })
-        rvStep = 0
-        render()
-      },
-      applyInput(input: string) {
-        activeSub = 'riscv'
-        rvCode = input
-        rvRes = runRv32i(rvCode, { forwarding: rvForwarding })
-        rvStep = 0
+        rvCycle = 0
+        cacheWays = 2
+        cacheTrace = MIXED_TRACE
+        tlb = START_TLB
+        translation = null
+        osAlgo = 'mlfq'
+        osQuantum = 2
+        deadlockCycle = true
         render()
       },
     }

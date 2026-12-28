@@ -1,51 +1,56 @@
 /**
- * Hybrid Code Runner Lab Module (mdr://lab?module=runner)
- * - Instant in-browser: JavaScript, TypeScript (annotation stripper), SQL (SQLite WASM), RISC-V (RV32I)
- * - Explicit-click Native: C++, Rust, Python via mdrBridge.fs.runCode()
+ * Code runner (mdr://lab?module=runner)
+ * - In the browser: JavaScript and TypeScript in a worker, SQL in SQLite (WebAssembly), RISC-V (RV32I)
+ * - With the tools of this computer, only after a click: C++, Rust and Python
  */
 
-import type { QueryExecResult } from 'sql.js'
+import { typescriptLanguage } from '@codemirror/lang-javascript'
 import { mountCodeEditor, type MdrEditorLang } from '@shared/code-editor'
 import { mdrBridge } from '@shared/mdr-bridge'
-import {
-  el,
-  escHtml,
-  getSqlJs,
-  type LabContext,
-  type LabModuleDefinition,
-  type LabModuleInstance,
-} from '../shared'
+import { el, getSqlJs, isSql, type LabContext, type LabModuleDefinition, type LabModuleInstance } from '../shared'
+import { L, button, facts, field, form, gap, heading, panel, select, split, status, table } from '../ui'
 import { ABI_NAMES, RV_PRESETS, runRv32i } from './rv32i'
+import './runner.css'
+
+type SyntaxNode = ReturnType<typeof typescriptLanguage.parser.parse>['topNode']
 
 type RunnerLang = 'js' | 'ts' | 'sql' | 'riscv' | 'cpp' | 'rust' | 'python'
 
 interface LangSpec {
   id: RunnerLang
   label: string
-  engine: 'wasm' | 'native'
-  engineLabel: string
-  nativeLang?: string
+  editor: MdrEditorLang
+  /** Runs on this computer, and not in the browser. */
+  native?: boolean
+  /** The name of the standard input, for languages that read it. */
+  stdin?: string
   starter: string
 }
 
-const LANG_SPECS: LangSpec[] = [
-  {
-    id: 'js',
-    label: 'JavaScript',
-    engine: 'wasm',
-    engineLabel: 'WASM / JS',
-    starter: `// Instant in-browser JS sandbox
+const RISCV_MAX_STEPS = 10_000
+const SQL_MAX_ROWS = 100
+
+const languages = (): LangSpec[] => {
+  const stdin = L('标准输入', 'Standard input')
+  const stdinJs = L('标准输入，在代码里是 STDIN', 'Standard input, in the code: STDIN')
+  return [
+    {
+      id: 'js',
+      label: 'JavaScript',
+      editor: 'javascript',
+      stdin: stdinJs,
+      starter: `// ${L('求平方和', 'The sum of squares')}
 const nums = [1, 2, 3, 4, 5, 6]
 const squares = nums.map((n) => n * n)
-console.log('squares:', squares)
+console.log('${L('平方', 'squares')}:', squares)
 return squares.reduce((a, b) => a + b, 0)`,
-  },
-  {
-    id: 'ts',
-    label: 'TypeScript',
-    engine: 'wasm',
-    engineLabel: 'WASM / TS',
-    starter: `// TypeScript (type annotations stripped in-browser)
+    },
+    {
+      id: 'ts',
+      label: 'TypeScript',
+      editor: 'typescript',
+      stdin: stdinJs,
+      starter: `// ${L('向量的长度', 'The length of vectors')}
 interface Vec2 { x: number; y: number }
 
 function norm(v: Vec2): number {
@@ -54,36 +59,37 @@ function norm(v: Vec2): number {
 
 const points: Vec2[] = [{ x: 3, y: 4 }, { x: 5, y: 12 }]
 for (const p of points) {
-  console.log(\`|\${p.x},\${p.y}| = \${norm(p)}\`)
+  console.log(\`|(\${p.x}, \${p.y})| = \${norm(p)}\`)
 }
 return points.map(norm)`,
-  },
-  {
-    id: 'sql',
-    label: 'SQL (SQLite)',
-    engine: 'wasm',
-    engineLabel: 'WASM',
-    starter: `-- Real SQLite WASM in-memory database
+    },
+    {
+      id: 'sql',
+      label: L('SQL（SQLite）', 'SQL (SQLite)'),
+      editor: 'sql',
+      starter: `-- ${L('打九折后的价格', 'Prices with 10% off')}
 CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, price REAL);
-INSERT INTO items VALUES (1, 'Keyboard', 89.5), (2, 'Mouse', 45.0), (3, 'Monitor', 299.0);
+INSERT INTO items VALUES
+  (1, '${L('键盘', 'Keyboard')}', 89.5),
+  (2, '${L('鼠标', 'Mouse')}', 45.0),
+  (3, '${L('显示器', 'Monitor')}', 299.0);
 SELECT id, name, price, ROUND(price * 0.9, 2) AS sale
 FROM items
 ORDER BY price DESC;`,
-  },
-  {
-    id: 'riscv',
-    label: 'RISC-V (RV32I)',
-    engine: 'wasm',
-    engineLabel: 'WASM',
-    starter: RV_PRESETS.fib.code,
-  },
-  {
-    id: 'cpp',
-    label: 'C++ (Native)',
-    engine: 'native',
-    engineLabel: 'Native',
-    nativeLang: 'cpp',
-    starter: `#include <iostream>
+    },
+    {
+      id: 'riscv',
+      label: L('RISC-V（RV32I）', 'RISC-V (RV32I)'),
+      editor: 'text',
+      starter: RV_PRESETS.fib.code,
+    },
+    {
+      id: 'cpp',
+      label: L('C++（本机）', 'C++ (this computer)'),
+      editor: 'cpp',
+      native: true,
+      stdin,
+      starter: `#include <iostream>
 #include <vector>
 int main() {
   std::vector<int> v{1, 1, 2, 3, 5, 8, 13};
@@ -92,14 +98,14 @@ int main() {
   std::cout << "sum = " << sum << "\\n";
   return 0;
 }`,
-  },
-  {
-    id: 'rust',
-    label: 'Rust (Native)',
-    engine: 'native',
-    engineLabel: 'Native',
-    nativeLang: 'rust',
-    starter: `fn main() {
+    },
+    {
+      id: 'rust',
+      label: L('Rust（本机）', 'Rust (this computer)'),
+      editor: 'rust',
+      native: true,
+      stdin,
+      starter: `fn main() {
     let fib: Vec<u64> = (0..8).scan((0, 1), |s, _| {
         let out = s.0;
         *s = (s.1, s.0 + s.1);
@@ -107,29 +113,18 @@ int main() {
     }).collect();
     println!("fib = {:?}", fib);
 }`,
-  },
-  {
-    id: 'python',
-    label: 'Python (Native)',
-    engine: 'native',
-    engineLabel: 'Native',
-    nativeLang: 'python',
-    starter: `import math
+    },
+    {
+      id: 'python',
+      label: L('Python（本机）', 'Python (this computer)'),
+      editor: 'python',
+      native: true,
+      stdin,
+      starter: `import math
 vals = [round(math.log2(n + 1), 3) for n in (2, 4, 8)]
-print("Hick bits:", vals)`,
-  },
-]
-
-const SPEC_BY_ID = new Map<RunnerLang, LangSpec>(LANG_SPECS.map((s) => [s.id, s]))
-
-const EDITOR_LANG: Record<RunnerLang, MdrEditorLang> = {
-  js: 'javascript',
-  ts: 'typescript',
-  sql: 'sql',
-  riscv: 'text',
-  cpp: 'cpp',
-  rust: 'rust',
-  python: 'python',
+print("log2(n + 1):", vals)`,
+    },
+  ]
 }
 
 function detectLangFromInput(code: string, sub?: string | null): RunnerLang {
@@ -145,7 +140,7 @@ function detectLangFromInput(code: string, sub?: string | null): RunnerLang {
   }
   const s = code.trim()
   if (!s) return 'js'
-  if (/^(SELECT|CREATE|WITH|INSERT|PRAGMA|EXPLAIN|--)\b/i.test(s)) return 'sql'
+  if (isSql(s) || /^(--|PRAGMA\b)/i.test(s)) return 'sql'
   if (/#include\s*</.test(s) || /\bstd::/.test(s)) return 'cpp'
   if (/\bfn\s+main\s*\(/.test(s) || /\bprintln!\s*\(/.test(s)) return 'rust'
   if (/\b(addi|ecall|ebreak|jal|lw|sw|bge|blt)\b/.test(s) && !/[{};]/.test(s)) return 'riscv'
@@ -158,223 +153,166 @@ function detectLangFromInput(code: string, sub?: string | null): RunnerLang {
   return 'js'
 }
 
-// ── Lightweight TypeScript Type-Annotation Stripper ─────────────────────────
+// ── TypeScript to JavaScript ────────────────────────────────────────────────
 
-function stripTsTypes(source: string): string {
-  // 1. Protect strings, template literals, and comments
-  const tokens: string[] = []
-  const placeholder = (m: string) => {
-    const id = tokens.length
-    tokens.push(m)
-    return `\uE000${id}\uE001`
+const TYPE_ONLY = new Set([
+  'TypeAnnotation', 'TypePredicate', 'TypeParamList', 'TypeArgList', 'InterfaceDeclaration',
+  'TypeAliasDeclaration', 'AmbientDeclaration', 'Privacy', 'Optional', 'readonly', 'abstract', 'override',
+])
+
+/**
+ * Removes the types with the parser of the editor. Spaces take their place, so that
+ * the lines in error messages are those of the program.
+ */
+function stripTypes(source: string): string {
+  const out = source.split('')
+  const blank = (from: number, to: number) => {
+    for (let i = from; i < to; i++) if (out[i] !== '\n') out[i] = ' '
   }
+  const text = (node: SyntaxNode) => source.slice(node.from, node.to)
 
-  let code = source.replace(
-    /\/\*[\s\S]*?\*\/|\/\/[^\n]*|`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g,
-    placeholder,
-  )
-
-  // 2. Remove `interface Foo { ... }` blocks (balanced braces)
-  code = stripBalancedKeywordBlock(code, 'interface')
-
-  // 3. Remove `type Foo = ...;` or newline-terminated type aliases
-  code = code.replace(/^\s*(?:export\s+)?type\s+[A-Za-z_$][\w$]*(?:<[^>\n]*>)?\s*=[^\n;]*;?/gm, '')
-
-  // 4. Remove `export ` / `declare ` prefixes
-  code = code.replace(/^\s*(?:export|declare)\s+/gm, '')
-
-  // 5. Remove generic parameter lists on function declarations: `function foo<T, U>(`
-  code = code.replace(/\bfunction(\s+[A-Za-z_$][\w$]*)?\s*<[^>()\n]+>\s*\(/g, 'function$1(')
-
-  // 6. Strip parameter & return types on function/arrow signatures
-  code = stripParamAndReturnTypes(code)
-
-  // 7. Strip variable declaration types: `const x: Type =` / `let x: Type;`
-  code = code.replace(
-    /\b(const|let|var)\s+([A-Za-z_$][\w$]*)\s*:\s*[^=;\n]+(?=[=;\n])/g,
-    '$1 $2',
-  )
-
-  // 8. Strip `as Type` assertions
-  code = code.replace(/\bas\s+[A-Za-z_$][\w$.[\]<>|&\s]*?(?=[;,)\]}\n]|$)/g, '')
-
-  // 9. Strip access modifiers
-  code = code.replace(/\b(?:public|private|protected|readonly)\s+(?=[A-Za-z_$])/g, '')
-
-  // 10. Restore protected strings & comments
-  return code.replace(/\uE000(\d+)\uE001/g, (_, idx) => tokens[Number(idx)] ?? '')
-}
-
-function stripBalancedKeywordBlock(code: string, kw: string): string {
-  const re = new RegExp(`(?:^|\\n)\\s*(?:export\\s+)?${kw}\\s+[A-Za-z_$][\\w$]*(?:<[^>{]*>)?(?:\\s+extends\\s+[^{]+)?\\s*\\{`, 'g')
-  let out = ''
-  let last = 0
-  let m: RegExpExecArray | null
-  while ((m = re.exec(code)) !== null) {
-    out += code.slice(last, m.index)
-    let depth = 1
-    let i = m.index + m[0].length
-    while (i < code.length && depth > 0) {
-      if (code[i] === '{') depth++
-      else if (code[i] === '}') depth--
-      i++
-    }
-    last = i
-    re.lastIndex = i
-  }
-  out += code.slice(last)
-  return out
-}
-
-function stripParamList(params: string): string {
-  // Split top-level commas (respecting <>, [], {}, ())
-  const parts: string[] = []
-  let depth = 0
-  let start = 0
-  for (let i = 0; i < params.length; i++) {
-    const ch = params[i]
-    if (ch === '(' || ch === '[' || ch === '{' || ch === '<') depth++
-    else if (ch === ')' || ch === ']' || ch === '}' || ch === '>') depth = Math.max(0, depth - 1)
-    else if (ch === ',' && depth === 0) {
-      parts.push(params.slice(start, i))
-      start = i + 1
-    }
-  }
-  parts.push(params.slice(start))
-
-  return parts
-    .map((part) => {
-      // Remove `: Type` up to `=` or end of param, only at top-level
-      let d = 0
-      let colonIdx = -1
-      let eqIdx = -1
-      for (let i = 0; i < part.length; i++) {
-        const ch = part[i]
-        if (ch === '(' || ch === '[' || ch === '{' || ch === '<') d++
-        else if (ch === ')' || ch === ']' || ch === '}' || ch === '>') d = Math.max(0, d - 1)
-        else if (d === 0) {
-          if (ch === ':' && colonIdx === -1) colonIdx = i
-          else if (ch === '=' && eqIdx === -1) eqIdx = i
-        }
+  typescriptLanguage.parser.parse(source).iterate({
+    enter({ name, from, to, node }) {
+      const parent = node.parent?.name
+      if (TYPE_ONLY.has(name)) {
+        // a < b && c > (d) looks like a call with types to the parser.
+        if (name !== 'TypeArgList' || !/&&|\|\|/.test(text(node))) blank(from, to)
+        return false
       }
-      if (colonIdx === -1) return part
-      const lhs = part.slice(0, colonIdx).replace(/\?\s*$/, '')
-      const rhs = eqIdx > colonIdx ? ' ' + part.slice(eqIdx) : ''
-      return lhs + rhs
-    })
-    .join(',')
+      // Overloads and abstract methods have no body.
+      if ((name === 'FunctionDeclaration' || name === 'MethodDeclaration') && !node.getChild('Block')) {
+        blank(from, to)
+        return false
+      }
+      if (name === 'as' || name === 'satisfies') {
+        if (parent === 'BinaryExpression') blank(from, node.parent!.to)
+      } else if (name === 'PrefixCast') blank(from, node.getChild('>')?.to ?? from)
+      else if (name === 'implements') blank(from, node.parent!.getChild('ClassBody')?.from ?? to)
+      // The ! of x! and of a field that is set later
+      else if (name === 'LogicOp' && (parent === 'PostfixExpression' || parent === 'PropertyDeclaration')) blank(from, to)
+      // The parser does not know the type in catch (error: unknown).
+      else if (name === 'CatchClause') {
+        const [error, block] = [node.getChild('VariableDefinition'), node.getChild('Block')]
+        if (error && block) blank(error.to, source.lastIndexOf(')', block.from))
+      } else if (name === 'ExportDeclaration') {
+        if (node.getChild('ExportGroup') || node.getChild('Star')) blank(from, to)
+        else for (const word of ['export', 'default']) blank(node.getChild(word)?.from ?? 0, node.getChild(word)?.to ?? 0)
+      } else if (name === 'EnumDeclaration') {
+        const id = text(node.getChild('TypeDefinition')!)
+        const members = node.getChild('EnumBody')!.getChildren('PropertyName').map((member) => {
+          const start = member.nextSibling?.name === 'Equals' ? member.nextSibling.nextSibling : null
+          const key = text(member)
+          return `const ${key} = $ = ${start ? text(start).replace(/\s+/g, ' ') : '$ + 1'}; ${id}.${key} = ${key}; if (typeof ${key} === 'number') ${id}[${key}] = '${key}';`
+        })
+        blank(from, to)
+        out[from] = `var ${id} = (() => { const ${id} = {}; let $ = -1; ${members.join(' ')} return ${id} })();`
+        return false
+      } else if (name === 'ParamList' && parent === 'MethodDeclaration') {
+        // constructor(private x: number) also sets this.x
+        const fields: string[] = []
+        for (let part = node.firstChild; part; part = part.nextSibling) {
+          if (part.name !== 'Privacy' && part.name !== 'readonly') continue
+          while (part.nextSibling && part.name !== 'VariableDefinition') part = part.nextSibling
+          fields.push(`this.${text(part)} = ${text(part)};`)
+        }
+        const block = node.parent!.getChild('Block')!
+        const parentCall = block.getChildren('ExpressionStatement').find((statement) => /^super\s*\(/.test(text(statement)))
+        if (fields.length) out[parentCall ? parentCall.to - 1 : block.from] += `;${fields.join(' ')}`
+      }
+      return undefined
+    },
+  })
+  return out.join('')
 }
 
-function stripParamAndReturnTypes(code: string): string {
-  // 1. Named / anonymous `function foo(a: T): R {`
-  let out = code.replace(
-    /(\bfunction\s*[A-Za-z_$]*[\w$]*\s*)\(([^()]*)\)(\s*:\s*[^={\n]+)?(\s*\{)/g,
-    (_full, prefix: string, params: string, _ret: string | undefined, tail: string) =>
-      `${prefix}(${stripParamList(params)})${tail}`,
-  )
-  // 2. Arrow functions `(a: T): R =>`
-  out = out.replace(
-    /(\b(?:async\s+)?)\(([^()]*)\)(\s*:\s*[^={\n]+)?(\s*=>)/g,
-    (_full, prefix: string, params: string, _ret: string | undefined, tail: string) =>
-      `${prefix}(${stripParamList(params)})${tail}`,
-  )
-  return out
-}
+// ── JavaScript in a Worker ──────────────────────────────────────────────────
 
 const JS_WORKER_TIMEOUT_MS = 5000
 const JS_WORKER_MAX_LINES = 500
 
-interface WorkerRunResult {
+interface RunResult {
   stdout: string
   stderr: string
   exitCode: number
   durationMs: number
 }
 
-function runJsInWorker(
-  runnable: string,
-  stdin: string,
-  registerCancel: (cancel: (() => void) | null) => void,
-): Promise<WorkerRunResult> {
+function runJsInWorker(runnable: string, stdin: string, registerCancel: (cancel: (() => void) | null) => void): Promise<RunResult> {
   const t0 = performance.now()
-  const workerSource = `(function () {
+  const before = `(function () {
   const __post = self.postMessage.bind(self);
   let __emitted = 0;
   const __emit = (type, text) => {
     __emitted += 1;
-    if (__emitted <= ${JS_WORKER_MAX_LINES}) {
-      __post({ type, text });
-    } else if (__emitted === ${JS_WORKER_MAX_LINES + 1}) {
-      __post({ type: 'err', text: '[truncated] output limit (${JS_WORKER_MAX_LINES} lines) exceeded' });
-    }
+    if (__emitted <= ${JS_WORKER_MAX_LINES}) __post({ type, text });
+    else if (__emitted === ${JS_WORKER_MAX_LINES + 1}) __post({ type: 'err', text: ${JSON.stringify(L(`只显示前 ${JS_WORKER_MAX_LINES} 行`, `Only the first ${JS_WORKER_MAX_LINES} lines are shown`))} });
   };
-  const __fmt = (v) => {
-    if (typeof v === 'string') return v;
-    if (typeof v === 'undefined') return 'undefined';
+  const __fmt = (v, inside = false, outer = []) => {
+    if (typeof v === 'string') return inside ? JSON.stringify(v) : v;
+    if (typeof v === 'bigint') return v + 'n';
+    if (Object.is(v, -0)) return '-0';
     if (typeof v === 'function') return '[Function ' + (v.name || 'anonymous') + ']';
-    if (v instanceof Error) return v.stack || v.message || String(v);
-    try {
-      return JSON.stringify(v);
-    } catch {
-      return String(v);
-    }
+    if (v === null || typeof v !== 'object' || v instanceof Error || v instanceof RegExp || v instanceof Date) return String(v);
+    if (outer.includes(v)) return '[Circular]';
+    const deep = (x) => __fmt(x, true, [...outer, v]);
+    const pairs = (list, sign) => (list.length ? '{ ' + list.map(([k, x]) => k + sign + deep(x)).join(', ') + ' }' : '{}');
+    if (Array.isArray(v)) return '[' + Array.from(v, deep).join(', ') + ']';
+    const name = v.constructor && v.constructor !== Object ? v.constructor.name + ' ' : '';
+    if (v instanceof Map) return name + pairs([...v].map(([k, x]) => [deep(k), x]), ' => ');
+    if (v instanceof Set || (ArrayBuffer.isView(v) && !(v instanceof DataView))) return name + '[' + Array.from(v, deep).join(', ') + ']';
+    return name + pairs(Object.entries(v), ': ');
   };
-  const __fmtTable = (data) => {
-    if (Array.isArray(data) || (data && typeof data === 'object')) {
-      try {
-        return JSON.stringify(data, null, 2);
-      } catch {
-        return String(data);
-      }
-    }
-    return __fmt(data);
-  };
+  const __line = (type, mark) => (...args) => __emit(type, mark + args.map((v) => __fmt(v)).join(' '));
   const __console = {
-    log: (...args) => __emit('out', args.map(__fmt).join(' ')),
-    info: (...args) => __emit('out', args.map(__fmt).join(' ')),
-    warn: (...args) => __emit('err', '[warn] ' + args.map(__fmt).join(' ')),
-    error: (...args) => __emit('err', '[error] ' + args.map(__fmt).join(' ')),
-    table: (data, ...rest) =>
-      __emit('out', rest.length ? [__fmtTable(data), ...rest.map(__fmt)].join(' ') : __fmtTable(data)),
+    log: __line('out', ''),
+    info: __line('out', ''),
+    debug: __line('out', ''),
+    warn: __line('err', ${JSON.stringify(L('警告：', 'Warning: '))}),
+    error: __line('err', ${JSON.stringify(L('错误：', 'Error: '))}),
+    table: (data) => __emit('out', data && typeof data === 'object' ? JSON.stringify(data, null, 2) : __fmt(data)),
   };
+  // The program is over when its last timer is.
+  let __open = 1;
+  const __close = () => { __open -= 1; if (__open === 0) __post({ type: 'done' }); };
+  const __timers = new Set();
+  for (const kind of ['Timeout', 'Interval']) {
+    const start = self['set' + kind].bind(self);
+    const stop = self['clear' + kind].bind(self);
+    self['clear' + kind] = (id) => { stop(id); if (__timers.delete(id)) __close(); };
+    self['set' + kind] = (run, ms, ...args) => {
+      const id = start(() => { run(...args); if (kind === 'Timeout' && __timers.delete(id)) __close(); }, ms);
+      __timers.add(id);
+      __open += 1;
+      return id;
+    };
+  }
   const STDIN = ${JSON.stringify(stdin)};
   const __run = async (console, STDIN) => {
-${runnable}
+`
+  const after = `
   };
-  Promise.resolve()
-    .then(() => __run(__console, STDIN))
+  __run(__console, STDIN)
     .then((ret) => {
-      if (ret !== undefined) {
-        __emit('out', '← ' + __fmt(ret));
-      }
-      __post({ type: 'done' });
+      if (ret !== undefined) __emit('out', ${JSON.stringify(L('返回值：', 'Returned: '))} + __fmt(ret));
+      __close();
     })
     .catch((err) => {
-      const msg = err instanceof Error ? (err.message || String(err)) : String(err);
-      __post({ type: 'throw', message: msg });
+      const at = err instanceof Error && /blob:\\S*?:(\\d+):\\d+/.exec(err.stack || '');
+      __post({ type: 'throw', message: String(err), line: at ? Number(at[1]) : 0 });
     });
 })();
 `
+  const url = URL.createObjectURL(new Blob([before, runnable, after], { type: 'application/javascript' }))
+  /** An error with its line in the program. */
+  const inLine = (message: string, line: number) => {
+    const own = Math.min(line - before.split('\n').length + 1, runnable.split('\n').length)
+    return own > 0 ? L(`第 ${own} 行：${message}`, `Line ${own}: ${message}`) : message
+  }
 
-  const blob = new Blob([workerSource], { type: 'application/javascript' })
-  const blobUrl = URL.createObjectURL(blob)
-
-  return new Promise<WorkerRunResult>((resolve) => {
+  return new Promise<RunResult>((resolve) => {
     const logs: string[] = []
     const errs: string[] = []
-    let worker: Worker
-    try {
-      worker = new Worker(blobUrl)
-    } catch (err) {
-      URL.revokeObjectURL(blobUrl)
-      resolve({
-        stdout: '',
-        stderr: err instanceof Error ? err.message : String(err),
-        exitCode: 1,
-        durationMs: performance.now() - t0,
-      })
-      return
-    }
+    const worker = new Worker(url)
 
     let settled = false
     const finish = (exitCode: number, extraErr?: string) => {
@@ -383,375 +321,222 @@ ${runnable}
       window.clearTimeout(timer)
       registerCancel(null)
       worker.terminate()
-      URL.revokeObjectURL(blobUrl)
+      URL.revokeObjectURL(url)
       if (extraErr) errs.push(extraErr)
-      resolve({
-        stdout: logs.join('\n'),
-        stderr: errs.join('\n'),
-        exitCode,
-        durationMs: performance.now() - t0,
-      })
+      resolve({ stdout: logs.join('\n'), stderr: errs.join('\n'), exitCode, durationMs: performance.now() - t0 })
     }
+    const timer = window.setTimeout(
+      () => finish(1, L(`运行了 ${JS_WORKER_TIMEOUT_MS / 1000} 秒还没结束，已停止`, `Stopped, as it was still running after ${JS_WORKER_TIMEOUT_MS / 1000} seconds`)),
+      JS_WORKER_TIMEOUT_MS,
+    )
+    registerCancel(() => finish(1))
 
-    const timer = window.setTimeout(() => {
-      finish(1, `Execution timed out after ${JS_WORKER_TIMEOUT_MS} ms (worker terminated)`)
-    }, JS_WORKER_TIMEOUT_MS)
-
-    registerCancel(() => finish(1, 'Execution cancelled'))
-
-    worker.onmessage = (ev: MessageEvent<{ type?: string; text?: string; message?: string }>) => {
-      const msg = ev.data
-      if (!msg || typeof msg !== 'object') return
-      if (msg.type === 'out') {
-        logs.push(String(msg.text ?? ''))
-      } else if (msg.type === 'err') {
-        errs.push(String(msg.text ?? ''))
-      } else if (msg.type === 'done') {
-        finish(0)
-      } else if (msg.type === 'throw') {
-        finish(1, String(msg.message ?? 'Uncaught error'))
-      }
+    worker.onmessage = (ev: MessageEvent<{ type: string; text?: string; message?: string; line?: number }>) => {
+      const { type, text = '', message = '', line = 0 } = ev.data
+      if (type === 'out') logs.push(text)
+      else if (type === 'err') errs.push(text)
+      else if (type === 'done') finish(0)
+      else if (type === 'throw') finish(1, inLine(message, line))
     }
-
     worker.onerror = (ev: ErrorEvent) => {
       ev.preventDefault()
-      finish(1, ev.message || 'Worker execution error')
-    }
-
-    worker.onmessageerror = () => {
-      finish(1, 'Failed to deserialize worker message')
+      finish(1, inLine((ev.message || L('程序出错', 'The program failed')).replace(/^Uncaught /, ''), ev.lineno))
     }
   })
 }
 
 // ── Module Definition ───────────────────────────────────────────────────────
 
-const RUNNER_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`
+const duration = (ms: number) =>
+  ms < 1000 ? L(`${ms.toFixed(ms < 10 ? 1 : 0)} 毫秒`, `${ms.toFixed(ms < 10 ? 1 : 0)} ms`) : L(`${(ms / 1000).toFixed(1)} 秒`, `${(ms / 1000).toFixed(1)} s`)
 
 export const runnerModule: LabModuleDefinition = {
   id: 'runner',
   titleEn: 'Code Runner',
   titleZh: '代码运行',
-  iconSvg: RUNNER_ICON,
   aliases: ['runner', 'code', 'run', 'exec'],
 
   mount(ctx: LabContext): LabModuleInstance {
-    ctx.timeline.clear()
-    const root = ctx.container
-    root.innerHTML = ''
+    ctx.showTabs(
+      [{ id: 'run', title: L('代码运行', 'Code runner'), hint: L('JavaScript、TypeScript、SQL 和 RISC-V 直接在浏览器里运行；C++、Rust、Python 用这台电脑上的工具链。', 'JavaScript, TypeScript, SQL and RISC-V run in the browser; C++, Rust and Python with the tools on this computer.') }],
+      'run',
+      () => {},
+    )
+    const specs = languages()
+    const specOf = (id: RunnerLang) => specs.find((spec) => spec.id === id)!
+    const fromLink = ctx.initialInput?.trim() ? ctx.initialInput : ''
+    let activeLang = detectLangFromInput(fromLink, ctx.initialSub)
+    const codeByLang = new Map(specs.map((spec) => [spec.id, spec.starter]))
+    if (fromLink) codeByLang.set(activeLang, fromLink)
 
-    let activeLang: RunnerLang = ctx.initialInput
-      ? detectLangFromInput(ctx.initialInput, ctx.initialSub)
-      : detectLangFromInput('', ctx.initialSub)
+    /** Counts the runs: what an earlier one still delivers is not shown. */
+    let run = 0
+    let cancelWorker: (() => void) | null = null
 
-    const codeByLang = new Map<RunnerLang, string>()
-    for (const spec of LANG_SPECS) codeByLang.set(spec.id, spec.starter)
-    if (ctx.initialInput?.trim()) {
-      codeByLang.set(activeLang, ctx.initialInput)
-    }
-
-    // Header bar controls
-    const langSelect = el('select', { class: 'mdr-select lab-select-sm' })
-    for (const spec of LANG_SPECS) {
-      const opt = el('option', { value: spec.id, text: spec.label })
-      if (spec.id === activeLang) opt.selected = true
-      langSelect.appendChild(opt)
-    }
-
-    const exitPill = el('span', { class: 'lab-tag', style: 'display:none;', text: '' })
-    const durPill = el('span', { class: 'lab-tag', style: 'display:none;', text: '' })
-
-    const runBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Run' })
-    const resetSnippetBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Starter' })
-    const clearOutBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Clear Output' })
-
-    const codeEditorHost = el('div')
-    const codeEditor = mountCodeEditor(codeEditorHost, {
+    const editorHost = el('div', { class: 'lab-runner-editor' })
+    const editor = mountCodeEditor(editorHost, {
       id: 'runner-code-editor',
-      value: codeByLang.get(activeLang) ?? '',
-      language: EDITOR_LANG[activeLang],
-      minHeight: '260px',
-      maxHeight: '460px',
-      onChange: (val) => {
-        codeByLang.set(activeLang, val)
-      },
+      value: codeByLang.get(activeLang),
+      language: specOf(activeLang).editor,
+      height: '100%',
+      onChange: (code) => codeByLang.set(activeLang, code),
       onCtrlEnter: () => {
-        // For browser engines allow Ctrl+Enter; for native require explicit Run Native click
-        if (SPEC_BY_ID.get(activeLang)?.engine !== 'native') {
-          void executeCurrent()
-        }
+        // Programs on this computer start with a click on the button, and with nothing else.
+        if (!specOf(activeLang).native) void execute()
       },
     })
+    const stdinName = el('span', { class: 'lab-field-name' })
+    const stdin = el('textarea', { class: 'mdr-textarea', rows: 2, spellcheck: 'false' })
+    const stdinField = el('label', { class: 'lab-runner-stdin' }, [stdinName, stdin])
+    const output = panel()
+    const runButton = button('', () => void execute(), 'filled')
 
-    const stdinArea = el('textarea', {
-      class: 'lab-code',
-      rows: 2,
-      placeholder: 'stdin (optional)',
-      spellcheck: 'false',
-    })
-    const stdinWrap = el('div', { style: 'display:flex;flex-direction:column;gap:4px;' }, [
-      el('span', { class: 'lab-field-label', text: 'stdin' }),
-      stdinArea,
-    ])
+    const say = (text: string) => output.replaceChildren(el('div', { class: 'lab-runner-out is-empty', text }))
 
-    const editorBox = el('div', { class: 'lab-box' }, [
-      el('div', { class: 'lab-box-head' }, [
-        el('div', { class: 'lab-toolbar' }, [
-          el('span', { class: 'lab-field-label', text: 'Language' }),
-          langSelect,
-        ]),
-        el('div', { class: 'lab-toolbar' }, [resetSnippetBtn, runBtn]),
-      ]),
-      codeEditorHost,
-      stdinWrap,
-    ])
-
-    // Output pane
-    const stdoutPre = el('pre', { class: 'lab-output-pre', style: 'max-height:260px;min-height:110px;' })
-    const stderrPre = el('pre', {
-      class: 'lab-output-pre',
-      style: 'max-height:130px;display:none;border-color:var(--md-sys-color-error);color:var(--md-sys-color-error);',
-    })
-    const richArea = el('div', { style: 'display:flex;flex-direction:column;gap:8px;' })
-
-    const outputBox = el('div', { class: 'lab-box' }, [
-      el('div', { class: 'lab-box-head' }, [
-        el('div', { class: 'lab-toolbar' }, [
-          el('span', { class: 'lab-box-title', text: 'Output' }),
-          exitPill,
-          durPill,
-        ]),
-        clearOutBtn,
-      ]),
-      stdoutPre,
-      stderrPre,
-      richArea,
-    ])
-
-    root.appendChild(el('div', { class: 'lab-grid-main-side' }, [editorBox, outputBox]))
-
-    let running = false
-    let cancelActiveWorker: (() => void) | null = null
-
-    function syncLangUi() {
-      const spec = SPEC_BY_ID.get(activeLang)!
-      langSelect.value = activeLang
-      const isNative = spec.engine === 'native'
-      runBtn.textContent = isNative ? 'Run Native' : 'Run'
-      stdinWrap.style.display = isNative || activeLang === 'js' || activeLang === 'ts' ? 'flex' : 'none'
+    /** Ends a run, and shows what the output is for. */
+    const clear = () => {
+      run++
+      cancelWorker?.()
+      runButton.disabled = false
+      say(L('没有输出', 'No output'))
     }
 
-    function setOutput(opts: {
-      stdout?: string
-      stderr?: string
-      exitCode: number
-      durationMs: number
-      engine: 'wasm' | 'native'
-      richHtml?: string
-    }) {
-      stdoutPre.textContent = opts.stdout || '(no stdout)'
-      if (opts.stderr) {
-        stderrPre.style.display = 'block'
-        stderrPre.textContent = opts.stderr
-      } else {
-        stderrPre.style.display = 'none'
-        stderrPre.textContent = ''
-      }
-      richArea.innerHTML = opts.richHtml ?? ''
-      exitPill.style.display = ''
-      exitPill.textContent = `exit ${opts.exitCode}`
-      exitPill.className = `lab-tag ${opts.exitCode === 0 ? 'ok' : 'err'}`
-      durPill.style.display = ''
-      durPill.textContent = `${opts.durationMs.toFixed(1)} ms`
+    const showLanguage = () => {
+      const spec = specOf(activeLang)
+      languageSelect.value = activeLang
+      editor.setLanguage(spec.editor)
+      editor.setValue(codeByLang.get(activeLang) ?? '')
+      stdinField.hidden = !spec.stdin
+      stdinName.textContent = spec.stdin ?? ''
+      runButton.title = spec.native ? '' : 'Ctrl+Enter'
+      runButton.textContent = spec.native ? L('在本机运行', 'Run on this computer') : L('运行', 'Run')
+      clear()
     }
 
-    async function executeCurrent() {
-      if (running) return
-      running = true
-      runBtn.disabled = true
-      const spec = SPEC_BY_ID.get(activeLang)!
-      const code = codeEditor.getValue()
-      const stdin = stdinArea.value
-      codeByLang.set(activeLang, code)
+    const printed = (text: string) => el('pre', { class: 'lab-runner-out', text })
+    const problem = (text: string) => el('pre', { class: 'lab-runner-out is-error', text })
+    const ended = (good: boolean, ms: number, exitCode?: number) => {
+      const code = exitCode === undefined ? '' : L(`，退出码 ${exitCode}`, `, exit code ${exitCode}`)
+      return status(
+        (good ? L('运行完成', 'Finished') : L('没有正常结束', 'Did not end well')) + code + L(`，用时 ${duration(ms)}`, `, took ${duration(ms)}`),
+        good ? 'good' : 'bad',
+      )
+    }
+    const showStreams = (res: RunResult, native: boolean) => {
+      const good = res.exitCode === 0
+      return [
+        ended(good, res.durationMs, native ? res.exitCode : undefined),
+        res.stdout ? printed(res.stdout) : good && !res.stderr ? printed(L('程序没有打印内容', 'The program printed nothing')) : null,
+        res.stderr ? problem(res.stderr) : null,
+      ]
+    }
 
+    const runSql = async (code: string) => {
+      const SQL = await getSqlJs()
+      const t0 = performance.now()
+      const db = new SQL.Database()
       try {
-        if (activeLang === 'js' || activeLang === 'ts') {
-          const runnable = activeLang === 'ts' ? stripTsTypes(code) : code
-          const res = await runJsInWorker(runnable, stdin, (cancel) => {
-            cancelActiveWorker = cancel
-          })
-          setOutput({
-            stdout: res.stdout,
-            stderr: res.stderr,
-            exitCode: res.exitCode,
-            durationMs: res.durationMs,
-            engine: 'wasm',
-          })
-        } else if (activeLang === 'sql') {
-          const t0 = performance.now()
-          const SQL = await getSqlJs()
-          const db = new SQL.Database()
-          try {
-            const results: QueryExecResult[] = db.exec(code)
-            const elapsed = performance.now() - t0
-            const tablesHtml = results
-              .map((res) => {
-                const ths = res.columns.map((c) => `<th>${escHtml(c)}</th>`).join('')
-                const trs = res.values
-                  .slice(0, 100)
-                  .map((r) => `<tr>${r.map((v) => `<td>${escHtml(v === null ? 'NULL' : String(v))}</td>`).join('')}</tr>`)
-                  .join('')
-                return `<div class="lab-table-wrap"><table class="lab-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`
-              })
-              .join('')
-            const summary =
-              results.length > 0
-                ? results.map((r, i) => `Result #${i + 1}: ${r.values.length} rows (${r.columns.join(', ')})`).join('\n')
-                : `OK (${db.getRowsModified()} rows modified)`
-            setOutput({
-              stdout: summary,
-              exitCode: 0,
-              durationMs: elapsed,
-              engine: 'wasm',
-              richHtml: tablesHtml,
-            })
-          } catch (err) {
-            setOutput({
-              stderr: err instanceof Error ? err.message : String(err),
-              exitCode: 1,
-              durationMs: performance.now() - t0,
-              engine: 'wasm',
-            })
-          } finally {
-            db.close()
-          }
-        } else if (activeLang === 'riscv') {
-          const t0 = performance.now()
-          const res = runRv32i(code, { forwarding: true, maxSteps: 800 })
-          const elapsed = performance.now() - t0
-          if (res.error) {
-            setOutput({
-              stderr: res.error,
-              exitCode: 1,
-              durationMs: elapsed,
-              engine: 'wasm',
-            })
-          } else {
-            const keyRegs = [10, 11, 12, 13, 5, 6, 7, 2, 1] // a0-a3, t0-t2, sp, ra
-            const regHtml = `<div class="lab-reg-grid">${keyRegs
-              .map((r) => {
-                const val = res.finalRegs[r] ?? 0
-                return `<div class="lab-reg ${val !== 0 ? 'changed' : ''}"><span class="lab-reg-name">${ABI_NAMES[r]}</span><span>${val}</span></div>`
-              })
-              .join('')}</div>`
-            const outLines = [
-              res.stdout ? res.stdout.trimEnd() : '(no ecall output)',
-              `steps=${res.snapshots.length - 1} · cycles=${res.totalCycles} · stalls=${res.totalStalls}`,
-            ].join('\n')
-            setOutput({
-              stdout: outLines,
-              exitCode: 0,
-              durationMs: elapsed,
-              engine: 'wasm',
-              richHtml: regHtml,
-            })
-          }
-        } else {
-          // Explicit-click Native execution (C++ / Rust / Python) via mdrBridge.fs.runCode
-          exitPill.textContent = 'RUNNING...'
-          exitPill.className = 'lab-tag warn'
-          const res = await mdrBridge.fs.runCode({
-            language: spec.nativeLang ?? activeLang,
-            code,
-            stdin,
-          })
-          setOutput({
-            stdout: res.stdout,
-            stderr: res.stderr,
-            exitCode: res.exitCode,
-            durationMs: res.durationMs,
-            engine: res.engine,
-          })
-        }
+        const results = db.exec(code)
+        const ms = performance.now() - t0
+        if (!results.length) return [ended(true, ms), printed(L(`没有查询结果。最近一次增删改影响了 ${db.getRowsModified()} 行`, `No query results. The last change affected ${db.getRowsModified()} rows`))]
+        const cell = (value: unknown) =>
+          value === null ? 'NULL' : value instanceof Uint8Array ? `x'${Array.from(value, (byte) => byte.toString(16).padStart(2, '0')).join('')}'` : String(value)
+        return [
+          ended(true, ms),
+          el('div', { class: 'lab-runner-results' }, results.flatMap(({ columns, values }, i) => [
+            heading(
+              (results.length > 1 ? L(`第 ${i + 1} 个结果，`, `Result ${i + 1}, `) : '') +
+                L(`${values.length} 行`, values.length === 1 ? '1 row' : `${values.length} rows`) +
+                (values.length > SQL_MAX_ROWS ? L(`，只显示前 ${SQL_MAX_ROWS} 行`, `, only the first ${SQL_MAX_ROWS} are shown`) : ''),
+            ),
+            table(columns, values.slice(0, SQL_MAX_ROWS).map((row) => row.map(cell))),
+          ])),
+        ]
       } catch (err) {
-        setOutput({
-          stderr: err instanceof Error ? err.message : String(err),
-          exitCode: 1,
-          durationMs: 0,
-          engine: spec.engine,
-        })
+        return [ended(false, performance.now() - t0), problem(err instanceof Error ? err.message : String(err))]
       } finally {
-        running = false
-        runBtn.disabled = false
+        db.close()
       }
     }
 
-    langSelect.addEventListener('change', () => {
-      codeByLang.set(activeLang, codeEditor.getValue())
-      activeLang = langSelect.value as RunnerLang
-      codeEditor.setLanguage(EDITOR_LANG[activeLang])
-      codeEditor.setValue(codeByLang.get(activeLang) ?? '')
-      syncLangUi()
-    })
-
-    resetSnippetBtn.addEventListener('click', () => {
-      const starter = SPEC_BY_ID.get(activeLang)?.starter ?? ''
-      codeByLang.set(activeLang, starter)
-      codeEditor.setValue(starter)
-    })
-
-    clearOutBtn.addEventListener('click', () => {
-      stdoutPre.textContent = ''
-      stderrPre.style.display = 'none'
-      stderrPre.textContent = ''
-      richArea.innerHTML = ''
-      exitPill.style.display = 'none'
-      exitPill.textContent = ''
-      exitPill.className = 'lab-tag'
-      durPill.style.display = 'none'
-      durPill.textContent = ''
-    })
-
-    runBtn.addEventListener('click', () => void executeCurrent())
-
-    syncLangUi()
-
-    // Auto-run only safe in-browser languages when opened with initialInput
-    if (ctx.initialInput?.trim() && SPEC_BY_ID.get(activeLang)?.engine === 'wasm') {
-      void executeCurrent()
+    const runRiscv = (code: string) => {
+      const t0 = performance.now()
+      const res = runRv32i(code, { forwarding: true, maxSteps: RISCV_MAX_STEPS })
+      const ms = performance.now() - t0
+      if (res.error) return [ended(false, ms), problem(res.error)]
+      return [
+        ended(!res.endless, ms),
+        res.stdout || !res.endless ? printed(res.stdout.trimEnd() || L('程序没有用 ecall 打印内容', 'The program printed nothing with ecall')) : null,
+        res.endless ? problem(L(`执行了 ${RISCV_MAX_STEPS} 条指令还没结束，已停止`, `Stopped, as it was still running after ${RISCV_MAX_STEPS} instructions`)) : null,
+        facts([
+          { name: L('执行的指令', 'Instructions'), value: String(res.snapshots.length - 1) },
+          { name: L('时钟周期', 'Clock cycles'), value: String(res.totalCycles) },
+        ]),
+        table(
+          [L('不为 0 的寄存器', 'Registers other than 0'), L('十进制', 'Decimal'), L('十六进制', 'Hexadecimal')],
+          res.finalRegs.flatMap((value, i) => (value ? [[ABI_NAMES[i], String(value).replace('-', '−'), `0x${(value >>> 0).toString(16).toUpperCase().padStart(8, '0')}`]] : [])),
+          { fill: true },
+        ),
+      ]
     }
+
+    const execute = async () => {
+      if (runButton.disabled) return
+      const mine = ++run
+      const spec = specOf(activeLang)
+      const code = editor.getValue()
+      runButton.disabled = true
+      say(L('正在运行……', 'Running …'))
+      let shown: (Node | null)[]
+      try {
+        if (spec.id === 'sql') shown = await runSql(code)
+        else if (spec.id === 'riscv') shown = runRiscv(code)
+        else if (spec.native) shown = showStreams(await mdrBridge.fs.runCode({ language: spec.id, code, stdin: stdin.value }), true)
+        else shown = showStreams(await runJsInWorker(spec.id === 'ts' ? stripTypes(code) : code, stdin.value, (cancel) => (cancelWorker = cancel)), false)
+      } catch (err) {
+        shown = [status(L('没能运行', 'Could not run'), 'bad'), problem(err instanceof Error ? err.message : String(err))]
+      }
+      if (mine !== run) return
+      output.replaceChildren(...shown.filter((node) => node !== null))
+      runButton.disabled = false
+    }
+
+    const languageSelect = select(
+      specs.map((spec) => [spec.id, spec.label] as const),
+      activeLang,
+      (lang) => {
+        activeLang = lang
+        showLanguage()
+      },
+    )
+
+    ctx.container.replaceChildren(
+      form(
+        field(L('语言', 'Language'), languageSelect),
+        button(L('恢复示例程序', 'Restore the example'), () => {
+          codeByLang.set(activeLang, specOf(activeLang).starter)
+          showLanguage()
+        }),
+        gap(),
+        button(L('清空输出', 'Clear output'), clear),
+        runButton,
+      ),
+      split(panel(editorHost, stdinField), output, 'left'),
+    )
+    showLanguage()
+
+    // A program from a link starts by itself only if it stays in the browser.
+    if (fromLink && !specOf(activeLang).native) void execute()
 
     return {
       destroy() {
-        cancelActiveWorker?.()
-        cancelActiveWorker = null
-        codeEditor.destroy()
-        ctx.timeline.clear()
+        clear()
+        editor.destroy()
       },
       reset() {
-        cancelActiveWorker?.()
-        cancelActiveWorker = null
-        for (const spec of LANG_SPECS) codeByLang.set(spec.id, spec.starter)
-        codeEditor.setValue(codeByLang.get(activeLang) ?? '')
-        stdinArea.value = ''
-        stdoutPre.textContent = ''
-        stderrPre.style.display = 'none'
-        richArea.innerHTML = ''
-        exitPill.style.display = 'none'
-        exitPill.textContent = ''
-        exitPill.className = 'lab-tag'
-        durPill.style.display = 'none'
-        durPill.textContent = ''
-      },
-      applyInput(input: string) {
-        activeLang = detectLangFromInput(input)
-        codeByLang.set(activeLang, input)
-        codeEditor.setLanguage(EDITOR_LANG[activeLang])
-        codeEditor.setValue(input)
-        syncLangUi()
-        if (SPEC_BY_ID.get(activeLang)?.engine === 'wasm') {
-          void executeCurrent()
-        }
+        for (const spec of specs) codeByLang.set(spec.id, spec.starter)
+        stdin.value = ''
+        showLanguage()
       },
     }
   },

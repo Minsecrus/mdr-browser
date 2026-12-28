@@ -1,0 +1,46 @@
+/* The plan of a query is read, and not scrolled. */
+.lab-db-plan .lab-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.lab-db-plan .lab-table th {
+  width: 50%;
+}
+
+/* Click a step to go to it. Its result can be long. */
+.lab-db-steps tbody tr {
+  cursor: pointer;
+}
+
+.lab-db-steps .lab-table td:last-child {
+  min-width: 170px;
+  white-space: normal;
+}
+
+.lab-db-views .lab-table th {
+  white-space: normal;
+  word-break: keep-all;
+  vertical-align: bottom;
+}
+
+.lab-db-outcome .lab-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Choices with long names have two lines in a narrow window. */
+@media (max-width: 620px) {
+  .lab-db-choice .mdr-segmented {
+    flex-wrap: wrap;
+    border-radius: 18px;
+  }
+
+  .lab-db-choice .mdr-segmented button {
+    padding-inline: 7px;
+  }
+}
+
+.lab-db-fits {
+  --part: var(--md-sys-color-success);
+}

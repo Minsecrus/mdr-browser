@@ -1,23 +1,23 @@
 /**
- * Database Lab Module (mdr://lab?module=db)
- * 1. SQLite Console & Plan — real sql.js WASM, EXPLAIN QUERY PLAN, B+ Tree vs Full Scan canvas
- * 2. MVCC & Isolation Theater — dual Tx A / Tx B, Undo Version Chain, live ReadView & Deadlock
+ * Databases (mdr://lab?module=db)
+ * - SQL in SQLite: the plan and the result of a query, and the rows that it reads
+ * - Two transactions side by side: versions, ReadViews, locks and isolation levels
  */
 
-import type { Database, QueryExecResult } from 'sql.js'
+import type { Database, SqlValue } from 'sql.js'
 import { mountCodeEditor } from '@shared/code-editor'
 import {
-  createSubTabs,
   el,
-  escHtml,
   getSqlJs,
   getThemePalette,
   resolveCanvasFont,
-  setupCanvas,
   type LabContext,
   type LabModuleDefinition,
   type LabModuleInstance,
+  isSql,
 } from '../shared'
+import './db.css'
+import { button, choice, examples, facts, field, form, gap, heading, L, note, panel, picture, split, status, table, toggle } from '../ui'
 
 type DbSubTab = 'sql' | 'mvcc'
 type IsolationLevel = 'READ UNCOMMITTED' | 'READ COMMITTED' | 'REPEATABLE READ' | 'SERIALIZABLE'
@@ -87,215 +87,449 @@ function buildSeedSql(): string {
   return lines.join('\n')
 }
 
-const SQL_PRESETS: { id: string; label: string; sql: string }[] = [
-  {
-    id: 'gpa_range',
-    label: 'GPA ≥ 3.80',
-    sql: `SELECT id, name, dept, gpa\nFROM students\nWHERE gpa >= 3.80\nORDER BY gpa DESC;`,
-  },
-  {
-    id: 'point',
-    label: 'Point GPA',
-    sql: `SELECT id, name, dept, gpa\nFROM students\nWHERE gpa = 3.95;`,
-  },
-  {
-    id: 'dept_agg',
-    label: 'Dept Avg',
-    sql: `SELECT dept, COUNT(*) AS n, ROUND(AVG(gpa), 2) AS avg_gpa\nFROM students\nGROUP BY dept\nORDER BY avg_gpa DESC;`,
-  },
-  {
-    id: 'join',
-    label: 'Join Top',
-    sql: `SELECT s.name, s.gpa, c.code, e.grade\nFROM students s\nJOIN enrollments e ON s.id = e.student_id\nJOIN courses c ON c.id = e.course_id\nWHERE s.gpa >= 3.80\nORDER BY s.gpa DESC\nLIMIT 12;`,
-  },
-]
+const DEFAULT_SQL = 'SELECT id, name, dept, gpa\nFROM students\nWHERE gpa >= 3.80\nORDER BY gpa DESC;'
+const GPA_INDEX = 'idx_students_gpa'
 
-// ── B+ Tree Scan vs Full Table Scan Frame Builder ───────────────────────────
+// ── What a Query Reads ──────────────────────────────────────────────────────
 
-interface ScanFrame {
-  mode: 'btree' | 'scan'
-  label: string
-  // Full scan fields
-  scannedCount: number
-  matchedIds: number[]
-  activeRowIdx: number
-  // B+ tree fields
-  activeLevel: -1 | 0 | 1 | 2 // 0=root, 1=internal, 2=leaf
-  activeInternal: number
-  visitedLeaves: number[]
-  activeLeaf: number
-  matchedKeys: number[]
-  hops: number
+/** SQL of the same length, without what is inside strings, comments and, with `flat`, brackets. */
+function maskSql(sql: string, flat = false): string {
+  const quiet = sql.replace(/--[^\n]*|\/\*[\s\S]*?(\*\/|$)|'(?:[^']|'')*'?|"(?:[^"]|"")*"?/g, (part) => ' '.repeat(part.length))
+  if (!flat) return quiet
+  let depth = 0
+  return Array.from(quiet, (ch) => {
+    if (ch === ')') depth = Math.max(0, depth - 1)
+    const shown = depth ? ' ' : ch
+    if (ch === '(') depth++
+    return shown
+  }).join('')
 }
 
-interface BTreeModel {
-  sorted: StudentRow[]
-  leaves: StudentRow[][] // 8 leaves x 5 keys
-  internals: number[][] // 4 internal nodes -> split keys
-  rootKeys: number[] // 3 split keys for 4 children
+const isQuery = (sql: string) => {
+  const quiet = maskSql(sql)
+  return /^\s*(SELECT|WITH|VALUES)\b/i.test(quiet) && !/\b(INSERT\s+INTO|DELETE\s+FROM|UPDATE\s+\w+\s+SET)\b/i.test(quiet)
 }
+const quoteName = (name: string) => `"${name.replace(/"/g, '""')}"`
 
-function buildBTreeModel(rows: StudentRow[]): BTreeModel {
-  const sorted = [...rows].sort((a, b) => a.gpa - b.gpa || a.id - b.id)
-  const leafCount = 8
-  const leafSize = Math.ceil(sorted.length / leafCount)
-  const leaves: StudentRow[][] = []
-  for (let i = 0; i < leafCount; i++) {
-    const slice = sorted.slice(i * leafSize, (i + 1) * leafSize)
-    if (slice.length > 0) leaves.push(slice)
+/** The parts of a plain SELECT, or null for one that is put together from several. */
+function selectParts(sql: string): { from: string; where: string } | null {
+  const flat = maskSql(sql, true)
+  if (!/^\s*SELECT\b/i.test(flat) || /\b(UNION|EXCEPT|INTERSECT)\b/i.test(flat)) return null
+  const marks = [...flat.matchAll(/\b(FROM|WHERE|GROUP\s+BY|HAVING|WINDOW|ORDER\s+BY|LIMIT)\b|;/gi)]
+  const part = (name: string) => {
+    const at = marks.findIndex((m) => m[0].toUpperCase() === name)
+    return at < 0 ? '' : sql.slice(marks[at].index + name.length, marks[at + 1]?.index)
   }
-  // 4 internal nodes each pointing to 2 leaves
-  const internals: number[][] = []
-  for (let i = 0; i < 4; i++) {
-    const rightLeaf = leaves[i * 2 + 1]
-    internals.push([rightLeaf ? rightLeaf[0].gpa : 4.0])
-  }
-  const rootKeys = [
-    leaves[2]?.[0]?.gpa ?? 2.6,
-    leaves[4]?.[0]?.gpa ?? 3.1,
-    leaves[6]?.[0]?.gpa ?? 3.55,
-  ]
-  return { sorted, leaves, internals, rootKeys }
+  return part('FROM') ? { from: part('FROM'), where: part('WHERE') } : null
 }
 
-function extractGpaPredicate(sql: string): { op: '>=' | '>' | '=' | '<=' | '<'; val: number } | null {
-  const m = /\bgpa\s*(>=|<=|=|>|<)\s*(\d+(?:\.\d+)?)/i.exec(sql)
-  if (!m) return null
-  return { op: m[1] as '>=' | '>' | '=' | '<=' | '<', val: Number(m[2]) }
-}
-
-function matchesPred(gpa: number, pred: { op: '>=' | '>' | '=' | '<=' | '<'; val: number } | null): boolean {
-  if (!pred) return true
-  switch (pred.op) {
-    case '>=': return gpa >= pred.val
-    case '>': return gpa > pred.val
-    case '=': return Math.abs(gpa - pred.val) < 0.001
-    case '<=': return gpa <= pred.val
-    case '<': return gpa < pred.val
-  }
-}
-
-function buildScanFrames(
-  rows: StudentRow[],
-  btree: BTreeModel,
-  sql: string,
-  usesIndex: boolean,
-): ScanFrame[] {
-  const pred = extractGpaPredicate(sql)
-  const frames: ScanFrame[] = []
-
-  if (usesIndex && pred) {
-    // Find first leaf that could satisfy predicate
-    const targetVal = pred.op === '<=' || pred.op === '<' ? 0 : pred.val
-    let startLeaf = 0
-    for (let i = 0; i < btree.leaves.length; i++) {
-      const leaf = btree.leaves[i]
-      if (leaf[leaf.length - 1].gpa >= targetVal) {
-        startLeaf = i
-        break
-      }
+/** The rows of `table` that pass the conditions of a query, or null if that cannot be told. */
+function matchingRows(db: Database, sql: string, table: string): Set<number> | null {
+  const parts = selectParts(sql)
+  if (!parts) return null
+  const names = new RegExp(`\\b${table}\\b(?:\\s+(?:AS\\s+)?(?!(?:JOIN|ON|USING|LEFT|RIGHT|FULL|INNER|OUTER|CROSS|NATURAL)\\b)([a-z_]\\w*))?`, 'gi')
+  const rows = new Set<number>()
+  let found = false
+  try {
+    for (const match of maskSql(parts.from, true).matchAll(names)) {
+      found = true
+      const result = db.exec(`SELECT DISTINCT ${match[1] ?? table}.rowid FROM ${parts.from}${parts.where.trim() ? ` WHERE ${parts.where}` : ''}`)
+      for (const [id] of result[0]?.values ?? []) rows.add(Number(id))
     }
-    const startInternal = Math.min(3, Math.floor(startLeaf / 2))
+  } catch {
+    return null
+  }
+  return found ? rows : null
+}
 
-    frames.push({
-      mode: 'btree',
-      label: `Hop 1: Root node (${pred.op} ${pred.val.toFixed(2)})`,
-      scannedCount: 1,
-      matchedIds: [],
-      activeRowIdx: -1,
-      activeLevel: 0,
-      activeInternal: -1,
-      visitedLeaves: [],
-      activeLeaf: -1,
-      matchedKeys: [],
-      hops: 1,
+/** A B+ tree with few keys in a leaf, so that it has three levels to look at. */
+interface IndexTree {
+  name: string
+  column: string
+  leaves: { id: number; text: string }[][]
+  leafOf: Map<number, number>
+}
+
+interface TableRead {
+  name: string
+  /** The column that the picture shows, and its values by row. */
+  column: string
+  rows: { id: number; text: string }[]
+  total: number
+  tree: IndexTree | null
+  /** The rows that pass the conditions of the query, or null if that cannot be told. */
+  hits: Set<number> | null
+}
+
+/** One row that is read, or one level of the tree on the way to it: 0 is the root. */
+interface ReadStep {
+  table: number
+  id?: number
+  level?: 0 | 1
+  /** The leaf that is read or looked for. */
+  leaf?: number
+}
+
+interface QueryReads {
+  /** In the order of the plan. */
+  tables: TableRead[]
+  /** The table of each line of the plan, which may have another name for it. */
+  sources: (string | undefined)[]
+  steps: ReadStep[]
+  /** Whether there were more rows than the steps show. */
+  cut: boolean
+}
+
+const MAX_ROWS = 1000
+const MAX_READS = 2000
+const MAX_CELLS = 200
+
+/** Runs the first statement of `sql`, up to `MAX_ROWS` rows of its result. */
+function runQuery(db: Database, sql: string): SqlValue[][] {
+  const stmt = db.prepare(sql)
+  const rows: SqlValue[][] = []
+  try {
+    while (rows.length < MAX_ROWS && stmt.step()) rows.push(stmt.get())
+  } finally {
+    stmt.free()
+  }
+  return rows
+}
+
+/** Rows of a number and a value, with as many decimals for each value. */
+function labelled(rows: SqlValue[][]): { id: number; text: string }[] {
+  const real = rows.some(([, value]) => typeof value === 'number' && !Number.isInteger(value))
+  const show = (value: SqlValue) => (value === null ? 'NULL' : value instanceof Uint8Array ? 'BLOB' : typeof value === 'number' && real ? value.toFixed(2) : String(value))
+  return rows.map(([id, value]) => ({ id: Number(id), text: show(value) }))
+}
+
+const planOf = (db: Database, sql: string) => runQuery(db, `EXPLAIN QUERY PLAN ${sql}`).map((row) => String(row[3]))
+
+/**
+ * What a query reads, as told by SQLite itself: each table is covered by a view
+ * of the same name for a moment, which reports each row that is fetched from it.
+ * Returns null if SQLite would go another way through these views.
+ */
+function traceReads(db: Database, sql: string): QueryReads | null {
+  const plan = planOf(db, sql)
+  const names = runQuery(db, `SELECT name FROM main.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`).map(([name]) => String(name))
+  const seen: { name: string; id: number }[] = []
+  let cut = false
+  let viewPlan: string[] = []
+  db.create_function('lab_read', (name: string, id: number) => {
+    if (seen.length < MAX_READS) seen.push({ name, id })
+    else cut = true
+    return 1
+  })
+  try {
+    for (const name of names) {
+      db.run(`CREATE TEMP VIEW ${quoteName(name)} AS SELECT * FROM main.${quoteName(name)} WHERE likelihood(lab_read('${name.replace(/'/g, "''")}', rowid), 1.0)`)
+    }
+    viewPlan = planOf(db, sql)
+    seen.length = 0
+    runQuery(db, sql)
+  } catch {
+    return null
+  } finally {
+    for (const name of names) db.run(`DROP VIEW IF EXISTS temp.${quoteName(name)}`)
+  }
+  const shape = (lines: string[]) => lines.map((line) => line.replace(/\b(SCAN|SEARCH|FILTER ON) (?!CONSTANT)\S+/g, '$1')).join('\n')
+  if (shape(plan) !== shape(viewPlan)) return null
+
+  const tables: TableRead[] = []
+  const sources = viewPlan.map((line) => names.find((name) => `${line} `.includes(` main.${name} `)))
+  for (const name of new Set(sources)) {
+    if (!name) continue
+    const lines = viewPlan.filter((_, i) => sources[i] === name)
+    const columns = runQuery(db, `SELECT name, pk FROM pragma_table_info('${name.replace(/'/g, "''")}')`)
+    const words = maskSql(sql)
+    const mentions = (text: string) => columns.find(([column, pk]) => !pk && new RegExp(`\\b${column}\\b`, 'i').test(text))
+    const column = String((mentions(maskSql(selectParts(sql)?.where ?? '')) ?? mentions(words.slice(words.search(/\bFROM\b/i))) ?? mentions(words) ?? columns.find(([, pk]) => !pk) ?? columns[0])[0])
+    const source = `main.${quoteName(name)}`
+    const [[total]] = runQuery(db, `SELECT COUNT(*) FROM ${source}`)
+    const index = lines.map((line) => /USING (?:COVERING )?INDEX (\S+)/.exec(line)?.[1]).find(Boolean)
+    tables.push({
+      name,
+      column,
+      rows: labelled(runQuery(db, `SELECT rowid, ${quoteName(column)} FROM ${source} ORDER BY rowid LIMIT ${MAX_CELLS}`)),
+      total: Number(total),
+      tree: index && Number(total) <= MAX_CELLS ? readIndexTree(db, name, index) : null,
+      hits: matchingRows(db, sql, name),
     })
+  }
 
-    frames.push({
-      mode: 'btree',
-      label: `Hop 2: Internal #${startInternal + 1}`,
-      scannedCount: 2,
-      matchedIds: [],
-      activeRowIdx: -1,
-      activeLevel: 1,
-      activeInternal: startInternal,
-      visitedLeaves: [],
-      activeLeaf: -1,
-      matchedKeys: [],
-      hops: 2,
-    })
+  const steps: ReadStep[] = []
+  const at = new Map<number, number>()
+  for (const { name, id } of seen) {
+    const table = tables.findIndex((t) => t.name === name)
+    const tree = tables[table]?.tree
+    if (!tree) {
+      if (table >= 0) steps.push({ table, id })
+      continue
+    }
+    const keys = tree.leaves.flat()
+    const position = keys.findIndex((key) => key.id === id)
+    const leaf = tree.leafOf.get(id)!
+    // From one key to the next goes along the leaves, and anywhere else from the root again.
+    if (Math.abs(position - (at.get(table) ?? -9)) !== 1) steps.push({ table, level: 0, leaf }, { table, level: 1, leaf })
+    at.set(table, position)
+    steps.push({ table, id, leaf })
+  }
+  if (!steps.length && tables[0]?.tree) steps.push({ table: 0, level: 0 })
+  return { tables, sources, steps, cut }
+}
 
-    const matchedIds: number[] = []
-    const visitedLeaves: number[] = []
-    let keysChecked = 2
+function readIndexTree(db: Database, table: string, index: string): IndexTree | null {
+  const [first] = runQuery(db, `SELECT name FROM pragma_index_info('${index.replace(/'/g, "''")}') ORDER BY seqno`)
+  const partial = runQuery(db, `SELECT 1 FROM pragma_index_list('${table.replace(/'/g, "''")}') WHERE name = '${index.replace(/'/g, "''")}' AND partial`).length
+  if (!first?.[0] || partial) return null
+  const column = String(first[0])
+  const keys = labelled(runQuery(db, `SELECT rowid, ${quoteName(column)} FROM main.${quoteName(table)} ORDER BY ${quoteName(column)}, rowid`))
+  const size = Math.max(1, Math.ceil(keys.length / 8))
+  const leaves = Array.from({ length: Math.ceil(keys.length / size) }, (_, i) => keys.slice(i * size, (i + 1) * size))
+  return { name: index, column, leaves, leafOf: new Map(leaves.flatMap((leaf, i) => leaf.map(({ id }) => [id, i] as const))) }
+}
 
-    for (let li = startLeaf; li < btree.leaves.length; li++) {
-      const leaf = btree.leaves[li]
-      visitedLeaves.push(li)
-      let anyGreater = false
-      for (const s of leaf) {
-        keysChecked++
-        if (matchesPred(s.gpa, pred)) matchedIds.push(s.id)
-        if ((pred.op === '=' || pred.op === '<=' || pred.op === '<') && s.gpa > pred.val) {
-          anyGreater = true
-        }
-      }
-      frames.push({
-        mode: 'btree',
-        label:
-          li === startLeaf
-            ? `Hop 3: Leaf #${li + 1} (${matchedIds.length} hit)`
-            : `Leaf link → #${li + 1} (${matchedIds.length} hit)`,
-        scannedCount: keysChecked,
-        matchedIds: [...matchedIds],
-        activeRowIdx: -1,
-        activeLevel: 2,
-        activeInternal: startInternal,
-        visitedLeaves: [...visitedLeaves],
-        activeLeaf: li,
-        matchedKeys: [...matchedIds],
-        hops: 3 + (li - startLeaf),
+/** A step of a query plan in plain words. */
+function explainPlan(line: string, source: string | undefined): string {
+  const [, verb, name] = /^(SCAN|SEARCH) (\S+)/.exec(line) ?? []
+  const table = source ?? name
+  const index = /USING (?:COVERING )?INDEX (\S+)/.exec(line)?.[1]
+  const covering = line.includes('COVERING INDEX')
+  const rest = covering ? L('需要的列都在索引里', 'the index has all columns that are needed') : L('再按行号回表取其他列', 'then fetch the other columns by row number')
+  if (line === 'SCAN CONSTANT ROW') return L('不用读表', 'No table is read')
+  if (line.includes('AUTOMATIC')) return L(`给 ${table} 临时建一个索引，再在里面找`, `Build an index of ${table} for this query, and look things up there`)
+  if (index && verb === 'SEARCH') return L(`在索引里找 ${table} 的行，${rest}`, `Find rows of ${table} in the index, ${rest}`)
+  if (index) return L(`按索引的顺序读 ${table}，${rest}`, `Read ${table} in the order of the index, ${rest}`)
+  if (line.includes('INTEGER PRIMARY KEY')) return L(`按主键直接找到 ${table} 的行`, `Find rows of ${table} by primary key`)
+  if (verb) return L(`从头开始逐行读 ${table}`, `Read ${table} row by row from the start`)
+  const purpose = /USE TEMP B-TREE FOR (?:.* TERMS? OF )?(ORDER BY|GROUP BY|DISTINCT)/.exec(line)?.[1]
+  if (purpose) return { 'ORDER BY': L('另外排序', 'Sort separately'), 'GROUP BY': L('另外分组', 'Group separately'), DISTINCT: L('另外去重', 'Remove duplicates separately') }[purpose]!
+  if (line.startsWith('BLOOM FILTER')) return L('先用布隆过滤器排除肯定没有的', 'Rule out what is surely missing with a Bloom filter')
+  if (/SUBQUERY/.test(line)) return L('先算子查询', 'Work out the subquery')
+  return ''
+}
+
+/** An error of SQLite in plain words. */
+function explainSqlError(message: string): string {
+  const [, what, name] = /no such (table|column|function): (.+)/.exec(message) ?? []
+  if (what === 'table') return L(`没有叫 ${name} 的表。`, `There is no table called ${name}.`)
+  if (what === 'column') return L(`没有叫 ${name} 的列。`, `There is no column called ${name}.`)
+  if (what === 'function') return L(`没有叫 ${name} 的函数。`, `There is no function called ${name}.`)
+  const near = /near "(.*)": syntax error/.exec(message)?.[1]
+  if (near) return L(`${near} 这里写得不对。`, `Something is wrong at ${near}.`)
+  if (message.includes('incomplete input')) return L('这条语句没有写完。', 'This statement is not complete.')
+  if (message.includes('unrecognized token')) return L('有 SQLite 不认识的符号。', 'There is a character that SQLite does not know.')
+  if (message.includes('ambiguous column')) return L('有一列在几张表里都有，要写明是哪张表的。', 'Several tables have this column. Say which one you mean.')
+  if (message.includes('UNIQUE constraint')) return L('已经有一行用了这个值，它不能重复。', 'Another row has this value already, and it has to be unique.')
+  if (message.includes('NOT NULL constraint')) return L('这一列不能是空的。', 'This column must not be empty.')
+  if (message.includes('already exists')) return L('这个名字已经用过了。', 'This name is already taken.')
+  return L('SQLite 不能运行这条语句。', 'SQLite cannot run this statement.')
+}
+
+// ── The Picture of the Rows That Are Read ───────────────────────────────────
+
+const READS = { side: 12, title: 26, cell: 42, gap: 6, apart: 18, key: 18 }
+
+function drawReads(c: CanvasRenderingContext2D, width: number, height: number, { tables, steps }: QueryReads, step: number): number {
+  const pal = getThemePalette()
+  c.clearRect(0, 0, width, height)
+  c.textBaseline = 'middle'
+  const { side, title, cell, gap, apart, key } = READS
+  const now = steps[step]
+  const inner = width - 2 * side
+  const columns = Math.max(4, Math.min(10, Math.floor((inner + gap) / (54 + gap))))
+  const linesOf = (t: TableRead) => Math.ceil(t.rows.length / columns)
+  const treeRoom = (t: IndexTree) => 28 + 28 + 2 * 28 + (t.leaves[0]?.length ?? 0) * key + 10
+  const lowest = tables.reduce((sum, t) => sum + title + (t.tree ? treeRoom(t.tree) : linesOf(t) * (cell + gap) + (t.total > t.rows.length ? 20 : 0)) + apart, 14)
+
+  const extra = Math.max(0, height - lowest)
+  const lines = tables.reduce((sum, t) => sum + (t.tree ? 4 : linesOf(t)), 0)
+  const more = lines ? Math.min(26, extra / lines) : 0
+  let y = 12 + Math.max(0, (extra - more * lines) / 2)
+
+  const box = (x: number, top: number, w: number, h: number, fill: string | null, edge: string, thick = 1) => {
+    c.beginPath()
+    c.roundRect(x, top, w, h, 6)
+    if (fill) {
+      c.fillStyle = fill
+      c.fill()
+    }
+    c.strokeStyle = edge
+    c.lineWidth = thick
+    c.stroke()
+  }
+  const fit = (text: string, room: number) => {
+    let shown = text
+    while (shown.length > 1 && c.measureText(shown).width > room) shown = shown.slice(0, shown.endsWith('…') ? -2 : -1) + '…'
+    return shown
+  }
+
+  tables.forEach((table, index) => {
+    const read = new Set<number>()
+    for (const s of steps.slice(0, step + 1)) if (s.table === index && s.id !== undefined) read.add(s.id)
+    const current = now?.table === index ? now : null
+    const look = (id: number): [fill: string | null, edge: string, text: string] => {
+      if (current?.id === id) return [pal.primary, pal.primary, pal.onPrimary]
+      if (!read.has(id)) return [null, pal.outlineVariant, pal.onSurfaceVariant]
+      return table.hits?.has(id) ? [pal.successContainer, pal.success, pal.onSurface] : [pal.surfaceHigh, pal.outlineVariant, pal.onSurface]
+    }
+    c.textAlign = 'left'
+    c.fillStyle = pal.onSurfaceVariant
+    c.font = resolveCanvasFont('ui', 13, 500)
+    c.fillText(
+      fit(table.tree ? L(`${table.name} 的索引，按 ${table.tree.column} 排好`, `Index of ${table.name}, sorted by ${table.tree.column}`) : L(`${table.name}，格子里是 ${table.column}`, `${table.name}, with its ${table.column}`), inner),
+      side,
+      y + 6,
+    )
+    y += title
+
+    if (!table.tree) {
+      const w = (inner - gap * (columns - 1)) / columns
+      const h = cell + more
+      table.rows.forEach(({ id, text: value }, i) => {
+        const x = side + (i % columns) * (w + gap)
+        const top = y + Math.floor(i / columns) * (h + gap)
+        const [fill, edge, text] = look(id)
+        box(x, top, w, h, fill, edge)
+        c.textAlign = 'center'
+        c.fillStyle = text
+        c.font = resolveCanvasFont('mono', 13, 600)
+        c.fillText(fit(value, w - 6), x + w / 2, top + h / 2 - 8)
+        c.font = resolveCanvasFont('mono', 12, 400)
+        c.fillText(`#${id}`, x + w / 2, top + h / 2 + 10)
       })
-      if (anyGreater) break
-      if (pred.op === '=' && leaf[leaf.length - 1].gpa > pred.val) break
+      y += linesOf(table) * (h + gap)
+      if (table.total > table.rows.length) {
+        c.textAlign = 'left'
+        c.fillStyle = pal.onSurfaceVariant
+        c.font = resolveCanvasFont('ui', 12, 400)
+        c.fillText(L(`还有 ${table.total - table.rows.length} 行没有画出`, `${table.total - table.rows.length} more rows are not drawn`), side, y + 8)
+        y += 20
+      }
+      y += apart
+      return
     }
-    return frames
-  }
 
-  // Full Table Scan: step through all 40 heap rows
-  const matchedIds: number[] = []
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i]
-    const hit = matchesPred(row.gpa, pred)
-    if (hit) matchedIds.push(row.id)
-    frames.push({
-      mode: 'scan',
-      label: `Scan row ${i + 1}/${rows.length} (gpa=${row.gpa.toFixed(2)}${hit ? ' ✓' : ''})`,
-      scannedCount: i + 1,
-      matchedIds: [...matchedIds],
-      activeRowIdx: i,
-      activeLevel: -1,
-      activeInternal: -1,
-      visitedLeaves: [],
-      activeLeaf: -1,
-      matchedKeys: [],
-      hops: i + 1,
+    // The levels of the tree: what was passed on the way to the current key is marked.
+    const { leaves } = table.tree
+    const down = 28 + more * 1.5
+    const branches = Math.ceil(leaves.length / 2)
+    const between = inner < 400 ? 3 : gap
+    const leafWidth = Math.min(120, (inner + (inner < 400 ? side : 0) - between * (leaves.length - 1)) / Math.max(1, leaves.length))
+    const left = (width - leaves.length * leafWidth - between * (leaves.length - 1)) / 2
+    const leafMiddle = (i: number) => left + i * (leafWidth + between) + leafWidth / 2
+    const branchMiddle = (i: number) => (leafMiddle(i * 2) + leafMiddle(Math.min(leaves.length - 1, i * 2 + 1))) / 2
+    const branchWidth = Math.min(96, leafWidth * 2)
+    const rootKeys = Array.from({ length: Math.max(0, branches - 1) }, (_, i) => leaves[(i + 1) * 2][0].text)
+    c.font = resolveCanvasFont('mono', 13, 600)
+    const rootText = fit(rootKeys.join(' | ') || '–', inner - 20)
+    const rootWidth = c.measureText(rootText).width + 24
+    const [rootTop, branchTop, leafTop] = [y, y + 28 + down, y + 2 * (28 + down)]
+    const wanted = current?.leaf
+    const link = (x1: number, y1: number, x2: number, y2: number, on: boolean) => {
+      c.strokeStyle = on ? pal.primary : pal.outlineVariant
+      c.lineWidth = on ? 2.2 : 1.2
+      c.beginPath()
+      c.moveTo(x1, y1)
+      c.lineTo(x2, y2)
+      c.stroke()
+    }
+    const branchOf = wanted === undefined ? -1 : Math.floor(wanted / 2)
+    for (let i = 0; i < branches; i++) link(width / 2, rootTop + 28, branchMiddle(i), branchTop, i === branchOf && current?.level !== 0)
+    leaves.forEach((_, i) => link(branchMiddle(Math.floor(i / 2)), branchTop + 28, leafMiddle(i), leafTop, i === wanted && current?.level === undefined))
+    for (let i = 1; i < leaves.length; i++) link(leafMiddle(i) - leafWidth / 2 - between, leafTop + 14, leafMiddle(i) - leafWidth / 2, leafTop + 14, false)
+
+    c.textAlign = 'center'
+    const node = (x: number, top: number, w: number, text: string, here: boolean, passed: boolean) => {
+      box(x - w / 2, top, w, 28, here ? pal.primary : passed ? pal.primaryContainer : pal.surface, here || passed ? pal.primary : pal.outlineVariant)
+      c.fillStyle = here ? pal.onPrimary : passed ? pal.onPrimaryContainer : pal.onSurface
+      c.font = resolveCanvasFont('mono', 13, 600)
+      c.fillText(fit(text, w - 6), x, top + 14.5)
+    }
+    node(width / 2, rootTop, rootWidth, rootText, current?.level === 0, current !== null)
+    for (let i = 0; i < branches; i++) {
+      const right = leaves[i * 2 + 1]
+      node(branchMiddle(i), branchTop, branchWidth, right ? right[0].text : '–', i === branchOf && current?.level === 1, i === branchOf && current?.level === undefined)
+    }
+    leaves.forEach((leaf, i) => {
+      const x = leafMiddle(i) - leafWidth / 2
+      box(x, leafTop, leafWidth, leaves[0].length * key + 10, pal.surface, i === wanted && current?.level === undefined ? pal.primary : pal.outlineVariant)
+      leaf.forEach(({ id, text: value }, k) => {
+        const [fill, , text] = look(id)
+        const top = leafTop + 5 + k * key
+        if (fill) {
+          c.fillStyle = fill
+          c.beginPath()
+          c.roundRect(x + 2, top + 1, leafWidth - 4, key - 2, 4)
+          c.fill()
+        }
+        c.fillStyle = text
+        c.font = resolveCanvasFont('mono', 12, 600)
+        c.fillText(fit(value, leafWidth - 2), leafMiddle(i), top + key / 2 + 0.5)
+      })
     })
-  }
-  return frames
+    y = leafTop + leaves[0].length * key + 10 + apart
+  })
+  return lowest
 }
 
-// ── MVCC & Isolation Simulation Engine ──────────────────────────────────────
+// ── Running SQL ─────────────────────────────────────────────────────────────
+
+interface SqlOutcome {
+  /** The message of SQLite, if a statement failed. */
+  error?: string
+  /** The last result, and how SQLite came to it. */
+  result?: { columns: string[]; rows: SqlValue[][] }
+  plan: string[]
+  reads: QueryReads | null
+  ms: number
+  changed: number
+}
+
+/** Whether nothing changes when this is run again. */
+const isReadOnly = (sql: string) => maskSql(sql).split(';').every((part) => !part.trim() || isQuery(part))
+
+function executeSql(db: Database, sql: string): SqlOutcome {
+  const outcome: SqlOutcome = { plan: [], reads: null, ms: 0, changed: 0 }
+  const changes = () => Number(runQuery(db, 'SELECT total_changes()')[0][0])
+  const before = changes()
+  try {
+    for (const stmt of db.iterateStatements(sql)) {
+      const text = stmt.getSQL()
+      const columns = stmt.getColumnNames()
+      const query = isQuery(text) && columns.length > 0
+      const rows: SqlValue[][] = []
+      const start = performance.now()
+      while (stmt.step()) {
+        if (rows.length < MAX_ROWS) rows.push(stmt.get())
+        else if (query) break
+      }
+      outcome.ms += performance.now() - start
+      stmt.reset()
+      if (!columns.length) continue
+      outcome.result = { columns, rows }
+      outcome.plan = query ? planOf(db, text) : []
+      outcome.reads = query ? traceReads(db, text) : null
+    }
+  } catch (err) {
+    outcome.error = err instanceof Error ? err.message : String(err)
+  }
+  outcome.changed = changes() - before
+  return outcome
+}
+
+// ── MVCC & Isolation Simulation Engine, after InnoDB of MySQL ───────────────
 
 type TxId = 'A' | 'B'
-type MvccOpType = 'BEGIN' | 'SELECT' | 'SELECT_COUNT' | 'UPDATE' | 'INSERT' | 'COMMIT' | 'ROLLBACK'
+type MvccOpType = 'BEGIN' | 'SELECT' | 'COUNT' | 'UPDATE' | 'INSERT' | 'COMMIT' | 'ROLLBACK'
 
 interface MvccOp {
   tx: TxId
   type: MvccOpType
   rowId?: number
+  /** What UPDATE adds, or the balance of a new row. */
   delta?: number
-  label: string
 }
 
 interface RowVersion {
@@ -314,81 +548,80 @@ interface ReadView {
   maxTrxId: number
 }
 
-interface MvccStepState {
-  stepIndex: number
+type TxStatus = 'idle' | 'active' | 'waiting' | 'committed' | 'aborted' | 'deadlocked'
+type Anomaly = 'dirty' | 'nonrep' | 'phantom' | 'deadlock'
+
+interface Finding {
+  seen: boolean
+  text: string
+}
+
+interface MvccStep {
   op: MvccOp | null
-  note: string
-  resultText: string
-  chains: Record<number, RowVersion[]> // newest first
-  txTrxId: Record<TxId, number>
-  txStatus: Record<TxId, 'idle' | 'active' | 'committed' | 'aborted' | 'waiting' | 'deadlocked'>
-  readViews: Record<TxId, ReadView | null>
-  visibleVer: Record<TxId, Record<number, number>> // tx -> rowId -> version#
-  locks: Record<number, TxId | null> // X-lock owner per rowId
-  waitEdge: { from: TxId; to: TxId; rowId: number }[]
-  anomaly: { kind: 'ok' | 'warn' | 'err'; text: string } | null
-  txHistory: Record<TxId, string[]>
+  result: string
+  chains: RowVersion[][] // one for each row, newest first
+  tx: Record<TxId, { id: number; status: TxStatus; view: ReadView | null }>
+  /** The version that each open transaction would read now, by row. */
+  visible: Record<TxId, Record<number, number>>
+  /** The locks on each row. */
+  locks: Record<number, string[]>
+  findings: Partial<Record<Anomaly, Finding>>
 }
 
-const MVCC_SCENARIOS: Record<string, { label: string; ops: MvccOp[] }> = {
-  dirty: {
-    label: 'Dirty Read',
-    ops: [
-      { tx: 'A', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'B', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'B', type: 'UPDATE', rowId: 1, delta: 400, label: 'UPDATE Alice +400' },
-      { tx: 'A', type: 'SELECT', rowId: 1, label: 'SELECT Alice' },
-      { tx: 'B', type: 'ROLLBACK', label: 'ROLLBACK' },
-      { tx: 'A', type: 'SELECT', rowId: 1, label: 'SELECT Alice' },
-      { tx: 'A', type: 'COMMIT', label: 'COMMIT' },
-    ],
-  },
-  nonrep: {
-    label: 'Non-Repeatable',
-    ops: [
-      { tx: 'A', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'A', type: 'SELECT', rowId: 1, label: 'SELECT Alice' },
-      { tx: 'B', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'B', type: 'UPDATE', rowId: 1, delta: 150, label: 'UPDATE Alice +150' },
-      { tx: 'B', type: 'COMMIT', label: 'COMMIT' },
-      { tx: 'A', type: 'SELECT', rowId: 1, label: 'SELECT Alice' },
-      { tx: 'A', type: 'COMMIT', label: 'COMMIT' },
-    ],
-  },
-  phantom: {
-    label: 'Phantom Read',
-    ops: [
-      { tx: 'A', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'A', type: 'SELECT_COUNT', label: 'COUNT(bal≥100)' },
-      { tx: 'B', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'B', type: 'INSERT', rowId: 3, delta: 150, label: 'INSERT Carol(150)' },
-      { tx: 'B', type: 'COMMIT', label: 'COMMIT' },
-      { tx: 'A', type: 'SELECT_COUNT', label: 'COUNT(bal≥100)' },
-      { tx: 'A', type: 'COMMIT', label: 'COMMIT' },
-    ],
-  },
-  deadlock: {
-    label: 'Lock Deadlock',
-    ops: [
-      { tx: 'A', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'B', type: 'BEGIN', label: 'BEGIN' },
-      { tx: 'A', type: 'UPDATE', rowId: 1, delta: 50, label: 'UPDATE Alice +50' },
-      { tx: 'B', type: 'UPDATE', rowId: 2, delta: 50, label: 'UPDATE Bob +50' },
-      { tx: 'A', type: 'UPDATE', rowId: 2, delta: 20, label: 'UPDATE Bob +20' },
-      { tx: 'B', type: 'UPDATE', rowId: 1, delta: 20, label: 'UPDATE Alice +20' },
-    ],
-  },
+type Scenario = 'dirty' | 'nonrep' | 'phantom' | 'deadlock'
+
+const MVCC_SCENARIOS: Record<Scenario, MvccOp[]> = {
+  dirty: [
+    { tx: 'A', type: 'BEGIN' },
+    { tx: 'B', type: 'BEGIN' },
+    { tx: 'B', type: 'UPDATE', rowId: 1, delta: 400 },
+    { tx: 'A', type: 'SELECT', rowId: 1 },
+    { tx: 'B', type: 'ROLLBACK' },
+    { tx: 'A', type: 'SELECT', rowId: 1 },
+    { tx: 'A', type: 'COMMIT' },
+  ],
+  nonrep: [
+    { tx: 'A', type: 'BEGIN' },
+    { tx: 'A', type: 'SELECT', rowId: 1 },
+    { tx: 'B', type: 'BEGIN' },
+    { tx: 'B', type: 'UPDATE', rowId: 1, delta: 150 },
+    { tx: 'B', type: 'COMMIT' },
+    { tx: 'A', type: 'SELECT', rowId: 1 },
+    { tx: 'A', type: 'COMMIT' },
+  ],
+  phantom: [
+    { tx: 'A', type: 'BEGIN' },
+    { tx: 'A', type: 'COUNT' },
+    { tx: 'B', type: 'BEGIN' },
+    { tx: 'B', type: 'INSERT', rowId: 3, delta: 150 },
+    { tx: 'B', type: 'COMMIT' },
+    { tx: 'A', type: 'COUNT' },
+    { tx: 'A', type: 'COMMIT' },
+  ],
+  deadlock: [
+    { tx: 'A', type: 'BEGIN' },
+    { tx: 'B', type: 'BEGIN' },
+    { tx: 'A', type: 'UPDATE', rowId: 1, delta: 50 },
+    { tx: 'B', type: 'UPDATE', rowId: 2, delta: 50 },
+    { tx: 'A', type: 'UPDATE', rowId: 2, delta: 20 },
+    { tx: 'B', type: 'UPDATE', rowId: 1, delta: 20 },
+  ],
 }
 
-function isVersionVisible(
-  v: RowVersion,
-  rv: ReadView,
-  level: IsolationLevel,
-  txTrxId: number,
-): boolean {
+const ACCOUNTS: Record<number, string> = { 1: 'Alice', 2: 'Bob', 3: 'Carol' }
+const COUNT_FROM = 100
+
+function opText({ type, rowId = 1, delta = 0 }: MvccOp): string {
+  if (type === 'SELECT') return `SELECT ${ACCOUNTS[rowId]}`
+  if (type === 'COUNT') return L(`COUNT 余额 ≥ ${COUNT_FROM}`, `COUNT balance ≥ ${COUNT_FROM}`)
+  if (type === 'UPDATE') return `UPDATE ${ACCOUNTS[rowId]} +${delta}`
+  if (type === 'INSERT') return `INSERT ${ACCOUNTS[rowId]} ${delta}`
+  return type
+}
+
+function isVersionVisible(v: RowVersion, rv: ReadView): boolean {
   if (v.status === 'aborted') return false
-  if (v.trxId === txTrxId) return true
-  if (level === 'READ UNCOMMITTED') return true
+  if (v.trxId === rv.creatorTrxId) return true
   // Standard InnoDB-style ReadView visibility check:
   if (v.trxId < rv.minTrxId) return v.status === 'committed'
   if (v.trxId >= rv.maxTrxId) return false
@@ -396,1251 +629,641 @@ function isVersionVisible(
   return v.status === 'committed'
 }
 
-function simulateMvcc(ops: MvccOp[], level: IsolationLevel): MvccStepState[] {
+function simulateMvcc(ops: MvccOp[], level: IsolationLevel): MvccStep[] {
+  interface Tx {
+    id: number
+    status: TxStatus
+    view: ReadView | null
+    /** What it read last, to compare the next read with. */
+    reads: Map<number, number>
+    counted: Set<number> | null
+    /** The statement that waits for a lock, and those after it. */
+    queue: MvccOp[]
+    waitsFor: number
+    readLocks: Set<number>
+    /** Whether it has locked all rows that COUNT looks at, and the gaps between them. */
+    rangeLock: boolean
+  }
+  const fresh = (id: number, status: TxStatus): Tx => ({ id, status, view: null, reads: new Map(), counted: null, queue: [], waitsFor: 0, readLocks: new Set(), rangeLock: false })
+  const txs: Record<TxId, Tx> = { A: fresh(0, 'idle'), B: fresh(0, 'idle') }
+  const chains = new Map<number, RowVersion[]>([
+    [1, [{ ver: 1, rowId: 1, name: ACCOUNTS[1], bal: 100, trxId: 100, status: 'committed' }]],
+    [2, [{ ver: 1, rowId: 2, name: ACCOUNTS[2], bal: 200, trxId: 100, status: 'committed' }]],
+  ])
+  const writeLocks = new Map<number, TxId>()
+  const findings: MvccStep['findings'] = {}
   let nextTrxId = 101
   let nextVer = 2
-  const chains: Record<number, RowVersion[]> = {
-    1: [{ ver: 1, rowId: 1, name: 'Alice', bal: 100, trxId: 100, status: 'committed' }],
-    2: [{ ver: 1, rowId: 2, name: 'Bob', bal: 200, trxId: 100, status: 'committed' }],
-  }
-  const txTrxId: Record<TxId, number> = { A: 0, B: 0 }
-  const txStatus: Record<TxId, MvccStepState['txStatus']['A']> = { A: 'idle', B: 'idle' }
-  const readViews: Record<TxId, ReadView | null> = { A: null, B: null }
-  const locks: Record<number, TxId | null> = { 1: null, 2: null }
-  let rangeLockOwner: TxId | null = null
-  const waitEdge: { from: TxId; to: TxId; rowId: number }[] = []
-  const txReads: Record<TxId, Record<number, number[]>> = { A: {}, B: {} }
-  const txCounts: Record<TxId, number[]> = { A: [], B: [] }
-  const txHistory: Record<TxId, string[]> = { A: [], B: [] }
-  let sawDirty = false
-  let sawNonRep = false
-  let sawPhantom = false
-  let sawDeadlock = false
-  let preventedLabel: string | null = null
 
-  const cloneChains = (): Record<number, RowVersion[]> => {
-    const out: Record<number, RowVersion[]> = {}
-    for (const [k, arr] of Object.entries(chains)) {
-      out[Number(k)] = arr.map((v) => ({ ...v }))
+  const otherOf = (tx: TxId): TxId => (tx === 'A' ? 'B' : 'A')
+  const isOpen = (tx: TxId) => txs[tx].status === 'active' || txs[tx].status === 'waiting'
+  const find = (kind: Anomaly, seen: boolean, text: string) => {
+    if (seen || !findings[kind]?.seen) findings[kind] = { seen, text }
+  }
+  const latest = (row: number) => chains.get(row)?.find((v) => v.status !== 'aborted')
+  const committed = (row: number) => chains.get(row)?.find((v) => v.status === 'committed')
+
+  const makeView = (tx: TxId): ReadView => {
+    const mIds = (['A', 'B'] as const).filter(isOpen).map((t) => txs[t].id).sort((a, b) => a - b)
+    return { creatorTrxId: txs[tx].id, mIds, minTrxId: mIds[0] ?? nextTrxId, maxTrxId: nextTrxId }
+  }
+  const usesView = level === 'READ COMMITTED' || level === 'REPEATABLE READ'
+  const viewFor = (tx: TxId) => (level === 'REPEATABLE READ' && txs[tx].view) || makeView(tx)
+  /** The version that a read finds. Without a ReadView it is the newest one: what is not committed is locked, or taken as it is. */
+  const readRow = (row: number, view: ReadView | null) => (view ? chains.get(row)?.find((v) => isVersionVisible(v, view)) : latest(row))
+
+  /** The row for which a statement has to wait, as the other transaction has locked it. */
+  const blockedRow = (tx: TxId, { type, rowId = 1 }: MvccOp): number | null => {
+    const other = otherOf(tx)
+    if (!isOpen(other)) return null
+    const written = (row: number) => writeLocks.get(row) === other
+    const locksReads = level === 'SERIALIZABLE'
+    if (type === 'SELECT') return locksReads && written(rowId) ? rowId : null
+    if (type === 'COUNT') return locksReads ? ([...chains.keys()].find(written) ?? null) : null
+    return written(rowId) || txs[other].readLocks.has(rowId) || txs[other].rangeLock ? rowId : null
+  }
+
+  /** Ends a transaction, and lets the other one go on if it waited. */
+  const end = (tx: TxId, status: 'committed' | 'aborted' | 'deadlocked'): string => {
+    for (const chain of chains.values()) {
+      for (const v of chain) if (v.trxId === txs[tx].id && v.status === 'active') v.status = status === 'committed' ? 'committed' : 'aborted'
     }
-    return out
+    for (const [row, owner] of writeLocks) if (owner === tx) writeLocks.delete(row)
+    txs[tx] = fresh(txs[tx].id, status)
+
+    const other = otherOf(tx)
+    if (txs[other].status !== 'waiting') return ''
+    const { queue } = txs[other]
+    Object.assign(txs[other], { status: 'active', queue: [], waitsFor: 0 })
+    const results = queue.map((op) => `${opText(op)}${L('：', ': ')}${perform(op)}`)
+    return L(`。${other} 不用等了，${results.join('；')}`, `. ${other} goes on, ${results.join('; ')}`)
   }
 
-  const computeVisibleMap = (): Record<TxId, Record<number, number>> => {
-    const vis: Record<TxId, Record<number, number>> = { A: {}, B: {} }
-    for (const tx of ['A', 'B'] as TxId[]) {
-      const rv = readViews[tx]
-      for (const [rk, arr] of Object.entries(chains)) {
-        const rid = Number(rk)
-        if (!rv) {
-          const c = arr.find((v) => v.status === 'committed')
-          if (c) vis[tx][rid] = c.ver
-        } else {
-          const found = arr.find((v) => isVersionVisible(v, rv, level, txTrxId[tx]))
-          if (found) vis[tx][rid] = found.ver
-        }
+  const perform = (op: MvccOp): string => {
+    const { tx, type, rowId = 1, delta = 0 } = op
+    const other = otherOf(tx)
+    const name = ACCOUNTS[rowId]
+    if (txs[tx].status === 'waiting') {
+      txs[tx].queue.push(op)
+      return L('排队，前面的语句还在等锁', 'Queued, as the statement before waits for a lock')
+    }
+    if ((type === 'COMMIT' || type === 'ROLLBACK') && !isOpen(tx)) return L('没有进行中的事务', 'No transaction is open')
+    if (type === 'COMMIT') return L('已提交', 'Committed') + end(tx, 'committed')
+    if (type === 'ROLLBACK') return L('已回滚', 'Rolled back') + end(tx, 'aborted')
+    if (type === 'BEGIN') {
+      const before = isOpen(tx) ? L('先提交上一个事务', 'The one before is committed') + end(tx, 'committed') + L('，', ', ') : ''
+      txs[tx] = fresh(nextTrxId++, 'active')
+      return before + L(`事务号 ${txs[tx].id}`, `transaction ${txs[tx].id}`)
+    }
+    let begun = ''
+    if (!isOpen(tx)) {
+      txs[tx] = fresh(nextTrxId++, 'active')
+      begun = L(`自动开始事务 ${txs[tx].id}，`, `Transaction ${txs[tx].id} begins by itself, `)
+    }
+    const me = txs[tx]
+
+    const row = blockedRow(tx, op)
+    if (row !== null) {
+      if (txs[other].status === 'waiting') {
+        find('deadlock', true, L(`A 和 B 互相等对方的锁，${tx} 被回滚`, `A and B wait for each other’s lock, so ${tx} is rolled back`))
+        return begun + L(`死锁，${tx} 被回滚`, `Deadlock, ${tx} is rolled back`) + end(tx, 'deadlocked')
+      }
+      Object.assign(me, { status: 'waiting', queue: [op], waitsFor: row })
+      if (type === 'SELECT' || type === 'COUNT') find('dirty', false, L(`${tx} 要等 ${other} 结束才能读`, `${tx} has to wait for ${other} before it can read`))
+      else if (type === 'INSERT' && txs[other].rangeLock) find('phantom', false, L(`${tx} 要等 ${other} 结束才能插入`, `${tx} has to wait for ${other} before it can insert`))
+      else if (txs[other].readLocks.has(rowId)) find('nonrep', false, L(`${tx} 要等 ${other} 结束才能改 ${name}`, `${tx} has to wait for ${other} before it can change ${name}`))
+      if (txs[other].rangeLock) return begun + L(`等 ${other} 放开它数过的范围`, `Waits for ${other} to unlock what it counted`)
+      return begun + L(`等 ${other} 放开 ${ACCOUNTS[row]} 的锁`, `Waits for ${other} to unlock ${ACCOUNTS[row]}`)
+    }
+
+    if (type === 'SELECT') {
+      if (usesView) me.view = viewFor(tx)
+      if (level === 'SERIALIZABLE') me.readLocks.add(rowId)
+      const found = readRow(rowId, me.view)
+      if (!found) return begun + L(`没有 ${name}`, `There is no ${name}`)
+      const newest = latest(rowId)!
+      if (found.status === 'active' && found.trxId !== me.id) {
+        find('dirty', true, L(`${tx} 读到 ${other} 没有提交的 ${found.bal}`, `${tx} read ${found.bal}, which ${other} did not commit`))
+      } else if (newest.status === 'active' && newest.trxId !== me.id) {
+        find('dirty', false, L(`${tx} 没有读 ${other} 还没提交的 ${newest.bal}`, `${tx} did not read ${newest.bal}, which ${other} did not commit`))
+      }
+      const before = me.reads.get(rowId)
+      if (before !== undefined && found.trxId !== me.id) {
+        const now = committed(rowId)!
+        if (before !== found.bal) find('nonrep', true, L(`${tx} 先读到 ${before}，后读到 ${found.bal}`, `${tx} read ${before} first, and ${found.bal} later`))
+        else if (now.ver > found.ver) find('nonrep', false, L(`${name} 已经改成 ${now.bal}，${tx} 仍然读到 ${before}`, `${name} is ${now.bal} by now, but ${tx} still reads ${before}`))
+      }
+      me.reads.set(rowId, found.bal)
+      return begun + L(`${found.bal}，来自 v${found.ver}`, `${found.bal}, from v${found.ver}`)
+    }
+
+    if (type === 'COUNT') {
+      if (usesView) me.view = viewFor(tx)
+      if (level === 'SERIALIZABLE') me.rangeLock = true
+      const count = (view: ReadView | null) => new Set([...chains.keys()].filter((r) => (readRow(r, view)?.bal ?? -1) >= COUNT_FROM))
+      const now = count(me.view)
+      const dirty = [...now].map((r) => readRow(r, me.view)!).find((v) => v.status === 'active' && v.trxId !== me.id)
+      if (dirty) find('dirty', true, L(`${tx} 把 ${other} 没有提交的 ${dirty.name} 也数进去了`, `${tx} counted ${dirty.name}, which ${other} did not commit`))
+      // What the transaction changed itself is no phantom.
+      const differs = (a: Set<number>, b: Set<number>) => [...chains.keys()].some((r) => a.has(r) !== b.has(r) && latest(r)?.trxId !== me.id)
+      if (me.counted && differs(me.counted, now)) find('phantom', true, L(`${tx} 先数出 ${me.counted.size} 行，后数出 ${now.size} 行`, `${tx} counted ${me.counted.size} first, and ${now.size} later`))
+      else if (me.counted && usesView && differs(now, count(makeView(tx)))) find('phantom', false, L(`行数已经变了，${tx} 仍然数出 ${now.size} 行`, `The rows are others by now, but ${tx} still counts ${now.size}`))
+      me.counted = now
+      return begun + L(`${now.size} 行`, now.size === 1 ? '1 row' : `${now.size} rows`)
+    }
+
+    const newest = latest(rowId)
+    if (type === 'INSERT' && newest) return begun + L(`失败，已经有 ${name} 了`, `Failed, as ${name} exists already`)
+    if (type === 'UPDATE' && !newest) return begun + L(`没有 ${name}，什么也没改`, `There is no ${name}, so nothing changes`)
+    writeLocks.set(rowId, tx)
+    const made: RowVersion = { ver: nextVer++, rowId, name, bal: (newest?.bal ?? 0) + delta, trxId: me.id, status: 'active' }
+    chains.set(rowId, [made, ...(chains.get(rowId) ?? [])])
+    return begun + (newest ? L(`${newest.bal} → ${made.bal}，写成 v${made.ver}`, `${newest.bal} → ${made.bal}, written as v${made.ver}`) : L(`写成 v${made.ver}`, `Written as v${made.ver}`))
+  }
+
+  const snapshot = (op: MvccOp | null, result: string): MvccStep => {
+    const visible: MvccStep['visible'] = { A: {}, B: {} }
+    const locks: MvccStep['locks'] = {}
+    for (const row of chains.keys()) {
+      locks[row] = []
+      for (const tx of ['A', 'B'] as const) {
+        if (!isOpen(tx)) continue
+        if (writeLocks.get(row) === tx) locks[row].push(L(`${tx} 的写锁`, `Write lock of ${tx}`))
+        else if (txs[tx].readLocks.has(row) || txs[tx].rangeLock) locks[row].push(L(`${tx} 的读锁`, `Read lock of ${tx}`))
+        if (txs[tx].waitsFor === row) locks[row].push(L(`${tx} 在等`, `${tx} waits`))
+        const found = blockedRow(tx, { tx, type: 'SELECT', rowId: row }) === null ? readRow(row, usesView ? viewFor(tx) : null) : undefined
+        if (found) visible[tx][row] = found.ver
       }
     }
-    return vis
-  }
-
-  const makeReadView = (tx: TxId): ReadView => {
-    const activeIds: number[] = []
-    for (const t of ['A', 'B'] as TxId[]) {
-      if (txStatus[t] === 'active' && txTrxId[t] > 0) activeIds.push(txTrxId[t])
-    }
-    activeIds.sort((a, b) => a - b)
-    const minTrxId = activeIds.length > 0 ? activeIds[0] : nextTrxId
     return {
-      creatorTrxId: txTrxId[tx],
-      mIds: activeIds,
-      minTrxId,
-      maxTrxId: nextTrxId,
-    }
-  }
-
-  const getAnomaly = (): MvccStepState['anomaly'] => {
-    if (sawDeadlock) return { kind: 'err', text: 'DEADLOCK DETECTED' }
-    if (sawDirty) return { kind: 'err', text: 'DIRTY READ' }
-    if (sawNonRep) return { kind: 'warn', text: 'NON-REPEATABLE READ' }
-    if (sawPhantom) return { kind: 'warn', text: 'PHANTOM READ' }
-    if (preventedLabel) return { kind: 'ok', text: preventedLabel }
-    return null
-  }
-
-  const states: MvccStepState[] = [
-    {
-      stepIndex: 0,
-      op: null,
-      note: 'Initial committed state (trx=100)',
-      resultText: 'Alice=100, Bob=200',
-      chains: cloneChains(),
-      txTrxId: { ...txTrxId },
-      txStatus: { ...txStatus },
-      readViews: { A: null, B: null },
-      visibleVer: computeVisibleMap(),
-      locks: { ...locks },
-      waitEdge: [],
-      anomaly: null,
-      txHistory: { A: [], B: [] },
-    },
-  ]
-
-  for (let i = 0; i < ops.length; i++) {
-    const op = ops[i]
-    const tx = op.tx
-    const other: TxId = tx === 'A' ? 'B' : 'A'
-    let note = `Tx ${tx}: ${op.label}`
-    let resultText = 'OK'
-
-    if (txStatus[tx] === 'deadlocked') {
-      resultText = 'Aborted (deadlock victim)'
-    } else if (op.type === 'BEGIN') {
-      txTrxId[tx] = nextTrxId++
-      txStatus[tx] = 'active'
-      readViews[tx] = null
-      resultText = `trx_id=${txTrxId[tx]}`
-      txHistory[tx].push(`BEGIN (#${txTrxId[tx]})`)
-    } else if (op.type === 'SELECT') {
-      if (txStatus[tx] !== 'active') {
-        txTrxId[tx] = nextTrxId++
-        txStatus[tx] = 'active'
-      }
-      const rid = op.rowId ?? 1
-      if (level === 'READ COMMITTED' || level === 'READ UNCOMMITTED' || !readViews[tx]) {
-        readViews[tx] = makeReadView(tx)
-      }
-      const rv = readViews[tx]!
-      const chain = chains[rid] ?? []
-      const visible = chain.find((v) => isVersionVisible(v, rv, level, txTrxId[tx]))
-      if (visible) {
-        resultText = `${visible.name} = ${visible.bal} (v${visible.ver}, trx=${visible.trxId})`
-        if (visible.status === 'active' && visible.trxId !== txTrxId[tx]) {
-          sawDirty = true
-          note = `Tx ${tx} read uncommitted v${visible.ver} from trx=${visible.trxId}`
-        } else {
-          // Check if an uncommitted newer version was skipped
-          const top = chain[0]
-          if (top && top.ver !== visible.ver && top.status === 'active') {
-            preventedLabel = 'DIRTY READ BLOCKED'
-          }
-        }
-        const prev = txReads[tx][rid] ?? []
-        if (prev.length > 0 && prev[prev.length - 1] !== visible.bal) {
-          sawNonRep = true
-          note = `Tx ${tx} saw ${prev[prev.length - 1]} → ${visible.bal}`
-        } else if (prev.length > 0 && chain[0] && chain[0].ver !== visible.ver && chain[0].status === 'committed') {
-          preventedLabel = 'SNAPSHOT ISOLATED'
-        }
-        prev.push(visible.bal)
-        txReads[tx][rid] = prev
-      } else {
-        resultText = '(none)'
-      }
-      txHistory[tx].push(`SELECT #${rid} → ${visible ? visible.bal : 'null'}`)
-    } else if (op.type === 'SELECT_COUNT') {
-      if (txStatus[tx] !== 'active') {
-        txTrxId[tx] = nextTrxId++
-        txStatus[tx] = 'active'
-      }
-      if (level === 'SERIALIZABLE' && !rangeLockOwner) {
-        rangeLockOwner = tx
-      }
-      // For REPEATABLE READ snapshot read vs READ COMMITTED fresh ReadView:
-      // In classic SQL-92 PHANTOM demonstration, READ COMMITTED / READ UNCOMMITTED sees new committed row;
-      // REPEATABLE READ with MVCC snapshot hides it; SERIALIZABLE blocks the insert with range lock.
-      if (level === 'READ COMMITTED' || level === 'READ UNCOMMITTED' || !readViews[tx]) {
-        readViews[tx] = makeReadView(tx)
-      }
-      const rv = readViews[tx]!
-      let count = 0
-      for (const arr of Object.values(chains)) {
-        const visible = arr.find((v) => isVersionVisible(v, rv, level, txTrxId[tx]))
-        if (visible && visible.bal >= 100) count++
-      }
-      resultText = `COUNT = ${count}`
-      const prev = txCounts[tx]
-      if (prev.length > 0 && prev[prev.length - 1] !== count) {
-        sawPhantom = true
-        note = `Tx ${tx} count shifted ${prev[prev.length - 1]} → ${count}`
-      } else if (prev.length > 0 && Object.keys(chains).length > count) {
-        preventedLabel = 'PHANTOM BLOCKED'
-      }
-      prev.push(count)
-      txHistory[tx].push(`COUNT → ${count}`)
-    } else if (op.type === 'UPDATE') {
-      if (txStatus[tx] !== 'active') {
-        txTrxId[tx] = nextTrxId++
-        txStatus[tx] = 'active'
-      }
-      const rid = op.rowId ?? 1
-      const delta = op.delta ?? 50
-      const holder = locks[rid]
-      if (holder && holder !== tx) {
-        waitEdge.push({ from: tx, to: holder, rowId: rid })
-        const reverseWait = waitEdge.some((e) => e.from === holder && e.to === tx)
-        if (reverseWait) {
-          sawDeadlock = true
-          txStatus[tx] = 'deadlocked'
-          // Rollback victim versions and release victim locks
-          for (const arr of Object.values(chains)) {
-            for (const v of arr) {
-              if (v.trxId === txTrxId[tx] && v.status === 'active') v.status = 'aborted'
-            }
-          }
-          for (const k of Object.keys(locks)) {
-            if (locks[Number(k)] === tx) locks[Number(k)] = null
-          }
-          resultText = `DEADLOCK cycle Tx ${tx} ↔ Tx ${other} → Tx ${tx} rolled back`
-          note = `Cycle detected on row #${rid}`
-          txHistory[tx].push(`DEADLOCK (aborted)`)
-        } else {
-          txStatus[tx] = 'waiting'
-          resultText = `BLOCKED on X-Lock(#${rid}) held by Tx ${holder}`
-          note = `Tx ${tx} waits for Tx ${holder}`
-          txHistory[tx].push(`WAIT X-Lock(#${rid})`)
-        }
-      } else {
-        locks[rid] = tx
-        const arr = chains[rid] ?? []
-        const latest = arr.find((v) => v.status !== 'aborted')
-        const baseBal = latest ? latest.bal : 100
-        const name = latest ? latest.name : `Row${rid}`
-        const nv: RowVersion = {
-          ver: nextVer++,
-          rowId: rid,
-          name,
-          bal: baseBal + delta,
-          trxId: txTrxId[tx],
-          status: 'active',
-        }
-        chains[rid] = [nv, ...arr]
-        resultText = `v${nv.ver}: ${name} ${baseBal} → ${nv.bal} (X-Lock)`
-        txHistory[tx].push(`UPDATE #${rid} → ${nv.bal}`)
-      }
-    } else if (op.type === 'INSERT') {
-      if (txStatus[tx] !== 'active') {
-        txTrxId[tx] = nextTrxId++
-        txStatus[tx] = 'active'
-      }
-      if (level === 'SERIALIZABLE' && rangeLockOwner && rangeLockOwner !== tx) {
-        preventedLabel = 'RANGE LOCK BLOCKED'
-        txStatus[tx] = 'waiting'
-        waitEdge.push({ from: tx, to: rangeLockOwner, rowId: op.rowId ?? 3 })
-        resultText = `BLOCKED by Gap/Range Lock (Tx ${rangeLockOwner})`
-        txHistory[tx].push(`INSERT BLOCKED`)
-      } else {
-        const rid = op.rowId ?? Object.keys(chains).length + 1
-        const bal = op.delta ?? 150
-        const nv: RowVersion = {
-          ver: nextVer++,
-          rowId: rid,
-          name: rid === 3 ? 'Carol' : `User${rid}`,
-          bal,
-          trxId: txTrxId[tx],
-          status: 'active',
-        }
-        chains[rid] = [nv]
-        locks[rid] = tx
-        resultText = `Inserted #${rid} ${nv.name}=${bal} (v${nv.ver})`
-        txHistory[tx].push(`INSERT #${rid} (${bal})`)
-      }
-    } else if (op.type === 'COMMIT') {
-      for (const arr of Object.values(chains)) {
-        for (const v of arr) {
-          if (v.trxId === txTrxId[tx] && v.status === 'active') v.status = 'committed'
-        }
-      }
-      for (const k of Object.keys(locks)) {
-        if (locks[Number(k)] === tx) locks[Number(k)] = null
-      }
-      if (rangeLockOwner === tx) rangeLockOwner = null
-      txStatus[tx] = 'committed'
-      resultText = `Committed trx=${txTrxId[tx]}`
-      txHistory[tx].push(`COMMIT`)
-    } else if (op.type === 'ROLLBACK') {
-      for (const arr of Object.values(chains)) {
-        for (const v of arr) {
-          if (v.trxId === txTrxId[tx] && v.status === 'active') v.status = 'aborted'
-        }
-      }
-      for (const k of Object.keys(locks)) {
-        if (locks[Number(k)] === tx) locks[Number(k)] = null
-      }
-      if (rangeLockOwner === tx) rangeLockOwner = null
-      txStatus[tx] = 'aborted'
-      resultText = `Rolled back trx=${txTrxId[tx]}`
-      txHistory[tx].push(`ROLLBACK`)
-    }
-
-    states.push({
-      stepIndex: i + 1,
       op,
-      note,
-      resultText,
-      chains: cloneChains(),
-      txTrxId: { ...txTrxId },
-      txStatus: { ...txStatus },
-      readViews: {
-        A: readViews.A ? { ...readViews.A, mIds: [...readViews.A.mIds] } : null,
-        B: readViews.B ? { ...readViews.B, mIds: [...readViews.B.mIds] } : null,
-      },
-      visibleVer: computeVisibleMap(),
-      locks: { ...locks },
-      waitEdge: waitEdge.map((w) => ({ ...w })),
-      anomaly: getAnomaly(),
-      txHistory: { A: [...txHistory.A], B: [...txHistory.B] },
-    })
+      result,
+      chains: [...chains.values()].map((chain) => chain.map((v) => ({ ...v }))),
+      tx: { A: { ...txs.A }, B: { ...txs.B } },
+      visible,
+      locks,
+      findings: { ...findings },
+    }
   }
 
-  return states
+  return [snapshot(null, L('Alice 100，Bob 200', 'Alice 100, Bob 200')), ...ops.map((op) => snapshot(op, perform(op)))]
+}
+
+/** The versions of each account, newest first, and who would read which one. Returns the height that it needs. */
+function drawChains(c: CanvasRenderingContext2D, width: number, height: number, { chains, visible, locks }: MvccStep): number {
+  const pal = getThemePalette()
+  c.clearRect(0, 0, width, height)
+  c.textBaseline = 'middle'
+  const side = 14
+  const gap = 28
+  const tall = 62
+  const narrow = width < 480
+  const label = narrow ? 0 : 108
+  const room = width - 2 * side - label
+  const perLine = Math.max(1, Math.floor((room + gap) / (104 + gap)))
+  const wide = Math.min(150, (room - gap * (perLine - 1)) / perLine)
+  const lineStep = tall + 24
+  const blockOf = (chain: RowVersion[]) => (narrow ? 26 : 0) + Math.ceil(chain.length / perLine) * lineStep
+  const total = chains.reduce((sum, chain) => sum + blockOf(chain), 0)
+  const least = total + 2 * side
+  const spare = Math.min(34, Math.max(0, height - least) / chains.length)
+  let y = side + 4 + Math.max(0, (height - least - spare * (chains.length - 1)) / 2)
+
+  for (const chain of chains) {
+    const { rowId, name } = chain[0]
+    const held = locks[rowId]
+    c.textAlign = 'left'
+    c.fillStyle = pal.onSurface
+    c.font = resolveCanvasFont('ui', 14, 600)
+    c.fillText(name, side, y + (narrow ? 6 : held.length ? tall / 2 - 9 * held.length : tall / 2))
+    c.font = resolveCanvasFont('ui', 12, 500)
+    c.fillStyle = pal.warning
+    if (narrow) c.fillText(held.join(L('，', ', ')), side + 52, y + 6)
+    else held.forEach((text, i) => c.fillText(text, side, y + tall / 2 + 10 - 9 * (held.length - 1) + i * 18))
+
+    const top = y + (narrow ? 26 : 0)
+    chain.forEach((v, i) => {
+      const x = side + label + (i % perLine) * (wide + gap)
+      const at = top + Math.floor(i / perLine) * lineStep
+      const readers = (['A', 'B'] as const).filter((tx) => visible[tx][rowId] === v.ver)
+      if (i) {
+        c.strokeStyle = c.fillStyle = pal.outline
+        c.lineWidth = 1.4
+        c.beginPath()
+        if (i % perLine) {
+          c.moveTo(x - gap + 3, at + tall / 2)
+          c.lineTo(x - 8, at + tall / 2)
+        } else {
+          const from = side + label + (perLine - 1) * (wide + gap) + wide / 2
+          c.moveTo(from, at - 24)
+          c.lineTo(from, at - 14)
+          c.lineTo(x + wide / 2, at - 14)
+          c.lineTo(x + wide / 2, at - 8)
+        }
+        c.stroke()
+        const tip = i % perLine ? { x: x - 3, y: at + tall / 2, dx: 7, dy: 0 } : { x: x + wide / 2, y: at - 2, dx: 0, dy: 7 }
+        c.beginPath()
+        c.moveTo(tip.x, tip.y)
+        c.lineTo(tip.x - tip.dx - tip.dy * 0.6, tip.y - tip.dy - tip.dx * 0.6)
+        c.lineTo(tip.x - tip.dx + tip.dy * 0.6, tip.y - tip.dy + tip.dx * 0.6)
+        c.closePath()
+        c.fill()
+      }
+
+      c.beginPath()
+      c.roundRect(x, at, wide, tall, 8)
+      c.fillStyle = v.status === 'aborted' ? pal.surfaceContainer : v.status === 'active' ? pal.warningContainer : pal.surfaceHigh
+      c.fill()
+      c.setLineDash(v.status === 'aborted' ? [4, 4] : [])
+      c.strokeStyle = readers.length ? pal.primary : pal.outlineVariant
+      c.lineWidth = readers.length ? 2 : 1
+      c.stroke()
+      c.setLineDash([])
+
+      c.textAlign = 'left'
+      c.fillStyle = v.status === 'aborted' ? pal.onSurfaceVariant : pal.onSurface
+      c.font = resolveCanvasFont('mono', 16, 700)
+      c.fillText(String(v.bal), x + 10, at + 18)
+      const w = c.measureText(String(v.bal)).width
+      c.font = resolveCanvasFont('mono', 12, 500)
+      c.fillStyle = pal.onSurfaceVariant
+      c.fillText(`v${v.ver}`, x + 16 + w, at + 19)
+      c.font = resolveCanvasFont('ui', 12, 500)
+      const states = { committed: L('已提交', 'Committed'), active: L('没有提交', 'Not committed'), aborted: L('已回滚', 'Rolled back') }
+      c.fillText(`${v.trxId} ${states[v.status]}`, x + 10, at + 44)
+
+      readers.reverse().forEach((tx, k) => {
+        const px = x + wide - 17 - k * 24
+        c.beginPath()
+        c.arc(px, at + 18, 10, 0, Math.PI * 2)
+        c.fillStyle = tx === 'A' ? pal.primary : pal.tertiary
+        c.fill()
+        c.fillStyle = pal.onPrimary
+        c.textAlign = 'center'
+        c.font = resolveCanvasFont('ui', 12, 700)
+        c.fillText(tx, px, at + 18.5)
+      })
+    })
+    y += blockOf(chain) + spare
+  }
+  return least
 }
 
 // ── Module Definition ───────────────────────────────────────────────────────
-
-const DB_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`
 
 export const dbModule: LabModuleDefinition = {
   id: 'db',
   titleEn: 'Database',
   titleZh: '数据库',
-  iconSvg: DB_ICON,
   aliases: ['db', 'sql', 'sqlite', 'mvcc', 'btree', 'database'],
 
   mount(ctx: LabContext): LabModuleInstance {
-    const root = ctx.container
-    root.innerHTML = ''
-
-    let activeSub: DbSubTab =
-      ctx.initialSub && /mvcc|isol|lock|tx/i.test(ctx.initialSub) ? 'mvcc' : 'sql'
+    const body = ctx.container
+    let activeSub: DbSubTab = ctx.initialSub && /mvcc|isol|lock|tx/i.test(ctx.initialSub) ? 'mvcc' : 'sql'
 
     let db: Database | null = null
-    let destroyed = false
-    const cleanups: (() => void)[] = []
+    let sql = isSql(ctx.initialInput) ? ctx.initialInput!.trim() : DEFAULT_SQL
+    let outcome: SqlOutcome | null = null
 
-    // SQL state
-    let currentSql = ctx.initialInput?.trim() || SQL_PRESETS[0].sql
-    let hasGpaIndex = false
-    let scanFrames: ScanFrame[] = []
-    let scanStep = 0
-    const btreeModel = buildBTreeModel(SEED_STUDENTS)
-
-    // MVCC state
     let isolation: IsolationLevel = 'READ COMMITTED'
-    let mvccScenarioKey = 'dirty'
-    let mvccOps: MvccOp[] = [...MVCC_SCENARIOS.dirty.ops]
-    let mvccStates: MvccStepState[] = simulateMvcc(mvccOps, isolation)
-    let mvccStep = 0
+    let scenario: Scenario | '' = 'dirty'
+    let ops = [...MVCC_SCENARIOS.dirty]
+    let mvccStep = ops.length
 
-    // Sub-bar
-    const subBar = el('div', { class: 'lab-subbar' })
-    const tabsEl = createSubTabs<DbSubTab>(
-      [
-        { id: 'sql', label: 'SQLite & Plan' },
-        { id: 'mvcc', label: 'MVCC & Isolation' },
-      ],
-      activeSub,
-      (id) => {
-        activeSub = id
-        renderSub()
-      },
-    )
-    subBar.appendChild(tabsEl)
-
-    const body = el('div', { style: 'display:flex;flex-direction:column;gap:12px;' })
-    root.append(subBar, body)
-
-    // ── Canvas Renderers ────────────────────────────────────────────────────
-
-    let activeDrawFn: (() => void) | null = null
-
-    const themeObs = new MutationObserver(() => activeDrawFn?.())
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] })
-    cleanups.push(() => themeObs.disconnect())
-
-    function bindCanvasAutoRedraw(wrap: HTMLElement, draw: () => void): () => void {
-      activeDrawFn = draw
-      const ro = new ResizeObserver(() => draw())
-      ro.observe(wrap)
-      requestAnimationFrame(draw)
-      return () => {
-        ro.disconnect()
-        if (activeDrawFn === draw) activeDrawFn = null
-      }
+    /** Counts the times an experiment was opened, for work that ends after it was closed. */
+    let visit = 0
+    let cleanups: (() => void)[] = []
+    const cleanUp = () => {
+      visit++
+      for (const run of cleanups) run()
+      cleanups = []
+    }
+    const closeDb = () => {
+      db?.close()
+      db = null
+      outcome = null
     }
 
-    function drawScanCanvas(canvas: HTMLCanvasElement, wrap: HTMLElement) {
-      const p = getThemePalette()
-      const w = Math.max(320, wrap.clientWidth || 560)
-      const h = 236
-      const c = setupCanvas(canvas, w, h)
-      c.clearRect(0, 0, w, h)
-
-      const frame = scanFrames[scanStep] ?? scanFrames[0]
-      if (!frame) return
-
-      c.font = resolveCanvasFont('mono', 11, 600)
-      c.textBaseline = 'middle'
-
-      if (frame.mode === 'scan') {
-        // 4 rows x 10 cols heap blocks
-        const cols = 10
-        const rows = 4
-        const padX = 14
-        const padTop = 34
-        const gap = 5
-        const cellW = (w - padX * 2 - gap * (cols - 1)) / cols
-        const cellH = (h - padTop - 16 - gap * (rows - 1)) / rows
-        const matchedSet = new Set(frame.matchedIds)
-
-        // Header line
-        c.fillStyle = p.onSurfaceVariant
-        c.textAlign = 'left'
-        c.fillText(`HEAP TABLE (40 rows) · Scanned ${frame.scannedCount}/40 · Hits ${frame.matchedIds.length}`, padX, 16)
-
-        for (let i = 0; i < SEED_STUDENTS.length; i++) {
-          const s = SEED_STUDENTS[i]
-          const col = i % cols
-          const row = Math.floor(i / cols)
-          const x = padX + col * (cellW + gap)
-          const y = padTop + row * (cellH + gap)
-          const isCurrent = i === frame.activeRowIdx
-          const isVisited = i < frame.scannedCount
-          const isMatch = isVisited && matchedSet.has(s.id)
-
-          c.fillStyle = isCurrent
-            ? p.primary
-            : isMatch
-              ? p.successContainer
-              : isVisited
-                ? p.surfaceHigh
-                : p.surfaceContainer
-          c.strokeStyle = isCurrent
-            ? p.primary
-            : isMatch
-              ? p.success
-              : p.outlineVariant
-          c.lineWidth = isCurrent ? 2 : 1
-          roundRect(c, x, y, cellW, cellH, 6)
-          c.fill()
-          c.stroke()
-
-          c.fillStyle = isCurrent
-            ? p.onPrimary
-            : isMatch
-              ? p.success
-              : isVisited
-                ? p.onSurface
-                : p.onSurfaceVariant
-          c.textAlign = 'center'
-          c.font = resolveCanvasFont('mono', 10, 600)
-          c.fillText(s.gpa.toFixed(2), x + cellW / 2, y + cellH * 0.42)
-          c.font = resolveCanvasFont('mono', 9, 500)
-          c.globalAlpha = 0.78
-          c.fillText(`#${s.id}`, x + cellW / 2, y + cellH * 0.74)
-          c.globalAlpha = 1
-        }
-        return
-      }
-
-      // B+ Tree 3-level view
-      const padX = 12
-      const rootW = Math.min(230, w * 0.44)
-      const rootH = 30
-      const rootX = (w - rootW) / 2
-      const rootY = 28
-
-      c.fillStyle = p.onSurfaceVariant
-      c.textAlign = 'left'
-      c.fillText(`B+ TREE (idx_students_gpa) · Hops ${frame.hops} · Hits ${frame.matchedIds.length}`, padX, 13)
-
-      const intCount = 4
-      const intGap = 10
-      const intW = (w - padX * 2 - intGap * (intCount - 1)) / intCount
-      const intH = 28
-      const intY = 86
-
-      const leafCount = btreeModel.leaves.length
-      const leafGap = 6
-      const leafW = (w - padX * 2 - leafGap * (leafCount - 1)) / leafCount
-      const leafH = 74
-      const leafY = 148
-
-      // Edges: Root -> Internal
-      for (let i = 0; i < intCount; i++) {
-        const ix = padX + i * (intW + intGap) + intW / 2
-        const active = frame.activeInternal === i && frame.activeLevel >= 1
-        c.strokeStyle = active ? p.primary : p.outlineVariant
-        c.lineWidth = active ? 2.2 : 1
-        c.beginPath()
-        c.moveTo(rootX + ((i + 0.5) / intCount) * rootW, rootY + rootH)
-        c.lineTo(ix, intY)
-        c.stroke()
-      }
-
-      // Edges: Internal -> Leaf
-      const visitedSet = new Set(frame.visitedLeaves)
-      for (let li = 0; li < leafCount; li++) {
-        const pi = Math.min(3, Math.floor(li / 2))
-        const px = padX + pi * (intW + intGap) + intW / 2
-        const lx = padX + li * (leafW + leafGap) + leafW / 2
-        const active = li === frame.visitedLeaves[0] && frame.activeLevel === 2
-        c.strokeStyle = active ? p.primary : p.outlineVariant
-        c.lineWidth = active ? 2.2 : 1
-        c.beginPath()
-        c.moveTo(px, intY + intH)
-        c.lineTo(lx, leafY)
-        c.stroke()
-      }
-
-      // Leaf sibling arrows
-      for (let li = 0; li < leafCount - 1; li++) {
-        const x1 = padX + li * (leafW + leafGap) + leafW
-        const x2 = x1 + leafGap
-        const ym = leafY + leafH / 2
-        const activeLink = visitedSet.has(li) && visitedSet.has(li + 1)
-        c.strokeStyle = activeLink ? p.success : p.outlineVariant
-        c.lineWidth = activeLink ? 2 : 1
-        c.beginPath()
-        c.moveTo(x1, ym)
-        c.lineTo(x2, ym)
-        c.stroke()
-      }
-
-      // Draw Root
-      const rootActive = frame.activeLevel >= 0
-      c.fillStyle = frame.activeLevel === 0 ? p.primary : rootActive ? p.primaryContainer : p.surfaceContainer
-      c.strokeStyle = rootActive ? p.primary : p.outlineVariant
-      c.lineWidth = frame.activeLevel === 0 ? 2 : 1.2
-      roundRect(c, rootX, rootY, rootW, rootH, 7)
-      c.fill()
-      c.stroke()
-      c.fillStyle = frame.activeLevel === 0 ? p.onPrimary : p.onPrimaryContainer
-      c.textAlign = 'center'
-      c.font = resolveCanvasFont('mono', 10.5, 600)
-      c.fillText(btreeModel.rootKeys.map((k) => k.toFixed(2)).join(' │ '), rootX + rootW / 2, rootY + rootH / 2)
-
-      // Draw Internals
-      for (let i = 0; i < intCount; i++) {
-        const ix = padX + i * (intW + intGap)
-        const active = frame.activeInternal === i && frame.activeLevel >= 1
-        const focused = frame.activeInternal === i && frame.activeLevel === 1
-        c.fillStyle = focused ? p.primary : active ? p.primaryContainer : p.surfaceContainer
-        c.strokeStyle = active ? p.primary : p.outlineVariant
-        c.lineWidth = focused ? 2 : 1
-        roundRect(c, ix, intY, intW, intH, 6)
-        c.fill()
-        c.stroke()
-        c.fillStyle = focused ? p.onPrimary : active ? p.onPrimaryContainer : p.onSurface
-        c.font = resolveCanvasFont('mono', 10, 600)
-        c.fillText(`≥${btreeModel.internals[i][0].toFixed(2)}`, ix + intW / 2, intY + intH / 2)
-      }
-
-      // Draw Leaves
-      const matchedSet = new Set(frame.matchedIds)
-      for (let li = 0; li < leafCount; li++) {
-        const lx = padX + li * (leafW + leafGap)
-        const leaf = btreeModel.leaves[li]
-        const isCurrent = li === frame.activeLeaf
-        const isVisited = visitedSet.has(li)
-        const hits = leaf.filter((r) => matchedSet.has(r.id)).length
-
-        c.fillStyle = isCurrent
-          ? p.primaryContainer
-          : isVisited && hits > 0
-            ? p.successContainer
-            : p.surfaceContainer
-        c.strokeStyle = isCurrent ? p.primary : isVisited ? p.success : p.outlineVariant
-        c.lineWidth = isCurrent ? 2 : 1
-        roundRect(c, lx, leafY, leafW, leafH, 6)
-        c.fill()
-        c.stroke()
-
-        c.fillStyle = isCurrent ? p.onPrimaryContainer : p.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 9, 600)
-        c.fillText(`L${li + 1}`, lx + leafW / 2, leafY + 12)
-
-        const minG = leaf[0]?.gpa.toFixed(2) ?? ''
-        const maxG = leaf[leaf.length - 1]?.gpa.toFixed(2) ?? ''
-        c.fillStyle = isCurrent ? p.onPrimaryContainer : p.onSurface
-        c.font = resolveCanvasFont('mono', 9.5, 600)
-        c.fillText(minG, lx + leafW / 2, leafY + 30)
-        c.fillText(`..${maxG}`, lx + leafW / 2, leafY + 44)
-
-        if (isVisited) {
-          c.fillStyle = hits > 0 ? p.success : p.onSurfaceVariant
-          c.font = resolveCanvasFont('mono', 9.5, 700)
-          c.fillText(`${hits} hit`, lx + leafW / 2, leafY + 62)
-        }
-      }
+    const render = () => {
+      cleanUp()
+      ctx.timeline.clear()
+      if (activeSub === 'sql') renderSql()
+      else renderMvcc()
     }
 
-    function drawMvccCanvas(canvas: HTMLCanvasElement, wrap: HTMLElement) {
-      const p = getThemePalette()
-      const w = Math.max(340, wrap.clientWidth || 620)
-      const st = mvccStates[mvccStep] ?? mvccStates[0]
-      const rowIds = Object.keys(st.chains).map(Number).sort((a, b) => a - b)
-      const h = Math.max(190, 44 + rowIds.length * 68)
-      const c = setupCanvas(canvas, w, h)
-      c.clearRect(0, 0, w, h)
-
-      c.font = resolveCanvasFont('mono', 11, 600)
-      c.fillStyle = p.onSurfaceVariant
-      c.textAlign = 'left'
-      c.textBaseline = 'middle'
-      c.fillText(`UNDO LOG VERSION CHAIN  ·  ${isolation}`, 12, 16)
-
-      const startX = 92
-      const cardW = Math.min(138, Math.max(106, (w - startX - 30) / 3.4))
-      const cardH = 48
-      const arrowGap = 24
-
-      rowIds.forEach((rid, rIdx) => {
-        const y = 38 + rIdx * 68
-        const versions = st.chains[rid] ?? []
-        const lockOwner = st.locks[rid]
-
-        // Row label pill
-        c.fillStyle = lockOwner ? p.warningContainer : p.surfaceContainer
-        c.strokeStyle = lockOwner ? p.warning : p.outlineVariant
-        c.lineWidth = 1.2
-        roundRect(c, 12, y + 4, 68, 40, 8)
-        c.fill()
-        c.stroke()
-        c.fillStyle = p.onSurface
-        c.textAlign = 'center'
-        c.font = resolveCanvasFont('mono', 11, 600)
-        c.fillText(versions[0]?.name ?? `#${rid}`, 46, y + 18)
-        c.font = resolveCanvasFont('mono', 9.5, 600)
-        c.fillStyle = lockOwner ? p.warning : p.onSurfaceVariant
-        c.fillText(lockOwner ? `X-Lock ${lockOwner}` : `id=${rid}`, 46, y + 33)
-
-        versions.slice(0, 4).forEach((v, vIdx) => {
-          const x = startX + vIdx * (cardW + arrowGap)
-          const visA = st.visibleVer.A[rid] === v.ver
-          const visB = st.visibleVer.B[rid] === v.ver
-
-          if (vIdx > 0) {
-            const ax1 = x - arrowGap + 2
-            const ax2 = x - 2
-            const ay = y + cardH / 2
-            c.strokeStyle = p.outline
-            c.lineWidth = 1.4
-            c.beginPath()
-            c.moveTo(ax1, ay)
-            c.lineTo(ax2, ay)
-            c.stroke()
-            c.beginPath()
-            c.moveTo(ax2 - 5, ay - 3.5)
-            c.lineTo(ax2, ay)
-            c.lineTo(ax2 - 5, ay + 3.5)
-            c.stroke()
-          }
-
-          c.fillStyle =
-            v.status === 'aborted'
-              ? p.errorContainer
-              : v.status === 'active'
-                ? p.warningContainer
-                : visA || visB
-                  ? p.primaryContainer
-                  : p.surfaceContainer
-          c.strokeStyle =
-            visA
-              ? p.primary
-              : visB
-                ? p.tertiary
-                : v.status === 'aborted'
-                  ? p.error
-                  : p.outlineVariant
-          c.lineWidth = visA || visB ? 2 : 1
-          roundRect(c, x, y, cardW, cardH, 8)
-          c.fill()
-          c.stroke()
-
-          c.textAlign = 'left'
-          c.fillStyle = v.status === 'aborted' ? p.error : p.onSurface
-          c.font = resolveCanvasFont('mono', 11, 700)
-          c.fillText(`v${v.ver}  bal=${v.bal}`, x + 8, y + 16)
-
-          c.fillStyle = p.onSurfaceVariant
-          c.font = resolveCanvasFont('mono', 9.5, 500)
-          const stShort = v.status === 'committed' ? 'CMT' : v.status === 'active' ? 'ACT' : 'ABT'
-          c.fillText(`trx=${v.trxId} · ${stShort}`, x + 8, y + 34)
-
-          // Visibility chips on top-right
-          let bx = x + cardW - 6
-          if (visB) {
-            drawPill(c, bx - 22, y - 7, 22, 14, p.tertiary, p.onPrimary, 'B')
-            bx -= 25
-          }
-          if (visA) {
-            drawPill(c, bx - 22, y - 7, 22, 14, p.primary, p.onPrimary, 'A')
-          }
-        })
-      })
-
-      // Deadlock cycle banner at bottom-right if waiting edges exist
-      if (st.waitEdge.length > 0) {
-        const txt = st.waitEdge.map((e) => `Tx${e.from}→Tx${e.to}(#${e.rowId})`).join('  ')
-        c.fillStyle = st.anomaly?.kind === 'err' ? p.error : p.warning
-        c.textAlign = 'right'
-        c.font = resolveCanvasFont('mono', 11, 700)
-        c.fillText(`WAIT-FOR: ${txt}`, w - 12, 16)
-      }
-    }
-
-    // ── Sub-tab 1: SQLite Console & Plan ────────────────────────────────────
-
-    let subCleanups: (() => void)[] = []
-    function clearSubCleanups() {
-      for (const fn of subCleanups) fn()
-      subCleanups = []
-    }
-
-    function renderSqlTab() {
-      clearSubCleanups()
-      body.innerHTML = ''
-
-      // Controls + Presets
-      const sqlHost = el('div')
-      const sqlEditor = mountCodeEditor(sqlHost, {
+    // ── 1. SQL, Its Plan and the Rows It Reads ────────────────────────────
+    const renderSql = () => {
+      const host = el('div')
+      const editor = mountCodeEditor(host, {
         id: 'lab-db-sql-editor',
-        value: currentSql,
+        value: sql,
         language: 'sql',
         minHeight: '108px',
         maxHeight: '240px',
-        onChange: (val) => {
-          currentSql = val
-        },
-        onCtrlEnter: () => {
-          void runCurrentSql()
-        },
+        onChange: (value) => (sql = value),
+        onCtrlEnter: () => void run(),
       })
-      subCleanups.push(() => sqlEditor.destroy())
-
-      const presetBar = el('div', { class: 'lab-toolbar' })
-      for (const pr of SQL_PRESETS) {
-        const chip = el('button', { type: 'button', class: 'mdr-chip', text: pr.label })
-        chip.addEventListener('click', () => {
-          sqlEditor.setValue(pr.sql)
-          currentSql = pr.sql
-          void runCurrentSql()
-        })
-        presetBar.appendChild(chip)
+      cleanups.push(() => editor.destroy())
+      const left = panel(host)
+      const right = panel()
+      const index = toggle(L('给 gpa 建索引', 'Index on gpa'), false, (on) => void setIndex(on))
+      const use = (next: string) => () => {
+        editor.setValue(next)
+        sql = next
+        void run()
       }
 
-      const runBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Run SQL' })
-      const resetDbBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Reset DB' })
-      const statusTag = el('span', { class: 'lab-tag', text: 'Loading…' })
-
-      const editorBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'SQL' }),
-          el('div', { class: 'lab-toolbar' }, [statusTag, resetDbBtn, runBtn]),
-        ]),
-        presetBar,
-        sqlHost,
-      ])
-
-      // Lower Grid: Query Plan + Results | B+ Tree Scan Animator
-      const planBadge = el('span', { class: 'lab-tag', text: 'PLAN' })
-      const planPre = el('pre', { class: 'lab-output-pre', style: 'max-height:90px;' })
-      const resultWrap = el('div', { class: 'lab-table-wrap' })
-
-      const planResultBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'EXPLAIN QUERY PLAN & Results' }),
-          planBadge,
-        ]),
-        planPre,
-        resultWrap,
-      ])
-
-      const scanTag = el('span', { class: 'lab-tag', text: 'FULL SCAN' })
-      const canvasWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:236px;' })
-      const canvas = el('canvas', { class: 'lab-canvas' })
-      canvasWrap.appendChild(canvas)
-      const kvGrid = el('div', { class: 'lab-kv-grid' })
-
-      const scanBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'B+ Tree vs Full Scan' }),
-          scanTag,
-        ]),
-        canvasWrap,
-        kvGrid,
-      ])
-
-      const split = el('div', { class: 'lab-grid-2' }, [planResultBox, scanBox])
-      body.append(editorBox, split)
-
-      const unbindRo = bindCanvasAutoRedraw(canvasWrap, () => drawScanCanvas(canvas, canvasWrap))
-      subCleanups.push(unbindRo)
-
-      // What-if Index toggle in unified timeline bar
-      const indexBtn = el('button', {
-        type: 'button',
-        class: `mdr-btn mdr-btn-sm ${hasGpaIndex ? 'mdr-btn-filled' : 'mdr-btn-tonal'}`,
-        text: hasGpaIndex ? 'DROP idx_students_gpa' : 'CREATE idx_students_gpa',
-      })
-      indexBtn.addEventListener('click', () => {
-        if (!db) return
-        if (hasGpaIndex) {
-          db.run('DROP INDEX IF EXISTS idx_students_gpa;')
-          hasGpaIndex = false
-        } else {
-          db.run('CREATE INDEX IF NOT EXISTS idx_students_gpa ON students(gpa);')
-          hasGpaIndex = true
-        }
-        syncIndexBtn()
-        void runCurrentSql()
-      })
-      ctx.timeline.setWhatIf(indexBtn)
-
-      function syncIndexBtn() {
-        indexBtn.textContent = hasGpaIndex ? 'Index GPA: ON (Drop)' : 'Index GPA: OFF (Create)'
-        indexBtn.className = `mdr-btn mdr-btn-sm ${hasGpaIndex ? 'mdr-btn-filled' : 'mdr-btn-tonal'}`
-      }
-
-      function updateScanMetrics() {
-        const frame = scanFrames[scanStep] ?? scanFrames[0]
-        if (!frame) return
-        scanTag.textContent = frame.mode === 'btree' ? 'B+ TREE INDEX' : 'FULL TABLE SCAN'
-        scanTag.className = `lab-tag ${frame.mode === 'btree' ? 'ok' : 'warn'}`
-        kvGrid.innerHTML = `
-          <div class="lab-kv"><span class="lab-kv-label">Mode</span><span class="lab-kv-val">${frame.mode === 'btree' ? 'B+ Tree Search' : 'Seq Scan'}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Cost / Touched</span><span class="lab-kv-val">${frame.mode === 'btree' ? `${frame.hops} hops` : `${frame.scannedCount} / 40 rows`}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Matches</span><span class="lab-kv-val">${frame.matchedIds.length}</span></div>
-        `
-      }
-
-      function bindScanTimeline() {
-        scanStep = 0
-        ctx.timeline.bind({
-          total: scanFrames.length,
-          current: scanStep,
-          label: scanFrames[0]?.label ?? '',
-          onSeek: (s) => {
-            scanStep = Math.max(0, Math.min(scanFrames.length - 1, s))
-            ctx.timeline.update({ current: scanStep, label: scanFrames[scanStep]?.label ?? '' })
-            updateScanMetrics()
-            drawScanCanvas(canvas, canvasWrap)
-          },
-          onReset: () => {
-            scanStep = 0
-            ctx.timeline.update({ current: 0, label: scanFrames[0]?.label ?? '' })
-            updateScanMetrics()
-            drawScanCanvas(canvas, canvasWrap)
-          },
-        })
-        updateScanMetrics()
-        drawScanCanvas(canvas, canvasWrap)
-      }
-
-      async function ensureDb(forceReset = false) {
-        if (forceReset && db) {
-          db.close()
-          db = null
-          hasGpaIndex = false
-        }
+      const work = async (task: (db: Database) => SqlOutcome | null) => {
+        const mine = visit
+        const SQL = await getSqlJs()
+        if (mine !== visit) return
         if (!db) {
-          const SQL = await getSqlJs()
-          if (destroyed) return
           db = new SQL.Database()
           db.run(buildSeedSql())
         }
+        outcome = task(db) ?? outcome
+        show()
       }
-
-      async function runCurrentSql() {
-        currentSql = sqlEditor.getValue().trim()
-        if (!currentSql) return
-        try {
-          await ensureDb(false)
-          if (!db || destroyed) return
-
-          // Check index presence before/after
-          const t0 = performance.now()
-          const results: QueryExecResult[] = db.exec(currentSql)
-          const elapsed = performance.now() - t0
-
-          // Sync idx_students_gpa state in case user ran DDL directly
-          const idxCheck = db.exec(`SELECT name FROM sqlite_master WHERE type='index' AND name='idx_students_gpa';`)
-          hasGpaIndex = (idxCheck[0]?.values.length ?? 0) > 0
-          syncIndexBtn()
-
-          // Run real EXPLAIN QUERY PLAN on first SELECT statement
-          const stmts = currentSql
-            .split(';')
-            .map((s) => s.trim())
-            .filter(Boolean)
-          const selectStmt = stmts.find((s) => /^(SELECT|WITH)\b/i.test(s))
-          let planText = '(DDL / DML — no SELECT plan)'
-          let usesIndex = false
-          if (selectStmt) {
-            const planRes = db.exec(`EXPLAIN QUERY PLAN ${selectStmt}`)
-            if (planRes[0]?.values.length) {
-              planText = planRes[0].values
-                .map((row) => row.map((v) => String(v ?? '')).join(' | '))
-                .join('\n')
-              usesIndex = /USING\s+(COVERING\s+)?INDEX\s+idx_students_gpa/i.test(planText)
-            }
-          }
-
-          planPre.textContent = planText
-          planBadge.textContent = usesIndex ? 'INDEX SEARCH' : /SEARCH/i.test(planText) ? 'PK SEARCH' : 'FULL SCAN'
-          planBadge.className = `lab-tag ${usesIndex || /SEARCH/i.test(planText) ? 'ok' : 'warn'}`
-
-          // Render results table
-          const lastRes = results[results.length - 1]
-          if (lastRes && lastRes.columns.length > 0) {
-            statusTag.textContent = `${elapsed.toFixed(2)} ms · ${lastRes.values.length} rows`
-            statusTag.className = 'lab-tag ok'
-            resultWrap.innerHTML = renderSqlTable(lastRes)
-          } else {
-            statusTag.textContent = `${elapsed.toFixed(2)} ms · OK`
-            statusTag.className = 'lab-tag pri'
-            resultWrap.innerHTML = `<div style="padding:10px;font-size:12px;" class="mdr-muted">Executed (${db.getRowsModified()} modified)</div>`
-          }
-
-          // Rebuild scan frames for B+ Tree vs Full Scan visualizer
-          scanFrames = buildScanFrames(SEED_STUDENTS, btreeModel, selectStmt ?? currentSql, usesIndex)
-          bindScanTimeline()
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : String(err)
-          statusTag.textContent = 'SQL Error'
-          statusTag.className = 'lab-tag err'
-          planPre.textContent = msg
-          resultWrap.innerHTML = ''
-        }
-      }
-
-      runBtn.addEventListener('click', () => void runCurrentSql())
-      resetDbBtn.addEventListener('click', () => {
-        void ensureDb(true).then(() => {
-          syncIndexBtn()
-          return runCurrentSql()
+      const run = () => work((opened) => executeSql(opened, sql))
+      const setIndex = (on: boolean) =>
+        work((opened) => {
+          const change = executeSql(opened, on ? `CREATE INDEX IF NOT EXISTS ${GPA_INDEX} ON students(gpa)` : `DROP INDEX IF EXISTS ${GPA_INDEX}`)
+          // To run a query again shows the difference. To change the data again would be wrong.
+          return change.error ? change : isReadOnly(sql) ? executeSql(opened, sql) : null
         })
-      })
 
-      void runCurrentSql()
-    }
-
-    // ── Sub-tab 2: MVCC & Isolation Theater ─────────────────────────────────
-
-    function renderMvccTab() {
-      clearSubCleanups()
-      body.innerHTML = ''
-
-      const isoSelect = el('select', { class: 'mdr-select lab-select-sm' })
-      const levels: IsolationLevel[] = [
-        'READ UNCOMMITTED',
-        'READ COMMITTED',
-        'REPEATABLE READ',
-        'SERIALIZABLE',
-      ]
-      for (const lv of levels) {
-        const opt = el('option', { value: lv, text: lv })
-        if (lv === isolation) opt.selected = true
-        isoSelect.appendChild(opt)
-      }
-
-      // Put compact isolation switcher in What-if slot too
-      const whatIfIso = el('select', { class: 'mdr-select lab-select-sm' })
-      for (const lv of levels) {
-        const opt = el('option', { value: lv, text: lv })
-        if (lv === isolation) opt.selected = true
-        whatIfIso.appendChild(opt)
-      }
-      ctx.timeline.setWhatIf(whatIfIso)
-
-      const scenarioBar = el('div', { class: 'lab-toolbar' })
-      const scenarioBtns = new Map<string, HTMLButtonElement>()
-      for (const [key, sc] of Object.entries(MVCC_SCENARIOS)) {
-        const b = el('button', {
-          type: 'button',
-          class: `mdr-chip ${key === mvccScenarioKey ? 'selected' : ''}`,
-          text: sc.label,
-        })
-        b.addEventListener('click', () => {
-          mvccScenarioKey = key
-          mvccOps = [...sc.ops]
-          for (const [k, btn] of scenarioBtns) btn.classList.toggle('selected', k === key)
-          recomputeMvcc(0)
-        })
-        scenarioBtns.set(key, b)
-        scenarioBar.appendChild(b)
-      }
-
-      const anomalyBadge = el('span', { class: 'lab-tag', text: 'CLEAN' })
-      const topControls = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('div', { class: 'lab-toolbar' }, [
-            el('span', { class: 'lab-field-label', text: 'Isolation' }),
-            isoSelect,
-            scenarioBar,
-          ]),
-          anomalyBadge,
-        ]),
-      ])
-
-      // Manual Tx A & Tx B action bar
-      function makeTxRow(tx: TxId): HTMLElement {
-        const actions: { label: string; op: MvccOp }[] = [
-          { label: 'BEGIN', op: { tx, type: 'BEGIN', label: 'BEGIN' } },
-          { label: 'SELECT #1', op: { tx, type: 'SELECT', rowId: 1, label: 'SELECT Alice' } },
-          { label: 'UPDATE #1 +50', op: { tx, type: 'UPDATE', rowId: 1, delta: 50, label: 'UPDATE Alice +50' } },
-          { label: 'INSERT #3', op: { tx, type: 'INSERT', rowId: 3, delta: 150, label: 'INSERT Carol(150)' } },
-          { label: 'COMMIT', op: { tx, type: 'COMMIT', label: 'COMMIT' } },
-          { label: 'ROLLBACK', op: { tx, type: 'ROLLBACK', label: 'ROLLBACK' } },
-        ]
-        const row = el('div', { class: 'lab-toolbar' }, [
-          el('span', { class: `lab-tag ${tx === 'A' ? 'pri' : ''}`, text: `Tx ${tx}` }),
-        ])
-        for (const a of actions) {
-          const btn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: a.label })
-          btn.addEventListener('click', () => {
-            mvccScenarioKey = ''
-            for (const b of scenarioBtns.values()) b.classList.remove('selected')
-            // Append after current step
-            mvccOps = [...mvccOps.slice(0, mvccStep), a.op]
-            recomputeMvcc(mvccOps.length)
-          })
-          row.appendChild(btn)
-        }
-        return row
-      }
-
-      const manualBox = el('div', { class: 'lab-toolbar', style: 'justify-content:space-between;' }, [
-        makeTxRow('A'),
-        makeTxRow('B'),
-      ])
-      topControls.appendChild(manualBox)
-
-      // Version Chain Canvas
-      const chainWrap = el('div', { class: 'lab-canvas-wrap', style: 'min-height:190px;' })
-      const chainCanvas = el('canvas', { class: 'lab-canvas' })
-      chainWrap.appendChild(chainCanvas)
-
-      // ReadView cards
-      const readViewGrid = el('div', { class: 'lab-grid-2' })
-      const rvBoxA = el('div', { class: 'lab-box' })
-      const rvBoxB = el('div', { class: 'lab-box' })
-      readViewGrid.append(rvBoxA, rvBoxB)
-
-      const leftCol = el('div', { style: 'display:flex;flex-direction:column;gap:12px;' }, [
-        el('div', { class: 'lab-box' }, [
-          el('div', { class: 'lab-box-head' }, [
-            el('span', { class: 'lab-box-title', text: 'Undo Log Version Chain' }),
-            el('span', { class: 'lab-tag', text: 'A=Primary · B=Tertiary' }),
-          ]),
-          chainWrap,
-        ]),
-        readViewGrid,
-      ])
-
-      // Interleaved Schedule Table
-      const schedWrap = el('div', { class: 'lab-table-wrap', style: 'max-height:390px;' })
-      const rightCol = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'Interleaved Schedule' }),
-          el('span', { class: 'lab-tag', text: 'Click row to seek' }),
-        ]),
-        schedWrap,
-      ])
-
-      body.append(topControls, el('div', { class: 'lab-grid-main-side' }, [leftCol, rightCol]))
-
-      const unbindRo = bindCanvasAutoRedraw(chainWrap, () => drawMvccCanvas(chainCanvas, chainWrap))
-      subCleanups.push(unbindRo)
-
-      function onIsoChange(lv: IsolationLevel) {
-        isolation = lv
-        isoSelect.value = lv
-        whatIfIso.value = lv
-        recomputeMvcc(mvccStep)
-      }
-      isoSelect.addEventListener('change', () => onIsoChange(isoSelect.value as IsolationLevel))
-      whatIfIso.addEventListener('change', () => onIsoChange(whatIfIso.value as IsolationLevel))
-
-      function renderReadViewBox(box: HTMLElement, tx: TxId, st: MvccStepState) {
-        const rv = st.readViews[tx]
-        const status = st.txStatus[tx]
-        const statusClass =
-          status === 'deadlocked'
-            ? 'err'
-            : status === 'waiting'
-              ? 'warn'
-              : status === 'committed'
-                ? 'ok'
-                : status === 'active'
-                  ? 'pri'
-                  : ''
-        box.innerHTML = `
-          <div class="lab-box-head">
-            <span class="lab-box-title">Tx ${tx} ReadView</span>
-            <span class="lab-tag ${statusClass}">${status.toUpperCase()}${st.txTrxId[tx] ? ` · #${st.txTrxId[tx]}` : ''}</span>
-          </div>
-          <div class="lab-kv-grid">
-            <div class="lab-kv"><span class="lab-kv-label">creator_trx_id</span><span class="lab-kv-val">${rv ? rv.creatorTrxId : '—'}</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">m_ids (active)</span><span class="lab-kv-val">[${rv ? rv.mIds.join(', ') : ''}]</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">min_trx_id</span><span class="lab-kv-val">${rv ? rv.minTrxId : '—'}</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">max_trx_id</span><span class="lab-kv-val">${rv ? rv.maxTrxId : '—'}</span></div>
-          </div>
-        `
-      }
-
-      function renderMvccState() {
-        const st = mvccStates[mvccStep] ?? mvccStates[0]
-        if (st.anomaly) {
-          anomalyBadge.textContent = st.anomaly.text
-          anomalyBadge.className = `lab-tag ${st.anomaly.kind}`
+      const show = () => {
+        if (!outcome || !db) return
+        const { error, result, plan, reads, ms, changed } = outcome
+        index.querySelector('input')!.checked = runQuery(db, `SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = '${GPA_INDEX}'`).length > 0
+        if (error) {
+          left.replaceChildren(host, status(explainSqlError(error), 'bad'), note(L(`SQLite 的原话：${error}`, `In the words of SQLite: ${error}`)))
         } else {
-          anomalyBadge.textContent = 'CLEAN'
-          anomalyBadge.className = 'lab-tag ok'
+          left.replaceChildren(host)
+          if (plan.length) {
+            left.append(el('div', { class: 'lab-db-plan' }, [table([L('SQLite 的计划', 'Plan of SQLite'), L('意思', 'Meaning')], plan.map((line, i) => [line, explainPlan(line, reads?.sources[i])]))]))
+          }
+          if (result) {
+            left.append(
+              heading(L(`结果：${result.rows.length} 行`, result.rows.length === 1 ? 'Result: 1 row' : `Result: ${result.rows.length} rows`)),
+              table(result.columns, result.rows.map((row) => row.map((value) => (value instanceof Uint8Array ? 'BLOB' : String(value ?? 'NULL')))), { fill: true }),
+            )
+            if (result.rows.length === MAX_ROWS) left.append(note(L(`只取了前 ${MAX_ROWS} 行。`, `Only the first ${MAX_ROWS} rows are here.`)))
+          }
+          if (changed) left.append(status(L(`运行完了，改动了 ${changed} 行。`, `Done. Rows changed: ${changed}.`), 'good'))
+          else if (!result) left.append(status(L('运行完了。', 'Done.'), 'good'))
         }
 
-        renderReadViewBox(rvBoxA, 'A', st)
-        renderReadViewBox(rvBoxB, 'B', st)
+        if (!reads?.steps.length) {
+          ctx.timeline.clear()
+          const why = error
+            ? L('语句没有运行成功，所以没有读表。', 'The statement did not run, so it read no table.')
+            : !plan.length
+              ? L('这里画出查询读了哪些行。运行一条 SELECT 试试。', 'This shows the rows that a query reads. Run a SELECT to see them.')
+              : reads
+                ? L('这条查询一行也没有读。', 'This query read no row.')
+                : L('这条查询读了哪些行，这里看不到。', 'The rows that this query reads cannot be shown.')
+          right.replaceChildren(note(why))
+          return
+        }
 
-        // Schedule table
-        const rowsHtml = mvccStates
-          .map((s, idx) => {
-            const active = idx === mvccStep ? 'active-row' : ''
-            const txCell = s.op
-              ? `<span class="lab-tag ${s.op.tx === 'A' ? 'pri' : ''}">Tx ${s.op.tx}</span>`
-              : '—'
-            const opCell = s.op ? escHtml(s.op.label) : 'INIT'
-            return `<tr class="${active}" data-step="${idx}" style="cursor:pointer;">
-              <td>${idx}</td>
-              <td>${txCell}</td>
-              <td>${opCell}</td>
-              <td>${escHtml(s.resultText)}</td>
-            </tr>`
-          })
-          .join('')
-        schedWrap.innerHTML = `<table class="lab-table"><thead><tr><th>#</th><th>Tx</th><th>Op</th><th>Result</th></tr></thead><tbody>${rowsHtml}</tbody></table>`
-        schedWrap.querySelectorAll('tr[data-step]').forEach((tr) => {
-          tr.addEventListener('click', () => {
-            const idx = Number((tr as HTMLElement).dataset.step)
-            mvccStep = idx
-            ctx.timeline.update({ current: idx, label: mvccStates[idx]?.note ?? '' })
-            renderMvccState()
-          })
+        let step = reads.steps.length - 1
+        const rowsRead = picture(L('查询读了哪些行', 'The rows that the query reads'), 260, (c, width, height) => {
+          const least = drawReads(c, width, height, reads, step)
+          rowsRead.node.style.minHeight = `${Math.max(260, least)}px`
         })
+        const counts = el('div')
+        right.replaceChildren(rowsRead.node, reads.cut ? note(L(`只画出前 ${MAX_READS} 次读取。`, `Only the first ${MAX_READS} reads are drawn.`)) : '', counts)
 
-        drawMvccCanvas(chainCanvas, chainWrap)
+        const labelOf = ({ table: at, id, level }: ReadStep) => {
+          const { name, hits } = reads.tables[at]
+          if (level === 0) return L('从索引的根开始找', 'Start at the root of the index')
+          if (level === 1) return L('走到下一层节点', 'Go to the node below')
+          const fits = !hits ? '' : hits.has(id!) ? L('，符合条件', ', fits') : L('，不符合条件', ', does not fit')
+          return L(`读 ${name} 的第 ${id} 行${fits}`, `Read row ${id} of ${name}${fits}`)
+        }
+        const seek = (at: number) => {
+          step = Math.max(0, Math.min(at, reads.steps.length - 1))
+          ctx.timeline.update({ current: step, label: labelOf(reads.steps[step]) })
+          const done = reads.steps.slice(0, step + 1)
+          counts.replaceChildren(
+            facts([
+              ...reads.tables.flatMap(({ name, total, hits }, i) => {
+                const ids = done.flatMap((s) => (s.table === i && s.id !== undefined ? [s.id] : []))
+                const read = { name: L(`读了 ${name}`, `Read from ${name}`), value: L(`${ids.length} / ${total} 行`, `${ids.length} of ${total} rows`) }
+                if (!hits) return [read]
+                const fit = new Set(ids.filter((id) => hits.has(id))).size
+                return [read, { name: L('符合条件', 'Fit the conditions'), mark: 'lab-db-fits', value: L(`${fit} 行`, String(fit)) }]
+              }),
+              { name: L('整条语句', 'The whole statement'), value: L(`${ms.toFixed(2)} 毫秒`, `${ms.toFixed(2)} ms`) },
+            ]),
+          )
+          rowsRead.draw()
+        }
+        ctx.timeline.bind({ total: reads.steps.length, current: step, onSeek: seek })
+        seek(step)
       }
 
-      function recomputeMvcc(seekTo: number) {
-        mvccStates = simulateMvcc(mvccOps, isolation)
-        mvccStep = Math.max(0, Math.min(mvccStates.length - 1, seekTo))
-        ctx.timeline.bind({
-          total: mvccStates.length,
-          current: mvccStep,
-          label: mvccStates[mvccStep]?.note ?? '',
-          onSeek: (s) => {
-            mvccStep = Math.max(0, Math.min(mvccStates.length - 1, s))
-            ctx.timeline.update({ current: mvccStep, label: mvccStates[mvccStep]?.note ?? '' })
-            renderMvccState()
-          },
-          onReset: () => {
-            mvccStep = 0
-            ctx.timeline.update({ current: 0, label: mvccStates[0]?.note ?? '' })
-            renderMvccState()
-          },
+      body.replaceChildren(
+        form(
+          examples([
+            [L('GPA 不低于 3.80 的学生', 'Students with a GPA of 3.80 or more'), use(DEFAULT_SQL)],
+            [L('GPA 正好是 3.95 的学生', 'Students with a GPA of 3.95'), use('SELECT id, name, dept, gpa\nFROM students\nWHERE gpa = 3.95;')],
+            [L('计算机系的学生', 'Students of computer science'), use("SELECT id, name, dept, gpa\nFROM students\nWHERE dept = 'CS';")],
+            [L('各系的平均 GPA', 'The mean GPA of each department'), use('SELECT dept, COUNT(*) AS n, ROUND(AVG(gpa), 2) AS avg_gpa\nFROM students\nGROUP BY dept\nORDER BY avg_gpa DESC;')],
+            [L('连接三张表', 'Join three tables'), use('SELECT s.name, s.gpa, c.code, e.grade\nFROM students s\nJOIN enrollments e ON s.id = e.student_id\nJOIN courses c ON c.id = e.course_id\nWHERE s.gpa >= 3.80\nORDER BY s.gpa DESC\nLIMIT 12;')],
+          ]),
+          gap(),
+          index,
+          button(L('运行', 'Run'), () => void run(), 'filled'),
+        ),
+        note(L('可以查的表：', 'Tables: ') + ['students (id, name, gpa, dept)', 'courses (id, code, title, credits, dept)', 'enrollments (student_id, course_id, grade, semester)'].join(L('、', ', '))),
+        split(left, right),
+      )
+      if (outcome && db) show()
+      else {
+        right.append(status(L('正在载入 SQLite…', 'Loading SQLite…')))
+        void run()
+      }
+    }
+
+    // ── 2. Two Transactions and What They Read ────────────────────────────
+    const renderMvcc = () => {
+      const scenes = el('div', { class: 'lab-db-choice' })
+      const main = { left: panel(), right: panel() }
+
+      const showScenes = () =>
+        scenes.replaceChildren(
+          choice<Scenario | ''>(
+            L('场景', 'Scenario'),
+            [
+              ['dirty', L('脏读', 'Dirty read')],
+              ['nonrep', L('不可重复读', 'Non-repeatable read')],
+              ['phantom', L('幻读', 'Phantom read')],
+              ['deadlock', L('死锁', 'Deadlock')],
+            ],
+            scenario,
+            (id) => {
+              scenario = id
+              ops = id ? [...MVCC_SCENARIOS[id]] : []
+              build(ops.length)
+            },
+          ),
+        )
+
+      const statusNames: Record<TxStatus, string> = {
+        idle: L('没开始', 'Not begun'),
+        active: L('进行中', 'Open'),
+        waiting: L('等锁', 'Waits'),
+        committed: L('已提交', 'Committed'),
+        aborted: L('已回滚', 'Rolled back'),
+        deadlocked: L('死锁回滚', 'Deadlock'),
+      }
+      const anomalies: [Anomaly, string][] = [
+        ['dirty', L('脏读', 'Dirty read')],
+        ['nonrep', L('不可重复读', 'Non-repeatable read')],
+        ['phantom', L('幻读', 'Phantom read')],
+        ['deadlock', L('死锁', 'Deadlock')],
+      ]
+
+      const build = (at: number) => {
+        const steps = simulateMvcc(ops, isolation)
+        mvccStep = Math.max(0, Math.min(steps.length - 1, at))
+        const versions = picture(L('每个账户的各个版本', 'The versions of each account'), 200, (c, width, height) => {
+          const least = drawChains(c, width, height, steps[mvccStep])
+          versions.node.style.minHeight = `${Math.max(200, least)}px`
         })
-        renderMvccState()
+        const views = el('div', { class: 'lab-db-views' })
+        const outcome = el('div', { class: 'lab-db-outcome' })
+        const scheduleAt = (active: number) => {
+          const node = table(
+            [L('步骤', 'Step'), L('事务', 'Transaction'), L('语句', 'Statement'), L('结果', 'Result')],
+            steps.map(({ op, result }, i) => [String(i), op?.tx ?? '', op ? opText(op) : L('开始', 'Start'), result]),
+            { active, fill: true },
+          )
+          node.classList.add('lab-db-steps')
+          node.querySelectorAll('tbody tr').forEach((row, i) => row.addEventListener('click', () => seek(i)))
+          return node
+        }
+        let schedule = scheduleAt(mvccStep)
+        main.left.replaceChildren(
+          versions.node,
+          views,
+        )
+        main.right.replaceChildren(
+          outcome,
+          schedule,
+        )
+
+        const seek = (index: number) => {
+          mvccStep = Math.max(0, Math.min(steps.length - 1, index))
+          const { op, result, tx, findings } = steps[mvccStep]
+          ctx.timeline.update({ current: mvccStep, label: op ? L(`${op.tx} 执行 ${opText(op)}：${result}`, `${op.tx} runs ${opText(op)}: ${result}`) : L('开始', 'Start') })
+          outcome.replaceChildren(
+            facts(
+              anomalies.map(([kind, name]) => {
+                const found = findings[kind]
+                return {
+                  name,
+                  value: !found ? L('没有', 'None') : found.seen ? L('发生了', 'Happened') : L('避免了', 'Avoided'),
+                  tone: !found ? undefined : found.seen ? ('bad' as const) : ('good' as const),
+                  note: found?.text,
+                }
+              }),
+            ),
+          )
+          views.replaceChildren(
+            table(
+              [L('事务', 'Transaction'), L('状态', 'State'), L('事务号', 'Number'), L('没结束的 m_ids', 'Open, m_ids'), L('最小的 min_trx_id', 'Least, min_trx_id'), L('下一个 max_trx_id', 'Next, max_trx_id')],
+              (['A', 'B'] as const).map((id) => {
+                const { status: state, view, id: number } = tx[id]
+                return [id, statusNames[state], number ? String(number) : '–', view ? view.mIds.join(', ') : '–', view ? String(view.minTrxId) : '–', view ? String(view.maxTrxId) : '–']
+              }),
+            ),
+          )
+          const next = scheduleAt(mvccStep)
+          schedule.replaceWith(next)
+          schedule = next
+          versions.draw()
+        }
+        ctx.timeline.bind({ total: steps.length, current: mvccStep, onSeek: seek })
+        seek(mvccStep)
       }
 
-      recomputeMvcc(Math.min(mvccStep, mvccStates.length - 1))
+      const statementsOf = (tx: TxId) => {
+        const add = (op: Omit<MvccOp, 'tx'>) =>
+          button(op.type === 'COUNT' ? 'COUNT' : opText({ tx, ...op }), () => {
+            scenario = ''
+            showScenes()
+            ops = [...ops.slice(0, mvccStep), { tx, ...op }]
+            build(ops.length)
+          })
+        return form(
+          el('span', { class: 'lab-field-name' }, [el('i', { class: `lab-mark ${tx === 'A' ? 'is-exp' : 'is-mant'}` }), L(`让 ${tx} 执行`, `Let ${tx} run`)]),
+          add({ type: 'BEGIN' }),
+          add({ type: 'SELECT', rowId: 1 }),
+          add({ type: 'COUNT' }),
+          add({ type: 'UPDATE', rowId: 1, delta: 50 }),
+          add({ type: 'INSERT', rowId: 3, delta: 150 }),
+          add({ type: 'COMMIT' }),
+          add({ type: 'ROLLBACK' }),
+        )
+      }
+
+      const levels = el('div', { class: 'lab-db-choice' }, [
+        choice<IsolationLevel>(
+          L('隔离级别', 'Isolation level'),
+          [
+            ['READ UNCOMMITTED', L('读未提交', 'Read uncommitted')],
+            ['READ COMMITTED', L('读已提交', 'Read committed')],
+            ['REPEATABLE READ', L('可重复读', 'Repeatable read')],
+            ['SERIALIZABLE', L('可串行化', 'Serializable')],
+          ],
+          isolation,
+          (level) => {
+            isolation = level
+            build(mvccStep)
+          },
+        ),
+      ])
+      showScenes()
+      body.replaceChildren(
+        form(field(L('场景', 'Scenario'), scenes), gap(), field(L('隔离级别', 'Isolation'), levels)),
+        statementsOf('A'),
+        statementsOf('B'),
+        split(main.left, main.right),
+      )
+      build(mvccStep)
     }
 
-    function renderSub() {
-      ctx.timeline.pause()
-      ctx.timeline.setWhatIf(null)
-      if (activeSub === 'sql') renderSqlTab()
-      else renderMvccTab()
-    }
-
-    renderSub()
+    ctx.showTabs<DbSubTab>(
+      [
+        { id: 'sql', title: L('SQL 与索引', 'SQL & indexes'), hint: L('运行 SQL，对比全表扫描和 B+ 树索引各读了多少行。', 'Run SQL, and compare how many rows a full scan and a B+ tree index read.') },
+        { id: 'mvcc', title: L('事务隔离', 'Transaction isolation'), hint: L('让两个事务交错执行，看不同隔离级别下各自读到哪个版本。', 'Interleave two transactions, and see which version each one reads at each isolation level.') },
+      ],
+      activeSub,
+      (sub) => {
+        activeSub = sub
+        render()
+      },
+    )
+    render()
 
     return {
       destroy() {
-        destroyed = true
-        clearSubCleanups()
-        for (const fn of cleanups) fn()
-        ctx.timeline.clear()
-        if (db) {
-          db.close()
-          db = null
-        }
+        cleanUp()
+        closeDb()
       },
       reset() {
-        hasGpaIndex = false
-        currentSql = SQL_PRESETS[0].sql
-        mvccScenarioKey = 'dirty'
-        mvccOps = [...MVCC_SCENARIOS.dirty.ops]
-        mvccStep = 0
-        if (db) {
-          db.close()
-          db = null
-        }
-        renderSub()
-      },
-      applyInput(input: string) {
-        currentSql = input
-        activeSub = 'sql'
-        tabsEl.querySelectorAll('button').forEach((b) =>
-          b.classList.toggle('active', b.dataset.subtab === 'sql'),
-        )
-        renderSub()
+        cleanUp()
+        closeDb()
+        sql = DEFAULT_SQL
+        isolation = 'READ COMMITTED'
+        scenario = 'dirty'
+        ops = [...MVCC_SCENARIOS.dirty]
+        mvccStep = ops.length
+        render()
       },
     }
   },
-}
-
-// ── Small Pure Helpers ──────────────────────────────────────────────────────
-
-function renderSqlTable(res: QueryExecResult): string {
-  const ths = res.columns.map((c) => `<th>${escHtml(c)}</th>`).join('')
-  const trs = res.values
-    .slice(0, 80)
-    .map(
-      (row) =>
-        `<tr>${row.map((v) => `<td>${escHtml(v === null ? 'NULL' : String(v))}</td>`).join('')}</tr>`,
-    )
-    .join('')
-  return `<table class="lab-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`
-}
-
-function roundRect(
-  c: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  c.beginPath()
-  c.roundRect(x, y, w, h, r)
-}
-
-function drawPill(
-  c: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  bg: string,
-  fg: string,
-  text: string,
-) {
-  c.fillStyle = bg
-  roundRect(c, x, y, w, h, h / 2)
-  c.fill()
-  c.fillStyle = fg
-  c.textAlign = 'center'
-  c.font = resolveCanvasFont('mono', 9, 700)
-  c.fillText(text, x + w / 2, y + h / 2 + 0.5)
 }

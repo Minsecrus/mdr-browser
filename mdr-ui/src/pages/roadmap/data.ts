@@ -289,6 +289,72 @@ const SEED_SPECS: SeedNodeSpec[] = [
 
 export const BUILTIN_NODE_IDS = new Set(SEED_SPECS.map((s) => s.id))
 
+/**
+ * The experiment for each built-in topic, as module/tab and what to start with.
+ * The sandbox has none for the topics that are not here. This is apart from the
+ * seeds, as their labId and labInput are saved with the graphs of our users.
+ */
+const EXPERIMENTS: Record<string, readonly [tab: string, input?: string]> = {
+  'bits-twos': ['bits/int', '-42'],
+  'bits-ieee754': ['bits/ieee', '0.1+0.2'],
+  'bits-bitwise': ['bits/int', '0xDEADBEEF'],
+  'bits-endian': ['bits/int', '0x12345678'],
+  'bits-align': ['bits/struct', 'char, int, char, double'],
+  'bits-utf8': ['bits/utf'],
+  'dsa-complexity': ['dsa/bench'],
+  'dsa-sorting': ['dsa/bench'],
+  'dsa-hash': ['dsa/hash'],
+  'dsa-bst-avl': ['dsa/trees', '10, 20, 30, 15, 25'],
+  'dsa-heap': ['dsa/aux', '7, 2, 9, 4, 1, 8'],
+  'dsa-graph': ['dsa/graph', 'dijkstra'],
+  'dsa-dp': ['dsa/dp', 'knapsack'],
+  'arch-rv32i': ['arch/riscv'],
+  'arch-pipeline': ['arch/riscv'],
+  'arch-cache': ['arch/cache'],
+  'arch-vm': ['arch/vm'],
+  'arch-sched': ['arch/os'],
+  'arch-sync': ['arch/os'],
+  'net-cidr': ['net/cidr', '192.168.10.42/22'],
+  'net-dns': ['net/dns', 'example.com'],
+  'net-tcp-fsm': ['net/tcp'],
+  'net-congestion': ['net/tcp'],
+  'net-bgp': ['net/lpm'],
+  'comp-regex': ['compiler/regex', '(a|b)*abb'],
+  'comp-lexer': ['compiler/parser', '1+2*(3+4)'],
+  'comp-parser': ['compiler/parser', '1+2*(3+4)'],
+  'db-btree': ['db/sql'],
+  'db-lsm': ['dist/bloom'],
+  'db-mvcc': ['db/mvcc'],
+  'db-sql': ['db/sql'],
+  'dist-hash': ['dist/hash'],
+  'dist-raft': ['dist/raft'],
+  'sec-hash': ['sec/merkle'],
+  'sec-aes': ['sec/modes'],
+  'sec-pubkey': ['sec/dh'],
+  'sec-web': ['sec/web'],
+  'ux-color': ['ux/oklch'],
+}
+
+/** The address of the experiment for a topic, or null if there is none. */
+export function getLabUrl(node: GraphNode): string | null {
+  const seed = SEED_SPECS.find((s) => s.id === node.id)
+  const params = new URLSearchParams()
+  if (seed && node.labId === seed.labId && node.labInput === seed.labInput) {
+    const [tab, input] = EXPERIMENTS[node.id] ?? []
+    if (!tab) return null
+    const [module, sub] = tab.split('/')
+    params.set('module', module)
+    params.set('sub', sub)
+    if (input) params.set('input', input)
+  } else {
+    // The user chose another module or input.
+    if (!node.labId) return null
+    params.set('module', node.labId)
+    if (node.labInput) params.set('input', node.labInput)
+  }
+  return `mdr://lab/?${params}`
+}
+
 export function getTrunkForDomain(domain: string): TrunkMeta {
   const lower = domain.toLowerCase()
   if (lower === 'ux' || lower === 'ui' || lower === 'ui/ux') {

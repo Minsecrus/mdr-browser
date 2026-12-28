@@ -573,7 +573,8 @@ export function applyMdrFonts(config?: Partial<MdrFontConfig> | null, root: HTML
   s.setProperty('--mdr-font-numeric', `${quoteFont(merged.numeric)}, var(--mdr-font-ui)`)
   s.setProperty('--mdr-font-reading-en', quoteFont(merged.readingEn))
   s.setProperty('--mdr-font-reading-zh', quoteFont(merged.readingZh))
-  s.setProperty('--mdr-font-mono', `${quoteFont(merged.mono)}, ui-monospace, monospace`)
+  // The Chinese font is before `monospace`, which on Windows has Chinese as bitmaps.
+  s.setProperty('--mdr-font-mono', `${quoteFont(merged.mono)}, Consolas, ${quoteFont(merged.uiZh)}, monospace`)
   s.setProperty('--mdr-font-ligatures', merged.ligatures ? "'liga' 1, 'calt' 1" : "'liga' 0, 'calt' 0")
   s.setProperty('--mdr-font-ui-size', `${merged.uiSize}px`)
   s.setProperty('--mdr-font-mono-size', `${merged.monoSize}px`)

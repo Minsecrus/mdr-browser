@@ -19,6 +19,7 @@ import {
   emptyGraphPrefs,
   exportToRoadmapShJson,
   getColumnHeaderX,
+  getLabUrl,
   getTrunkForDomain,
   hydrateGraph,
   parseRoadmapShJson,
@@ -458,7 +459,7 @@ function renderGraph(): void {
 
     // Compact metadata subtitle (lab tag + note/book indicator)
     const metaParts: string[] = []
-    if (node.labId) metaParts.push(`lab:${node.labId}`)
+    if (getLabUrl(node)) metaParts.push(tr('有实验', 'lab'))
     if (node.bookRef) metaParts.push('book')
     if (node.note && node.note.trim()) metaParts.push('note')
     const metaEl = svgEl('text', { class: 'rm-node-meta', x: 18, y: 42 })
@@ -513,13 +514,6 @@ function updateDraggedNodeInPlace(node: GraphNode, nodeEl: SVGGElement): void {
     path.setAttribute('d', d)
     path.classList.toggle('cross', isCross)
   }
-}
-
-function buildLabUrl(node: GraphNode): string {
-  const params = new URLSearchParams()
-  if (node.labId) params.set('module', node.labId)
-  if (node.labInput) params.set('input', node.labInput)
-  return `mdr://lab?${params.toString()}`
 }
 
 function buildReaderUrl(bookRef: string): string {
@@ -654,7 +648,7 @@ function renderInspector(): void {
 
       <div class="rm-actions-row">
         ${
-          node.labId
+          getLabUrl(node)
             ? `<button type="button" class="mdr-btn mdr-btn-tonal mdr-btn-sm" data-insp="open-lab">${iconSvg('cpu', 14)} ${tr('打开沙盒', 'Open Lab')}</button>`
             : ''
         }
@@ -770,8 +764,9 @@ function bindInspectorEvents(): void {
       state.ankiOpen = false
       renderGraph()
       renderInspector()
-    } else if (action === 'open-lab' && node.labId) {
-      void mdrBridge.browser.openUrl(buildLabUrl(node))
+    } else if (action === 'open-lab') {
+      const url = getLabUrl(node)
+      if (url) void mdrBridge.browser.openUrl(url)
     } else if (action === 'toggle-anki') {
       state.ankiOpen = !state.ankiOpen
       el.querySelector('[data-anki-box]')?.classList.toggle('hidden', !state.ankiOpen)

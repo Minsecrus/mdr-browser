@@ -1,0 +1,195 @@
+/* What only the module "sec" needs */
+
+.lab-sec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Block modes: four pictures side by side, or two and two */
+.lab-sec-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@container (max-width: 860px) {
+  .lab-sec-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lab-sec-modes figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.lab-sec-modes .lab-picture {
+  aspect-ratio: 1;
+}
+
+.lab-sec-modes figcaption {
+  margin-top: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lab-sec-modes b {
+  color: var(--md-sys-color-on-surface);
+  font-size: 15px;
+}
+
+.lab-sec-modes p {
+  margin: 0;
+}
+
+.lab-sec-modes .is-good {
+  color: var(--md-sys-color-success);
+}
+
+.lab-sec-modes .is-bad {
+  color: var(--md-sys-color-error);
+}
+
+.lab-sec-draw {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Diffie-Hellman: a table that reads like a picture */
+.lab-sec-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lab-sec-message:empty {
+  display: none;
+}
+
+.lab-sec-dh td {
+  width: 27%;
+  height: 64px;
+  font-size: 17px;
+  white-space: normal;
+}
+
+.lab-sec-dh :is(th, td):first-child {
+  width: 19%;
+  font-family: var(--mdr-font-ui);
+  font-size: 14px;
+}
+
+.lab-sec-dh .lab-sec-words {
+  font-family: var(--mdr-font-ui);
+  font-size: 14px;
+}
+
+.lab-sec-public {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.lab-sec-public,
+.lab-sec-arrow {
+  white-space: nowrap;
+}
+
+.lab-sec-arrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.7;
+}
+
+.lab-sec-arrow i {
+  position: relative;
+  flex: 1;
+  min-width: 14px;
+  height: 2px;
+  background: currentColor;
+}
+
+.lab-sec-arrow i::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  border: 5px solid transparent;
+  border-right-width: 0;
+  border-left: 8px solid currentColor;
+}
+
+.lab-sec-arrow.is-left {
+  flex-direction: row-reverse;
+}
+
+.lab-sec-arrow.is-left i {
+  transform: scaleX(-1);
+}
+
+@container (max-width: 620px) {
+  .lab-sec-dh :is(th, td):first-child {
+    display: none;
+  }
+
+  .lab-sec-dh th {
+    white-space: normal;
+    vertical-align: top;
+  }
+
+  .lab-sec-dh :is(th, td) {
+    width: 33%;
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+
+  .lab-sec-arrow {
+    gap: 4px;
+  }
+}
+
+/* Merkle tree */
+.lab-legend .is-leaf {
+  --part: var(--md-sys-color-primary);
+}
+
+.lab-legend .is-path {
+  --part: var(--md-sys-color-success);
+}
+
+.lab-legend .is-given {
+  --part: var(--md-sys-color-warning);
+}
+
+.lab-sec-over {
+  cursor: pointer;
+}
+
+/* Web attacks. In code to look at closely, "--" is two characters and not one long dash. */
+.lab-app .lab-sec-code {
+  font-feature-settings: normal;
+  font-variant-ligatures: none;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lab-sec-code mark {
+  padding: 1px 0;
+  border-radius: 3px;
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* A web page of its own, which is white in both themes */
+.lab-sec-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 160px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: #fff;
+}

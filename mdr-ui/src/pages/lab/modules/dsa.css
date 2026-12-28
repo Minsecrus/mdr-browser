@@ -1,0 +1,195 @@
+/* What only the experiments of dsa.ts need */
+
+.lab-dsa-number {
+  width: 76px;
+}
+
+.lab-dsa-editor canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.lab-dsa-editor.is-over canvas {
+  cursor: grab;
+}
+
+.lab-stage > .lab-panel:has(> .lab-dsa-wide) {
+  flex: 1;
+}
+
+.lab-dsa-wide {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+}
+
+.lab-dsa-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-auto-rows: minmax(120px, auto);
+  gap: 8px;
+}
+
+@container (max-width: 600px) {
+  .lab-dsa-slots {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    grid-auto-rows: minmax(64px, auto);
+  }
+}
+
+.lab-dsa-slots > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-mono);
+  text-align: center;
+}
+
+.lab-dsa-slots small {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.lab-dsa-slots span {
+  min-height: 1.4em;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lab-dsa-slots > .is-gone span {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.lab-dsa-slots > .is-tried {
+  background: var(--md-sys-color-warning-container);
+}
+
+.lab-dsa-slots > .is-here {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+/* The height that is left, but never less than the whole table */
+.lab-stage > .lab-panel:has(> .lab-dsa-all) {
+  flex: 1 0 auto;
+}
+
+.lab-dsa-all {
+  flex: 1 0 auto;
+}
+
+.lab-dsa-dp {
+  width: 100%;
+  height: 100%;
+  table-layout: fixed;
+  border-spacing: 5px;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-mono);
+  font-size: 17px;
+  text-align: center;
+}
+
+.lab-dsa-dp thead {
+  height: 32px;
+  font-size: 15px;
+}
+
+.lab-dsa-dp thead td {
+  width: 120px;
+}
+
+.lab-dsa-dp thead td,
+.lab-dsa-dp small {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--mdr-font-ui);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.lab-dsa-dp small {
+  display: block;
+  white-space: nowrap;
+}
+
+.lab-dsa-dp th {
+  font-weight: 600;
+}
+
+.lab-dsa-dp tbody td {
+  height: 36px;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-lowest);
+  font-weight: 600;
+}
+
+.lab-dsa-dp .is-now {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.lab-dsa-dp .is-from {
+  background: var(--md-sys-color-warning-container);
+}
+
+.lab-dsa-dp .is-way {
+  background: var(--md-sys-color-success-container);
+}
+
+@container (max-width: 600px) {
+  .lab-dsa-dp {
+    border-spacing: 3px;
+    font-size: 14px;
+  }
+
+  .lab-dsa-dp thead td {
+    width: 52px;
+  }
+
+  .lab-dsa-dp small {
+    white-space: normal;
+  }
+}
+
+.lab-dsa-series {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mdr-font-ui);
+  cursor: pointer;
+}
+
+.lab-dsa-series input {
+  width: 16px;
+  height: 16px;
+  margin: 0 10px 0 0;
+  accent-color: var(--md-sys-color-primary);
+}
+
+.lab-dsa-series.is-hash {
+  --part: var(--md-sys-color-success);
+}
+
+.lab-dsa-series.is-binary {
+  --part: var(--md-sys-color-primary);
+}
+
+.lab-dsa-series.is-scan {
+  --part: var(--md-sys-color-tertiary);
+}
+
+.lab-dsa-series.is-merge {
+  --part: var(--md-sys-color-warning);
+}
+
+.lab-dsa-series.is-insertion {
+  --part: var(--md-sys-color-error);
+}

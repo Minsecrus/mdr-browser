@@ -1,60 +1,243 @@
 /**
- * UX & Visual Perception Lab Module (mdr://lab?module=ux)
- * 1. Fitts's Law — playable timed target test + live OLS regression (MT = a + b·ID, R², bits/s)
- * 2. Hick's Law — playable 2 / 4 / 8 choice reaction test (click or keys 1-8) + log2(n+1) plot
- * 3. Gestalt Playground — interactive Canvas with Proximity, Similarity, Common Region, Closure, Continuity sliders
- * 4. OKLCH vs HSL — constant-L gradients, 12 hue swatches, exact WCAG Y luminance chart & Grayscale Proof
+ * Interaction and perception (mdr://lab?module=ux)
+ * - Fitts's law: targets to click, and the line through the times
+ * - Hick's law: 2, 4 or 8 choices to react to, and the line through the times
+ * - Gestalt: one picture and one slider for each law
+ * - Colour spaces: the luminance of all hues, in OKLCH and in HSL
  */
 
+import { getCanvasPointerPos } from '@shared/canvas-hidpi'
 import {
-  createSubTabs,
   el,
   getThemePalette,
-  observeHiDpiCanvas,
   resolveCanvasFont,
-  setupCanvas,
-  sizeHiDpiCanvas,
   type LabContext,
   type LabModuleDefinition,
   type LabModuleInstance,
+  type ThemePalette,
 } from '../shared'
+import { L, button, choice, facts, field, form, gap, heading, note, panel, picture, slider, split, status, toggle } from '../ui'
+import './ux.css'
 
 type UxSubTab = 'fitts' | 'hick' | 'gestalt' | 'oklch'
 
-// ── OLS Linear Regression Helper ────────────────────────────────────────────
+// ── Straight Line through Points (Least Squares) ────────────────────────────
 
-interface RegressionResult {
+type Point = readonly [x: number, y: number]
+
+interface Line {
   a: number
   b: number
   r2: number
 }
 
-function fitLinearOls(xs: number[], ys: number[]): RegressionResult | null {
-  const n = xs.length
+function fitLine(points: readonly Point[]): Line | null {
+  const n = points.length
   if (n < 2) return null
-  const meanX = xs.reduce((s, v) => s + v, 0) / n
-  const meanY = ys.reduce((s, v) => s + v, 0) / n
+  const meanX = points.reduce((sum, [x]) => sum + x, 0) / n
+  const meanY = points.reduce((sum, [, y]) => sum + y, 0) / n
   let sxx = 0
   let sxy = 0
   let syy = 0
-  for (let i = 0; i < n; i++) {
-    const dx = xs[i] - meanX
-    const dy = ys[i] - meanY
-    sxx += dx * dx
-    sxy += dx * dy
-    syy += dy * dy
+  for (const [x, y] of points) {
+    sxx += (x - meanX) ** 2
+    sxy += (x - meanX) * (y - meanY)
+    syy += (y - meanY) ** 2
   }
   if (sxx < 1e-9) return null
   const b = sxy / sxx
-  const a = meanY - b * meanX
-  let ssRes = 0
-  for (let i = 0; i < n; i++) {
-    const pred = a + b * xs[i]
-    ssRes += (ys[i] - pred) ** 2
-  }
-  const r2 = syy > 1e-9 ? Math.max(0, 1 - ssRes / syy) : 1
-  return { a, b, r2 }
+  return { a: meanY - b * meanX, b, r2: syy > 1e-9 ? (b * sxy) / syy : 1 }
 }
+
+// ── Plot of Time against Information ────────────────────────────────────────
+
+interface Plot {
+  dots: readonly Point[]
+  /** Drawn on top, larger than the dots. */
+  means?: readonly Point[]
+  line: Line | null
+  maxX: number
+  ticks: readonly (readonly [x: number, label: string])[]
+  nameX: string
+  /** Shown instead of empty axes. */
+  empty: string
+}
+
+function dot(c: CanvasRenderingContext2D, x: number, y: number, radius: number): void {
+  c.beginPath()
+  c.arc(x, y, radius, 0, Math.PI * 2)
+  c.fill()
+}
+
+function paintPlot(c: CanvasRenderingContext2D, w: number, h: number, plot: Plot): void {
+  const p = getThemePalette()
+  c.clearRect(0, 0, w, h)
+  c.textBaseline = 'middle'
+  c.textAlign = 'center'
+  if (!plot.dots.length) {
+    c.fillStyle = p.onSurface
+    c.font = resolveCanvasFont('ui', 17, 600)
+    c.fillText(plot.empty, w / 2, h / 2, w - 24)
+    return
+  }
+
+  const [left, right, top, bottom] = [52, w - 20, 44, h - 56]
+  const highest = Math.max(600, ...plot.dots.map(([, y]) => y * 1.1))
+  const step = [100, 200, 500, 1000, 2000, 5000].find((size) => highest / size <= 6) ?? highest / 5
+  const maxY = Math.ceil(highest / step) * step
+  const at = ([x, y]: Point): Point => [left + (x / plot.maxX) * (right - left), bottom - (y / maxY) * (bottom - top)]
+
+  c.font = resolveCanvasFont('ui', 13, 400)
+  c.fillStyle = p.onSurfaceVariant
+  c.fillText(plot.nameX, (left + right) / 2, h - 16, right - left)
+  c.textAlign = 'left'
+  c.fillText(L('时间（毫秒）', 'Time (ms)'), 12, 20)
+  c.font = resolveCanvasFont('mono', 12, 400)
+  c.strokeStyle = p.outlineVariant
+  c.lineWidth = 1
+  c.textAlign = 'right'
+  for (let y = 0; y <= maxY; y += step) {
+    const [, line] = at([0, y])
+    c.globalAlpha = y ? 0.5 : 1
+    c.beginPath()
+    c.moveTo(left, line)
+    c.lineTo(right, line)
+    c.stroke()
+    c.globalAlpha = 1
+    c.fillText(String(y), left - 8, line)
+  }
+  c.textAlign = 'center'
+  for (const [x, label] of plot.ticks) c.fillText(label, at([x, 0])[0], bottom + 16)
+
+  if (plot.line) {
+    // Where the line leaves the plot it is cut off, and not bent.
+    c.save()
+    c.beginPath()
+    c.rect(left, top, right - left, bottom - top)
+    c.clip()
+    c.strokeStyle = p.primary
+    c.lineWidth = 2
+    c.beginPath()
+    c.moveTo(...at([0, plot.line.a]))
+    c.lineTo(...at([plot.maxX, plot.line.a + plot.line.b * plot.maxX]))
+    c.stroke()
+    c.restore()
+  }
+  c.fillStyle = p.tertiary
+  c.globalAlpha = plot.means ? 0.45 : 1
+  for (const point of plot.dots) dot(c, ...at(point), plot.means ? 4 : 5)
+  c.globalAlpha = 1
+  c.fillStyle = p.primary
+  for (const point of plot.means ?? []) dot(c, ...at(point), 7)
+}
+
+const minus = (value: number | string) => String(value).replace('-', '−')
+const lineText = ({ a, b }: Line, x: string) => `${minus(Math.round(a))} ${b < 0 ? '−' : '+'} ${Math.abs(Math.round(b))} × ${x}`
+
+// ── Gestalt: What Makes the Eye See a Group ─────────────────────────────────
+
+interface GestaltLaw {
+  id: 'proximity' | 'similarity' | 'region' | 'closure' | 'continuity'
+  name: string
+  /** What the slider changes, from 0 to 1. */
+  control: string
+  paint(c: CanvasRenderingContext2D, w: number, h: number, f: number, p: ThemePalette): void
+}
+
+const GESTALT_START: Record<GestaltLaw['id'], number> = { proximity: 75, similarity: 80, region: 75, closure: 100, continuity: 80 }
+
+/** Each picture changes only its own clue: the rest stays the same, so that nothing else makes groups. */
+const gestaltLaws = (): GestaltLaw[] => [
+  {
+    id: 'proximity',
+    name: L('接近', 'Proximity'),
+    control: L('间隔', 'Gap'),
+    paint(c, w, h, f, p) {
+      const k = Math.min(w, h) / 94
+      const step = (18 - f * 4) * k
+      const half = (9 + f * 12) * k
+      c.fillStyle = p.primary
+      const at = [-half - step, -half, half, half + step]
+      for (const x of at) for (const y of at) dot(c, w / 2 + x, h / 2 + y, 5.5 * k)
+    },
+  },
+  {
+    id: 'similarity',
+    name: L('相似', 'Similarity'),
+    control: L('差别', 'Difference'),
+    paint(c, w, h, f, p) {
+      const step = Math.min(w / 8, h / 5.6)
+      const size = step * 0.62
+      for (let row = 0; row < 5; row++) {
+        const other = row % 2 ? f : 0
+        c.fillStyle = `color-mix(in oklab, ${p.tertiary} ${other * 100}%, ${p.primary})`
+        for (let col = 0; col < 7; col++) {
+          c.beginPath()
+          c.roundRect(w / 2 + (col - 3) * step - size / 2, h / 2 + (row - 2) * step - size / 2, size, size, (size / 2) * (1 - other * 0.85))
+          c.fill()
+        }
+      }
+    },
+  },
+  {
+    id: 'region',
+    name: L('共同区域', 'Common region'),
+    control: L('边框', 'Frame'),
+    paint(c, w, h, f, p) {
+      const step = Math.min(w / 6.8, h / 3.8)
+      c.globalAlpha = f
+      c.fillStyle = p.primaryContainer
+      c.strokeStyle = p.primary
+      c.lineWidth = 1.5
+      for (let i = -1; i <= 1; i++) {
+        c.beginPath()
+        c.roundRect(w / 2 + (i * 2 - 0.92) * step, h / 2 - 1.5 * step, 1.84 * step, 3 * step, step * 0.3)
+        c.fill()
+        c.stroke()
+      }
+      c.globalAlpha = 1
+      c.fillStyle = p.onSurface
+      for (let row = -1; row <= 1; row++) for (let col = -2.5; col <= 2.5; col++) dot(c, w / 2 + col * step, h / 2 + row * step, step * 0.17)
+    },
+  },
+  {
+    id: 'closure',
+    name: L('闭合', 'Closure'),
+    control: L('缺口对齐', 'Alignment'),
+    paint(c, w, h, f, p) {
+      const r = Math.min(w / 2.57, h / 2.34) * 0.88
+      const cy = h / 2 + r / 4
+      c.fillStyle = p.primary
+      for (const corner of [-90, 30, 150]) {
+        const angle = (corner * Math.PI) / 180
+        const [x, y] = [w / 2 + r * Math.cos(angle), cy + r * Math.sin(angle)]
+        const mouth = angle + Math.PI + (1 - f) * 1.4
+        c.beginPath()
+        c.moveTo(x, y)
+        // Half of the 60° in the corner of a triangle, so that the edges meet in line.
+        c.arc(x, y, r * 0.42, mouth + Math.PI / 6, mouth - Math.PI / 6 + Math.PI * 2)
+        c.fill()
+      }
+    },
+  },
+  {
+    id: 'continuity',
+    name: L('连续', 'Continuity'),
+    control: L('平滑', 'Smoothness'),
+    paint(c, w, h, f, p) {
+      const count = Math.max(12, Math.round(w / 22))
+      const step = (w - 48) / (count - 1)
+      const y = (smooth: number, rough: number) => h / 2 + (smooth * f + rough * (1 - f)) * h * 0.36
+      c.fillStyle = p.primary
+      for (let i = 0; i < count; i++) {
+        const u = i / (count - 1)
+        const x = 24 + i * step
+        dot(c, x, y(Math.sin(u * Math.PI * 1.6 - 0.4), Math.sin(i * 4.3)), 4.8)
+        dot(c, x, y((u - 0.5) * 1.8, Math.cos(i * 3.7)), 4.8)
+      }
+    },
+  },
+]
 
 // ── Exact OKLCH / HSL / WCAG Luminance Color Math ───────────────────────────
 
@@ -156,1165 +339,503 @@ function rgbToCss(rgb: Rgb01, grayscaleProof: boolean): string {
 
 // ── Module Definition ───────────────────────────────────────────────────────
 
-const UX_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>`
+/** A chroma that most hues reach on a screen. */
+const MAX_CHROMA = 0.19
+const START_RADIUS = 32
+const TARGET_WIDTHS = [18, 26, 36, 48, 62]
+/** Distance and width, from easy to hard. */
+const SAMPLE_TARGETS: readonly Point[] = [
+  [60, 56], [85, 52], [110, 48], [130, 42], [95, 34], [140, 36],
+  [120, 26], [160, 30], [150, 22], [185, 24], [190, 18], [210, 18],
+]
 
-interface FittsTrial {
-  d: number
-  w: number
-  id: number
-  mt: number
-}
+const HICK_CHOICES = [2, 4, 8] as const
+const bits = (choices: number) => Math.log2(choices + 1)
 
 export const uxModule: LabModuleDefinition = {
   id: 'ux',
   titleEn: 'UX & Perception',
   titleZh: '交互感知',
-  iconSvg: UX_ICON,
   aliases: ['ux', 'fitts', 'hick', 'gestalt', 'oklch', 'color'],
 
   mount(ctx: LabContext): LabModuleInstance {
-    const root = ctx.container
-    root.innerHTML = ''
-
+    const body = ctx.container
+    const wanted = ctx.initialSub ?? ctx.initialInput ?? ''
     let activeSub: UxSubTab = 'fitts'
-    if (ctx.initialSub) {
-      if (/hick/i.test(ctx.initialSub)) activeSub = 'hick'
-      else if (/gestalt/i.test(ctx.initialSub)) activeSub = 'gestalt'
-      else if (/oklch|hsl|color/i.test(ctx.initialSub)) activeSub = 'oklch'
+    if (/hick/i.test(wanted)) activeSub = 'hick'
+    else if (/gestalt/i.test(wanted)) activeSub = 'gestalt'
+    else if (/oklch|hsl|color|^#/i.test(wanted)) activeSub = 'oklch'
+
+    let fittsTrials: { id: number; mt: number }[]
+    let fittsMisses: number
+    let hickN: (typeof HICK_CHOICES)[number]
+    let hickTrials: { n: typeof hickN; rt: number }[]
+    let gestalt: typeof GESTALT_START
+    let lightness: number
+    let vivid: number
+    let grey: boolean
+    const setDefaults = () => {
+      fittsTrials = []
+      fittsMisses = 0
+      hickN = 4
+      hickTrials = []
+      gestalt = { ...GESTALT_START }
+      lightness = 0.68
+      vivid = 75
+      grey = false
+    }
+    setDefaults()
+
+    /** Ends what the open experiment has started. */
+    let leave = () => {}
+
+    // ── 1. Fitts's Law ──────────────────────────────────────────────────────
+    const renderFitts = () => {
+      let from = { x: 0, y: 0 }
+      let target: { x: number; y: number; d: number; w: number } | null = null
+      let shownAt = 0
+      let arena = { w: 0, h: 0 }
+      const hello = [L('点圆圈，目标就会出现', 'Click the circle, and a target appears'), '']
+      let said = hello
+
+      const practice = picture(L('点击练习区', 'Practice area'), 320, (c, w, h) => {
+        const p = getThemePalette()
+        // The target may be out of reach once the window has another size.
+        if (target && (arena.w !== w || arena.h !== h)) {
+          target = null
+          said = hello
+        }
+        arena = { w, h }
+        c.clearRect(0, 0, w, h)
+        const x = w / 2
+        const y = h / 2
+        c.textAlign = 'center'
+        c.textBaseline = 'middle'
+
+        c.fillStyle = p.onSurface
+        c.font = resolveCanvasFont('ui', 17, 600)
+        c.fillText(said[0], x, y + 72, w - 24)
+        c.fillStyle = p.onSurfaceVariant
+        c.font = resolveCanvasFont('ui', 14, 400)
+        c.fillText(said[1], x, y + 98, w - 24)
+
+        if (!target) {
+          c.fillStyle = p.primary
+          dot(c, x, y, START_RADIUS)
+          c.fillStyle = p.onPrimary
+          c.font = resolveCanvasFont('ui', 15, 600)
+          c.fillText(L('开始', 'Start'), x, y)
+          return
+        }
+        c.strokeStyle = p.outline
+        c.setLineDash([4, 5])
+        c.beginPath()
+        c.moveTo(from.x, from.y)
+        c.lineTo(target.x, target.y)
+        c.stroke()
+        c.setLineDash([])
+        c.fillStyle = p.outline
+        dot(c, from.x, from.y, 4)
+        c.fillStyle = p.primary
+        dot(c, target.x, target.y, target.w / 2)
+      })
+      practice.node.classList.add('lab-ux-arena')
+
+      const plot = picture(L('时间与难度的关系', 'Time against difficulty'), 240, (c, w, h) => {
+        const maxX = Math.max(5, ...fittsTrials.map((t) => t.id + 0.3))
+        paintPlot(c, w, h, {
+          dots: fittsTrials.map((t) => [t.id, t.mt]),
+          line: fitLine(fittsTrials.map((t) => [t.id, t.mt])),
+          maxX,
+          ticks: Array.from({ length: Math.floor(maxX) + 1 }, (_, i) => [i, String(i)]),
+          nameX: L('难度 ID（位）', 'Difficulty ID (bits)'),
+          empty: L('没有数据', 'No data'),
+        })
+      })
+      const results = el('div', { class: 'lab-ux-results' })
+
+      const showResults = () => {
+        plot.draw()
+        const n = fittsTrials.length
+        const fit = fitLine(fittsTrials.map((t) => [t.id, t.mt]))
+        const rate = fittsTrials.reduce((sum, t) => sum + t.id / (t.mt / 1000), 0) / n
+        results.replaceChildren(
+          facts([
+            { name: L('点中', 'Hits'), value: L(`${n} 次`, String(n)), note: L(`没点中 ${fittsMisses} 次`, `${fittsMisses} missed`) },
+            {
+              name: L('时间', 'Time'),
+              value: fit ? lineText(fit, 'ID') : '–',
+            },
+            {
+              name: 'R²',
+              value: fit && n > 2 ? fit.r2.toFixed(3) : '–',
+            },
+            { name: L('吞吐量', 'Throughput'), value: n ? L(`${rate.toFixed(2)} 位/秒`, `${rate.toFixed(2)} bits/s`) : '–' },
+          ]),
+        )
+      }
+
+      practice.canvas.addEventListener('pointerdown', (e) => {
+        const { x, y } = getCanvasPointerPos(practice.canvas, e)
+        if (!target) {
+          if (Math.hypot(x - arena.w / 2, y - arena.h / 2) > START_RADIUS + 4) return
+          // The way begins at the pointer, which is not always in the middle of the circle.
+          from = { x, y }
+          const w = TARGET_WIDTHS[Math.floor(Math.random() * TARGET_WIDTHS.length)]
+          const far = Math.max(60, Math.min(x, y, arena.w - x, arena.h - y) - w / 2 - 14)
+          const near = Math.min(far - 10, 48)
+          const d = near + Math.random() * (far - near)
+          const angle = Math.random() * Math.PI * 2
+          target = { x: x + Math.cos(angle) * d, y: y + Math.sin(angle) * d, d, w }
+          said = ['', '']
+          shownAt = performance.now()
+        } else if (Math.hypot(x - target.x, y - target.y) <= target.w / 2 + 2) {
+          const mt = performance.now() - shownAt
+          const id = Math.log2(target.d / target.w + 1)
+          fittsTrials.push({ id, mt })
+          said = [
+            L(`${Math.round(mt)} 毫秒`, `${Math.round(mt)} ms`),
+            L(`距离 ${Math.round(target.d)}，宽 ${target.w}，难度 ${id.toFixed(2)} 位。再点圆圈继续`, `Distance ${Math.round(target.d)}, width ${target.w}, ${id.toFixed(2)} bits. Click the circle to go on`),
+          ]
+          target = null
+          showResults()
+        } else {
+          fittsMisses++
+          said = [L('没点中', 'Missed'), L('再点一次目标', 'Click the target again')]
+          showResults()
+        }
+        practice.draw()
+      })
+
+      body.replaceChildren(
+        form(
+          button(L('填入示例数据', 'Fill in sample data'), () => {
+            fittsTrials = SAMPLE_TARGETS.map(([d, w], i) => {
+              const id = Math.log2(d / w + 1)
+              return { id, mt: 110 + 135 * id + (((i * 73) % 19) - 9) * 4.5 }
+            })
+            fittsMisses = 0
+            showResults()
+          }),
+          gap(),
+          button(L('清空数据', 'Clear data'), () => {
+            fittsTrials = []
+            fittsMisses = 0
+            showResults()
+          }),
+        ),
+        split(
+          panel(practice.node),
+          panel(plot.node, results),
+        ),
+      )
+      showResults()
     }
 
-    const cleanups: (() => void)[] = []
-    let subCleanups: (() => void)[] = []
-    let activeRedraw: (() => void) | null = null
+    // ── 2. Hick's Law ───────────────────────────────────────────────────────
+    const renderHick = () => {
+      let state: 'idle' | 'wait' | 'go' = 'idle'
+      let lit = -1
+      let litAt = 0
+      let timer = 0
 
-    const themeObs = new MutationObserver(() => activeRedraw?.())
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] })
-    cleanups.push(() => themeObs.disconnect())
+      const message = el('div', { class: 'lab-ux-say' })
+      const pads = el('div', { class: 'lab-ux-pads' })
+      const start = button(L('开始', 'Start'), () => begin(), 'filled')
+      const again = L('按空格键再来一次', 'Press space to go again')
 
-    function clearSubCleanups() {
-      for (const fn of subCleanups) fn()
-      subCleanups = []
-      activeRedraw = null
+      const setState = (next: typeof state, text: string, more: string, tone?: 'good' | 'bad') => {
+        state = next
+        window.clearTimeout(timer)
+        start.disabled = state !== 'idle'
+        message.replaceChildren(status(text, tone), note(more))
+        ;[...pads.children].forEach((pad, i) => pad.classList.toggle('is-lit', state === 'go' && i === lit))
+      }
+      const begin = () => {
+        start.focus({ preventScroll: true })
+        setState('wait', L('等一等……', 'Wait …'), L('马上有一个方块亮起来', 'One of the squares is about to light up'))
+        timer = window.setTimeout(() => {
+          lit = Math.floor(Math.random() * hickN)
+          setState('go', L('按亮着的方块', 'Press the lit square'), L(`点它，或按数字键 1 到 ${hickN}`, `Click it, or use the keys 1 to ${hickN}`))
+          litAt = performance.now()
+        }, 380 + Math.random() * 580)
+      }
+      const press = (i: number) => {
+        if (state === 'wait') setState('idle', L('太早了', 'Too early'), L('要等方块亮起来。按空格键重来', 'Wait for the light. Press space to go again'), 'bad')
+        else if (state === 'go' && i !== lit) setState('go', L('按错了', 'Wrong one'), L('要按亮着的方块', 'Press the one that is lit'), 'bad')
+        else if (state === 'go') {
+          const rt = performance.now() - litAt
+          hickTrials.push({ n: hickN, rt })
+          setState('idle', L(`${Math.round(rt)} 毫秒`, `${Math.round(rt)} ms`), again, 'good')
+          showResults()
+        }
+        // A disabled button loses the focus: the keyboard goes on from here.
+        if (state === 'idle' && document.activeElement === document.body) start.focus({ preventScroll: true })
+      }
+      const setChoices = (n: typeof hickN) => {
+        hickN = n
+        pads.className = `lab-ux-pads of-${n}`
+        pads.replaceChildren(
+          ...Array.from({ length: n }, (_, i) => {
+            const pad = el('button', { type: 'button', class: 'lab-ux-pad', text: String(i + 1) })
+            pad.addEventListener('click', () => press(i))
+            return pad
+          }),
+        )
+        setState('idle', L('按空格键，或点“开始”', 'Press space, or click Start'), L('方块亮起来后，尽快按它', 'When a square lights up, press it at once'))
+      }
+
+      const means = () =>
+        HICK_CHOICES.map((n) => {
+          const times = hickTrials.filter((t) => t.n === n).map((t) => t.rt)
+          return { n, count: times.length, mean: times.reduce((sum, rt) => sum + rt, 0) / times.length }
+        })
+      const plot = picture(L('反应时间与选项数的关系', 'Reaction time against the number of choices'), 240, (c, w, h) =>
+        paintPlot(c, w, h, {
+          dots: hickTrials.map((t) => [bits(t.n), t.rt]),
+          means: means().filter((m) => m.count).map((m) => [bits(m.n), m.mean]),
+          line: fitLine(hickTrials.map((t) => [bits(t.n), t.rt])),
+          maxX: 3.5,
+          ticks: HICK_CHOICES.map((n) => [bits(n), `${bits(n).toFixed(2)}`]),
+          nameX: L('信息量 H（位），对应 2、4、8 个选项', 'Information H (bits), for 2, 4 and 8 choices'),
+          empty: L('没有数据', 'No data'),
+        }),
+      )
+      const results = el('div', { class: 'lab-ux-results' })
+      const showResults = () => {
+        plot.draw()
+        const fit = fitLine(hickTrials.map((t) => [bits(t.n), t.rt]))
+        results.replaceChildren(
+          facts([
+            ...means().map(({ n, count, mean }) => ({
+              name: L(`${n} 个选项`, `${n} choices`),
+              value: count ? L(`${Math.round(mean)} 毫秒`, `${Math.round(mean)} ms`) : '–',
+            })),
+            {
+              name: L('时间', 'Time'),
+              value: fit ? lineText(fit, 'H') : '–',
+            },
+          ]),
+        )
+      }
+
+      // The keys belong to the experiment, unless they type a text, press a button or are a shortcut.
+      const onKey = (e: KeyboardEvent) => {
+        const target = e.target as HTMLElement
+        if (e.ctrlKey || e.altKey || e.metaKey || target.closest?.('input, textarea, select, [contenteditable]')) return
+        if (e.key === ' ') {
+          const pressed = target.closest?.('a, button')
+          const pad = pressed?.matches('.lab-ux-pad')
+          // After a click on a tab or on the number of choices the focus is still there, and pressing it again does nothing.
+          if (pressed && pressed !== start && !pad && !pressed.matches('[aria-selected=true], [aria-checked=true]')) return
+          if (pad && state !== 'idle') return
+          e.preventDefault()
+          if (state === 'idle' && !e.repeat) begin()
+        } else if (/^[1-8]$/.test(e.key) && Number(e.key) <= hickN && !e.repeat) press(Number(e.key) - 1)
+      }
+      window.addEventListener('keydown', onKey)
+      leave = () => {
+        window.removeEventListener('keydown', onKey)
+        window.clearTimeout(timer)
+      }
+
+      const setData = (trials: typeof hickTrials) => {
+        hickTrials = trials
+        showResults()
+        // The space key is for the next round, and not for this button once more.
+        start.focus({ preventScroll: true })
+      }
+      body.replaceChildren(
+        form(
+          field(L('选项数', 'Choices'), choice(L('选项数', 'Choices'), [['2', '2'], ['4', '4'], ['8', '8']], String(hickN) as '2' | '4' | '8', (n) => setChoices(Number(n) as typeof hickN))),
+          button(L('填入示例数据', 'Fill in sample data'), () =>
+            setData(HICK_CHOICES.flatMap((n) => [-27, -9, 9, 27].map((off) => ({ n, rt: 180 + 150 * bits(n) + off })))),
+          ),
+          gap(),
+          button(L('清空数据', 'Clear data'), () => setData([])),
+        ),
+        split(
+          panel(
+            el('div', { class: 'lab-ux-game' }, [message, pads, start]),
+          ),
+          panel(plot.node, results),
+        ),
+      )
+      setChoices(hickN)
+      showResults()
     }
 
-    // Persistent states across sub-tab switches
-    let fittsTrials: FittsTrial[] = []
-    let fittsMisses = 0
-
-    let hickN: 2 | 4 | 8 = 4
-    let hickTrials: { n: 2 | 4 | 8; rt: number }[] = []
-
-    const gestaltState = {
-      proximity: 75,
-      similarity: 80,
-      region: 75,
-      closure: 75,
-      continuity: 80,
+    // ── 3. Gestalt ──────────────────────────────────────────────────────────
+    const renderGestalt = () => {
+      body.replaceChildren(
+        el(
+          'div',
+          { class: 'lab-ux-tiles' },
+          gestaltLaws().map((law) => {
+            const scene = picture(law.name, 170, (c, w, h) => {
+              c.clearRect(0, 0, w, h)
+              law.paint(c, w, h, gestalt[law.id] / 100, getThemePalette())
+            })
+            return panel(
+              heading(law.name),
+              scene.node,
+              slider(law.control, { min: 0, max: 100 }, gestalt[law.id], (value) => `${value}%`, (value) => {
+                gestalt[law.id] = value
+                scene.draw()
+              }),
+            )
+          }),
+        ),
+      )
     }
 
-    let colorL = 0.68
-    let colorChromaPct = 75
-    let grayscaleProof = false
+    // ── 4. OKLCH and HSL ────────────────────────────────────────────────────
+    const renderOklch = () => {
+      const results = el('div')
+      const spaces = () => {
+        const chroma = MAX_CHROMA * (vivid / 100)
+        return [
+          { name: 'OKLCH', at: `L = ${lightness.toFixed(2)}`, mark: 'is-exp', dash: [], colour: (hue: number) => oklchToSrgb(lightness, chroma, hue) },
+          { name: 'HSL', at: `L = ${Math.round(lightness * 100)}%`, mark: 'is-sign', dash: [6, 5], colour: (hue: number) => hslToSrgb(hue, vivid / 100, lightness) },
+        ]
+      }
 
-    const subBar = el('div', { class: 'lab-subbar' })
-    const tabsEl = createSubTabs<UxSubTab>(
+      // The colours and the curves share the axis of the hue: a curve is right below its colour.
+      const scene = picture(L('各种色相的颜色和相对亮度', 'Colours and relative luminance of all hues'), 480, (c, w, h) => {
+        const p = getThemePalette()
+        const [left, right] = [48, w - 20]
+        const strip = Math.max(40, Math.min(84, h * 0.13))
+        const [top, bottom] = [2 * strip + 124, h - 52]
+        const xOf = (hue: number) => left + (hue / 360) * (right - left)
+        const yOf = (luminance: number) => bottom - luminance * (bottom - top)
+        const every = w < 620 ? 60 : 30
+        const ui = resolveCanvasFont('ui', 13, 400)
+        const mono = resolveCanvasFont('mono', 12, 400)
+        c.clearRect(0, 0, w, h)
+        c.textBaseline = 'middle'
+        c.lineWidth = 1
+
+        c.strokeStyle = p.outlineVariant
+        c.fillStyle = p.onSurfaceVariant
+        c.font = mono
+        c.textAlign = 'right'
+        for (const luminance of [0, 0.25, 0.5, 0.75, 1]) {
+          c.globalAlpha = luminance ? 0.5 : 1
+          c.beginPath()
+          c.moveTo(left, yOf(luminance))
+          c.lineTo(right, yOf(luminance))
+          c.stroke()
+          c.globalAlpha = 1
+          c.fillText(luminance.toFixed(2), left - 8, yOf(luminance))
+        }
+        c.textAlign = 'center'
+        for (let hue = 0; hue <= 360; hue += every) c.fillText(`${hue}°`, xOf(hue), bottom + 16)
+        c.font = ui
+        c.fillText(L('色相', 'Hue'), (left + right) / 2, h - 14)
+        c.textAlign = 'left'
+        c.fillText(L('相对亮度 Y', 'Relative luminance Y'), 12, top - 22)
+
+        spaces().forEach(({ name, at, mark, dash, colour }, i) => {
+          const y = 34 + i * (strip + 40)
+          c.fillStyle = p.onSurface
+          c.font = resolveCanvasFont('ui', 13, 600)
+          c.textAlign = 'left'
+          c.fillText(`${name}  ${at}`, left, y - 14)
+          for (let x = left; x < right; x++) {
+            c.fillStyle = rgbToCss(colour(((x - left) / (right - left)) * 360), grey)
+            c.fillRect(x, y, 1.5, strip)
+          }
+          c.font = mono
+          c.textAlign = 'center'
+          const line = mark === 'is-exp' ? p.primary : p.error
+          for (let hue = every; hue < 360; hue += every) {
+            const luminance = wcagLuminance(colour(hue))
+            // Black and white have the same contrast to a luminance of 0.18.
+            c.fillStyle = luminance > 0.18 ? '#000' : '#fff'
+            c.fillText(luminance.toFixed(2), xOf(hue), y + strip / 2)
+            c.fillStyle = line
+            dot(c, xOf(hue), yOf(luminance), 3.5)
+          }
+          c.strokeStyle = line
+          c.lineWidth = 2.5
+          c.setLineDash(dash)
+          c.beginPath()
+          for (let hue = 0; hue <= 360; hue += 2) c.lineTo(xOf(hue), yOf(wcagLuminance(colour(hue))))
+          c.stroke()
+          c.setLineDash([])
+        })
+      })
+
+      const show = () => {
+        scene.draw()
+        results.replaceChildren(
+          facts([
+            ...spaces().map(({ name, mark, colour }) => {
+              const all = Array.from({ length: 360 }, (_, hue) => wcagLuminance(colour(hue)))
+              const [low, high] = [Math.min(...all), Math.max(...all)]
+              return {
+                name: L(`${name} 的相对亮度`, `Relative luminance in ${name}`),
+                mark,
+                value: L(`${low.toFixed(3)} 到 ${high.toFixed(3)}`, `${low.toFixed(3)} to ${high.toFixed(3)}`),
+              }
+            }),
+            { name: L('OKLCH 的彩度 C', 'Chroma C in OKLCH'), value: (MAX_CHROMA * (vivid / 100)).toFixed(3) },
+            { name: L('HSL 的饱和度 S', 'Saturation S in HSL'), value: `${vivid}%` },
+          ]),
+        )
+      }
+
+      body.replaceChildren(
+        form(
+          slider(L('亮度 L', 'Lightness L'), { min: 25, max: 85 }, Math.round(lightness * 100), (value) => (value / 100).toFixed(2), (value) => {
+            lightness = value / 100
+            show()
+          }),
+          slider(L('鲜艳程度', 'Vividness'), { min: 0, max: 100 }, vivid, (value) => `${value}%`, (value) => {
+            vivid = value
+            show()
+          }),
+          gap(),
+          toggle(L('只看明暗（灰度）', 'Only light and dark (grey)'), grey, (on) => {
+            grey = on
+            show()
+          }),
+        ),
+        panel(scene.node, results),
+      )
+      show()
+    }
+
+    const render = () => {
+      leave()
+      leave = () => {}
+      ctx.timeline.clear()
+      ;({ fitts: renderFitts, hick: renderHick, gestalt: renderGestalt, oklch: renderOklch })[activeSub]()
+    }
+
+    // ── Tabs ────────────────────────────────────────────────────────────────
+    ctx.showTabs<UxSubTab>(
       [
-        { id: 'fitts', label: "Fitts's Law" },
-        { id: 'hick', label: "Hick's Law" },
-        { id: 'gestalt', label: 'Gestalt' },
-        { id: 'oklch', label: 'OKLCH vs HSL' },
+        { id: 'fitts', title: L('菲茨定律', 'Fitts\'s law'), hint: L('先点中间的圆，再点出现的目标。目标越远、越小，花的时间越长。', 'Click the circle in the middle, then the target. Far and small targets take longer.') },
+        { id: 'hick', title: L('希克定律', 'Hick\'s law'), hint: L('选项越多，反应越慢。多做几次，就能看到自己的曲线。', 'The more choices, the slower the answer. A few rounds show your own curve.') },
+        { id: 'gestalt', title: L('格式塔', 'Gestalt'), hint: L('拖动滑块，看接近、相似、闭合这些线索怎样让眼睛自动分组。', 'Drag the sliders, and see how nearness, likeness and closure make groups.') },
+        { id: 'oklch', title: L('色彩空间', 'Colour spaces'), hint: L('亮度数值相同，OKLCH 看起来一样亮，HSL 却忽明忽暗。', 'With the same lightness, colours look equally bright in OKLCH, but not in HSL.') },
       ],
       activeSub,
       (id) => {
         activeSub = id
-        renderSub()
+        render()
       },
     )
-    subBar.appendChild(tabsEl)
-    const body = el('div', { style: 'display:flex;flex-direction:column;gap:12px;' })
-    root.append(subBar, body)
-
-    // ── Sub-tab 1: Fitts's Law ──────────────────────────────────────────────
-
-    function renderFittsTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      const demoBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Seed 12 Demo' })
-      const clearBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Clear' })
-      const arenaTag = el('span', { class: 'lab-tag pri', text: 'Click Center Start' })
-
-      const arenaWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:310px;cursor:crosshair;' })
-      const arenaCanvas = el('canvas', { class: 'lab-canvas' })
-      arenaWrap.appendChild(arenaCanvas)
-
-      const plotWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:230px;' })
-      const plotCanvas = el('canvas', { class: 'lab-canvas' })
-      plotWrap.appendChild(plotCanvas)
-
-      const kvGrid = el('div', { class: 'lab-kv-grid' })
-
-      const leftBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'Target Arena · MT = a + b·log₂(D/W + 1)' }),
-          arenaTag,
-        ]),
-        arenaWrap,
-      ])
-
-      const rightBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'OLS Linear Regression' }),
-          el('div', { class: 'lab-toolbar' }, [demoBtn, clearBtn]),
-        ]),
-        plotWrap,
-        kvGrid,
-      ])
-
-      body.appendChild(el('div', { class: 'lab-grid-2' }, [leftBox, rightBox]))
-
-      let phase: 'idle' | 'active' = 'idle'
-      let target = { x: 0, y: 0, w: 36, d: 100 }
-      let tStart = 0
-      let arenaW = 460
-      const arenaH = 310
-
-      function spawnTarget() {
-        const cx = arenaW / 2
-        const cy = arenaH / 2
-        const widths = [18, 26, 36, 48, 62]
-        const tw = widths[Math.floor(Math.random() * widths.length)]
-        const maxR = Math.max(60, Math.min(cx, cy) - tw / 2 - 14)
-        const minR = Math.min(maxR - 10, 48)
-        const dist = minR + Math.random() * Math.max(10, maxR - minR)
-        const angle = Math.random() * Math.PI * 2
-        target = {
-          x: cx + Math.cos(angle) * dist,
-          y: cy + Math.sin(angle) * dist,
-          w: tw,
-          d: dist,
-        }
-        phase = 'active'
-        tStart = performance.now()
-        arenaTag.textContent = `D=${Math.round(dist)}px · W=${tw}px`
-        arenaTag.className = 'lab-tag warn'
-      }
-
-      function drawArena() {
-        const p = getThemePalette()
-        arenaW = Math.max(280, arenaWrap.clientWidth || 460)
-        const c = setupCanvas(arenaCanvas, arenaW, arenaH)
-        c.clearRect(0, 0, arenaW, arenaH)
-
-        const cx = arenaW / 2
-        const cy = arenaH / 2
-
-        // Subtle crosshair
-        c.strokeStyle = p.outlineVariant
-        c.globalAlpha = 0.25
-        c.lineWidth = 1
-        c.beginPath()
-        c.moveTo(cx, 12)
-        c.lineTo(cx, arenaH - 12)
-        c.moveTo(12, cy)
-        c.lineTo(arenaW - 12, cy)
-        c.stroke()
-        c.globalAlpha = 1
-
-        if (phase === 'idle') {
-          c.fillStyle = p.primaryContainer
-          c.strokeStyle = p.primary
-          c.lineWidth = 2.2
-          c.beginPath()
-          c.arc(cx, cy, 24, 0, Math.PI * 2)
-          c.fill()
-          c.stroke()
-
-          c.fillStyle = p.onPrimaryContainer
-          c.font = resolveCanvasFont('ui', 11, 700)
-          c.textAlign = 'center'
-          c.textBaseline = 'middle'
-          c.fillText('START', cx, cy)
-        } else {
-          // Guide line from center to target
-          c.save()
-          c.strokeStyle = p.outlineVariant
-          c.setLineDash([4, 4])
-          c.beginPath()
-          c.moveTo(cx, cy)
-          c.lineTo(target.x, target.y)
-          c.stroke()
-          c.restore()
-
-          // Center dot
-          c.fillStyle = p.outlineVariant
-          c.beginPath()
-          c.arc(cx, cy, 4, 0, Math.PI * 2)
-          c.fill()
-
-          // Target circle
-          c.fillStyle = p.primary
-          c.strokeStyle = p.onPrimary
-          c.lineWidth = 2
-          c.beginPath()
-          c.arc(target.x, target.y, target.w / 2, 0, Math.PI * 2)
-          c.fill()
-          c.stroke()
-
-          // Bullseye center
-          c.fillStyle = p.onPrimary
-          c.beginPath()
-          c.arc(target.x, target.y, 2.5, 0, Math.PI * 2)
-          c.fill()
-        }
-      }
-
-      function drawPlot() {
-        const p = getThemePalette()
-        const w = Math.max(280, plotWrap.clientWidth || 460)
-        const h = 230
-        const c = setupCanvas(plotCanvas, w, h)
-        c.clearRect(0, 0, w, h)
-
-        const padL = 44
-        const padR = 16
-        const padT = 16
-        const padB = 30
-        const pw = w - padL - padR
-        const ph = h - padT - padB
-
-        const maxId = Math.max(5.5, ...fittsTrials.map((t) => t.id + 0.5))
-        const maxMt = Math.max(700, ...fittsTrials.map((t) => t.mt * 1.15))
-
-        // Axes
-        c.strokeStyle = p.outlineVariant
-        c.lineWidth = 1
-        c.beginPath()
-        c.moveTo(padL, padT)
-        c.lineTo(padL, h - padB)
-        c.lineTo(w - padR, h - padB)
-        c.stroke()
-
-        // Grid & axis labels
-        c.fillStyle = p.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 10, 500)
-        c.textAlign = 'center'
-        c.textBaseline = 'top'
-        for (let id = 0; id <= Math.floor(maxId); id++) {
-          const x = padL + (id / maxId) * pw
-          c.fillText(String(id), x, h - padB + 6)
-        }
-        c.fillText('ID = log₂(D/W + 1)  [bits]', padL + pw / 2, h - 13)
-
-        c.textAlign = 'right'
-        c.textBaseline = 'middle'
-        for (let i = 0; i <= 4; i++) {
-          const mtVal = Math.round((maxMt * i) / 4)
-          const y = h - padB - (i / 4) * ph
-          c.fillText(`${mtVal}`, padL - 6, y)
-        }
-
-        const xs = fittsTrials.map((t) => t.id)
-        const ys = fittsTrials.map((t) => t.mt)
-        const reg = fitLinearOls(xs, ys)
-
-        // Regression line
-        if (reg) {
-          const x0 = 0
-          const x1 = maxId
-          const y0 = reg.a + reg.b * x0
-          const y1 = reg.a + reg.b * x1
-          c.strokeStyle = p.primary
-          c.lineWidth = 2
-          c.beginPath()
-          c.moveTo(padL + (x0 / maxId) * pw, h - padB - (Math.max(0, y0) / maxMt) * ph)
-          c.lineTo(padL + (x1 / maxId) * pw, h - padB - (Math.min(maxMt, Math.max(0, y1)) / maxMt) * ph)
-          c.stroke()
-        }
-
-        // Scatter points
-        for (const t of fittsTrials) {
-          const x = padL + (t.id / maxId) * pw
-          const y = h - padB - (Math.min(maxMt, t.mt) / maxMt) * ph
-          c.fillStyle = p.tertiary
-          c.beginPath()
-          c.arc(x, y, 4.2, 0, Math.PI * 2)
-          c.fill()
-        }
-
-        const throughput =
-          fittsTrials.length > 0
-            ? fittsTrials.reduce((s, t) => s + t.id / (Math.max(20, t.mt) / 1000), 0) / fittsTrials.length
-            : 0
-
-        kvGrid.innerHTML = `
-          <div class="lab-kv"><span class="lab-kv-label">Trials / Miss</span><span class="lab-kv-val">${fittsTrials.length} / ${fittsMisses}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">a + b·ID</span><span class="lab-kv-val">${reg ? `${reg.a.toFixed(0)} + ${reg.b.toFixed(0)}·ID` : 'Need ≥2'}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">R²</span><span class="lab-kv-val">${reg ? reg.r2.toFixed(3) : '—'}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Throughput</span><span class="lab-kv-val">${throughput > 0 ? `${throughput.toFixed(2)} bits/s` : '—'}</span></div>
-        `
-      }
-
-      arenaCanvas.addEventListener('pointerdown', (e) => {
-        const rect = arenaCanvas.getBoundingClientRect()
-        const mx = e.clientX - rect.left
-        const my = e.clientY - rect.top
-        const cx = arenaW / 2
-        const cy = arenaH / 2
-
-        if (phase === 'idle') {
-          if (Math.hypot(mx - cx, my - cy) <= 28) {
-            spawnTarget()
-            drawArena()
-          }
-        } else {
-          if (Math.hypot(mx - target.x, my - target.y) <= target.w / 2 + 2) {
-            const mt = performance.now() - tStart
-            const id = Math.log2(target.d / target.w + 1)
-            fittsTrials.push({ d: target.d, w: target.w, id, mt })
-            phase = 'idle'
-            arenaTag.textContent = `${Math.round(mt)} ms · ID ${id.toFixed(2)}`
-            arenaTag.className = 'lab-tag ok'
-            drawArena()
-            drawPlot()
-          } else {
-            fittsMisses++
-            arenaTag.textContent = `Miss (${fittsMisses})`
-            arenaTag.className = 'lab-tag err'
-            drawPlot()
-          }
-        }
-      })
-
-      demoBtn.addEventListener('click', () => {
-        // Realistic human Fitts samples: a≈110ms, b≈135ms/bit + small jitter
-        const pairs: [number, number][] = [
-          [60, 56], [85, 52], [110, 48], [130, 42], [95, 34], [140, 36],
-          [120, 26], [160, 30], [150, 22], [185, 24], [190, 18], [210, 18],
-        ]
-        fittsTrials = pairs.map(([d, w], i) => {
-          const id = Math.log2(d / w + 1)
-          const noise = (((i * 73) % 19) - 9) * 4.5
-          return { d, w, id, mt: Math.max(120, 110 + 135 * id + noise) }
-        })
-        fittsMisses = 0
-        drawPlot()
-      })
-
-      clearBtn.addEventListener('click', () => {
-        fittsTrials = []
-        fittsMisses = 0
-        phase = 'idle'
-        arenaTag.textContent = 'Click Center Start'
-        arenaTag.className = 'lab-tag pri'
-        drawArena()
-        drawPlot()
-      })
-
-      const redrawAll = () => {
-        drawArena()
-        drawPlot()
-      }
-      activeRedraw = redrawAll
-      subCleanups.push(
-        observeHiDpiCanvas(arenaWrap, redrawAll, { observeTheme: false }),
-        observeHiDpiCanvas(plotWrap, redrawAll, { observeTheme: false }),
-      )
-      redrawAll()
-    }
-
-    // ── Sub-tab 2: Hick's Law ───────────────────────────────────────────────
-
-    function renderHickTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      let hickState: 'idle' | 'wait' | 'go' = 'idle'
-      let activeIdx = -1
-      let goTime = 0
-      let waitTimer: number | null = null
-
-      const nSeg = createSubTabs<'2' | '4' | '8'>(
-        [
-          { id: '2', label: '2 Choices' },
-          { id: '4', label: '4 Choices' },
-          { id: '8', label: '8 Choices' },
-        ],
-        String(hickN) as '2' | '4' | '8',
-        (v) => {
-          hickN = Number(v) as 2 | 4 | 8
-          cancelPending()
-          buildChoiceButtons()
-        },
-      )
-
-      const startBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Start Trial' })
-      const demoBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Seed Demo' })
-      const clearBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Clear' })
-      const statusTag = el('span', { class: 'lab-tag', text: 'Click Start or Keys 1–8' })
-
-      const padGrid = el('div', {
-        style: 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-height:170px;align-content:center;',
-      })
-
-      const plotWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:230px;' })
-      const plotCanvas = el('canvas', { class: 'lab-canvas' })
-      plotWrap.appendChild(plotCanvas)
-      const kvGrid = el('div', { class: 'lab-kv-grid' })
-
-      const leftBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [nSeg, statusTag]),
-        padGrid,
-        el('div', { class: 'lab-toolbar' }, [startBtn, el('span', { class: 'lab-field-label', text: 'Shortcuts: 1–8 · Space=Start' })]),
-      ])
-
-      const rightBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'RT vs log₂(n + 1)' }),
-          el('div', { class: 'lab-toolbar' }, [demoBtn, clearBtn]),
-        ]),
-        plotWrap,
-        kvGrid,
-      ])
-
-      body.appendChild(el('div', { class: 'lab-grid-2' }, [leftBox, rightBox]))
-
-      const choiceBtns: HTMLButtonElement[] = []
-
-      function cancelPending() {
-        if (waitTimer !== null) {
-          window.clearTimeout(waitTimer)
-          waitTimer = null
-        }
-        hickState = 'idle'
-        activeIdx = -1
-        updateButtonStyles()
-      }
-
-      function updateButtonStyles() {
-        choiceBtns.forEach((btn, idx) => {
-          const lit = hickState === 'go' && idx === activeIdx
-          btn.style.background = lit
-            ? 'var(--md-sys-color-primary)'
-            : 'var(--md-sys-color-surface-container)'
-          btn.style.color = lit
-            ? 'var(--md-sys-color-on-primary)'
-            : 'var(--md-sys-color-on-surface)'
-          btn.style.borderColor = lit
-            ? 'var(--md-sys-color-primary)'
-            : 'var(--md-sys-color-outline-variant)'
-          btn.style.transform = lit ? 'scale(1.03)' : ''
-        })
-      }
-
-      function handleChoice(idx: number) {
-        if (hickState === 'wait') {
-          cancelPending()
-          statusTag.textContent = 'Too early!'
-          statusTag.className = 'lab-tag err'
-          return
-        }
-        if (hickState !== 'go') return
-        if (idx === activeIdx) {
-          const rt = performance.now() - goTime
-          hickTrials.push({ n: hickN, rt })
-          hickState = 'idle'
-          activeIdx = -1
-          updateButtonStyles()
-          statusTag.textContent = `${Math.round(rt)} ms (n=${hickN})`
-          statusTag.className = 'lab-tag ok'
-          drawHickPlot()
-        } else {
-          statusTag.textContent = `Wrong key #${idx + 1}`
-          statusTag.className = 'lab-tag err'
-        }
-      }
-
-      function buildChoiceButtons() {
-        padGrid.innerHTML = ''
-        choiceBtns.length = 0
-        padGrid.style.gridTemplateColumns = hickN === 2 ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))'
-        for (let i = 0; i < hickN; i++) {
-          const btn = el('button', {
-            type: 'button',
-            text: String(i + 1),
-            style: 'height:74px;border-radius:14px;border:1.5px solid var(--md-sys-color-outline-variant);font-family:var(--mdr-font-mono);font-size:20px;font-weight:700;cursor:pointer;transition:transform 90ms ease, background-color 90ms ease;',
-          })
-          btn.addEventListener('click', () => handleChoice(i))
-          choiceBtns.push(btn)
-          padGrid.appendChild(btn)
-        }
-        updateButtonStyles()
-      }
-
-      function startTrial() {
-        cancelPending()
-        hickState = 'wait'
-        statusTag.textContent = 'Wait...'
-        statusTag.className = 'lab-tag warn'
-        const delay = 380 + Math.random() * 580
-        waitTimer = window.setTimeout(() => {
-          waitTimer = null
-          activeIdx = Math.floor(Math.random() * hickN)
-          hickState = 'go'
-          goTime = performance.now()
-          statusTag.textContent = `GO! Press #${activeIdx + 1}`
-          statusTag.className = 'lab-tag pri'
-          updateButtonStyles()
-        }, delay)
-      }
-
-      function drawHickPlot() {
-        const p = getThemePalette()
-        const w = Math.max(280, plotWrap.clientWidth || 460)
-        const h = 230
-        const c = setupCanvas(plotCanvas, w, h)
-        c.clearRect(0, 0, w, h)
-
-        const padL = 44
-        const padR = 16
-        const padT = 16
-        const padB = 30
-        const pw = w - padL - padR
-        const ph = h - padT - padB
-
-        const maxX = 3.5 // log2(8+1) = 3.17
-        const maxY = Math.max(700, ...hickTrials.map((t) => t.rt * 1.15))
-
-        // Axes
-        c.strokeStyle = p.outlineVariant
-        c.lineWidth = 1
-        c.beginPath()
-        c.moveTo(padL, padT)
-        c.lineTo(padL, h - padB)
-        c.lineTo(w - padR, h - padB)
-        c.stroke()
-
-        const ns: (2 | 4 | 8)[] = [2, 4, 8]
-        const means: { n: 2 | 4 | 8; x: number; mean: number | null; count: number }[] = ns.map((n) => {
-          const list = hickTrials.filter((t) => t.n === n)
-          const mean = list.length ? list.reduce((s, t) => s + t.rt, 0) / list.length : null
-          return { n, x: Math.log2(n + 1), mean, count: list.length }
-        })
-
-        // X ticks for n=2, 4, 8
-        c.fillStyle = p.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 10, 500)
-        c.textAlign = 'center'
-        c.textBaseline = 'top'
-        for (const m of means) {
-          const x = padL + (m.x / maxX) * pw
-          c.fillText(`n=${m.n} (${m.x.toFixed(2)})`, x, h - padB + 5)
-        }
-        c.textAlign = 'right'
-        c.textBaseline = 'middle'
-        for (let i = 0; i <= 4; i++) {
-          const yv = Math.round((maxY * i) / 4)
-          const y = h - padB - (i / 4) * ph
-          c.fillText(`${yv}`, padL - 6, y)
-        }
-
-        // Fit OLS across all individual trials
-        const reg = fitLinearOls(
-          hickTrials.map((t) => Math.log2(t.n + 1)),
-          hickTrials.map((t) => t.rt),
-        )
-        if (reg) {
-          c.strokeStyle = p.primary
-          c.lineWidth = 2
-          c.beginPath()
-          const y0 = Math.max(0, Math.min(maxY, reg.a + reg.b * 1.0))
-          const y1 = Math.max(0, Math.min(maxY, reg.a + reg.b * 3.3))
-          c.moveTo(padL + (1.0 / maxX) * pw, h - padB - (y0 / maxY) * ph)
-          c.lineTo(padL + (3.3 / maxX) * pw, h - padB - (y1 / maxY) * ph)
-          c.stroke()
-        }
-
-        // Individual dots
-        for (const t of hickTrials) {
-          const x = padL + (Math.log2(t.n + 1) / maxX) * pw
-          const y = h - padB - (Math.min(maxY, t.rt) / maxY) * ph
-          c.fillStyle = p.tertiary
-          c.globalAlpha = 0.45
-          c.beginPath()
-          c.arc(x, y, 3.5, 0, Math.PI * 2)
-          c.fill()
-        }
-        c.globalAlpha = 1
-
-        // Mean points
-        for (const m of means) {
-          if (m.mean === null) continue
-          const x = padL + (m.x / maxX) * pw
-          const y = h - padB - (Math.min(maxY, m.mean) / maxY) * ph
-          c.fillStyle = p.primary
-          c.strokeStyle = p.surface
-          c.lineWidth = 2
-          c.beginPath()
-          c.arc(x, y, 6, 0, Math.PI * 2)
-          c.fill()
-          c.stroke()
-        }
-
-        const fmt = (m: number | null) => (m !== null ? `${Math.round(m)} ms` : '—')
-        kvGrid.innerHTML = `
-          <div class="lab-kv"><span class="lab-kv-label">2 Choices</span><span class="lab-kv-val">${fmt(means[0].mean)}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">4 Choices</span><span class="lab-kv-val">${fmt(means[1].mean)}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">8 Choices</span><span class="lab-kv-val">${fmt(means[2].mean)}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Slope b</span><span class="lab-kv-val">${reg ? `${reg.b.toFixed(0)} ms/bit` : '—'}</span></div>
-        `
-      }
-
-      const onKey = (e: KeyboardEvent) => {
-        const tag = (e.target as HTMLElement | null)?.tagName
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
-        if (e.key === ' ') {
-          e.preventDefault()
-          startTrial()
-          return
-        }
-        const num = Number(e.key)
-        if (num >= 1 && num <= hickN) {
-          handleChoice(num - 1)
-        }
-      }
-      window.addEventListener('keydown', onKey)
-      subCleanups.push(() => {
-        window.removeEventListener('keydown', onKey)
-        cancelPending()
-      })
-
-      startBtn.addEventListener('click', startTrial)
-      demoBtn.addEventListener('click', () => {
-        // Realistic Hick-Hyman RT ≈ 180 + 150 * log2(n+1)
-        hickTrials = []
-        for (const n of [2, 4, 8] as (2 | 4 | 8)[]) {
-          const base = 180 + 150 * Math.log2(n + 1)
-          for (let i = 0; i < 4; i++) {
-            hickTrials.push({ n, rt: base + (i - 1.5) * 18 })
-          }
-        }
-        drawHickPlot()
-      })
-      clearBtn.addEventListener('click', () => {
-        hickTrials = []
-        drawHickPlot()
-      })
-
-      activeRedraw = drawHickPlot
-      subCleanups.push(observeHiDpiCanvas(plotWrap, drawHickPlot, { observeTheme: false }))
-
-      buildChoiceButtons()
-      drawHickPlot()
-    }
-
-    // ── Sub-tab 3: Gestalt Playground ───────────────────────────────────────
-
-    function renderGestaltTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      const sliders: { key: keyof typeof gestaltState; label: string }[] = [
-        { key: 'proximity', label: 'Proximity' },
-        { key: 'similarity', label: 'Similarity' },
-        { key: 'region', label: 'Common Region' },
-        { key: 'closure', label: 'Closure' },
-        { key: 'continuity', label: 'Continuity' },
-      ]
-
-      const sliderRow = el('div', { class: 'lab-toolbar', style: 'gap:14px;' })
-      for (const s of sliders) {
-        const valSpan = el('span', { class: 'lab-tag pri', text: `${gestaltState[s.key]}%` })
-        const inp = el('input', {
-          type: 'range',
-          min: 0,
-          max: 100,
-          value: gestaltState[s.key],
-          style: 'width:92px;',
-        })
-        inp.addEventListener('input', () => {
-          gestaltState[s.key] = Number(inp.value)
-          valSpan.textContent = `${gestaltState[s.key]}%`
-          drawGestalt()
-        })
-        sliderRow.appendChild(
-          el('label', { class: 'lab-field-label' }, [s.label, inp, valSpan]),
-        )
-      }
-
-      const canvasWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:340px;' })
-      const canvas = el('canvas', { class: 'lab-canvas' })
-      canvasWrap.appendChild(canvas)
-
-      body.appendChild(
-        el('div', { class: 'lab-box' }, [
-          el('div', { class: 'lab-box-head' }, [sliderRow]),
-          canvasWrap,
-        ]),
-      )
-
-      function drawGestalt() {
-        const p = getThemePalette()
-        const w = Math.max(360, canvasWrap.clientWidth || 720)
-        const h = 340
-        const c = setupCanvas(canvas, w, h)
-        c.clearRect(0, 0, w, h)
-
-        const pad = 12
-        const gap = 10
-        const topW = (w - pad * 2 - gap * 2) / 3
-        const botW = (w - pad * 2 - gap) / 2
-        const tileH = (h - pad * 2 - gap) / 2
-
-        const tiles = [
-          { x: pad, y: pad, w: topW, h: tileH, title: `Proximity (${gestaltState.proximity}%)` },
-          { x: pad + topW + gap, y: pad, w: topW, h: tileH, title: `Similarity (${gestaltState.similarity}%)` },
-          { x: pad + (topW + gap) * 2, y: pad, w: topW, h: tileH, title: `Common Region (${gestaltState.region}%)` },
-          { x: pad, y: pad + tileH + gap, w: botW, h: tileH, title: `Closure (${gestaltState.closure}%)` },
-          { x: pad + botW + gap, y: pad + tileH + gap, w: botW, h: tileH, title: `Continuity (${gestaltState.continuity}%)` },
-        ]
-
-        // Tile frames
-        for (const t of tiles) {
-          c.fillStyle = p.surfaceLow
-          c.strokeStyle = p.outlineVariant
-          c.lineWidth = 1
-          c.beginPath()
-          c.roundRect(t.x, t.y, t.w, t.h, 10)
-          c.fill()
-          c.stroke()
-
-          c.fillStyle = p.onSurfaceVariant
-          c.font = resolveCanvasFont('ui', 11, 600)
-          c.textAlign = 'left'
-          c.textBaseline = 'top'
-          c.fillText(t.title, t.x + 10, t.y + 8)
-        }
-
-        // 1. Proximity: 4x4 grid splits into 2x2 clusters as slider rises
-        {
-          const t = tiles[0]
-          const f = gestaltState.proximity / 100
-          const cx = t.x + t.w / 2
-          const cy = t.y + t.h / 2 + 8
-          const innerStep = 18 - f * 4
-          const clusterGap = 18 + f * 24
-          for (let gy = 0; gy < 2; gy++) {
-            for (let gx = 0; gx < 2; gx++) {
-              const bx = cx + (gx === 0 ? -clusterGap / 2 - innerStep : clusterGap / 2)
-              const by = cy + (gy === 0 ? -clusterGap / 2 - innerStep : clusterGap / 2)
-              for (let r = 0; r < 2; r++) {
-                for (let col = 0; col < 2; col++) {
-                  c.fillStyle = p.primary
-                  c.beginPath()
-                  c.arc(bx + col * innerStep, by + r * innerStep, 5.5, 0, Math.PI * 2)
-                  c.fill()
-                }
-              }
-            }
-          }
-        }
-
-        // 2. Similarity: alternating rows morph from identical circles to colored squares
-        {
-          const t = tiles[1]
-          const f = gestaltState.similarity / 100
-          const cols = 5
-          const rows = 4
-          const stepX = Math.min(26, (t.w - 40) / (cols - 1))
-          const stepY = 22
-          const ox = t.x + t.w / 2 - ((cols - 1) * stepX) / 2
-          const oy = t.y + t.h / 2 + 8 - ((rows - 1) * stepY) / 2
-          for (let r = 0; r < rows; r++) {
-            const alt = r % 2 === 1
-            for (let col = 0; col < cols; col++) {
-              const x = ox + col * stepX
-              const y = oy + r * stepY
-              c.fillStyle = alt && f > 0.2 ? p.tertiary : p.primary
-              c.globalAlpha = alt ? 0.45 + 0.55 * f : 1
-              const rad = 6 * (1 - (alt ? f * 0.85 : 0))
-              c.beginPath()
-              c.roundRect(x - 6, y - 6, 12, 12, Math.max(1, rad))
-              c.fill()
-            }
-          }
-          c.globalAlpha = 1
-        }
-
-        // 3. Common Region: enclosing rounded cards bind mixed dots
-        {
-          const t = tiles[2]
-          const f = gestaltState.region / 100
-          const cx = t.x + t.w / 2
-          const cy = t.y + t.h / 2 + 10
-          const rw = Math.min(72, t.w * 0.38)
-          const rh = 78
-          const leftRx = cx - rw - 6
-          const rightRx = cx + 6
-
-          if (f > 0.02) {
-            c.save()
-            c.globalAlpha = f
-            c.fillStyle = p.primaryContainer
-            c.strokeStyle = p.primary
-            c.lineWidth = 1.6
-            c.beginPath()
-            c.roundRect(leftRx, cy - rh / 2, rw, rh, 12)
-            c.fill()
-            c.stroke()
-
-            c.fillStyle = p.tertiaryContainer
-            c.strokeStyle = p.tertiary
-            c.beginPath()
-            c.roundRect(rightRx, cy - rh / 2, rw, rh, 12)
-            c.fill()
-            c.stroke()
-            c.restore()
-          }
-
-          const pts: [number, number][] = [
-            [leftRx + rw * 0.35, cy - 16], [leftRx + rw * 0.68, cy - 12],
-            [leftRx + rw * 0.32, cy + 16], [leftRx + rw * 0.68, cy + 14],
-            [rightRx + rw * 0.35, cy - 15], [rightRx + rw * 0.68, cy - 13],
-            [rightRx + rw * 0.33, cy + 15], [rightRx + rw * 0.68, cy + 16],
-          ]
-          for (const [px, py] of pts) {
-            c.fillStyle = p.onSurface
-            c.beginPath()
-            c.arc(px, py, 5.2, 0, Math.PI * 2)
-            c.fill()
-          }
-        }
-
-        // 4. Closure: Kanizsa illusory triangle formed by 3 notched circles
-        {
-          const t = tiles[3]
-          const f = gestaltState.closure / 100
-          const cx = t.x + t.w / 2
-          const cy = t.y + t.h / 2 + 14
-          const R = 42
-          const verts = [
-            { x: cx, y: cy - R },
-            { x: cx - R * 0.92, y: cy + R * 0.62 },
-            { x: cx + R * 0.92, y: cy + R * 0.62 },
-          ]
-          // Draw 3 Pacman inducers
-          for (let i = 0; i < 3; i++) {
-            const v = verts[i]
-            const rotOffset = (1 - f) * 1.4 // rotates notches away from triangle when closure=0
-            const toCenter = Math.atan2(cy - v.y, cx - v.x) + rotOffset
-            c.fillStyle = p.primary
-            c.beginPath()
-            c.moveTo(v.x, v.y)
-            c.arc(v.x, v.y, 17, toCenter + 0.52, toCenter + Math.PI * 2 - 0.52)
-            c.closePath()
-            c.fill()
-          }
-          // Subtle dashed hint fades away as closure approaches 100%
-          if (f > 0.15) {
-            c.save()
-            c.strokeStyle = p.onSurfaceVariant
-            c.globalAlpha = 0.14 * f
-            c.setLineDash([4, 6])
-            c.beginPath()
-            c.moveTo(verts[0].x, verts[0].y)
-            c.lineTo(verts[1].x, verts[1].y)
-            c.lineTo(verts[2].x, verts[2].y)
-            c.closePath()
-            c.stroke()
-            c.restore()
-          }
-        }
-
-        // 5. Continuity: two intersecting smooth dot curves vs noisy scatter
-        {
-          const t = tiles[4]
-          const f = gestaltState.continuity / 100
-          const x0 = t.x + 28
-          const x1 = t.x + t.w - 28
-          const cy = t.y + t.h / 2 + 10
-          const N = 13
-          for (let i = 0; i < N; i++) {
-            const u = i / (N - 1)
-            const x = x0 + u * (x1 - x0)
-            const jitterA = Math.sin(i * 4.3) * 18 * (1 - f)
-            const jitterB = Math.cos(i * 3.7) * 18 * (1 - f)
-            // Curve A: smooth sine wave
-            const yA = cy + Math.sin(u * Math.PI * 1.6 - 0.4) * 34 + jitterA
-            // Curve B: smooth diagonal line crossing Curve A
-            const yB = cy + (u - 0.5) * 64 + jitterB
-
-            c.fillStyle = p.primary
-            c.beginPath()
-            c.arc(x, yA, 4.8, 0, Math.PI * 2)
-            c.fill()
-
-            c.fillStyle = p.tertiary
-            c.beginPath()
-            c.arc(x, yB, 4.8, 0, Math.PI * 2)
-            c.fill()
-          }
-        }
-      }
-
-      activeRedraw = drawGestalt
-      subCleanups.push(observeHiDpiCanvas(canvasWrap, drawGestalt, { observeTheme: false }))
-      drawGestalt()
-    }
-
-    // ── Sub-tab 4: OKLCH vs HSL ─────────────────────────────────────────────
-
-    function renderOklchTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      const lSlider = el('input', { type: 'range', min: 25, max: 85, value: Math.round(colorL * 100), style: 'width:110px;' })
-      const lVal = el('span', { class: 'lab-tag pri', text: `L=${colorL.toFixed(2)}` })
-      const cSlider = el('input', { type: 'range', min: 0, max: 100, value: colorChromaPct, style: 'width:110px;' })
-      const cVal = el('span', { class: 'lab-tag pri', text: `C/S=${colorChromaPct}%` })
-      const grayChk = el('input', { type: 'checkbox', class: 'mdr-switch' })
-      grayChk.checked = grayscaleProof
-
-      const oklchGrad = el('canvas', { class: 'lab-canvas', style: 'height:44px;border-radius:8px;' })
-      const hslGrad = el('canvas', { class: 'lab-canvas', style: 'height:44px;border-radius:8px;' })
-      const oklchSwatches = el('div', { style: 'display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;' })
-      const hslSwatches = el('div', { style: 'display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;' })
-      const oklchDeltaTag = el('span', { class: 'lab-tag ok', text: 'ΔY' })
-      const hslDeltaTag = el('span', { class: 'lab-tag err', text: 'ΔY' })
-
-      const chartWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:175px;' })
-      const chartCanvas = el('canvas', { class: 'lab-canvas' })
-      chartWrap.appendChild(chartCanvas)
-
-      const ctrlBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('div', { class: 'lab-toolbar' }, [
-            el('span', { class: 'lab-field-label', text: 'Lightness L' }), lSlider, lVal,
-            el('span', { class: 'lab-field-label', text: 'Chroma / Sat' }), cSlider, cVal,
-          ]),
-          el('label', { class: 'lab-field-label', style: 'cursor:pointer;' }, [
-            grayChk,
-            'Grayscale Luminance Proof',
-          ]),
-        ]),
-      ])
-
-      const oklchBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'OKLCH (Uniform Perceived Lightness)' }),
-          oklchDeltaTag,
-        ]),
-        oklchGrad,
-        oklchSwatches,
-      ])
-
-      const hslBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'HSL (Non-Uniform Luminance)' }),
-          hslDeltaTag,
-        ]),
-        hslGrad,
-        hslSwatches,
-      ])
-
-      const chartBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'WCAG 2.x Relative Luminance Y(hue) · 0°..360°' }),
-          el('span', { class: 'lab-tag', text: 'Solid = OKLCH · Dashed = HSL' }),
-        ]),
-        chartWrap,
-      ])
-
-      body.append(ctrlBox, el('div', { class: 'lab-grid-2' }, [oklchBox, hslBox]), chartBox)
-
-      function drawColorLab() {
-        const chroma = (colorChromaPct / 100) * 0.19 // realistic display-safe chroma
-        const sat = colorChromaPct / 100
-
-        // 1. Gradients
-        const drawGrad = (cv: HTMLCanvasElement, mode: 'oklch' | 'hsl') => {
-          const fallbackW = cv.parentElement?.clientWidth ? Math.max(160, cv.parentElement.clientWidth - 28) : 420
-          const { ctx: c, width: w, height: h } = sizeHiDpiCanvas(cv, undefined, 44, {
-            minWidth: 160,
-            fallbackWidth: fallbackW,
-          })
-          for (let x = 0; x < w; x++) {
-            const hue = (x / w) * 360
-            const rgb = mode === 'oklch' ? oklchToSrgb(colorL, chroma, hue) : hslToSrgb(hue, sat, colorL)
-            c.fillStyle = rgbToCss(rgb, grayscaleProof)
-            c.fillRect(x, 0, 1.5, h)
-          }
-        }
-        drawGrad(oklchGrad, 'oklch')
-        drawGrad(hslGrad, 'hsl')
-
-        // 2. 12 Hue Swatches
-        oklchSwatches.innerHTML = ''
-        hslSwatches.innerHTML = ''
-        let okMin = 1
-        let okMax = 0
-        let hslMin = 1
-        let hslMax = 0
-
-        for (let i = 0; i < 12; i++) {
-          const hue = i * 30
-          const okRgb = oklchToSrgb(colorL, chroma, hue)
-          const okY = wcagLuminance(okRgb)
-          okMin = Math.min(okMin, okY)
-          okMax = Math.max(okMax, okY)
-
-          const hslRgb = hslToSrgb(hue, sat, colorL)
-          const hslY = wcagLuminance(hslRgb)
-          hslMin = Math.min(hslMin, hslY)
-          hslMax = Math.max(hslMax, hslY)
-
-          const makeSw = (rgb: Rgb01, yVal: number) =>
-            el('div', {
-              style: `height:44px;border-radius:8px;background:${rgbToCss(rgb, grayscaleProof)};color:${yVal > 0.36 ? '#111' : '#fff'};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mdr-font-mono);font-size:10px;font-weight:700;`,
-              html: `<span>${hue}°</span><span style="opacity:0.85;">Y=${yVal.toFixed(2)}</span>`,
-            })
-
-          oklchSwatches.appendChild(makeSw(okRgb, okY))
-          hslSwatches.appendChild(makeSw(hslRgb, hslY))
-        }
-
-        const okDelta = okMax - okMin
-        const hslDelta = hslMax - hslMin
-        oklchDeltaTag.textContent = `ΔY = ${okDelta.toFixed(3)}`
-        oklchDeltaTag.className = `lab-tag ${okDelta < 0.08 ? 'ok' : 'warn'}`
-        hslDeltaTag.textContent = `ΔY = ${hslDelta.toFixed(3)}`
-        hslDeltaTag.className = `lab-tag ${hslDelta > 0.2 ? 'err' : 'warn'}`
-
-        // 3. WCAG Y(hue) Chart
-        const p = getThemePalette()
-        const cw = Math.max(300, chartWrap.clientWidth || 640)
-        const ch = 175
-        const c = setupCanvas(chartCanvas, cw, ch)
-        c.clearRect(0, 0, cw, ch)
-
-        const padL = 38
-        const padR = 14
-        const padT = 14
-        const padB = 24
-        const pw = cw - padL - padR
-        const ph = ch - padT - padB
-
-        // Horizontal guides
-        c.strokeStyle = p.outlineVariant
-        c.fillStyle = p.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 10, 500)
-        c.textAlign = 'right'
-        c.textBaseline = 'middle'
-        for (const yv of [0, 0.25, 0.5, 0.75, 1.0]) {
-          const y = padT + (1 - yv) * ph
-          c.globalAlpha = yv === 0 ? 1 : 0.35
-          c.beginPath()
-          c.moveTo(padL, y)
-          c.lineTo(cw - padR, y)
-          c.stroke()
-          c.globalAlpha = 1
-          c.fillText(yv.toFixed(2), padL - 6, y)
-        }
-
-        // X ticks
-        c.textAlign = 'center'
-        c.textBaseline = 'top'
-        for (const deg of [0, 60, 120, 180, 240, 300, 360]) {
-          const x = padL + (deg / 360) * pw
-          const lbl = deg === 60 ? '60° Y' : deg === 240 ? '240° B' : `${deg}°`
-          c.fillText(lbl, x, ch - padB + 5)
-        }
-
-        // HSL curve (dashed error/warning)
-        c.save()
-        c.strokeStyle = p.error
-        c.lineWidth = 2.2
-        c.setLineDash([5, 4])
-        c.beginPath()
-        for (let i = 0; i <= 180; i++) {
-          const hue = i * 2
-          const yv = wcagLuminance(hslToSrgb(hue, sat, colorL))
-          const x = padL + (hue / 360) * pw
-          const y = padT + (1 - yv) * ph
-          if (i === 0) c.moveTo(x, y)
-          else c.lineTo(x, y)
-        }
-        c.stroke()
-        c.restore()
-
-        // OKLCH curve (solid primary)
-        c.strokeStyle = p.primary
-        c.lineWidth = 2.6
-        c.beginPath()
-        for (let i = 0; i <= 180; i++) {
-          const hue = i * 2
-          const yv = wcagLuminance(oklchToSrgb(colorL, chroma, hue))
-          const x = padL + (hue / 360) * pw
-          const y = padT + (1 - yv) * ph
-          if (i === 0) c.moveTo(x, y)
-          else c.lineTo(x, y)
-        }
-        c.stroke()
-      }
-
-      lSlider.addEventListener('input', () => {
-        colorL = Number(lSlider.value) / 100
-        lVal.textContent = `L=${colorL.toFixed(2)}`
-        drawColorLab()
-      })
-      cSlider.addEventListener('input', () => {
-        colorChromaPct = Number(cSlider.value)
-        cVal.textContent = `C/S=${colorChromaPct}%`
-        drawColorLab()
-      })
-      grayChk.addEventListener('change', () => {
-        grayscaleProof = grayChk.checked
-        drawColorLab()
-      })
-
-      activeRedraw = drawColorLab
-      subCleanups.push(
-        observeHiDpiCanvas(chartWrap, drawColorLab, { observeTheme: false }),
-        observeHiDpiCanvas(oklchBox, drawColorLab, { observeTheme: false }),
-        observeHiDpiCanvas(hslBox, drawColorLab, { observeTheme: false }),
-      )
-      drawColorLab()
-    }
-
-    function renderSub() {
-      ctx.timeline.pause()
-      ctx.timeline.setWhatIf(null)
-      if (activeSub === 'fitts') renderFittsTab()
-      else if (activeSub === 'hick') renderHickTab()
-      else if (activeSub === 'gestalt') renderGestaltTab()
-      else renderOklchTab()
-    }
-
-    renderSub()
+    render()
 
     return {
       destroy() {
-        clearSubCleanups()
-        for (const fn of cleanups) fn()
-        ctx.timeline.clear()
+        leave()
       },
       reset() {
-        fittsTrials = []
-        fittsMisses = 0
-        hickTrials = []
-        gestaltState.proximity = 75
-        gestaltState.similarity = 80
-        gestaltState.region = 75
-        gestaltState.closure = 75
-        gestaltState.continuity = 80
-        colorL = 0.68
-        colorChromaPct = 75
-        grayscaleProof = false
-        renderSub()
+        setDefaults()
+        render()
       },
     }
   },

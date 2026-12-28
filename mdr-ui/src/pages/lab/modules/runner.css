@@ -1,0 +1,79 @@
+/* mdr://lab?module=runner */
+
+/* The editor takes the height that is left, and scrolls inside. */
+.lab-runner-editor {
+  position: relative;
+  flex: 1 1 320px;
+  min-height: 320px;
+}
+
+.lab-runner-editor > .mdr-cm-host {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-runner-stdin {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-runner-stdin textarea {
+  font-family: var(--mdr-font-mono);
+  font-size: 14px;
+}
+
+.lab-runner-stdin[hidden] {
+  display: none;
+}
+
+.lab-runner-out {
+  flex: 1 1 96px;
+  min-height: 96px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.lab-runner-out.is-error {
+  color: var(--md-sys-color-error);
+}
+
+.lab-runner-out.is-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 220px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  text-align: center;
+}
+
+.lab-runner-out > strong {
+  color: var(--md-sys-color-on-surface);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lab-runner-results {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+  overflow: auto;
+}
+
+.lab-runner-results > * {
+  flex: none;
+}

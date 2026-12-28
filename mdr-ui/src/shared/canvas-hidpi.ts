@@ -238,12 +238,10 @@ export function observeHiDpiCanvas(
     })
   }
 
-  // Redraw once bundled fonts finish loading for sharp canvas typography
-  if (opts.observeFonts !== false && typeof document !== 'undefined' && document.fonts?.ready) {
-    void document.fonts.ready.then(() => {
-      if (!disposed) schedule()
-    })
-  }
+  // A font starts to load when a canvas first draws with it. `fonts.ready` may
+  // be over by then, so each font that arrives counts.
+  const fonts = opts.observeFonts !== false && typeof document !== 'undefined' ? document.fonts : undefined
+  fonts?.addEventListener('loadingdone', schedule)
 
   return () => {
     disposed = true
@@ -257,6 +255,7 @@ export function observeHiDpiCanvas(
       dprMedia = null
     }
     themeMo?.disconnect()
+    fonts?.removeEventListener('loadingdone', schedule)
   }
 }
 

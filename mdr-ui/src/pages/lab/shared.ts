@@ -41,28 +41,33 @@ export interface TimelineController {
   clear(): void
   pause(): void
   play(): void
-  setWhatIf(el: HTMLElement | string | null): void
+}
+
+/** One experiment of a module: its tab, and one sentence for the tooltip of it. */
+export interface LabTab<T extends string> {
+  id: T
+  title: string
+  hint: string
 }
 
 export interface LabContext {
   container: HTMLElement
   timeline: TimelineController
+  /** Shows the tabs of the module at the top of the page, and keeps the address on the active one. */
+  showTabs<T extends string>(tabs: readonly LabTab<T>[], active: T, onSelect: (id: T) => void): void
   initialInput: string | null
   initialSub: string | null
-  openModule: (id: LabModuleId, input?: string, sub?: string) => void
 }
 
 export interface LabModuleInstance {
   destroy?: () => void
   reset?: () => void
-  applyInput?: (input: string) => void
 }
 
 export interface LabModuleDefinition {
   id: LabModuleId
   titleEn: string
   titleZh: string
-  iconSvg: string
   aliases: string[]
   mount: (ctx: LabContext) => LabModuleInstance | void
 }
@@ -83,6 +88,9 @@ export function getSqlJs(): Promise<SqlJsStatic> {
   }
   return sqlJsPromise
 }
+
+/** Whether a text from a link is a statement, and not just the name of a topic. */
+export const isSql = (text: string | null): boolean => /^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|WITH|EXPLAIN)\b/i.test(text ?? '')
 
 // ── Theme & Canvas Helpers ──────────────────────────────────────────────────
 
@@ -180,26 +188,4 @@ export function el<K extends keyof HTMLElementTagNameMap>(
     }
   }
   return node
-}
-
-export function createSubTabs<T extends string>(
-  tabs: { id: T; label: string }[],
-  activeId: T,
-  onSelect: (id: T) => void,
-): HTMLElement {
-  const wrap = document.createElement('div')
-  wrap.className = 'mdr-segmented'
-  for (const tab of tabs) {
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    btn.textContent = tab.label
-    btn.dataset.subtab = tab.id
-    if (tab.id === activeId) btn.classList.add('active')
-    btn.addEventListener('click', () => {
-      wrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn))
-      onSelect(tab.id)
-    })
-    wrap.appendChild(btn)
-  }
-  return wrap
 }

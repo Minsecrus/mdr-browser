@@ -1,0 +1,251 @@
+/* ── Pipeline ─────────────────────────────────────────────────────────────── */
+
+.lab-arch-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* All of the machine is in view at once. */
+.lab-arch-column .lab-panel {
+  gap: 12px;
+  padding-block: 16px;
+}
+
+.lab-arch-column .lab-scroll.is-filling {
+  flex-basis: 124px;
+  min-height: 124px;
+}
+
+.lab-arch-column .lab-table :is(th, td) {
+  padding-block: 4px;
+}
+
+.lab-arch-code {
+  flex: 1 1 320px;
+  min-height: 320px;
+  font-size: 13px;
+}
+
+.lab-arch-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lab-arch-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 96px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+}
+
+.lab-arch-stage b {
+  color: var(--md-sys-color-on-surface);
+}
+
+.lab-arch-stage code {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lab-arch-stage small {
+  margin-top: auto;
+  color: var(--md-sys-color-tertiary);
+  font-size: 12px;
+}
+
+.lab-arch-stage.is-empty {
+  border: 1px dashed var(--md-sys-color-outline-variant);
+  background: transparent;
+}
+
+/* As the padding in a struct: a place that is lost */
+.lab-arch-stage.is-bubble {
+  border: 1px dashed var(--md-sys-color-outline);
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--md-sys-color-error) 14%, transparent) 5px 10px
+  );
+}
+
+.lab-arch-stage.is-stuck {
+  border-color: var(--md-sys-color-warning);
+}
+
+.lab-arch-stage.is-stuck small {
+  color: var(--md-sys-color-warning);
+}
+
+.lab-arch-stage.is-writing,
+.lab-arch-regs > .is-changed {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.lab-arch-stage.is-writing :is(b, code, small),
+.lab-arch-regs > .is-changed small {
+  color: inherit;
+}
+
+.lab-arch-regs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px 6px;
+  font-family: var(--mdr-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lab-arch-regs > div {
+  padding: 3px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-arch-regs small {
+  display: block;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@container (max-width: 560px) {
+  .lab-arch-stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-arch-stage {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .lab-arch-stage small {
+    grid-column: 2;
+  }
+
+  .lab-arch-stage small:empty {
+    display: none;
+  }
+
+  .lab-arch-regs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── Cache ────────────────────────────────────────────────────────────────── */
+
+/* The part of an address that is not translated or compared */
+.lab-app .lab-arch-offset {
+  --part: var(--md-sys-color-outline);
+}
+
+.lab-arch-cache {
+  flex: 1;
+  display: grid;
+  grid-template-columns: max-content repeat(var(--ways), minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: minmax(max-content, 96px);
+  align-items: center;
+  align-content: start;
+  gap: 6px;
+}
+
+.lab-arch-cache > span {
+  padding-right: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+}
+
+.lab-arch-cache > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-lowest);
+  font-family: var(--mdr-font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Eight sets of one line: the text goes side by side. */
+.lab-arch-cache.ways-1 {
+  grid-auto-rows: auto;
+}
+
+.lab-arch-cache.ways-1 > div {
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px 24px;
+  min-height: 48px;
+}
+
+.lab-arch-cache small {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+}
+
+.lab-arch-cache > .is-empty {
+  border: 1px dashed var(--md-sys-color-outline-variant);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.lab-arch-cache > .is-hit {
+  border: 2px solid var(--md-sys-color-success);
+}
+
+.lab-arch-cache > .is-miss {
+  border: 2px solid var(--md-sys-color-error);
+}
+
+/* Four lines side by side in a narrow window: the addresses follow from tag and set. */
+@container (max-width: 560px) {
+  .lab-arch-cache.ways-4 > div {
+    padding: 4px 6px;
+  }
+
+  .lab-arch-cache.ways-4 small:first-of-type {
+    display: none;
+  }
+}
+
+/* ── Page tables ──────────────────────────────────────────────────────────── */
+
+.lab-arch-tables {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+}
+
+.lab-arch-tables .lab-panel {
+  gap: 14px;
+}
+
+/* Where the translation is now */
+.lab-arch-now {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}

@@ -1,23 +1,22 @@
 /**
  * Distributed Systems Lab Module (mdr://lab?module=dist)
- * 1. Raft Consensus — 5-node interactive cluster, Kill/Restart, Network Partition, Client Write
- * 2. Consistent Hashing Ring — 0..360° ring, Virtual Nodes slider, Key Migration % & load bar
- * 3. Bloom Filter — configurable m & k, bit grid, Hit/FP/Miss, empirical vs theoretical FP
- * 4. Rate Limiters — live Token Bucket vs Leaky Bucket vs Sliding Window timeline
+ * 1. Raft: five nodes to stop and restart, a network that can be cut, writes
+ * 2. Consistent hashing: the ring, virtual nodes, keys that move, load of each node
+ * 3. Bloom filter: its bits, look-ups, error rate by formula and by trial
+ * 4. Rate limiters: token bucket, leaky bucket and sliding window with the same requests
  */
 
+import './dist.css'
+import { getCanvasPointerPos } from '@shared/canvas-hidpi'
 import {
-  createSubTabs,
   el,
-  escHtml,
   getThemePalette,
-  observeHiDpiCanvas,
   resolveCanvasFont,
-  setupCanvas,
   type LabContext,
   type LabModuleDefinition,
   type LabModuleInstance,
 } from '../shared'
+import { L, button, examples, facts, field, form, gap, heading, legend, panel, picture, slider, split, status, table, toggle } from '../ui'
 
 type DistSubTab = 'raft' | 'hash' | 'bloom' | 'ratelimit'
 
@@ -95,6 +94,7 @@ interface RaftPacket {
 
 interface RaftSnapshot {
   tick: number
+  cmdSeq: number
   nodes: RaftNode[]
   packets: RaftPacket[]
   partitioned: boolean
@@ -125,7 +125,7 @@ class RaftCluster {
   tick = 0
   cmdSeq = 1
   pktSeq = 1
-  lastNote = 'Cluster initialized (5 followers)'
+  lastNote = ''
   history: RaftSnapshot[] = []
 
   constructor() {
@@ -155,13 +155,14 @@ class RaftCluster {
       nextIndex: [1, 1, 1, 1, 1],
       matchIndex: [0, 0, 0, 0, 0],
     }))
-    this.lastNote = 'Ready · Click node to kill/restart'
+    this.lastNote = L('点播放开始', 'Press play to start')
     this.history = [this.capture()]
   }
 
   capture(): RaftSnapshot {
     return {
       tick: this.tick,
+      cmdSeq: this.cmdSeq,
       nodes: cloneRaftNodes(this.nodes),
       packets: clonePackets(this.packets),
       partitioned: this.partitioned,
@@ -171,6 +172,7 @@ class RaftCluster {
 
   restore(snap: RaftSnapshot) {
     this.tick = snap.tick
+    this.cmdSeq = snap.cmdSeq
     this.nodes = cloneRaftNodes(snap.nodes)
     this.packets = clonePackets(snap.packets)
     this.partitioned = snap.partitioned
@@ -191,12 +193,12 @@ class RaftCluster {
     if (!n.alive) {
       n.role = 'follower'
       n.votes = []
-      this.lastNote = `N${id + 1} killed`
+      this.lastNote = L(`N${id + 1} 宕机`, `N${id + 1} is down`)
     } else {
       n.role = 'follower'
       n.electionTimer = 0
       n.electionTimeout = 6 + ((id * 3 + this.tick) % 8)
-      this.lastNote = `N${id + 1} restarted`
+      this.lastNote = L(`N${id + 1} 恢复`, `N${id + 1} is back`)
     }
     this.recordHistory()
   }
@@ -204,8 +206,8 @@ class RaftCluster {
   togglePartition() {
     this.partitioned = !this.partitioned
     this.lastNote = this.partitioned
-      ? 'Partition ON: [N1,N2] | [N3,N4,N5]'
-      : 'Partition healed: full mesh'
+      ? L('网络断成两半', 'The network is cut in two')
+      : L('网络恢复', 'The network is whole again')
     this.recordHistory()
   }
 
@@ -222,18 +224,17 @@ class RaftCluster {
   }
 
   clientWrite(): boolean {
-    // Prefer leader in majority partition if multiple leaders exist during partition
-    const leaders = this.nodes.filter((n) => n.alive && n.role === 'leader')
-    const leader = leaders.find((l) => l.id >= 2) ?? leaders[0]
+    // With two leaders, the one of the newer term is the real one.
+    const [leader] = this.nodes.filter((n) => n.alive && n.role === 'leader').sort((a, b) => b.term - a.term)
     if (!leader) {
-      this.lastNote = 'No leader — wait for election'
+      this.lastNote = L('还没有领导者，等选举结束再写入', 'No leader yet: write after the election')
       return false
     }
     const cmd = `x=${this.cmdSeq++}`
     leader.log.push({ term: leader.term, cmd })
     leader.matchIndex[leader.id] = leader.log.length
     this.sendAppendEntries(leader)
-    this.lastNote = `Client write '${cmd}' → N${leader.id + 1} (term ${leader.term})`
+    this.lastNote = L(`${cmd} 写入领导者 N${leader.id + 1}`, `${cmd} goes to the leader, N${leader.id + 1}`)
     this.recordHistory()
     return true
   }
@@ -261,7 +262,7 @@ class RaftCluster {
         dropped: !this.canCommunicate(n.id, peer.id),
       })
     }
-    this.lastNote = `N${n.id + 1} Candidate (term ${n.term})`
+    this.lastNote = L(`N${n.id + 1} 参选（任期 ${n.term}）`, `N${n.id + 1} stands for election (term ${n.term})`)
   }
 
   private sendAppendEntries(leader: RaftNode) {
@@ -353,7 +354,10 @@ class RaftCluster {
             dst.nextIndex = this.nodes.map(() => dst.log.length + 1)
             dst.matchIndex = this.nodes.map(() => 0)
             dst.matchIndex[dst.id] = dst.log.length
-            this.lastNote = `N${dst.id + 1} elected Leader (term ${dst.term}, ${dst.votes.length}/5 votes)`
+            this.lastNote = L(
+              `N${dst.id + 1} 得到 ${dst.votes.length} 票，当选领导者`,
+              `N${dst.id + 1} is elected leader with ${dst.votes.length} votes`,
+            )
             noteUpdated = true
             this.sendAppendEntries(dst)
           }
@@ -380,12 +384,14 @@ class RaftCluster {
             prevIdx === 0 || (dst.log.length >= prevIdx && dst.log[prevIdx - 1].term === prevTerm)
           if (logOk) {
             const entries = pkt.entries ?? []
+            // Only what this message covers is known to be the same. Older entries behind it may differ from the leader's.
+            const matched = prevIdx + entries.length
             if (entries.length > 0) {
               dst.log = dst.log.slice(0, prevIdx).concat(entries.map((e) => ({ ...e })))
             }
             const leaderCommit = pkt.leaderCommit ?? 0
             if (leaderCommit > dst.commitIndex) {
-              dst.commitIndex = Math.min(leaderCommit, dst.log.length)
+              dst.commitIndex = Math.max(dst.commitIndex, Math.min(leaderCommit, matched))
             }
             this.packets.push({
               id: this.pktSeq++,
@@ -395,7 +401,7 @@ class RaftCluster {
               term: dst.term,
               progress: 0.15,
               success: true,
-              matchIdx: dst.log.length,
+              matchIdx: matched,
               dropped: !this.canCommunicate(dst.id, pkt.from),
             })
           } else {
@@ -427,7 +433,10 @@ class RaftCluster {
               }
               if (replicated >= 3) {
                 dst.commitIndex = N
-                this.lastNote = `Committed #${N} (${dst.log[N - 1].cmd}) by quorum (${replicated}/5)`
+                this.lastNote = L(
+                  `${dst.log[N - 1].cmd} 已提交：${replicated} 个节点存有它`,
+                  `${dst.log[N - 1].cmd} is committed: ${replicated} nodes have it`,
+                )
                 noteUpdated = true
                 break
               }
@@ -459,9 +468,12 @@ class RaftCluster {
     if (!noteUpdated) {
       const leaders = this.nodes.filter((n) => n.alive && n.role === 'leader')
       if (leaders.length > 0) {
-        this.lastNote = `Tick ${this.tick} · Leader ${leaders.map((l) => `N${l.id + 1}(T${l.term})`).join(', ')}`
+        this.lastNote = L(
+          `第 ${this.tick} 步，领导者：${leaders.map((l) => `N${l.id + 1}（任期 ${l.term}）`).join('、')}`,
+          `Step ${this.tick}, leader: ${leaders.map((l) => `N${l.id + 1} (term ${l.term})`).join(', ')}`,
+        )
       } else {
-        this.lastNote = `Tick ${this.tick} · Electing leader`
+        this.lastNote = L(`第 ${this.tick} 步，没有领导者`, `Step ${this.tick}, no leader`)
       }
     }
 
@@ -482,7 +494,6 @@ interface HashRingPoint {
   hash: number
   angle: number // 0..2*PI
   nodeName: string
-  vIdx: number
 }
 
 interface HashKeyPoint {
@@ -490,47 +501,22 @@ interface HashKeyPoint {
   hash: number
   angle: number
   owner: string
-  migrated: boolean
 }
 
-function computeRing(
-  nodes: string[],
-  vnodes: number,
-  keys: string[],
-  prevOwners: Map<string, string>,
-): { points: HashRingPoint[]; keyPoints: HashKeyPoint[]; migratedCount: number } {
-  const points: HashRingPoint[] = []
-  for (const name of nodes) {
-    for (let v = 0; v < vnodes; v++) {
-      const h = fnv1a32(`${name}#v${v}`)
-      points.push({
-        hash: h,
-        angle: (h / 0xffffffff) * Math.PI * 2,
-        nodeName: name,
-        vIdx: v,
-      })
-    }
+function computeRing(nodes: string[], vnodes: number, keys: string[]): { points: HashRingPoint[]; keyPoints: HashKeyPoint[] } {
+  // A hash that mixes well: with FNV-1a the names "Node-A#v0" to "#v9" are all next to each other on the ring.
+  const place = (name: string) => {
+    const hash = murmurMix32(name)
+    return { hash, angle: (hash / 0xffffffff) * Math.PI * 2 }
   }
-  points.sort((a, b) => a.hash - b.hash)
-
-  let migratedCount = 0
-  const keyPoints: HashKeyPoint[] = keys.map((key) => {
-    const h = fnv1a32(key)
-    const angle = (h / 0xffffffff) * Math.PI * 2
-    let owner = points[0]?.nodeName ?? '—'
-    for (const pt of points) {
-      if (pt.hash >= h) {
-        owner = pt.nodeName
-        break
-      }
-    }
-    const prev = prevOwners.get(key)
-    const migrated = prev !== undefined && prev !== owner
-    if (migrated) migratedCount++
-    return { key, hash: h, angle, owner, migrated }
+  const points = nodes
+    .flatMap((nodeName) => Array.from({ length: vnodes }, (_, v) => ({ ...place(`${nodeName}#v${v}`), nodeName })))
+    .sort((a, b) => a.hash - b.hash)
+  const keyPoints = keys.map((key) => {
+    const at = place(key)
+    return { key, ...at, owner: (points.find((point) => point.hash >= at.hash) ?? points[0]).nodeName }
   })
-
-  return { points, keyPoints, migratedCount }
+  return { points, keyPoints }
 }
 
 // ── 3. Bloom Filter Model ───────────────────────────────────────────────────
@@ -548,81 +534,85 @@ function bloomIndices(item: string, m: number, k: number): number[] {
 
 // ── 4. Rate Limiters Model ──────────────────────────────────────────────────
 
-interface LimiterEvent {
-  t: number // ms timestamp
-  accepted: boolean
-}
+type LimiterId = 'token' | 'leaky' | 'sliding'
 
 interface LimiterStats {
   accepted: number
   dropped: number
-  events: LimiterEvent[]
+  events: { t: number; accepted: boolean }[]
 }
 
 class RateLimiterSim {
-  rate = 4 // req / s
+  rate = 4 // requests per second
   capacity = 6
-  // Token bucket
   tokens = 6
   lastUpdate = performance.now()
-  // Leaky bucket
+  // The leaky bucket is a queue: what is in it leaves at the fixed rate.
   water = 0
-  // Sliding window (1000ms window, max = capacity)
+  private leaked = 0
+  private queue: number[] = [] // how much has to have leaked before each request leaves
+  // Sliding window of a second, with room for as many as the capacity
   windowHits: number[] = []
 
-  stats: Record<'token' | 'leaky' | 'sliding', LimiterStats> = {
-    token: { accepted: 0, dropped: 0, events: [] },
-    leaky: { accepted: 0, dropped: 0, events: [] },
-    sliding: { accepted: 0, dropped: 0, events: [] },
+  stats = RateLimiterSim.noStats()
+
+  private static noStats(): Record<LimiterId, LimiterStats> {
+    const none = () => ({ accepted: 0, dropped: 0, events: [] })
+    return { token: none(), leaky: none(), sliding: none() }
   }
 
   reset() {
+    this.rate = 4
+    this.capacity = 6
     this.tokens = this.capacity
     this.water = 0
+    this.leaked = 0
+    this.queue = []
     this.windowHits = []
     this.lastUpdate = performance.now()
-    this.stats = {
-      token: { accepted: 0, dropped: 0, events: [] },
-      leaky: { accepted: 0, dropped: 0, events: [] },
-      sliding: { accepted: 0, dropped: 0, events: [] },
-    }
+    this.stats = RateLimiterSim.noStats()
   }
 
   tick(now: number) {
-    const dt = Math.max(0, (now - this.lastUpdate) / 1000)
+    const from = this.lastUpdate
+    if (now <= from) return
     this.lastUpdate = now
-    this.tokens = Math.min(this.capacity, this.tokens + dt * this.rate)
-    this.water = Math.max(0, this.water - dt * this.rate)
-    const cutoff = now - 1000
-    while (this.windowHits.length > 0 && this.windowHits[0] < cutoff) {
-      this.windowHits.shift()
+    const flow = ((now - from) / 1000) * this.rate
+    this.tokens = Math.min(this.capacity, this.tokens + flow)
+
+    const out = Math.min(this.water, flow)
+    while (this.queue.length > 0 && this.queue[0] <= this.leaked + out) {
+      this.record('leaky', from + ((this.queue.shift()! - this.leaked) / this.rate) * 1000, true)
     }
-    const evCut = now - 12000
+    this.leaked += out
+    this.water -= out
+
+    while (this.windowHits.length > 0 && this.windowHits[0] < now - 1000) this.windowHits.shift()
     for (const s of Object.values(this.stats)) {
-      while (s.events.length > 0 && s.events[0].t < evCut) s.events.shift()
+      while (s.events.length > 0 && s.events[0].t < now - 12000) s.events.shift()
     }
   }
 
   sendRequest(now = performance.now()) {
     this.tick(now)
 
-    // 1. Token Bucket
-    const tokOk = this.tokens >= 1
-    if (tokOk) this.tokens -= 1
-    this.record('token', now, tokOk)
+    const tokenOk = this.tokens >= 1
+    if (tokenOk) this.tokens -= 1
+    this.record('token', now, tokenOk)
 
-    // 2. Leaky Bucket
-    const leakOk = this.water + 1 <= this.capacity
-    if (leakOk) this.water += 1
-    this.record('leaky', now, leakOk)
+    if (this.water + 1 <= this.capacity) {
+      this.queue.push(this.leaked + this.water)
+      this.water += 1
+    } else {
+      this.record('leaky', now, false)
+    }
 
-    // 3. Sliding Window (1s window, cap = capacity)
-    const slidOk = this.windowHits.length < this.capacity
-    if (slidOk) this.windowHits.push(now)
-    this.record('sliding', now, slidOk)
+    const windowOk = this.windowHits.length < this.capacity
+    if (windowOk) this.windowHits.push(now)
+    this.record('sliding', now, windowOk)
   }
 
-  private record(kind: 'token' | 'leaky' | 'sliding', t: number, accepted: boolean) {
+  private record(kind: LimiterId, t: number, accepted: boolean) {
     const s = this.stats[kind]
     if (accepted) s.accepted++
     else s.dropped++
@@ -632,1107 +622,689 @@ class RateLimiterSim {
 
 // ── Module Definition ───────────────────────────────────────────────────────
 
-const DIST_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.8 7.2 6.2 16.8"/><path d="M13.2 7.2 17.8 16.8"/><path d="M7.5 19h9"/></svg>`
-
 export const distModule: LabModuleDefinition = {
   id: 'dist',
   titleEn: 'Distributed',
   titleZh: '分布式',
-  iconSvg: DIST_ICON,
   aliases: ['dist', 'raft', 'hash', 'bloom', 'ratelimit', 'distributed'],
 
   mount(ctx: LabContext): LabModuleInstance {
-    const root = ctx.container
-    root.innerHTML = ''
+    const body = ctx.container
 
     let activeSub: DistSubTab = 'raft'
-    if (ctx.initialSub) {
-      if (/hash|ring/i.test(ctx.initialSub)) activeSub = 'hash'
-      else if (/bloom/i.test(ctx.initialSub)) activeSub = 'bloom'
-      else if (/rate|limit|bucket/i.test(ctx.initialSub)) activeSub = 'ratelimit'
-    }
+    // The roadmap links to a topic by input alone, such as "ring:4".
+    const asked = ctx.initialSub ?? ctx.initialInput ?? ''
+    if (/hash|ring/i.test(asked)) activeSub = 'hash'
+    else if (/bloom/i.test(asked)) activeSub = 'bloom'
+    else if (/rate|limit|bucket/i.test(asked)) activeSub = 'ratelimit'
 
-    const cleanups: (() => void)[] = []
-    let subCleanups: (() => void)[] = []
-    let activeRedraw: (() => void) | null = null
-
-    const themeObs = new MutationObserver(() => activeRedraw?.())
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] })
-    cleanups.push(() => themeObs.disconnect())
-
-    function clearSubCleanups() {
-      for (const fn of subCleanups) fn()
-      subCleanups = []
-      activeRedraw = null
-    }
-
-    // Persistent module states across sub-tab switches
+    // What stays when the tab changes
     const raft = new RaftCluster()
     let raftHistIdx = 0
 
-    let ringNodes = ['Node-A', 'Node-B', 'Node-C']
-    let ringVnodes = 4
-    let ringKeys: string[] = Array.from({ length: 24 }, (_, i) => `user:${100 + i}`)
-    let prevKeyOwners = new Map<string, string>()
-    let lastMigrationPct = 0
-    let lastMigratedCount = 0
-
-    let bloomM = 64
-    let bloomK = 3
-    let bloomBits = new Uint8Array(bloomM)
-    let bloomInserted = new Set<string>(['raft', 'paxos', 'gossip', 'merkle', 'mvcc', 'lsm'])
-    let bloomHighlight: number[] = []
-    let bloomQueryState: { word: string; status: 'idle' | 'hit' | 'fp' | 'miss'; slots: number[] } = {
-      word: '',
-      status: 'idle',
-      slots: [],
+    let ringNodes: string[] = []
+    let ringVnodes = 0
+    let ringKeys: string[] = []
+    /** The keys that the last change of the nodes has moved, out of how many, and the share that no scheme can beat. */
+    let ringMove: { keys: Set<string>; of: number; ideal: number | null } | null = null
+    const resetRing = () => {
+      ringNodes = ['Node-A', 'Node-B', 'Node-C']
+      ringVnodes = 4
+      ringKeys = Array.from({ length: 24 }, (_, i) => `user:${100 + i}`)
+      ringMove = null
     }
+    resetRing()
+
+    let bloomM = 0
+    let bloomK = 0
+    let bloomBits = new Uint8Array()
+    let bloomWords = new Set<string>()
+    /** The word that was looked up or added last, whose bits stand out. */
+    let bloomLast: { word: string; added: boolean } | null = null
     const rebuildBloom = () => {
       bloomBits = new Uint8Array(bloomM)
-      for (const item of bloomInserted) {
-        for (const idx of bloomIndices(item, bloomM, bloomK)) bloomBits[idx] = 1
-      }
+      for (const word of bloomWords) for (const slot of bloomIndices(word, bloomM, bloomK)) bloomBits[slot] = 1
     }
-    rebuildBloom()
+    const resetBloom = () => {
+      bloomM = 64
+      bloomK = 3
+      bloomWords = new Set(['raft', 'paxos', 'gossip', 'merkle', 'mvcc', 'lsm'])
+      bloomLast = null
+      rebuildBloom()
+    }
+    resetBloom()
+    /** Whether the filter says that it has the word. */
+    const bloomHas = (word: string) => bloomIndices(word, bloomM, bloomK).every((slot) => bloomBits[slot])
 
     const limiter = new RateLimiterSim()
+    let sending = false
 
-    // Sub-tabs bar
-    const subBar = el('div', { class: 'lab-subbar' })
-    const tabsEl = createSubTabs<DistSubTab>(
+    ctx.showTabs<DistSubTab>(
       [
-        { id: 'raft', label: 'Raft Consensus' },
-        { id: 'hash', label: 'Consistent Hash' },
-        { id: 'bloom', label: 'Bloom Filter' },
-        { id: 'ratelimit', label: 'Rate Limiters' },
+        { id: 'raft', title: L('Raft 共识', 'Raft consensus'), hint: L('点一个节点让它宕机或恢复，看集群怎样选出新的领导者、补齐日志。', 'Click a node to stop or restart it, and see the others elect a leader and catch up.') },
+        { id: 'hash', title: L('一致性哈希', 'Consistent hashing'), hint: L('增减节点，看有多少键要搬家，虚拟节点又怎样让负载更均匀。', 'Add and remove nodes to see how many keys move, and how virtual nodes even out the load.') },
+        { id: 'bloom', title: L('布隆过滤器', 'Bloom filter'), hint: L('它说“没有”一定对，说“有”却可能错。看误判率怎样随参数变化。', 'Its “no” is always right, its “yes” may be wrong. See what changes the error rate.') },
+        { id: 'ratelimit', title: L('限流', 'Rate limiting'), hint: L('同样一波请求，看令牌桶、漏桶和滑动窗口各放行多少。', 'See how many of the same requests get past a token bucket, a leaky bucket and a sliding window.') },
       ],
       activeSub,
       (id) => {
         activeSub = id
-        renderSub()
+        render()
       },
     )
-    subBar.appendChild(tabsEl)
-    const body = el('div', { style: 'display:flex;flex-direction:column;gap:12px;' })
-    root.append(subBar, body)
 
-    // ── Sub-tab 1: Raft Consensus ───────────────────────────────────────────
+    // ── 1. Raft ─────────────────────────────────────────────────────────────
+
+    const roleName = (n: RaftNode): string =>
+      !n.alive
+        ? L('宕机', 'Down')
+        : { leader: L('领导者', 'Leader'), candidate: L('候选人', 'Candidate'), follower: L('跟随者', 'Follower') }[n.role]
 
     function renderRaftTab() {
-      clearSubCleanups()
-      body.innerHTML = ''
+      let nodeR = 42
+      let places: { x: number; y: number }[] = []
 
-      const writeBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Client Write' })
-      const electBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Trigger Election' })
-      const tickBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: '+1 Tick' })
-      const resetBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Reset' })
-
-      const partBtn = el('button', {
-        type: 'button',
-        class: `mdr-btn mdr-btn-sm ${raft.partitioned ? 'mdr-btn-filled' : 'mdr-btn-tonal'}`,
-        text: raft.partitioned ? 'Heal Partition' : 'Partition [1,2]|[3,4,5]',
-      })
-      ctx.timeline.setWhatIf(partBtn)
-
-      const canvasWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:320px;cursor:pointer;' })
-      const canvas = el('canvas', { class: 'lab-canvas' })
-      canvasWrap.appendChild(canvas)
-
-      const logWrap = el('div', { class: 'lab-table-wrap', style: 'max-height:320px;' })
-
-      const clusterBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: '5-Node Cluster · Click Node to Kill/Restart' }),
-          el('div', { class: 'lab-toolbar' }, [writeBtn, electBtn, tickBtn, resetBtn]),
-        ]),
-        canvasWrap,
-      ])
-
-      const logBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'Replicated Logs' }),
-          el('span', { class: 'lab-tag pri', text: 'Quorum = 3/5' }),
-        ]),
-        logWrap,
-      ])
-
-      body.appendChild(el('div', { class: 'lab-grid-main-side' }, [clusterBox, logBox]))
-
-      let nodePositions: { x: number; y: number; r: number }[] = []
-
-      function syncPartBtn() {
-        partBtn.textContent = raft.partitioned ? 'Partition: ON (Heal)' : 'Partition [1,2]|[3,4,5]'
-        partBtn.className = `mdr-btn mdr-btn-sm ${raft.partitioned ? 'mdr-btn-filled' : 'mdr-btn-tonal'}`
-      }
-
-      function renderLogMatrix() {
-        const rows = raft.nodes
-          .map((n) => {
-            const roleTag = !n.alive
-              ? `<span class="lab-tag err">DEAD</span>`
-              : n.role === 'leader'
-                ? `<span class="lab-tag ok">LDR</span>`
-                : n.role === 'candidate'
-                  ? `<span class="lab-tag warn">CND</span>`
-                  : `<span class="lab-tag">FLW</span>`
-            const cells = n.log
-              .slice(-6)
-              .map((entry, idx) => {
-                const absIdx = Math.max(0, n.log.length - 6) + idx + 1
-                const committed = absIdx <= n.commitIndex
-                return `<span class="lab-tag ${committed ? 'ok' : 'warn'}" style="margin-right:3px;">T${entry.term}:${escHtml(entry.cmd)}</span>`
-              })
-              .join('')
-            return `<tr>
-              <td><b>N${n.id + 1}</b></td>
-              <td>${roleTag}</td>
-              <td>T${n.term}</td>
-              <td>${n.commitIndex}</td>
-              <td>${cells || '<span class="mdr-muted">—</span>'}</td>
-            </tr>`
-          })
-          .join('')
-        logWrap.innerHTML = `<table class="lab-table"><thead><tr><th>Node</th><th>Role</th><th>Term</th><th>Cmt</th><th>Log</th></tr></thead><tbody>${rows}</tbody></table>`
-      }
-
-      function drawRaft() {
+      const view = picture(L('五个节点和它们之间的消息', 'Five nodes and the messages between them'), 340, (c, w, h) => {
         const p = getThemePalette()
-        const w = Math.max(320, canvasWrap.clientWidth || 540)
-        const h = 320
-        const c = setupCanvas(canvas, w, h)
         c.clearRect(0, 0, w, h)
-
-        const cx = w / 2
-        const cy = h / 2 + 4
-        const rx = Math.min(w * 0.36, 170)
-        const ry = Math.min(h * 0.37, 114)
-        const nodeR = 29
-
-        // Place N1, N2 on left; N3, N4, N5 on right so vertical partition line is crisp!
-        const coords: [number, number][] = [
-          [cx - rx * 0.85, cy - ry * 0.58], // N1
-          [cx - rx * 0.85, cy + ry * 0.62], // N2
-          [cx + rx * 0.28, cy - ry * 0.82], // N3
-          [cx + rx * 0.92, cy + ry * 0.05], // N4
-          [cx + rx * 0.28, cy + ry * 0.84], // N5
-        ]
-        nodePositions = coords.map(([x, y]) => ({ x, y, r: nodeR }))
-
-        // Mesh links
-        for (let i = 0; i < 5; i++) {
-          for (let j = i + 1; j < 5; j++) {
-            const blocked = !raft.canCommunicate(i, j)
-            c.strokeStyle = blocked ? 'transparent' : p.outlineVariant
-            c.globalAlpha = blocked ? 0 : 0.35
-            c.lineWidth = 1
-            c.beginPath()
-            c.moveTo(coords[i][0], coords[i][1])
-            c.lineTo(coords[j][0], coords[j][1])
-            c.stroke()
-          }
-        }
-        c.globalAlpha = 1
-
-        // Partition wall
-        if (raft.partitioned) {
-          const wallX = cx - rx * 0.28
-          c.save()
-          c.strokeStyle = p.error
-          c.lineWidth = 2
-          c.setLineDash([6, 5])
-          c.beginPath()
-          c.moveTo(wallX, 16)
-          c.lineTo(wallX, h - 16)
-          c.stroke()
-          c.restore()
-          c.fillStyle = p.error
-          c.font = resolveCanvasFont('mono', 10, 700)
-          c.textAlign = 'center'
-          c.fillText('PARTITION', wallX, 12)
-        }
-
-        // Flying packets
-        for (const pkt of raft.packets) {
-          const a = coords[pkt.from]
-          const b = coords[pkt.to]
-          const t = Math.min(1, pkt.progress)
-          const px = a[0] + (b[0] - a[0]) * t
-          const py = a[1] + (b[1] - a[1]) * t
-          const color =
-            pkt.dropped
-              ? p.error
-              : pkt.kind === 'RequestVote'
-                ? p.warning
-                : pkt.kind === 'VoteGranted'
-                  ? p.tertiary
-                  : pkt.kind === 'AppendEntries'
-                    ? p.primary
-                    : p.success
-
-          c.fillStyle = color
-          c.beginPath()
-          c.arc(px, py, 6, 0, Math.PI * 2)
-          c.fill()
-
-          c.fillStyle = p.onPrimary
-          c.font = resolveCanvasFont('mono', 8, 700)
-          c.textAlign = 'center'
-          c.textBaseline = 'middle'
-          const tag =
-            pkt.dropped
-              ? '×'
-              : pkt.kind === 'RequestVote'
-                ? 'V'
-                : pkt.kind === 'VoteGranted'
-                  ? '✓'
-                  : pkt.kind === 'AppendEntries'
-                    ? 'A'
-                    : 'K'
-          c.fillText(tag, px, py + 0.5)
-        }
-
-        // Nodes
-        for (const n of raft.nodes) {
-          const { x, y, r } = nodePositions[n.id]
-
-          // Election timeout progress arc (followers/candidates)
-          if (n.alive && n.role !== 'leader') {
-            const frac = Math.min(1, n.electionTimer / Math.max(1, n.electionTimeout))
-            c.strokeStyle = n.role === 'candidate' ? p.warning : p.primary
-            c.lineWidth = 3
-            c.beginPath()
-            c.arc(x, y, r + 4, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2)
-            c.stroke()
-          }
-
-          c.fillStyle = !n.alive
-            ? p.errorContainer
-            : n.role === 'leader'
-              ? p.successContainer
-              : n.role === 'candidate'
-                ? p.warningContainer
-                : p.surfaceContainer
-          c.strokeStyle = !n.alive
-            ? p.error
-            : n.role === 'leader'
-              ? p.success
-              : n.role === 'candidate'
-                ? p.warning
-                : p.outline
-          c.lineWidth = n.role === 'leader' ? 2.6 : 1.5
-          c.beginPath()
-          c.arc(x, y, r, 0, Math.PI * 2)
-          c.fill()
-          c.stroke()
-
-          c.textAlign = 'center'
-          c.textBaseline = 'middle'
-          c.fillStyle = !n.alive ? p.error : p.onSurface
-          c.font = resolveCanvasFont('mono', 12, 700)
-          c.fillText(`N${n.id + 1}`, x, y - 8)
-
-          c.font = resolveCanvasFont('mono', 9.5, 600)
-          c.fillStyle = !n.alive
-            ? p.error
-            : n.role === 'leader'
-              ? p.success
-              : n.role === 'candidate'
-                ? p.warning
-                : p.onSurfaceVariant
-          const roleShort = !n.alive ? 'DEAD' : n.role === 'leader' ? 'LEADER' : n.role === 'candidate' ? 'CAND' : 'FOLL'
-          c.fillText(roleShort, x, y + 6)
-
-          c.fillStyle = p.onSurfaceVariant
-          c.font = resolveCanvasFont('mono', 9, 500)
-          c.fillText(`T${n.term} C${n.commitIndex}`, x, y + 18)
-        }
-
-        // Legend bottom-left
-        c.textAlign = 'left'
-        c.font = resolveCanvasFont('mono', 10, 500)
-        c.fillStyle = p.onSurfaceVariant
-        c.fillText('V:ReqVote  ✓:Vote  A:Append  K:Ack  ×:Drop', 10, h - 10)
-      }
-
-      function syncRaftUi() {
-        raftHistIdx = raft.history.length - 1
-        ctx.timeline.update({
-          total: raft.history.length,
-          current: raftHistIdx,
-          label: raft.lastNote,
-        })
-        syncPartBtn()
-        renderLogMatrix()
-        drawRaft()
-      }
-
-      function bindRaftTimeline() {
-        raftHistIdx = raft.history.length - 1
-        ctx.timeline.bind({
-          total: raft.history.length,
-          current: raftHistIdx,
-          label: raft.lastNote,
-          onSeek: (idx) => {
-            const clamped = Math.max(0, Math.min(raft.history.length - 1, idx))
-            raftHistIdx = clamped
-            raft.restore(raft.history[clamped])
-            ctx.timeline.update({ current: clamped, label: raft.lastNote })
-            syncPartBtn()
-            renderLogMatrix()
-            drawRaft()
-          },
-          liveTick: () => {
-            // If user scrubbed into history, truncate future branch on live tick
-            if (raftHistIdx < raft.history.length - 1) {
-              raft.history.length = raftHistIdx + 1
-            }
-            raft.step()
-            syncRaftUi()
-          },
-          onReset: () => {
-            raft.reset()
-            bindRaftTimeline()
-          },
-        })
-        syncPartBtn()
-        renderLogMatrix()
-        drawRaft()
-      }
-
-      canvas.addEventListener('click', (e) => {
-        const rect = canvas.getBoundingClientRect()
-        const mx = e.clientX - rect.left
-        const my = e.clientY - rect.top
-        for (let i = 0; i < nodePositions.length; i++) {
-          const np = nodePositions[i]
-          if (Math.hypot(mx - np.x, my - np.y) <= np.r + 6) {
-            if (raftHistIdx < raft.history.length - 1) raft.history.length = raftHistIdx + 1
-            raft.toggleNode(i)
-            syncRaftUi()
-            return
-          }
-        }
-      })
-
-      partBtn.addEventListener('click', () => {
-        if (raftHistIdx < raft.history.length - 1) raft.history.length = raftHistIdx + 1
-        raft.togglePartition()
-        syncRaftUi()
-      })
-      writeBtn.addEventListener('click', () => {
-        if (raftHistIdx < raft.history.length - 1) raft.history.length = raftHistIdx + 1
-        raft.clientWrite()
-        syncRaftUi()
-      })
-      electBtn.addEventListener('click', () => {
-        if (raftHistIdx < raft.history.length - 1) raft.history.length = raftHistIdx + 1
-        raft.triggerElection()
-        syncRaftUi()
-      })
-      tickBtn.addEventListener('click', () => {
-        if (raftHistIdx < raft.history.length - 1) raft.history.length = raftHistIdx + 1
-        raft.step()
-        syncRaftUi()
-      })
-      resetBtn.addEventListener('click', () => {
-        raft.reset()
-        bindRaftTimeline()
-      })
-
-      activeRedraw = drawRaft
-      subCleanups.push(observeHiDpiCanvas(canvasWrap, drawRaft, { observeTheme: false }))
-
-      bindRaftTimeline()
-    }
-
-    // ── Sub-tab 2: Consistent Hashing Ring ──────────────────────────────────
-
-    function renderHashTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      const addNodeBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: '+ Node' })
-      const remNodeBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: '− Node' })
-      const vnodeSlider = el('input', { type: 'range', min: 1, max: 16, value: ringVnodes, style: 'width:110px;' })
-      const vnodeVal = el('span', { class: 'lab-tag pri', text: `${ringVnodes} vnodes` })
-      const keyInput = el('input', { class: 'mdr-input lab-input-sm', placeholder: 'key name', style: 'width:130px;' })
-      const addKeyBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: '+ Key' })
-      const add10Btn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: '+10 Keys' })
-
-      const canvasWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:320px;' })
-      const canvas = el('canvas', { class: 'lab-canvas' })
-      canvasWrap.appendChild(canvas)
-
-      const kvGrid = el('div', { class: 'lab-kv-grid' })
-      const distBars = el('div', { style: 'display:flex;flex-direction:column;gap:8px;' })
-
-      const leftBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'Hash Ring (0°..360°)' }),
-          el('div', { class: 'lab-toolbar' }, [
-            addNodeBtn,
-            remNodeBtn,
-            el('span', { class: 'lab-field-label', text: 'VNodes' }),
-            vnodeSlider,
-            vnodeVal,
-          ]),
-        ]),
-        canvasWrap,
-      ])
-
-      const rightBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'Load Distribution & Migration' }),
-          el('div', { class: 'lab-toolbar' }, [keyInput, addKeyBtn, add10Btn]),
-        ]),
-        kvGrid,
-        distBars,
-      ])
-
-      body.appendChild(el('div', { class: 'lab-grid-main-side' }, [leftBox, rightBox]))
-
-      function updateRing(trackMigration: boolean) {
-        const res = computeRing(ringNodes, ringVnodes, ringKeys, trackMigration ? prevKeyOwners : new Map())
-        if (trackMigration) {
-          lastMigratedCount = res.migratedCount
-          lastMigrationPct = ringKeys.length > 0 ? (res.migratedCount / ringKeys.length) * 100 : 0
-        }
-        prevKeyOwners = new Map(res.keyPoints.map((k) => [k.key, k.owner]))
-
-        // Counts & StdDev
-        const counts = new Map<string, number>()
-        for (const n of ringNodes) counts.set(n, 0)
-        for (const kp of res.keyPoints) counts.set(kp.owner, (counts.get(kp.owner) ?? 0) + 1)
-        const vals = Array.from(counts.values())
-        const mean = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length)
-        const std = Math.sqrt(vals.reduce((s, v) => s + (v - mean) ** 2, 0) / Math.max(1, vals.length))
-        const idealMig = ringNodes.length > 0 ? (100 / ringNodes.length).toFixed(1) : '0.0'
-
-        kvGrid.innerHTML = `
-          <div class="lab-kv"><span class="lab-kv-label">Nodes / VNodes</span><span class="lab-kv-val">${ringNodes.length} × ${ringVnodes}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Keys</span><span class="lab-kv-val">${ringKeys.length}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Migrated</span><span class="lab-kv-val">${lastMigratedCount} (${lastMigrationPct.toFixed(1)}%)</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Ideal 1/N · σ</span><span class="lab-kv-val">~${idealMig}% · ${std.toFixed(2)}</span></div>
-        `
-
-        distBars.innerHTML = ''
-        ringNodes.forEach((name, idx) => {
-          const cnt = counts.get(name) ?? 0
-          const pct = ringKeys.length > 0 ? (cnt / ringKeys.length) * 100 : 0
-          const color = NODE_COLORS[idx % NODE_COLORS.length]
-          const row = el('div', { style: 'display:flex;flex-direction:column;gap:3px;' }, [
-            el('div', { style: 'display:flex;justify-content:space-between;font-size:12px;' }, [
-              el('span', { html: `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};margin-right:6px;"></span><b>${escHtml(name)}</b>` }),
-              el('span', { class: 'mdr-mono', text: `${cnt} (${pct.toFixed(1)}%)` }),
-            ]),
-            el('div', { style: 'height:8px;border-radius:999px;background:var(--md-sys-color-surface-container-high);overflow:hidden;' }, [
-              el('div', { style: `height:100%;width:${pct.toFixed(1)}%;background:${color};border-radius:999px;transition:width 180ms ease;` }),
-            ]),
-          ])
-          distBars.appendChild(row)
-        })
-
-        drawRing(res.points, res.keyPoints)
-      }
-
-      function drawRing(points: HashRingPoint[], keyPoints: HashKeyPoint[]) {
-        const p = getThemePalette()
-        const w = Math.max(300, canvasWrap.clientWidth || 500)
-        const h = 320
-        const c = setupCanvas(canvas, w, h)
-        c.clearRect(0, 0, w, h)
-
         const cx = w / 2
         const cy = h / 2
-        const r = Math.min(w, h) * 0.37
-
-        const nodeColor = (name: string) => {
-          const i = ringNodes.indexOf(name)
-          return NODE_COLORS[(i >= 0 ? i : 0) % NODE_COLORS.length]
-        }
-
-        // Colored ownership arcs along ring
-        if (points.length > 0) {
-          for (let i = 0; i < points.length; i++) {
-            const cur = points[i]
-            const prev = points[(i - 1 + points.length) % points.length]
-            const a0 = prev.angle - Math.PI / 2
-            let a1 = cur.angle - Math.PI / 2
-            if (a1 <= a0) a1 += Math.PI * 2
-            c.strokeStyle = nodeColor(cur.nodeName)
-            c.lineWidth = 6
-            c.globalAlpha = 0.28
-            c.beginPath()
-            c.arc(cx, cy, r, a0, a1)
-            c.stroke()
-          }
-          c.globalAlpha = 1
-        }
-
-        // Base ring stroke
-        c.strokeStyle = p.outlineVariant
-        c.lineWidth = 1.5
-        c.beginPath()
-        c.arc(cx, cy, r, 0, Math.PI * 2)
-        c.stroke()
-
-        // Degree ticks 0°, 90°, 180°, 270°
-        c.fillStyle = p.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 10, 600)
-        c.textAlign = 'center'
-        c.textBaseline = 'middle'
-        c.fillText('0°', cx, cy - r - 18)
-        c.fillText('90°', cx + r + 22, cy)
-        c.fillText('180°', cx, cy + r + 18)
-        c.fillText('270°', cx - r - 24, cy)
-
-        // Draw keys (inner ticks)
-        for (const kp of keyPoints) {
-          const a = kp.angle - Math.PI / 2
-          const x1 = cx + Math.cos(a) * (r - 14)
-          const y1 = cy + Math.sin(a) * (r - 14)
-          const x2 = cx + Math.cos(a) * (r - 3)
-          const y2 = cy + Math.sin(a) * (r - 3)
-          c.strokeStyle = kp.migrated ? p.error : nodeColor(kp.owner)
-          c.lineWidth = kp.migrated ? 2.5 : 1.6
-          c.beginPath()
-          c.moveTo(x1, y1)
-          c.lineTo(x2, y2)
-          c.stroke()
-          if (kp.migrated) {
-            c.fillStyle = p.error
-            c.beginPath()
-            c.arc(x1, y1, 3.2, 0, Math.PI * 2)
-            c.fill()
-          }
-        }
-
-        // Draw vnode markers
-        for (const pt of points) {
-          const a = pt.angle - Math.PI / 2
-          const x = cx + Math.cos(a) * r
-          const y = cy + Math.sin(a) * r
-          c.fillStyle = nodeColor(pt.nodeName)
-          c.strokeStyle = p.surface
-          c.lineWidth = 1.6
-          c.beginPath()
-          c.arc(x, y, pt.vIdx === 0 ? 6.5 : 4.5, 0, Math.PI * 2)
-          c.fill()
-          c.stroke()
-        }
-
-        // Center summary
-        c.fillStyle = p.onSurface
-        c.font = resolveCanvasFont('mono', 13, 700)
-        c.fillText(`${ringNodes.length} Nodes`, cx, cy - 8)
-        c.fillStyle = p.onSurfaceVariant
-        c.font = resolveCanvasFont('mono', 11, 500)
-        c.fillText(`${ringKeys.length} keys · ${lastMigrationPct.toFixed(0)}% moved`, cx, cy + 10)
-      }
-
-      addNodeBtn.addEventListener('click', () => {
-        if (ringNodes.length >= 8) return
-        const letter = String.fromCharCode(65 + ringNodes.length)
-        ringNodes = [...ringNodes, `Node-${letter}`]
-        updateRing(true)
-      })
-      remNodeBtn.addEventListener('click', () => {
-        if (ringNodes.length <= 1) return
-        ringNodes = ringNodes.slice(0, -1)
-        updateRing(true)
-      })
-      vnodeSlider.addEventListener('input', () => {
-        ringVnodes = Number(vnodeSlider.value)
-        vnodeVal.textContent = `${ringVnodes} vnodes`
-        updateRing(true)
-      })
-      addKeyBtn.addEventListener('click', () => {
-        const val = keyInput.value.trim() || `k:${ringKeys.length + 1}`
-        if (!ringKeys.includes(val)) ringKeys.push(val)
-        keyInput.value = ''
-        updateRing(false)
-      })
-      add10Btn.addEventListener('click', () => {
-        const base = ringKeys.length + 1
-        for (let i = 0; i < 10; i++) ringKeys.push(`obj:${base + i}`)
-        updateRing(false)
-      })
-
-      // Initialize owners baseline on mount
-      const init = computeRing(ringNodes, ringVnodes, ringKeys, new Map())
-      prevKeyOwners = new Map(init.keyPoints.map((k) => [k.key, k.owner]))
-
-      const redraw = () => updateRing(false)
-      activeRedraw = redraw
-      subCleanups.push(observeHiDpiCanvas(canvasWrap, redraw, { observeTheme: false }))
-      updateRing(false)
-    }
-
-    // ── Sub-tab 3: Bloom Filter ─────────────────────────────────────────────
-
-    function renderBloomTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      const mSlider = el('input', { type: 'range', min: 32, max: 128, step: 8, value: bloomM, style: 'width:110px;' })
-      const mVal = el('span', { class: 'lab-tag pri', text: `m=${bloomM}` })
-      const kSlider = el('input', { type: 'range', min: 1, max: 5, step: 1, value: bloomK, style: 'width:80px;' })
-      const kVal = el('span', { class: 'lab-tag pri', text: `k=${bloomK}` })
-
-      const insertInput = el('input', { class: 'mdr-input lab-input-sm', placeholder: 'insert word', style: 'width:140px;' })
-      const insertBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Insert' })
-      const batchBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: '+5 Words' })
-      const clearBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Clear' })
-
-      const queryInput = el('input', { class: 'mdr-input lab-input-sm', placeholder: 'query word', style: 'width:140px;' })
-      const queryBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Query' })
-      const queryBadge = el('span', { class: 'lab-tag', text: 'IDLE' })
-
-      const bitGrid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px;' })
-      const kvGrid = el('div', { class: 'lab-kv-grid' })
-      const setWrap = el('div', { class: 'lab-toolbar' })
-
-      const controlBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('div', { class: 'lab-toolbar' }, [
-            el('span', { class: 'lab-field-label', text: 'Bits m' }),
-            mSlider,
-            mVal,
-            el('span', { class: 'lab-field-label', text: 'Hashes k' }),
-            kSlider,
-            kVal,
-          ]),
-          el('div', { class: 'lab-toolbar' }, [insertInput, insertBtn, batchBtn, clearBtn]),
-        ]),
-        el('div', { class: 'lab-toolbar' }, [
-          el('span', { class: 'lab-field-label', text: 'Lookup' }),
-          queryInput,
-          queryBtn,
-          queryBadge,
-        ]),
-      ])
-
-      const bitsBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'Bit Array' }),
-          el('span', { class: 'lab-tag', text: 'FNV-1a + Murmur Double Hash' }),
-        ]),
-        bitGrid,
-      ])
-
-      const statsBox = el('div', { class: 'lab-box' }, [
-        el('div', { class: 'lab-box-head' }, [
-          el('span', { class: 'lab-box-title', text: 'False Positive Analysis' }),
-        ]),
-        kvGrid,
-        setWrap,
-      ])
-
-      body.append(controlBox, bitsBox, statsBox)
-
-      const SAMPLE_WORDS = [
-        'btree', 'wal', 'tcp', 'quic', 'aes', 'sha256', 'ecdsa', 'epoll',
-        'tlb', 'cache', 'llvm', 'ssa', 'simd', 'lockfree', 'crdt', 'chord',
-      ]
-      let sampleCursor = 0
-
-      function renderBloom() {
-        const hiSet = new Set(bloomHighlight)
-        bitGrid.innerHTML = ''
-        for (let i = 0; i < bloomM; i++) {
-          const bit = bloomBits[i]
-          const hi = hiSet.has(i)
-          let bg = bit ? 'var(--md-sys-color-primary-container)' : 'var(--md-sys-color-surface-container)'
-          let fg = bit ? 'var(--md-sys-color-on-primary-container)' : 'var(--md-sys-color-on-surface-variant)'
-          let border = 'var(--md-sys-color-outline-variant)'
-          if (hi) {
-            if (bloomQueryState.status === 'fp') {
-              bg = 'var(--md-sys-color-warning-container)'
-              fg = 'var(--md-sys-color-warning)'
-              border = 'var(--md-sys-color-warning)'
-            } else if (bloomQueryState.status === 'miss' && bit === 0) {
-              bg = 'var(--md-sys-color-error-container)'
-              fg = 'var(--md-sys-color-error)'
-              border = 'var(--md-sys-color-error)'
-            } else if (bloomQueryState.status === 'hit') {
-              bg = 'var(--md-sys-color-success-container)'
-              fg = 'var(--md-sys-color-success)'
-              border = 'var(--md-sys-color-success)'
-            } else {
-              border = 'var(--md-sys-color-primary)'
-            }
-          }
-          const cell = el('div', {
-            style: `height:34px;border-radius:7px;border:${hi ? '2px' : '1px'} solid ${border};background:${bg};color:${fg};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mdr-font-mono);`,
-            html: `<span style="font-size:12px;font-weight:700;line-height:1;">${bit}</span><span style="font-size:8.5px;opacity:0.7;">${i}</span>`,
-          })
-          bitGrid.appendChild(cell)
-        }
-
-        const n = bloomInserted.size
-        let ones = 0
-        for (let i = 0; i < bloomM; i++) if (bloomBits[i]) ones++
-        const theoFp = (1 - Math.exp((-bloomK * n) / bloomM)) ** bloomK
-
-        // Empirical FP across 500 unseen probes
-        let empHits = 0
-        const probes = 500
-        for (let p = 0; p < probes; p++) {
-          const probe = `__probe_${p}_${bloomM}`
-          if (bloomInserted.has(probe)) continue
-          const slots = bloomIndices(probe, bloomM, bloomK)
-          if (slots.every((s) => bloomBits[s] === 1)) empHits++
-        }
-        const empFp = empHits / probes
-
-        if (bloomQueryState.status === 'idle') {
-          queryBadge.textContent = 'IDLE'
-          queryBadge.className = 'lab-tag'
-        } else if (bloomQueryState.status === 'hit') {
-          queryBadge.textContent = `TRUE HIT [${bloomQueryState.slots.join(',')}]`
-          queryBadge.className = 'lab-tag ok'
-        } else if (bloomQueryState.status === 'fp') {
-          queryBadge.textContent = `FALSE POSITIVE [${bloomQueryState.slots.join(',')}]`
-          queryBadge.className = 'lab-tag warn'
-        } else {
-          queryBadge.textContent = `DEFINITE MISS [${bloomQueryState.slots.join(',')}]`
-          queryBadge.className = 'lab-tag err'
-        }
-
-        kvGrid.innerHTML = `
-          <div class="lab-kv"><span class="lab-kv-label">Inserted (n)</span><span class="lab-kv-val">${n}</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Fill Ratio</span><span class="lab-kv-val">${ones}/${bloomM} (${((ones / bloomM) * 100).toFixed(0)}%)</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Theoretical FP</span><span class="lab-kv-val">${(theoFp * 100).toFixed(2)}%</span></div>
-          <div class="lab-kv"><span class="lab-kv-label">Empirical FP (500)</span><span class="lab-kv-val">${(empFp * 100).toFixed(2)}%</span></div>
-        `
-
-        setWrap.innerHTML = ''
-        for (const w of bloomInserted) {
-          const chip = el('button', { type: 'button', class: 'lab-tag pri', text: w, style: 'border:0;cursor:pointer;' })
-          chip.addEventListener('click', () => {
-            queryInput.value = w
-            runQuery(w)
-          })
-          setWrap.appendChild(chip)
-        }
-      }
-
-      function runInsert(word: string) {
-        const w = word.trim()
-        if (!w) return
-        bloomInserted.add(w)
-        const slots = bloomIndices(w, bloomM, bloomK)
-        for (const s of slots) bloomBits[s] = 1
-        bloomHighlight = slots
-        bloomQueryState = { word: w, status: 'idle', slots }
-        renderBloom()
-      }
-
-      function runQuery(word: string) {
-        const w = word.trim()
-        if (!w) return
-        const slots = bloomIndices(w, bloomM, bloomK)
-        const allSet = slots.every((s) => bloomBits[s] === 1)
-        const actuallyIn = bloomInserted.has(w)
-        bloomHighlight = slots
-        bloomQueryState = {
-          word: w,
-          status: !allSet ? 'miss' : actuallyIn ? 'hit' : 'fp',
-          slots,
-        }
-        renderBloom()
-      }
-
-      mSlider.addEventListener('input', () => {
-        bloomM = Number(mSlider.value)
-        mVal.textContent = `m=${bloomM}`
-        rebuildBloom()
-        bloomHighlight = []
-        bloomQueryState.status = 'idle'
-        renderBloom()
-      })
-      kSlider.addEventListener('input', () => {
-        bloomK = Number(kSlider.value)
-        kVal.textContent = `k=${bloomK}`
-        rebuildBloom()
-        bloomHighlight = []
-        bloomQueryState.status = 'idle'
-        renderBloom()
-      })
-      insertBtn.addEventListener('click', () => {
-        runInsert(insertInput.value)
-        insertInput.value = ''
-      })
-      insertInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          runInsert(insertInput.value)
-          insertInput.value = ''
-        }
-      })
-      batchBtn.addEventListener('click', () => {
-        for (let i = 0; i < 5; i++) {
-          runInsert(SAMPLE_WORDS[sampleCursor % SAMPLE_WORDS.length])
-          sampleCursor++
-        }
-      })
-      clearBtn.addEventListener('click', () => {
-        bloomInserted.clear()
-        rebuildBloom()
-        bloomHighlight = []
-        bloomQueryState.status = 'idle'
-        renderBloom()
-      })
-      queryBtn.addEventListener('click', () => runQuery(queryInput.value))
-      queryInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') runQuery(queryInput.value)
-      })
-
-      renderBloom()
-    }
-
-    // ── Sub-tab 4: Rate Limiters ────────────────────────────────────────────
-
-    function renderRateLimitTab() {
-      clearSubCleanups()
-      ctx.timeline.clear()
-      body.innerHTML = ''
-
-      const rateSlider = el('input', { type: 'range', min: 1, max: 10, value: limiter.rate, style: 'width:100px;' })
-      const rateVal = el('span', { class: 'lab-tag pri', text: `${limiter.rate} req/s` })
-      const capSlider = el('input', { type: 'range', min: 2, max: 15, value: limiter.capacity, style: 'width:100px;' })
-      const capVal = el('span', { class: 'lab-tag pri', text: `cap ${limiter.capacity}` })
-
-      const send1Btn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-filled mdr-btn-sm', text: 'Send 1' })
-      const burstBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-tonal mdr-btn-sm', text: 'Burst ×10' })
-      const autoBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Auto: OFF' })
-      const resetBtn = el('button', { type: 'button', class: 'mdr-btn mdr-btn-outlined mdr-btn-sm', text: 'Reset' })
-
-      const canvasWrap = el('div', { class: 'lab-canvas-wrap', style: 'height:310px;' })
-      const canvas = el('canvas', { class: 'lab-canvas' })
-      canvasWrap.appendChild(canvas)
-
-      const kvGrid = el('div', { class: 'lab-kv-grid' })
-
-      body.append(
-        el('div', { class: 'lab-box' }, [
-          el('div', { class: 'lab-box-head' }, [
-            el('div', { class: 'lab-toolbar' }, [
-              el('span', { class: 'lab-field-label', text: 'Rate' }),
-              rateSlider,
-              rateVal,
-              el('span', { class: 'lab-field-label', text: 'Capacity' }),
-              capSlider,
-              capVal,
-            ]),
-            el('div', { class: 'lab-toolbar' }, [send1Btn, burstBtn, autoBtn, resetBtn]),
-          ]),
-          canvasWrap,
-          kvGrid,
-        ]),
-      )
-
-      let autoOn = false
-      let lastAuto = 0
-      let rafId = 0
-      let lastKvKey = ''
-
-      function drawLimiters(now: number) {
-        limiter.tick(now)
-        if (autoOn && now - lastAuto >= 180) {
-          lastAuto = now
-          limiter.sendRequest(now)
-        }
-
-        const p = getThemePalette()
-        const w = Math.max(320, canvasWrap.clientWidth || 640)
-        const h = 310
-        const c = setupCanvas(canvas, w, h)
-        c.clearRect(0, 0, w, h)
-
-        const lanes: {
-          key: 'token' | 'leaky' | 'sliding'
-          title: string
-          fill: number
-          fillLabel: string
-        }[] = [
-          {
-            key: 'token',
-            title: 'Token Bucket',
-            fill: limiter.tokens / limiter.capacity,
-            fillLabel: `${limiter.tokens.toFixed(1)}/${limiter.capacity} tok`,
-          },
-          {
-            key: 'leaky',
-            title: 'Leaky Bucket',
-            fill: limiter.water / limiter.capacity,
-            fillLabel: `${limiter.water.toFixed(1)}/${limiter.capacity} q`,
-          },
-          {
-            key: 'sliding',
-            title: 'Sliding Window (1s)',
-            fill: limiter.windowHits.length / limiter.capacity,
-            fillLabel: `${limiter.windowHits.length}/${limiter.capacity} win`,
-          },
-        ]
-
-        const padX = 14
-        const gaugeW = 165
-        const laneH = 88
-        const chartX = padX + gaugeW + 16
-        const chartW = Math.max(120, w - chartX - 14)
-
-        lanes.forEach((lane, i) => {
-          const y = 16 + i * (laneH + 10)
-          const st = limiter.stats[lane.key]
-
-          // Left gauge card
-          c.fillStyle = p.surfaceContainer
-          c.strokeStyle = p.outlineVariant
-          c.lineWidth = 1
-          c.beginPath()
-          c.roundRect(padX, y, gaugeW, laneH, 10)
-          c.fill()
-          c.stroke()
-
-          c.fillStyle = p.onSurface
-          c.font = resolveCanvasFont('ui', 11.5, 600)
-          c.textAlign = 'left'
-          c.textBaseline = 'top'
-          c.fillText(lane.title, padX + 10, y + 10)
-
-          // Bar background
-          const bx = padX + 10
-          const by = y + 34
-          const bw = gaugeW - 20
-          c.fillStyle = p.surfaceHigh
-          c.beginPath()
-          c.roundRect(bx, by, bw, 14, 7)
-          c.fill()
-
-          const clamped = Math.max(0, Math.min(1, lane.fill))
-          c.fillStyle = lane.key === 'leaky' && clamped > 0.85 ? p.warning : p.primary
-          c.beginPath()
-          c.roundRect(bx, by, Math.max(4, bw * clamped), 14, 7)
-          c.fill()
-
-          c.fillStyle = p.onSurfaceVariant
-          c.font = resolveCanvasFont('mono', 10, 600)
-          c.fillText(lane.fillLabel, bx, y + 54)
-          c.fillStyle = p.success
-          c.fillText(`✓${st.accepted}`, bx, y + 70)
-          c.fillStyle = p.error
-          c.fillText(`✕${st.dropped}`, bx + 54, y + 70)
-
-          // Right timeline swimlane (10-second window)
-          c.fillStyle = p.surfaceLow
-          c.strokeStyle = p.outlineVariant
-          c.lineWidth = 1
-          c.beginPath()
-          c.roundRect(chartX, y, chartW, laneH, 10)
-          c.fill()
-          c.stroke()
-
-          // Midline
-          const midY = y + laneH / 2
-          c.strokeStyle = p.outlineVariant
-          c.globalAlpha = 0.45
-          c.beginPath()
-          c.moveTo(chartX + 8, midY)
-          c.lineTo(chartX + chartW - 8, midY)
-          c.stroke()
-          c.globalAlpha = 1
-
-          const windowMs = 10000
-          for (const ev of st.events) {
-            const age = now - ev.t
-            if (age < 0 || age > windowMs) continue
-            const x = chartX + chartW - 10 - (age / windowMs) * (chartW - 20)
-            c.strokeStyle = ev.accepted ? p.success : p.error
-            c.lineWidth = 3
-            c.beginPath()
-            if (ev.accepted) {
-              c.moveTo(x, midY - 2)
-              c.lineTo(x, y + 14)
-            } else {
-              c.moveTo(x, midY + 2)
-              c.lineTo(x, y + laneH - 14)
-            }
-            c.stroke()
-          }
+        nodeR = Math.max(35, Math.min(42, Math.min(w, h) * 0.12))
+        const ring = Math.min(w, h) / 2 - nodeR - 16
+        // N1 and N2 are on the left, so that a straight line can cut them off.
+        places = raft.nodes.map((_, i) => {
+          const angle = ((144 + i * 72) * Math.PI) / 180
+          return { x: cx + Math.cos(angle) * ring, y: cy + Math.sin(angle) * ring }
         })
 
-        // Update KV summary only when counts change
-        const sTok = limiter.stats.token
-        const sLeak = limiter.stats.leaky
-        const sSlid = limiter.stats.sliding
-        const kvKey = `${sTok.accepted}:${sTok.dropped}|${sLeak.accepted}:${sLeak.dropped}|${sSlid.accepted}:${sSlid.dropped}`
-        if (kvKey !== lastKvKey) {
-          lastKvKey = kvKey
-          kvGrid.innerHTML = `
-            <div class="lab-kv"><span class="lab-kv-label">Token Bucket</span><span class="lab-kv-val">✓${sTok.accepted} / ✕${sTok.dropped}</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">Leaky Bucket</span><span class="lab-kv-val">✓${sLeak.accepted} / ✕${sLeak.dropped}</span></div>
-            <div class="lab-kv"><span class="lab-kv-label">Sliding Window</span><span class="lab-kv-val">✓${sSlid.accepted} / ✕${sSlid.dropped}</span></div>
-          `
+        c.strokeStyle = p.outlineVariant
+        c.lineWidth = 1
+        for (let i = 0; i < 5; i++) {
+          for (let j = i + 1; j < 5; j++) {
+            if (!raft.canCommunicate(i, j)) continue
+            c.beginPath()
+            c.moveTo(places[i].x, places[i].y)
+            c.lineTo(places[j].x, places[j].y)
+            c.stroke()
+          }
         }
 
-        rafId = requestAnimationFrame(drawLimiters)
+        if (raft.partitioned) {
+          const x = (places[0].x + places[2].x) / 2
+          c.strokeStyle = p.error
+          c.lineWidth = 2
+          c.setLineDash([6, 6])
+          c.beginPath()
+          c.moveTo(x, 12)
+          c.lineTo(x, h - 12)
+          c.stroke()
+          c.setLineDash([])
+        }
+
+        for (const pkt of raft.packets) {
+          const a = places[pkt.from]
+          const b = places[pkt.to]
+          // From the edge of one node to the edge of the other.
+          const edge = (nodeR + 8) / Math.hypot(b.x - a.x, b.y - a.y)
+          const t = edge + Math.min(1, pkt.progress) * (1 - 2 * edge)
+          const x = a.x + (b.x - a.x) * t
+          const y = a.y + (b.y - a.y) * t
+          const reply = pkt.kind === 'VoteGranted' || pkt.kind === 'AppendAck'
+          c.strokeStyle = pkt.dropped ? p.error : pkt.kind === 'RequestVote' || pkt.kind === 'VoteGranted' ? p.warning : p.primary
+          c.lineWidth = 3
+          c.beginPath()
+          if (pkt.dropped) {
+            c.moveTo(x - 5, y - 5)
+            c.lineTo(x + 5, y + 5)
+            c.moveTo(x + 5, y - 5)
+            c.lineTo(x - 5, y + 5)
+          } else {
+            c.arc(x, y, 5.5, 0, Math.PI * 2)
+            c.fillStyle = reply ? p.surface : c.strokeStyle
+            c.fill()
+          }
+          c.stroke()
+        }
+
+        c.textAlign = 'center'
+        c.textBaseline = 'middle'
+        for (const n of raft.nodes) {
+          const { x, y } = places[n.id]
+          const [fill, line] = !n.alive
+            ? [p.errorContainer, p.error]
+            : n.role === 'leader'
+              ? [p.successContainer, p.success]
+              : n.role === 'candidate'
+                ? [p.warningContainer, p.warning]
+                : [p.surfaceContainer, p.outline]
+
+          c.fillStyle = fill
+          c.strokeStyle = line
+          c.lineWidth = n.role === 'leader' ? 2.5 : 1.5
+          c.beginPath()
+          c.arc(x, y, nodeR, 0, Math.PI * 2)
+          c.fill()
+          c.stroke()
+
+          if (n.alive && n.role !== 'leader') {
+            const waited = Math.min(1, n.electionTimer / Math.max(1, n.electionTimeout))
+            c.strokeStyle = p.tertiary
+            c.lineWidth = 4
+            c.beginPath()
+            c.arc(x, y, nodeR + 6, -Math.PI / 2, -Math.PI / 2 + waited * Math.PI * 2)
+            c.stroke()
+          }
+
+          c.fillStyle = p.onSurface
+          c.font = resolveCanvasFont('ui', 16, 600)
+          c.fillText(`N${n.id + 1}`, x, y - 17)
+          c.font = resolveCanvasFont('ui', 13, 500)
+          c.fillText(roleName(n), x, y + 3)
+          c.fillStyle = p.onSurfaceVariant
+          c.font = resolveCanvasFont('ui', 12)
+          c.fillText(L(`任期 ${n.term}`, `Term ${n.term}`), x, y + 20)
+        }
+      })
+      view.canvas.setAttribute('class', 'lab-dist-cluster')
+
+      const log = el('div')
+      const cut = toggle(L('断开 N1、N2 与其他节点的网络', 'Cut off N1 and N2 from the others'), raft.partitioned, () => act(() => raft.togglePartition()))
+
+      const render = () => {
+        ctx.timeline.update({ total: raft.history.length, current: raftHistIdx, label: raft.lastNote })
+        cut.querySelector('input')!.checked = raft.partitioned
+        log.replaceChildren(
+          table(
+            [L('节点', 'Node'), L('角色', 'Role'), L('任期', 'Term'), L('日志', 'Log')],
+            raft.nodes.map((n) => [
+              `N${n.id + 1}`,
+              el('span', { class: `lab-dist-role ${n.alive ? `is-${n.role}` : 'is-down'}`, text: roleName(n) }),
+              String(n.term),
+              n.log.length
+                ? el('div', { class: 'lab-dist-log' }, n.log.map((entry, i) =>
+                    el('span', {
+                      class: i < n.commitIndex ? 'is-committed' : undefined,
+                      title: L(`第 ${i + 1} 条，任期 ${entry.term}`, `Entry ${i + 1}, term ${entry.term}`),
+                      text: entry.cmd,
+                    }),
+                  ))
+                : '–',
+            ]),
+          ),
+        )
+        view.draw()
+      }
+      /** What is done after going back in time starts a new future. */
+      const act = (change: () => void) => {
+        raft.history.length = raftHistIdx + 1
+        change()
+        raftHistIdx = raft.history.length - 1
+        render()
       }
 
-      rateSlider.addEventListener('input', () => {
-        limiter.rate = Number(rateSlider.value)
-        rateVal.textContent = `${limiter.rate} req/s`
+      const nodeAt = (e: MouseEvent) => {
+        const { x, y } = getCanvasPointerPos(view.canvas, e)
+        return places.findIndex((place) => Math.hypot(x - place.x, y - place.y) <= nodeR + 8)
+      }
+      view.canvas.addEventListener('mousemove', (e) => view.canvas.classList.toggle('is-over', nodeAt(e) >= 0))
+      view.canvas.addEventListener('click', (e) => {
+        const id = nodeAt(e)
+        if (id >= 0) act(() => raft.toggleNode(id))
       })
-      capSlider.addEventListener('input', () => {
-        limiter.capacity = Number(capSlider.value)
-        capVal.textContent = `cap ${limiter.capacity}`
-        limiter.tokens = Math.min(limiter.tokens, limiter.capacity)
-      })
-      send1Btn.addEventListener('click', () => limiter.sendRequest())
-      burstBtn.addEventListener('click', () => {
-        const base = performance.now()
-        for (let i = 0; i < 10; i++) limiter.sendRequest(base + i * 2)
-      })
-      autoBtn.addEventListener('click', () => {
-        autoOn = !autoOn
-        autoBtn.textContent = autoOn ? 'Auto: ON' : 'Auto: OFF'
-        autoBtn.className = `mdr-btn mdr-btn-sm ${autoOn ? 'mdr-btn-filled' : 'mdr-btn-outlined'}`
-      })
-      resetBtn.addEventListener('click', () => limiter.reset())
 
-      rafId = requestAnimationFrame(drawLimiters)
-      subCleanups.push(() => cancelAnimationFrame(rafId))
+      body.replaceChildren(
+        form(
+          button(L('写入一条数据', 'Write a value'), () => act(() => raft.clientWrite()), 'filled'),
+          button(L('发起选举', 'Start an election'), () => act(() => raft.triggerElection())),
+          gap(),
+          cut,
+        ),
+        split(
+          panel(
+            view.node,
+            legend(
+              ['is-ask', L('请求投票', 'Request for a vote')],
+              ['is-vote', L('投票', 'Vote')],
+              ['is-append', L('心跳和日志', 'Heartbeat and log')],
+              ['is-ack', L('确认', 'Confirmation')],
+              ['is-lost', L('没有送到', 'Lost')],
+              ['is-wait', L('离选举还有多久', 'Time to an election')],
+            ),
+          ),
+          panel(
+            heading(L('每个节点的日志', 'The log of each node')),
+            log,
+            legend(
+              ['is-committed', L('已提交', 'Committed')],
+              ['is-open', L('未提交', 'Not committed')],
+            ),
+          ),
+          'left',
+        ),
+      )
+      ctx.timeline.bind({
+        total: raft.history.length,
+        current: raftHistIdx,
+        label: raft.lastNote,
+        onSeek: (index) => {
+          raftHistIdx = Math.max(0, Math.min(raft.history.length - 1, index))
+          raft.restore(raft.history[raftHistIdx])
+          render()
+        },
+        liveTick: () => act(() => raft.step()),
+        onReset: () => {
+          raft.reset()
+          raftHistIdx = 0
+          render()
+        },
+      })
+      render()
     }
 
-    function renderSub() {
-      ctx.timeline.pause()
-      ctx.timeline.setWhatIf(null)
-      if (activeSub === 'raft') renderRaftTab()
-      else if (activeSub === 'hash') renderHashTab()
-      else if (activeSub === 'bloom') renderBloomTab()
-      else renderRateLimitTab()
+    // ── 2. Consistent Hashing ───────────────────────────────────────────────
+
+    function renderHashTab() {
+      const nodeName = (name: string) => L(`节点 ${name.slice(-1)}`, `Node ${name.slice(-1)}`)
+      const colorOf = (name: string) => NODE_COLORS[ringNodes.indexOf(name) % NODE_COLORS.length]
+
+      const view = picture(L('哈希环，上面有节点和键', 'The hash ring with nodes and keys'), 320, (c, w, h) => {
+        const p = getThemePalette()
+        const { points, keyPoints } = computeRing(ringNodes, ringVnodes, ringKeys)
+        c.clearRect(0, 0, w, h)
+        const cx = w / 2
+        const cy = h / 2
+        const r = Math.min(w, h) / 2 - 26
+        const at = (angle: number, radius: number) => [cx + Math.sin(angle) * radius, cy - Math.cos(angle) * radius] as const
+        const dot = (x: number, y: number, radius: number) => {
+          c.beginPath()
+          c.arc(x, y, radius, 0, Math.PI * 2)
+        }
+
+        // Each node has the keys between the point before it and its own.
+        c.lineWidth = 12
+        c.globalAlpha = 0.35
+        points.forEach((point, i) => {
+          const start = points[(i || points.length) - 1].angle - (i ? 0 : Math.PI * 2)
+          c.strokeStyle = colorOf(point.nodeName)
+          c.beginPath()
+          c.arc(cx, cy, r, start - Math.PI / 2, point.angle - Math.PI / 2)
+          c.stroke()
+        })
+        c.globalAlpha = 1
+
+        for (const point of points) {
+          c.fillStyle = colorOf(point.nodeName)
+          c.strokeStyle = p.surface
+          c.lineWidth = 2
+          dot(...at(point.angle, r), 9)
+          c.fill()
+          c.stroke()
+        }
+
+        c.font = resolveCanvasFont('mono', 12)
+        c.textAlign = 'left'
+        c.textBaseline = 'middle'
+        const named: { x: number; y: number; width: number }[] = []
+        for (const key of keyPoints) {
+          const [x, y] = at(key.angle, r - 24)
+          c.fillStyle = colorOf(key.owner)
+          dot(x, y, 4.5)
+          c.fill()
+          if (!ringMove?.keys.has(key.key)) continue
+          c.strokeStyle = p.onSurface
+          c.lineWidth = 2
+          dot(x, y, 8)
+          c.stroke()
+          // Its name, unless that would be on top of another one.
+          const width = c.measureText(key.key).width + 8
+          const [tx, ty] = at(key.angle, r - 42)
+          const left = Math.abs(Math.sin(key.angle)) < 0.35 ? tx - width / 2 : Math.sin(key.angle) > 0 ? tx - width : tx
+          if (r < 150 || named.some((other) => left < other.x + other.width && other.x < left + width && Math.abs(ty - other.y) < 16)) continue
+          named.push({ x: left, y: ty, width })
+          c.fillStyle = p.onSurface
+          c.fillText(key.key, left + 4, ty)
+        }
+      })
+
+      const results = el('div', { class: 'lab-dist-stack' })
+      const sync = () => {
+        const { keyPoints } = computeRing(ringNodes, ringVnodes, ringKeys)
+        const counts = ringNodes.map((name) => keyPoints.filter((key) => key.owner === name).length)
+        const mean = ringKeys.length / ringNodes.length
+        const deviation = Math.sqrt(counts.reduce((sum, count) => sum + (count - mean) ** 2, 0) / counts.length)
+        const percent = (share: number) => `${(share * 100).toFixed(0)}%`
+        remove.disabled = ringNodes.length <= 1
+        add.disabled = ringNodes.length >= NODE_COLORS.length
+        results.replaceChildren(
+          facts([
+            {
+              name: L('搬家的键', 'Keys that moved'),
+              value: ringMove ? L(`${ringMove.keys.size} 个`, String(ringMove.keys.size)) : '–',
+              note: ringMove ? percent(ringMove.keys.size / ringMove.of) : '',
+            },
+            {
+              name: L('各节点键数的标准差', 'Standard deviation of the load'),
+              value: deviation.toFixed(1),
+            },
+          ]),
+          table(
+            [L('节点', 'Node'), L('键', 'Keys'), L('占比', 'Share')],
+            ringNodes.map((name, i) => [
+              el('span', {}, [el('i', { class: 'lab-mark', style: `background:${colorOf(name)}` }), nodeName(name)]),
+              String(counts[i]),
+              el('div', { class: 'lab-dist-share' }, [
+                el('i', { style: `width:${(counts[i] / ringKeys.length) * 100}%;background:${colorOf(name)}` }),
+                percent(counts[i] / ringKeys.length),
+              ]),
+            ]),
+          ),
+        )
+        view.draw()
+      }
+      /** Changes the nodes, and keeps which keys got another owner. */
+      const change = (ideal: number | null, apply: () => void) => {
+        const owners = () => new Map(computeRing(ringNodes, ringVnodes, ringKeys).keyPoints.map((key) => [key.key, key.owner]))
+        const before = owners()
+        apply()
+        const after = owners()
+        ringMove = { keys: new Set(ringKeys.filter((key) => before.get(key) !== after.get(key))), of: ringKeys.length, ideal }
+        sync()
+      }
+
+      const typed = el('input', { class: 'mdr-input lab-input-sm mdr-mono', size: 12, spellcheck: 'false', placeholder: 'user:200' })
+      const addKeys = (keys: string[]) => {
+        ringKeys = [...new Set([...ringKeys, ...keys])]
+        sync()
+      }
+      const addTyped = () => {
+        addKeys([typed.value.trim() || typed.placeholder])
+        typed.value = ''
+      }
+      typed.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addTyped()
+      })
+      const remove = button(L('移除节点', 'Remove a node'), () => change(ringNodes.length, () => (ringNodes = ringNodes.slice(0, -1))))
+      const add = button(
+        L('添加节点', 'Add a node'),
+        () => change(ringNodes.length + 1, () => (ringNodes = [...ringNodes, `Node-${String.fromCharCode(65 + ringNodes.length)}`])),
+        'filled',
+      )
+
+      body.replaceChildren(
+        form(
+          field(L('新的键', 'New key'), typed),
+          button(L('添加', 'Add'), addTyped),
+          button(L('再加 10 个键', 'Add 10 keys'), () => {
+            const first = ringKeys.length + 100
+            addKeys(Array.from({ length: 10 }, (_, i) => `user:${first + i}`))
+          }),
+          gap(),
+          slider(L('每个节点的虚拟节点', 'Virtual nodes per node'), { min: 1, max: 16 }, ringVnodes, String, (count) =>
+            change(null, () => (ringVnodes = count)),
+          ),
+          remove,
+          add,
+        ),
+        split(
+          panel(
+            view.node,
+            legend(
+              ['is-node', L('虚拟节点', 'Virtual node')],
+              ['is-key', L('键', 'Key')],
+              ['is-moved', L('刚搬家的键', 'Key that just moved')],
+            ),
+          ),
+          panel(heading(L('键怎样分给节点', 'How the keys are shared out')), results),
+          'left',
+        ),
+      )
+      sync()
     }
 
-    renderSub()
+    // ── 3. Bloom Filter ─────────────────────────────────────────────────────
+
+    function renderBloomTab() {
+      const MORE_WORDS = ['btree', 'wal', 'tcp', 'quic', 'aes', 'sha256', 'ecdsa', 'epoll', 'tlb', 'cache', 'llvm', 'ssa', 'simd', 'lockfree', 'crdt', 'chord']
+      const bits = el('div', { class: 'lab-bitgrid lab-dist-bits', style: '--columns:32' })
+      const answer = el('div')
+      const results = el('div')
+
+      /** What the filter says about the last word, and whether that is true. */
+      const verdict = (): { tone: 'good' | 'bad' | 'warn' | undefined; mark: string; text: string } => {
+        if (!bloomLast) return { tone: undefined, mark: '', text: L('输入一个词，查它在不在过滤器里', 'Type a word to look it up') }
+        const { word, added } = bloomLast
+        const slots = [...new Set(bloomIndices(word, bloomM, bloomK))]
+        const free = slots.find((slot) => !bloomBits[slot])
+        if (added) return { tone: undefined, mark: 'is-exp', text: L(`加入了“${word}”：把第 ${slots.join('、')} 位设为 1`, `Added “${word}”: bits ${slots.join(', ')} are now 1`) }
+        if (free !== undefined) return { tone: 'good', mark: 'is-no', text: L(`“${word}”一定不在：第 ${free} 位是 0`, `“${word}” is certainly not in it: bit ${free} is 0`) }
+        if (bloomWords.has(word)) return { tone: 'good', mark: 'is-yes', text: L(`“${word}”可能在：它的位都是 1。确实加过，答对了`, `“${word}” may be in it: all of its bits are 1. It was added, so this is right`) }
+        return { tone: 'bad', mark: 'is-wrong', text: L(`“${word}”可能在：它的位都是 1。其实没加过，误判了`, `“${word}” may be in it: all of its bits are 1. It never was added, so this is wrong`) }
+      }
+
+      const sync = () => {
+        const { tone, mark, text } = verdict()
+        const slots = new Set(bloomLast ? bloomIndices(bloomLast.word, bloomM, bloomK) : [])
+        bits.replaceChildren(
+          ...Array.from(bloomBits, (bit, i) =>
+            el('div', { class: `lab-bitcell ${slots.has(i) ? `is-slot ${mark}` : 'is-exp'}${bit ? ' is-one' : ''}` }, [String(bit), el('small', { text: String(i) })]),
+          ),
+        )
+        answer.replaceChildren(status(text, tone))
+
+        const n = bloomWords.size
+        const ones = bloomBits.reduce((sum, bit) => sum + bit, 0)
+        const TRIALS = 2000
+        let wrong = 0
+        for (let i = 0; i < TRIALS; i++) if (bloomHas(`not added ${i}`)) wrong++
+        const percent = (share: number) => `${(share * 100).toFixed(1)}%`
+        results.replaceChildren(
+          facts([
+            { name: L('误判率，按公式', 'Error rate by formula'), value: percent((1 - Math.exp((-bloomK * n) / bloomM)) ** bloomK) },
+            { name: L('误判率，实际去查', 'Error rate by trial'), value: percent(wrong / TRIALS) },
+            { name: L('是 1 的位', 'Bits that are 1'), value: String(ones) },
+            { name: L('加过的词（n）', 'Words added (n)'), value: String(n), note: [...bloomWords].join(L('、', ', ')) },
+          ]),
+        )
+      }
+
+      const typed = el('input', { class: 'mdr-input lab-input-sm mdr-mono', size: 16, spellcheck: 'false', value: bloomLast?.word ?? '' })
+      const look = (word: string) => {
+        if (!word) return
+        typed.value = word
+        bloomLast = { word, added: false }
+        sync()
+      }
+      const insert = (...words: string[]) => {
+        for (const word of words.filter(Boolean)) {
+          bloomWords.add(word)
+          bloomLast = { word, added: true }
+        }
+        rebuildBloom()
+        sync()
+      }
+      typed.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') look(typed.value.trim())
+      })
+      const resize = (apply: () => void) => {
+        apply()
+        rebuildBloom()
+        if (bloomLast) bloomLast.added = false
+        sync()
+      }
+
+      body.replaceChildren(
+        form(
+          field(L('词', 'Word'), typed),
+          button(L('查询', 'Look up'), () => look(typed.value.trim()), 'filled'),
+          button(L('加入', 'Add'), () => insert(typed.value.trim())),
+          examples([
+            [L('查一个加过的词', 'Look up a word that was added'), () => look([...bloomWords][0] ?? 'raft')],
+            [L('查一个没加过的词', 'Look up a word that was not added'), () => look(MORE_WORDS.find((word) => !bloomWords.has(word) && !bloomHas(word)) ?? 'zookeeper')],
+            [L('找一个会误判的词', 'Find a word it gets wrong'), () => {
+              const wrong = Array.from({ length: 20000 }, (_, i) => `word${i}`).find((word) => !bloomWords.has(word) && bloomHas(word))
+              if (wrong) look(wrong)
+              else answer.replaceChildren(status(L('试了 20000 个词都没有误判：先多加几个词', 'None of 20000 words is wrong: add more words first')))
+            }],
+            [L('再加 5 个词', 'Add 5 more words'), () => insert(...MORE_WORDS.filter((word) => !bloomWords.has(word)).slice(0, 5))],
+          ]),
+          gap(),
+          slider(L('位数 m', 'Bits m'), { min: 32, max: 128, step: 8 }, bloomM, String, (m) => resize(() => (bloomM = m))),
+          slider(L('哈希函数 k', 'Hash functions k'), { min: 1, max: 5 }, bloomK, String, (k) => resize(() => (bloomK = k))),
+          button(L('清空', 'Clear'), () => resize(() => bloomWords.clear())),
+        ),
+        panel(
+          answer,
+          bits,
+          results,
+        ),
+      )
+      sync()
+    }
+
+    // ── 4. Rate Limiters ────────────────────────────────────────────────────
+
+    function renderRateLimitTab() {
+      const SHOWN_MS = 10000
+      const names: Record<LimiterId, string> = {
+        token: L('令牌桶', 'Token bucket'),
+        leaky: L('漏桶', 'Leaky bucket'),
+        sliding: L('滑动窗口', 'Sliding window'),
+      }
+
+      const view = picture(L('三种限流方式放行和拒绝的请求', 'The requests that three limiters let through and refuse'), 420, (c, w, h) => {
+        const p = getThemePalette()
+        const now = performance.now()
+        c.clearRect(0, 0, w, h)
+        c.textBaseline = 'middle'
+        const pad = 16
+        const narrow = w < 620
+        const side = narrow ? w - 2 * pad : 190
+        const chartX = narrow ? pad : pad + side + 24
+        const chartW = w - pad - chartX
+        const footer = 26
+        const laneH = (h - footer) / 3
+        const text = (value: string, x: number, y: number, color: string, weight = 400, align: CanvasTextAlign = 'left', size = 13) => {
+          c.font = resolveCanvasFont('ui', size, weight)
+          c.fillStyle = color
+          c.textAlign = align
+          c.fillText(value, x, y)
+        }
+
+        for (const [index, id] of (['token', 'leaky', 'sliding'] as const).entries()) {
+          const top = index * laneH
+          const { accepted, dropped, events } = limiter.stats[id]
+          const [level, levelName] = {
+            token: [limiter.tokens, L('令牌', 'Tokens')] as const,
+            leaky: [limiter.water, L('水位', 'Level')] as const,
+            sliding: [limiter.windowHits.length, L('这 1 秒内', 'This second')] as const,
+          }[id]
+          const passed = L(`放行 ${accepted}`, `Passed ${accepted}`)
+          const refused = L(`拒绝 ${dropped}`, `Refused ${dropped}`)
+          const shown = `${levelName} ${id === 'sliding' ? level : level.toFixed(1)} / ${limiter.capacity}`
+
+          // Name, counts, and how full it is: beside the chart, or above it in a narrow window.
+          const first = narrow ? top + 18 : top + laneH / 2 - 34
+          text(names[id], pad, first, p.onSurface, 600, 'left', 15)
+          if (narrow) {
+            text(refused, pad + side, first, p.error, 600, 'right')
+            text(passed, pad + side - c.measureText(refused).width - 14, first, p.success, 600, 'right')
+          } else {
+            text(passed, pad, first + 70, p.success, 600)
+            text(refused, pad + 90, first + 70, p.error, 600)
+          }
+          const barY = first + 22
+          const barW = narrow ? side - 130 : side
+          text(shown, narrow ? pad + side : pad, narrow ? barY : barY + 21, p.onSurfaceVariant, 400, narrow ? 'right' : 'left')
+          c.fillStyle = p.surfaceHigh
+          c.beginPath()
+          c.roundRect(pad, barY - 4, barW, 8, 4)
+          c.fill()
+          const full = Math.max(0, Math.min(1, level / limiter.capacity))
+          if (full > 0) {
+            c.fillStyle = p.primary
+            c.beginPath()
+            c.roundRect(pad, barY - 4, Math.max(8, barW * full), 8, 4)
+            c.fill()
+          }
+
+          // Requests of the same moment are on top of each other.
+          const chartTop = narrow ? barY + 12 : top + 14
+          const chartBottom = top + laneH - 8
+          const middle = (chartTop + chartBottom) / 2
+          c.strokeStyle = p.outlineVariant
+          c.lineWidth = 1
+          c.beginPath()
+          c.moveTo(chartX, middle)
+          c.lineTo(chartX + chartW, middle)
+          c.stroke()
+          const half = middle - chartTop - 2
+          const dot = Math.max(3, Math.min(10, half / 10))
+          const slotMs = ((dot + 1) / chartW) * SHOWN_MS
+          const stacked = new Map<string, number>()
+          for (const { t, accepted: ok } of events) {
+            const slot = Math.floor(t / slotMs)
+            const x = chartX + chartW - dot - ((now - slot * slotMs) / SHOWN_MS) * chartW
+            const key = `${slot}${ok}`
+            const below = stacked.get(key) ?? 0
+            stacked.set(key, below + 1)
+            if (x < chartX || (below + 1) * dot > half) continue
+            c.fillStyle = ok ? p.success : p.error
+            c.fillRect(x, ok ? middle - 2 - (below + 1) * dot : middle + 2 + below * dot, dot, dot - 1)
+          }
+        }
+        text(L('10 秒前', '10 seconds ago'), chartX, h - 14, p.onSurfaceVariant, 400, 'left', 12)
+        text(L('现在', 'Now'), chartX + chartW, h - 14, p.onSurfaceVariant, 400, 'right', 12)
+      })
+
+      let lastSent = performance.now()
+      const run = () => {
+        if (!view.node.isConnected) return
+        const now = performance.now()
+        limiter.tick(now)
+        if (!sending || now - lastSent > 1000) lastSent = now
+        for (; now - lastSent >= 200; lastSent += 200) limiter.sendRequest(now)
+        view.draw()
+        requestAnimationFrame(run)
+      }
+
+      body.replaceChildren(
+        form(
+          button(L('发 1 个请求', 'Send a request'), () => limiter.sendRequest()),
+          button(L('一次发 10 个', 'Send 10 at once'), () => {
+            const now = performance.now()
+            for (let i = 0; i < 10; i++) limiter.sendRequest(now)
+          }, 'filled'),
+          toggle(L('每秒自动发 5 个', 'Send 5 per second'), sending, (on) => (sending = on)),
+          gap(),
+          slider(L('速率', 'Rate'), { min: 1, max: 10 }, limiter.rate, (rate) => L(`每秒 ${rate} 个`, `${rate} per second`), (rate) => (limiter.rate = rate)),
+          slider(L('容量', 'Capacity'), { min: 2, max: 15 }, limiter.capacity, String, (capacity) => {
+            limiter.capacity = capacity
+            limiter.tokens = Math.min(limiter.tokens, capacity)
+          }),
+        ),
+        panel(
+          view.node,
+          legend(['is-passed', L('放行', 'Let through')], ['is-refused', L('拒绝', 'Refused')]),
+        ),
+      )
+      run()
+    }
+
+    const render = () => {
+      ctx.timeline.clear()
+      ;({ raft: renderRaftTab, hash: renderHashTab, bloom: renderBloomTab, ratelimit: renderRateLimitTab })[activeSub]()
+    }
+    render()
 
     return {
-      destroy() {
-        clearSubCleanups()
-        for (const fn of cleanups) fn()
-        ctx.timeline.clear()
-      },
       reset() {
         raft.reset()
-        ringNodes = ['Node-A', 'Node-B', 'Node-C']
-        ringVnodes = 4
-        ringKeys = Array.from({ length: 24 }, (_, i) => `user:${100 + i}`)
-        lastMigratedCount = 0
-        lastMigrationPct = 0
-        bloomInserted = new Set(['raft', 'paxos', 'gossip', 'merkle', 'mvcc', 'lsm'])
-        rebuildBloom()
+        raftHistIdx = 0
+        resetRing()
+        resetBloom()
         limiter.reset()
-        renderSub()
+        sending = false
+        render()
       },
     }
   },

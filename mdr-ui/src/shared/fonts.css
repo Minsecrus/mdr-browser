@@ -16,7 +16,7 @@
   --mdr-font-reading: var(--mdr-font-reading-en), var(--mdr-font-reading-zh), 'Source Han Sans SC', serif;
   --mdr-font-hitokoto: 'LXGW WenKai', var(--mdr-font-reading-zh), var(--mdr-font-reading-en), serif;
 
-  --mdr-font-mono: 'Maple Mono', 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+  --mdr-font-mono: 'Maple Mono', 'Fira Code', 'JetBrains Mono', Consolas, var(--mdr-font-ui-zh), monospace;
   --mdr-font-ligatures: 'liga' 1, 'calt' 1;
 
   --mdr-font-ui-size: 13.5px;

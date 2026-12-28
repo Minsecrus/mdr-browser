@@ -1,20 +1,22 @@
 /**
  * mdr://lab — Offline CS Interactive Sandbox Shell
  * - Unified Single-Step Time Machine Timeline (Back / Play / Pause / Forward / Scrubber / Speed)
- * - Counterfactual What-if Controls Slot
  * - URL Param Routing (?module=...&sub=...&input=...) for Reader & Webpage Mini Menu integration
  */
 
-import { bootMdrPage, createTopbar, getLocale, iconSvg, mdrBridge, type IconName } from '@shared/index'
+import { bootMdrPage, createTopbar, iconSvg, mdrBridge, type IconName } from '@shared/index'
 import './lab.css'
 import {
   el,
+  isSql,
+  type LabContext,
   type LabModuleDefinition,
   type LabModuleId,
   type LabModuleInstance,
   type TimelineController,
   type TimelineSpec,
 } from './shared'
+import { L } from './ui'
 import { bitsModule } from './modules/bits'
 import { dsaModule } from './modules/dsa'
 import { archOsModule } from './modules/arch-os'
@@ -117,7 +119,7 @@ function resolveModule(raw: string | null): { id: LabModuleId; inferredSub: stri
 
 function inferModuleFromInput(input: string): LabModuleId {
   const s = input.trim()
-  if (/^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|WITH|EXPLAIN)\b/i.test(s)) return 'db'
+  if (isSql(s)) return 'db'
   if (/^\s*(addi|add|sub|lw|sw|li|mv|jal|beq|bne)\b/i.test(s)) return 'arch'
   if (/^\d{1,3}(\.\d{1,3}){3}(\/\d{1,2})?$/.test(s)) return 'net'
   if (/^-?\d+(\.\d+)?([eE][+-]?\d+)?$|^0x[0-9a-f]+$/i.test(s)) return 'bits'
@@ -133,26 +135,26 @@ function createTimelineBar(): { bar: HTMLElement; controller: TimelineController
   const controls = el('div', { class: 'lab-timeline-controls' })
   const btnReset = el('button', {
     class: 'mdr-icon-btn',
-    title: 'Reset to Step 0',
+    title: L('回到开头', 'Back to the start'),
     html: iconSvg('skipPrevious', 18),
   })
   const btnBack = el('button', {
     class: 'mdr-icon-btn',
-    title: 'Step Back',
+    title: L('上一步', 'Step back'),
     html: iconSvg('chevronLeft', 18),
   })
   const btnPlay = el('button', {
     class: 'mdr-icon-btn active',
-    title: 'Play / Pause',
+    title: L('播放或暂停', 'Play or pause'),
     html: iconSvg('play', 18),
   })
   const btnFwd = el('button', {
     class: 'mdr-icon-btn',
-    title: 'Step Forward',
+    title: L('下一步', 'Step forward'),
     html: iconSvg('chevronRight', 18),
   })
 
-  const speedSel = el('select', { class: 'mdr-select lab-select-sm', title: 'Playback Speed', style: 'height:28px;' })
+  const speedSel = el('select', { class: 'mdr-select lab-select-sm', title: L('播放速度', 'Speed'), style: 'height:28px;' })
   for (const [val, lbl] of [['1100', '0.5×'], ['600', '1×'], ['300', '2×'], ['130', '4×']]) {
     const o = el('option', { value: val, text: lbl })
     if (val === '600') o.selected = true
@@ -167,23 +169,21 @@ function createTimelineBar(): { bar: HTMLElement; controller: TimelineController
   scrubberWrap.append(range, badge)
 
   const noteEl = el('span', { class: 'lab-timeline-note', text: '' })
-  const whatIfSlot = el('div', { class: 'lab-timeline-whatif' })
 
-  bar.append(controls, scrubberWrap, noteEl, whatIfSlot)
+  bar.append(controls, scrubberWrap, noteEl)
 
   let spec: TimelineSpec | null = null
   let total = 0
   let current = 0
   let playing = false
   let timer: number | null = null
-  let hasWhatIf = false
 
   const syncVisibility = () => {
     const hasTimeline = spec !== null
     controls.style.display = hasTimeline ? 'flex' : 'none'
     scrubberWrap.style.display = hasTimeline && !spec?.liveTick ? 'flex' : 'none'
     noteEl.style.display = hasTimeline && noteEl.textContent ? 'inline-block' : 'none'
-    bar.classList.toggle('is-hidden', !hasTimeline && !hasWhatIf)
+    bar.classList.toggle('is-hidden', !hasTimeline)
   }
 
   const syncPlayIcon = () => {
@@ -303,25 +303,10 @@ function createTimelineBar(): { bar: HTMLElement; controller: TimelineController
       pause()
       spec = null
       noteEl.textContent = ''
-      whatIfSlot.innerHTML = ''
-      hasWhatIf = false
       syncVisibility()
     },
     pause,
     play,
-    setWhatIf(content) {
-      whatIfSlot.innerHTML = ''
-      if (!content) {
-        hasWhatIf = false
-      } else if (typeof content === 'string') {
-        whatIfSlot.innerHTML = content
-        hasWhatIf = true
-      } else {
-        whatIfSlot.appendChild(content)
-        hasWhatIf = true
-      }
-      syncVisibility()
-    },
   }
 
   return { bar, controller }
@@ -331,17 +316,15 @@ function createTimelineBar(): { bar: HTMLElement; controller: TimelineController
 
 async function main() {
   await bootMdrPage('lab')
-  const locale = getLocale()
-
   const app = document.getElementById('app')!
   app.innerHTML = ''
-  app.className = 'mdr-app'
+  app.className = 'mdr-app lab-app'
 
   const topbar = createTopbar({
     pageId: 'lab',
     rightHtml: `
-      <button class="mdr-icon-btn" data-page-action="roadmap" title="${locale === 'zh' ? '知识图谱' : 'Roadmap'}" aria-label="${locale === 'zh' ? '知识图谱' : 'Roadmap'}">${iconSvg('map', 18)}</button>
-      <button class="mdr-icon-btn" data-page-action="reset" title="${locale === 'zh' ? '重置' : 'Reset'}" aria-label="${locale === 'zh' ? '重置' : 'Reset'}">${iconSvg('restart', 18)}</button>
+      <button class="mdr-icon-btn" data-page-action="roadmap" title="${L('知识图谱', 'Roadmap')}" aria-label="${L('知识图谱', 'Roadmap')}">${iconSvg('map', 18)}</button>
+      <button class="mdr-icon-btn" data-page-action="reset" title="${L('重置这个分类', 'Reset this topic')}" aria-label="${L('重置这个分类', 'Reset this topic')}">${iconSvg('restart', 18)}</button>
     `,
   })
   app.appendChild(topbar)
@@ -349,10 +332,11 @@ async function main() {
   const shell = el('div', { class: 'lab-shell' })
   const rail = el('nav', { class: 'lab-rail', 'aria-label': 'CS Lab Modules' })
   const workspace = el('div', { class: 'lab-workspace' })
+  const head = el('header', { class: 'lab-head' })
   const { bar: timelineBar, controller: timeline } = createTimelineBar()
   const stage = el('main', { class: 'lab-stage', id: 'page-root' })
 
-  workspace.append(timelineBar, stage)
+  workspace.append(head, stage, timelineBar)
   shell.append(rail, workspace)
   app.appendChild(shell)
 
@@ -366,7 +350,7 @@ async function main() {
     net: 'globe',
     compiler: 'code',
     db: 'database',
-    dist: 'map',
+    dist: 'dns',
     sec: 'shield',
     ux: 'palette',
     runner: 'terminal',
@@ -374,14 +358,59 @@ async function main() {
 
   const railButtons = new Map<LabModuleId, HTMLButtonElement>()
   for (const mod of MODULES) {
+    // The first eight are the courses.
+    if (mod === uxModule) rail.appendChild(el('hr'))
     const btn = el('button', {
       class: 'lab-rail-btn',
-      title: locale === 'zh' ? mod.titleZh : mod.titleEn,
-      html: `${iconSvg(LAB_RAIL_ICONS[mod.id] ?? 'cpu', 19)}<span class="lab-rail-label">${locale === 'zh' ? mod.titleZh : mod.titleEn}</span>`,
+      title: L(mod.titleZh, mod.titleEn),
+      html: `${iconSvg(LAB_RAIL_ICONS[mod.id] ?? 'cpu', 19)}<span class="lab-rail-label">${L(mod.titleZh, mod.titleEn)}</span>`,
     }) as HTMLButtonElement
     btn.addEventListener('click', () => openModule(mod.id))
     rail.appendChild(btn)
     railButtons.set(mod.id, btn)
+  }
+
+  const setAddress = (values: Record<'module' | 'sub' | 'input', string | undefined>) => {
+    const next = new URL(window.location.href)
+    for (const [name, value] of Object.entries(values)) {
+      if (value) next.searchParams.set(name, value)
+      else next.searchParams.delete(name)
+    }
+    window.history.replaceState(null, '', next)
+  }
+
+  const showTabs: LabContext['showTabs'] = (tabs, active, onSelect) => {
+    const bar = el('div', { class: 'lab-tabs', role: 'tablist' })
+    const select = (id: string) => {
+      for (const [index, tab] of tabs.entries()) {
+        const node = bar.children[index] as HTMLElement
+        node.setAttribute('aria-selected', String(tab.id === id))
+        node.tabIndex = tab.id === id ? 0 : -1
+        if (tab.id !== id) continue
+        node.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      }
+    }
+    const open = (index: number) => {
+      const tab = tabs[(index + tabs.length) % tabs.length]
+      select(tab.id)
+      setAddress({ module: activeId, sub: tab.id, input: undefined })
+      stage.scrollTop = 0
+      onSelect(tab.id)
+    }
+    tabs.forEach((tab, index) => {
+      const node = el('button', { type: 'button', class: 'lab-tab', role: 'tab', title: tab.hint, text: tab.title })
+      node.addEventListener('click', () => open(index))
+      node.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+        if (!step) return
+        open(index + step)
+        ;(bar.querySelector('[aria-selected=true]') as HTMLElement).focus()
+      })
+      bar.appendChild(node)
+    })
+    head.replaceChildren(bar)
+    select(active)
+    if (tabs.length > 1) setAddress({ module: activeId, sub: active, input: new URL(window.location.href).searchParams.get('input') ?? undefined })
   }
 
   const openModule = (id: LabModuleId, input?: string, sub?: string) => {
@@ -394,23 +423,16 @@ async function main() {
       btn.classList.toggle('active', mid === id)
     }
 
-    // Keep URL synchronized for bookmarks & reload
-    const nextUrl = new URL(window.location.href)
-    nextUrl.searchParams.set('module', id)
-    if (sub) nextUrl.searchParams.set('sub', sub)
-    else nextUrl.searchParams.delete('sub')
-    if (input) nextUrl.searchParams.set('input', input)
-    else nextUrl.searchParams.delete('input')
-    window.history.replaceState(null, '', nextUrl.toString())
+    setAddress({ module: id, sub, input })
 
     const mod = MODULES.find((m) => m.id === id) ?? MODULES[0]
     stage.innerHTML = ''
     const inst = mod.mount({
       container: stage,
       timeline,
+      showTabs,
       initialInput: input ?? null,
       initialSub: sub ?? null,
-      openModule,
     })
     activeInstance = inst ?? null
   }
@@ -462,7 +484,9 @@ async function main() {
     }
   }
 
-  openModule(startId, rawInput ?? undefined, startSub)
+  // module=trie is the tab of the heap too: the name says which of them.
+  const variant = startId === 'dsa' && rawMod !== 'dsa' ? rawMod : null
+  openModule(startId, rawInput ?? variant ?? undefined, startSub)
 }
 
 void main()

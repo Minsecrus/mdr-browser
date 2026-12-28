@@ -1,0 +1,160 @@
+/* What only the module "dist" needs */
+
+/* The names of the marks, in one line that wraps */
+.lab-legend .lab-mark:is(.is-ask, .is-vote, .is-append, .is-ack) {
+  border: 3px solid var(--part);
+  border-radius: 50%;
+}
+
+.lab-legend .lab-mark:is(.is-vote, .is-ack) {
+  background: none;
+}
+
+.lab-legend :is(.is-ask, .is-vote) {
+  --part: var(--md-sys-color-warning);
+}
+
+.lab-legend :is(.is-append, .is-ack) {
+  --part: var(--md-sys-color-primary);
+}
+
+.lab-legend .is-lost {
+  border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent 40%, var(--md-sys-color-error) 40% 60%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, var(--md-sys-color-error) 40% 60%, transparent 60%);
+}
+
+.lab-legend .is-wait {
+  height: 4px;
+  margin-bottom: 3px;
+  --part: var(--md-sys-color-tertiary);
+}
+
+.lab-legend .is-committed {
+  --part: var(--md-sys-color-success);
+}
+
+.lab-legend .is-open {
+  border: 1px dashed var(--md-sys-color-outline);
+}
+
+/* Raft */
+.lab-dist-cluster.is-over {
+  cursor: pointer;
+}
+
+.lab-dist-role {
+  font-family: var(--mdr-font-ui);
+}
+
+.lab-dist-role.is-leader {
+  color: var(--md-sys-color-success);
+  font-weight: 600;
+}
+
+.lab-dist-role.is-candidate {
+  color: var(--md-sys-color-warning);
+  font-weight: 600;
+}
+
+.lab-dist-role.is-down {
+  color: var(--md-sys-color-error);
+  font-weight: 600;
+}
+
+.lab-dist-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lab-dist-log span {
+  padding: 1px 6px;
+  border: 1px dashed var(--md-sys-color-outline);
+  border-radius: 6px;
+}
+
+.lab-dist-log .is-committed {
+  border: 1px solid var(--md-sys-color-success);
+  color: var(--md-sys-color-success);
+}
+
+/* Consistent hashing */
+.lab-legend .lab-mark:is(.is-node, .is-key, .is-moved) {
+  border-radius: 50%;
+  --part: var(--md-sys-color-on-surface-variant);
+}
+
+.lab-legend .is-node {
+  width: 14px;
+  height: 14px;
+  margin-bottom: -2px;
+}
+
+.lab-legend .is-key {
+  width: 8px;
+  height: 8px;
+}
+
+.lab-legend .is-moved {
+  width: 14px;
+  height: 14px;
+  margin-bottom: -2px;
+  border: 2px solid var(--md-sys-color-on-surface);
+  background: radial-gradient(var(--part) 38%, transparent 42%);
+}
+
+.lab-dist-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lab-dist-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-dist-share i {
+  min-width: 2px;
+  max-width: calc(100% - 5ch);
+  height: 10px;
+  border-radius: 3px;
+}
+
+.lab-dist-stack .lab-table td:last-child {
+  width: 60%;
+}
+
+/* Bloom filter: its bits are not to be clicked */
+.lab-dist-bits .lab-bitcell {
+  cursor: default;
+}
+
+.lab-dist-bits .lab-bitcell:not(.is-slot):hover {
+  border-color: color-mix(in srgb, var(--part) 34%, transparent);
+}
+
+.lab-dist-bits .is-slot {
+  border-color: var(--part);
+  outline: 2px solid var(--part);
+}
+
+.lab-dist-bits :is(.is-no, .is-yes) {
+  --part: var(--md-sys-color-success);
+}
+
+.lab-dist-bits .is-wrong {
+  --part: var(--md-sys-color-error);
+}
+
+/* Rate limiters */
+.lab-legend .is-passed {
+  --part: var(--md-sys-color-success);
+}
+
+.lab-legend .is-refused {
+  --part: var(--md-sys-color-error);
+}

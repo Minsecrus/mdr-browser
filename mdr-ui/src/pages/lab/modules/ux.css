@@ -1,0 +1,116 @@
+/* mdr://lab?module=ux */
+
+.lab-ux-arena {
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.lab-ux-results .lab-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* What to do, the squares and the button, in the middle of the panel */
+.lab-ux-game {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  min-height: 320px;
+}
+
+.lab-ux-say {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.lab-ux-say .lab-status {
+  color: var(--md-sys-color-on-surface);
+  font-size: 17px;
+}
+
+.lab-ux-say .lab-status.is-good {
+  color: var(--md-sys-color-success);
+}
+
+.lab-ux-say .lab-status.is-bad {
+  color: var(--md-sys-color-error);
+}
+
+.lab-ux-pads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.lab-ux-pads.of-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 254px;
+}
+
+.lab-ux-pad {
+  height: 96px;
+  padding: 0;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--mdr-font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lab-ux-pad.is-lit {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.lab-ux-pad:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Three pictures above two, each with its own slider */
+.lab-ux-tiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lab-ux-tiles > .lab-panel {
+  grid-column: span 2;
+  gap: 14px;
+}
+
+.lab-ux-tiles > .lab-panel:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.lab-ux-tiles .lab-field > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-ux-tiles .lab-field > output {
+  min-width: 4ch;
+  text-align: right;
+}
+
+@media (max-width: 980px) {
+  .lab-ux-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-ux-tiles > .lab-panel.lab-panel {
+    grid-column: auto;
+  }
+}

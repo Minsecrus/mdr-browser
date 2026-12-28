@@ -6,13 +6,22 @@
 .lab-shell {
   flex: 1;
   display: flex;
-  min-height: calc(100vh - 52px);
+  min-height: 0;
   overflow: hidden;
+}
+
+.lab-app {
+  height: 100vh;
+}
+
+/* No ligatures: they would draw 0x as a multiplication, and -- as one line. */
+.lab-workspace {
+  font-variant-ligatures: none;
 }
 
 /* Compact Left Module Rail */
 .lab-rail {
-  width: 176px;
+  width: 184px;
   flex: none;
   display: flex;
   flex-direction: column;
@@ -62,26 +71,83 @@
   white-space: nowrap;
 }
 
+.lab-rail hr {
+  width: calc(100% - 22px);
+  margin: 8px auto;
+  border: 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
 /* Main Lab Workspace */
 .lab-workspace {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 52px);
   overflow: hidden;
 }
 
-/* Unified Single-Step Time Machine Bar */
+/* The Tabs of a Module, and what the Open One Shows */
+.lab-head {
+  flex: none;
+  padding: 0 24px;
+}
+
+.lab-tabs {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+
+.lab-tab {
+  position: relative;
+  flex: none;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lab-tab:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.lab-tab[aria-selected='true'] {
+  color: var(--md-sys-color-primary);
+}
+
+.lab-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--md-sys-color-primary);
+}
+
+.lab-tab:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+/* The Steps of an Experiment, below It */
 .lab-timeline-bar {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 6px 16px;
-  background: var(--mdr-chrome-toolbar-bg, var(--md-sys-color-surface));
-  border-bottom: 0;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 24px;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
   flex-wrap: wrap;
 }
 
@@ -116,25 +182,10 @@
 }
 
 .lab-timeline-note {
-  font-family: var(--mdr-font-mono);
-  font-feature-settings: var(--mdr-font-ligatures);
-  font-size: 12px;
+  min-width: 0;
   color: var(--md-sys-color-on-surface);
-  background: var(--md-sys-color-surface-container);
-  padding: 4px 10px;
-  border-radius: var(--md-sys-shape-corner-full);
-  max-width: 380px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lab-timeline-whatif {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  flex-wrap: wrap;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .lab-timeline-bar.is-hidden {
@@ -146,54 +197,18 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 14px 18px 28px;
+  padding: 14px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Sub-tabs row inside each module */
-.lab-subbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.lab-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* Split / Multi-pane inside modules */
-.lab-grid-2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-}
-
-.lab-grid-main-side {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
-  gap: 12px;
-}
-
-.lab-grid-side-main {
-  display: grid;
-  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.5fr);
-  gap: 12px;
-}
-
-.lab-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
 @media (max-width: 980px) {
+  .lab-head,
+  .lab-stage,
+  .lab-timeline-bar {
+    padding-inline: 14px;
+  }
   .lab-rail {
     width: 56px;
     padding: 8px 6px;
@@ -205,150 +220,12 @@
     justify-content: center;
     padding: 0;
   }
-  .lab-grid-2,
-  .lab-grid-main-side,
-  .lab-grid-side-main,
-  .lab-grid-3 {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Compact Tonal Surfaces */
-.lab-box {
-  border-radius: var(--md-sys-shape-corner-lg);
-  background: var(--md-sys-color-surface-container-low);
-  border: 0;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.lab-box-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.lab-box-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--md-sys-color-on-surface-variant);
-  letter-spacing: 0.01em;
-}
-
-/* Canvas & SVG Interactive Viewports */
-.lab-canvas-wrap {
-  position: relative;
-  width: 100%;
-  border-radius: var(--md-sys-shape-corner-md);
-  background: var(--md-sys-color-surface-container-lowest);
-  border: 0;
-  overflow: hidden;
-}
-
-.lab-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Bit-flipper Cells */
-.lab-bits-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  align-items: center;
-}
-
-.lab-bit {
-  width: 24px;
-  height: 30px;
-  border-radius: 6px;
-  border: 0;
-  font-family: var(--mdr-font-mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  user-select: none;
-  transition: transform 90ms ease, filter 120ms ease;
-  padding: 0;
-}
-
-.lab-bit:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
-
-.lab-bit-sign {
-  background: var(--md-sys-color-error-container);
-  color: var(--md-sys-color-on-error-container);
-}
-
-.lab-bit-exp {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-
-.lab-bit-mant {
-  background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
-}
-
-.lab-bit-zero {
-  opacity: 0.55;
-}
-
-.lab-bit-idx {
-  font-size: 8.5px;
-  opacity: 0.7;
-  line-height: 1;
-}
-
-/* Compact KV Metrics */
-.lab-kv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 8px;
-}
-
-.lab-kv {
-  padding: 8px 10px;
-  border-radius: var(--md-sys-shape-corner-md);
-  background: var(--md-sys-color-surface-container);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.lab-kv-label {
-  font-size: 11px;
-  color: var(--md-sys-color-on-surface-variant);
-}
-
-.lab-kv-val {
-  font-family: var(--mdr-font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--md-sys-color-on-surface);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Code / Assembly Textarea */
 .lab-code {
   width: 100%;
   font-family: var(--mdr-font-mono);
-  font-feature-settings: var(--mdr-font-ligatures);
   font-size: 12.5px;
   line-height: 1.5;
   padding: 10px 12px;
@@ -378,92 +255,13 @@
   font-size: 12.5px;
 }
 
-.lab-field-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--md-sys-color-on-surface-variant);
-  white-space: nowrap;
-}
-
-/* Register & Byte Grids */
-.lab-reg-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 4px;
-}
-
-.lab-reg {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 7px;
-  border-radius: 7px;
-  background: var(--md-sys-color-surface-container);
-  font-family: var(--mdr-font-mono);
-  font-size: 11.5px;
-}
-
-.lab-reg.changed {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  font-weight: 600;
-}
-
-.lab-reg-name {
-  opacity: 0.75;
-}
-
-/* Badge variants */
-.lab-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: var(--md-sys-shape-corner-full);
-  font-size: 11px;
-  font-weight: 600;
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
-}
-
-.lab-tag.ok {
-  background: var(--md-sys-color-success-container);
-  color: var(--md-sys-color-success);
-}
-
-.lab-tag.warn {
-  background: var(--md-sys-color-warning-container);
-  color: var(--md-sys-color-warning);
-}
-
-.lab-tag.err {
-  background: var(--md-sys-color-error-container);
-  color: var(--md-sys-color-on-error-container);
-}
-
-.lab-tag.pri {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-
 /* Compact Table Override */
-.lab-table-wrap {
-  overflow: auto;
-  max-height: 290px;
-  border-radius: var(--md-sys-shape-corner-md);
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
-  background: var(--md-sys-color-surface-container-lowest);
-}
 
 .lab-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12px;
   font-family: var(--mdr-font-mono);
-  font-feature-settings: var(--mdr-font-ligatures);
 }
 
 .lab-table th,
@@ -496,11 +294,453 @@
   background: var(--md-sys-color-surface-container-lowest);
   border: 0;
   font-family: var(--mdr-font-mono);
-  font-feature-settings: var(--mdr-font-ligatures);
   font-size: 12px;
   line-height: 1.5;
   overflow: auto;
   max-height: 240px;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* ==========================================================================
+   The parts from ui.ts
+   ========================================================================== */
+
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-low);
+  container-type: inline-size;
+}
+
+.lab-panel-title {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lab-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.lab-form-gap {
+  flex: 1;
+}
+
+.lab-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lab-field.is-wide {
+  flex: 1 1 320px;
+}
+
+.lab-field.is-wide > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-field-name {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+}
+
+/* In the sandbox, what can be clicked has an outline, and a choice has a track. */
+.lab-app .mdr-btn-outlined,
+.lab-app .mdr-chip:not(.selected, .active) {
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.lab-app .mdr-segmented {
+  padding: 2px;
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.lab-app .mdr-segmented button.active {
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-primary);
+}
+
+/* Which part of the picture a result is about */
+.lab-app .is-sign {
+  --part: var(--md-sys-color-error);
+}
+
+.lab-app .is-exp {
+  --part: var(--md-sys-color-primary);
+}
+
+.lab-app .is-mant {
+  --part: var(--md-sys-color-tertiary);
+}
+
+.lab-mark {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--part);
+}
+
+.lab-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 18px 24px;
+  margin: 0;
+}
+
+.lab-fact {
+  min-width: 0;
+}
+
+.lab-fact dt {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+}
+
+.lab-fact dd {
+  margin: 3px 0 0;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--mdr-font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lab-fact .lab-fact-note {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.lab-fact.is-good dd:first-of-type {
+  color: var(--md-sys-color-success);
+}
+
+.lab-fact.is-bad dd:first-of-type {
+  color: var(--md-sys-color-error);
+}
+
+.lab-app sup {
+  font-size: max(0.72em, 11px);
+  line-height: 0;
+}
+
+/* Bits: up to 32 in a row */
+.lab-bitgrid {
+  --gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 56px));
+  gap: 10px var(--gap);
+}
+
+@container (max-width: 860px) {
+  .lab-bitgrid {
+    grid-template-columns: repeat(min(var(--columns), 16), minmax(0, 56px));
+  }
+}
+
+@container (max-width: 440px) {
+  .lab-bitgrid {
+    grid-template-columns: repeat(8, minmax(0, 56px));
+  }
+}
+
+.lab-bitcell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--part) 34%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--mdr-font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.lab-bitcell small {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.lab-bitcell.is-one {
+  background: color-mix(in srgb, var(--part) 20%, var(--md-sys-color-surface-container-lowest));
+  color: var(--md-sys-color-on-surface);
+}
+
+.lab-bitcell:hover {
+  border-color: var(--part);
+}
+
+.lab-bitcell:focus-visible {
+  outline: 2px solid var(--part);
+  outline-offset: 2px;
+}
+
+.lab-result {
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--mdr-font-mono);
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lab-result strong {
+  color: var(--md-sys-color-on-surface);
+}
+
+.lab-scroll {
+  overflow: auto;
+}
+
+.lab-bytes {
+  border-spacing: 6px;
+  margin: -6px;
+  font-family: var(--mdr-font-mono);
+}
+
+.lab-bytes thead {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+}
+
+.lab-bytes thead th {
+  font-weight: 400;
+}
+
+.lab-bytes tbody th {
+  padding-right: 24px;
+  font-family: var(--mdr-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lab-bytes small {
+  display: block;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.lab-bytes tbody td {
+  min-width: 56px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-lowest);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Two panels that fill the page */
+.lab-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.lab-split.wide-left {
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+}
+
+.lab-split.wide-right {
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+}
+
+/* The height that is left goes to the picture. */
+.lab-stage > .lab-panel:has(> .lab-picture),
+.lab-stage > .lab-panel:has(> .is-filling) {
+  flex: 1;
+}
+
+.lab-picture {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  overflow: hidden;
+}
+
+.lab-picture canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-scroll.is-filling {
+  flex: 1 1 220px;
+  min-height: 220px;
+}
+
+.lab-note {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.lab-status {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lab-status.is-good {
+  color: var(--md-sys-color-success);
+}
+
+.lab-status.is-bad {
+  color: var(--md-sys-color-error);
+}
+
+.lab-status.is-warn {
+  color: var(--md-sys-color-warning);
+}
+
+.lab-field input[type='range'] {
+  width: 130px;
+  accent-color: var(--md-sys-color-primary);
+}
+
+.lab-field output {
+  min-width: 3ch;
+  font-family: var(--mdr-font-mono);
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .lab-split.lab-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lab-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-fields li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  font-size: 14px;
+}
+
+.lab-fields b {
+  min-width: 56px;
+  margin-right: 8px;
+  font-family: var(--mdr-font-mono);
+}
+
+.lab-fields span {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.lab-fields .lab-fields-offset {
+  margin-left: auto;
+  margin-right: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lab-fields .mdr-icon-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+
+.lab-memory {
+  flex: 1;
+  display: grid;
+  grid-template: auto / 36px repeat(8, minmax(0, 1fr));
+  grid-auto-rows: minmax(48px, 88px);
+  align-content: start;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--mdr-font-mono);
+  font-size: 13px;
+}
+
+.lab-memory > span {
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+.lab-memory > div {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lab-memory > .is-padding {
+  border: 1px dashed var(--md-sys-color-outline);
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--md-sys-color-error) 14%, transparent) 5px 10px
+  );
+}
+
+.lab-app .lab-panel .lab-table {
+  font-size: 14px;
+}
+
+.lab-panel .lab-table th,
+.lab-panel .lab-table td {
+  padding: 8px 12px;
+}
+
+.lab-panel .lab-table th {
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.lab-table .lab-char {
+  font-size: 17px;
 }
