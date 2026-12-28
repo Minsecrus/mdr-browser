@@ -5,6 +5,8 @@ import { Outbox, type Draft } from './outbox'
 import { Pictures } from './pictures'
 import { networkOf, type Network } from './networks-model'
 
+const MAX_AVATARS = 256
+
 export class Account {
   drafts = new Map<string, Draft>()
   pins = new Set<string>()
@@ -22,12 +24,28 @@ export class Account {
       if (Array.isArray(list)) for (const id of list) if (typeof id === 'string') this.pins.add(id)
     } catch {}
   }
+  /** Resolves to an empty string if there is no usable picture. */
+  avatar(mxc: string) {
+    const url =
+      this.avatars.get(mxc) ??
+      this.engine
+        .avatar(mxc)
+        .then((blob) => URL.createObjectURL(blob))
+        .catch(() => '')
+    // Keep the recently used ones. A picture already on screen stays there.
+    this.avatars.delete(mxc)
+    this.avatars.set(mxc, url)
+    if (this.avatars.size > MAX_AVATARS) this.forget(this.avatars.keys().next().value!)
+    return url
+  }
+  private forget(mxc: string) {
+    void this.avatars.get(mxc)?.then((url) => {
+      if (url) URL.revokeObjectURL(url)
+    })
+    this.avatars.delete(mxc)
+  }
   release() {
-    for (const url of this.avatars.values())
-      void url.then((v) => {
-        if (v) URL.revokeObjectURL(v)
-      })
-    this.avatars.clear()
+    for (const mxc of [...this.avatars.keys()]) this.forget(mxc)
     this.pictures.clear()
     this.drafts.clear()
     this.pins.clear()

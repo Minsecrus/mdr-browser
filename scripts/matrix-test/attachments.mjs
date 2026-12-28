@@ -18,6 +18,15 @@ const ctx = await chromium.launchPersistentContext(profile, {
   viewport: { width: 1120, height: 760 },
   args: ['--no-first-run', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
 })
+// What a player reports when it gives up, for the message of a failed step.
+const mediaErrors = []
+await ctx.addInitScript(() => {
+  const report = ({ target }) => {
+    if (target instanceof HTMLMediaElement) console.log(`media error ${target.tagName} ${target.error?.code} ${target.error?.message}`)
+  }
+  addEventListener('error', report, true)
+})
+ctx.on('console', (message) => message.text().startsWith('media error') && mediaErrors.push(message.text()))
 
 try {
   const page = ctx.pages()[0]
@@ -221,24 +230,43 @@ try {
   })
   pdf += `xref\n0 6\n0000000000 65535 f \n${offsets.join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${pdf.length}\n%%EOF`
   const video = await page.evaluate(async () => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 320
-    canvas.height = 180
-    const c = canvas.getContext('2d')
-    const chunks = []
-    const recorder = new MediaRecorder(canvas.captureStream(25), { mimeType: 'video/webm' })
-    recorder.ondataavailable = (e) => chunks.push(e.data)
-    const paint = setInterval(() => {
-      c.fillStyle = `hsl(${Date.now() / 10} 70% 60%)`
-      c.fillRect(0, 0, 320, 180)
-    }, 40)
-    recorder.start()
-    await new Promise((done) => setTimeout(done, 4000))
-    recorder.stop()
-    await new Promise((done) => (recorder.onstop = done))
-    clearInterval(paint)
-    const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer())
-    return btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(''))
+    const record = async () => {
+      const canvas = document.createElement('canvas')
+      canvas.width = 320
+      canvas.height = 180
+      const c = canvas.getContext('2d')
+      const chunks = []
+      const recorder = new MediaRecorder(canvas.captureStream(25), { mimeType: 'video/webm' })
+      recorder.ondataavailable = (e) => chunks.push(e.data)
+      const paint = setInterval(() => {
+        c.fillStyle = `hsl(${Date.now() / 10} 70% 60%)`
+        c.fillRect(0, 0, 320, 180)
+      }, 40)
+      recorder.start()
+      await new Promise((done) => setTimeout(done, 4000))
+      recorder.stop()
+      await new Promise((done) => (recorder.onstop = done))
+      clearInterval(paint)
+      return new Blob(chunks, { type: 'video/webm' })
+    }
+    const plays = (blob) =>
+      new Promise((done) => {
+        const probe = document.createElement('video')
+        probe.muted = true
+        probe.onerror = () => done(false)
+        probe.ontimeupdate = () => probe.currentTime > 0.3 && done(true)
+        probe.src = URL.createObjectURL(blob)
+        probe.play().catch(() => done(false))
+        setTimeout(() => done(false), 8000)
+      })
+    // A failure of the recording must not look like a failure of the chat.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const blob = await record()
+      if (!(await plays(blob))) continue
+      const bytes = new Uint8Array(await blob.arrayBuffer())
+      return btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(''))
+    }
+    throw Error('The browser did not record a playable video')
   })
   const gbk = [0xd6, 0xd0, 0xce, 0xc4, 0xbc, 0xc7, 0xca, 0xc2] // 中文记事
   await room('棱镜')
@@ -283,7 +311,12 @@ try {
   await shoot('expanded-pdf')
   await open('提示音.wav', 'audio')
   const film = await open('片段.webm', 'video')
-  await page.waitForFunction(() => document.querySelector('.expanded video').currentTime > 0.3)
+  await page
+    .waitForFunction(() => document.querySelector('.expanded video')?.currentTime > 0.3)
+    .catch(async (error) => {
+      const says = await card('片段.webm').innerText()
+      throw Error(`The video does not play. Media errors: ${mediaErrors.join('; ') || 'none'}. Its message says: ${says}`, { cause: error })
+    })
   assert.equal(await page.evaluate(() => document.querySelector('.expanded audio').paused), true, 'One at a time')
   await shoot('expanded-video')
   await page.evaluate(() => {

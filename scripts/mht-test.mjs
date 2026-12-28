@@ -11,12 +11,12 @@ import os from 'node:os'
 import path from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { ownBrowser, useOwnDesktop } from './matrix-test/desktop.mjs'
+import { useOwnDesktop } from './matrix-test/desktop.mjs'
 
 useOwnDesktop(75)
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const executablePath = ownBrowser(process.env.MDR_TEST_BROWSER || path.join(root, 'chromium/src/out/Release/chrome.exe'))
+const executablePath = process.env.MDR_TEST_BROWSER || path.join(root, 'chromium/src/out/Release/chrome.exe')
 const temp = mkdtempSync(path.join(os.tmpdir(), 'mdr-mht-'))
 const profile = path.join(temp, 'profile')
 const downloads = path.join(temp, 'downloads')
@@ -160,10 +160,21 @@ try {
   console.log('PASS · links download, whatever type the server names')
 
   await send('Target.activateTarget', { targetId: list })
-  const spot = JSON.parse(await evaluate(list, `(() => { const link = ${find('saved1.mht')}; link.scrollIntoView(); const box = link.getBoundingClientRect(); return JSON.stringify({ x: box.x + 10, y: box.y + 6 }) })()`))
   const session = await attach(list)
-  for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...spot, button: 'left', clickCount: 1 }, session)
-  await expectPage('opened download', path.join(downloads, 'saved1.mht'))
+  const saved = path.join(downloads, 'saved1.mht')
+  // The list moves while downloads settle, and a click can then miss. Click
+  // until a tab opens for the file.
+  let clicked = 0
+  const opened = await until('opened download', async () => {
+    const tab = await showing(saved)
+    const loading = (await tabs()).some((t) => t.url.toLowerCase() === pathToFileURL(saved).href.toLowerCase())
+    if (tab || loading || Date.now() - clicked < 2000) return tab
+    clicked = Date.now()
+    const spot = JSON.parse(await evaluate(list, `(() => { const link = ${find('saved1.mht')}; link.scrollIntoView(); const box = link.getBoundingClientRect(); return JSON.stringify({ x: box.x + 10, y: box.y + 6 }) })()`))
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...spot, button: 'left', clickCount: 1 }, session)
+  })
+  await send('Target.closeTarget', { targetId: opened })
+  await until('closed', async () => !(await tabs()).some((t) => t.targetId === opened))
   console.log('PASS · a finished download opens in the browser')
 
   await send('Target.createTarget', { url: link('letter.eml', 'message/rfc822') })

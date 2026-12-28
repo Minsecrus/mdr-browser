@@ -12,6 +12,7 @@ import {
 import type { Message, RoomInfo } from './model'
 
 const text = (value: unknown) => (typeof value === 'string' ? value : '')
+const mxc = (value: unknown) => (text(value).startsWith('mxc://') ? text(value) : undefined)
 const timestamp = (n: number) => (Number.isSafeInteger(n) && n > 0 && n <= 8.64e15 ? n : 0)
 
 function visible(event: MatrixEvent) {
@@ -85,6 +86,13 @@ function displayName(event: MatrixEvent) {
   return text(event.sender?.name) || text(event.getSender())
 }
 
+// Show the same picture as the room list. Leaving a room removes it from the
+// member, so fall back to the one from the time of the message.
+function portrait(room: Room, event: MatrixEvent) {
+  const member = room.getMember(text(event.getSender()))
+  return mxc((member?.membership === KnownMembership.Join ? member : event.sender)?.getMxcAvatarUrl())
+}
+
 const edge = (n: unknown) => Number.isSafeInteger(n) && Number(n) > 0 && Number(n) <= 65535
 
 function attachment(event: MatrixEvent, data: ReturnType<typeof messageContent>['data']): Message['file'] {
@@ -142,6 +150,7 @@ export function projectMessages(room: Room, me: string): Message[] {
       id,
       sender,
       name: displayName(event),
+      avatar: portrait(room, event),
       mine,
       status,
       time: timestamp(event.getTs()),
@@ -206,7 +215,7 @@ export function projectRooms(client: MatrixClient, typists: ReadonlyMap<string, 
         .map((m) => (m?.typing ? m.name : ''))
         .filter(Boolean)
         .join('、'),
-      avatar: text(avatar).startsWith('mxc://') ? avatar : undefined,
+      avatar: mxc(avatar),
     })
   }
   return rooms.sort((a, b) => b.time - a.time)

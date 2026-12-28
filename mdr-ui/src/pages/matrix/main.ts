@@ -250,6 +250,10 @@ function enter(account: Account) {
         const m = isIntersecting && messageOf(target)
         if (!m) continue
         nearPictures!.unobserve(target)
+        if (target.matches('[data-mxc]')) {
+          showAvatar(target as HTMLElement, account)
+          continue
+        }
         void account.pictures.load(current, m).then((news) => {
           if (news && user === account) showPictures()
         })
@@ -442,31 +446,20 @@ function renderWithAvatars(scope: HTMLElement, html: string) {
   const old = scope.scrollTop
   scope.innerHTML = html
   scope.scrollTop = old
-  scope.querySelectorAll<HTMLElement>('[data-mxc]').forEach((node) => {
+  scope.querySelectorAll<HTMLElement>('[data-mxc]').forEach((node, i) => {
     const owner = accounts.sessions.get(
       node.closest<HTMLElement>('[data-owner]')?.dataset.owner ?? engine.userId,
     )
-    if (!owner) return
-    const avatars = owner.avatars
-    const mxc = node.dataset.mxc!
-    if (!avatars.has(mxc)) {
-      if (avatars.size >= 128) return
-      avatars.set(
-        mxc,
-        owner.engine
-          .avatar(mxc)
-          .then((blob) => URL.createObjectURL(blob))
-          .catch(() => ''),
-      )
-    }
-    void avatars.get(mxc)!.then((url) => {
-      if (url && node.isConnected) {
-        const img = new Image()
-        img.alt = ''
-        img.src = url
-        node.replaceChildren(img)
-      }
-    })
+    if (owner && (i < 128 || owner.avatars.has(node.dataset.mxc!))) showAvatar(node, owner)
+  })
+}
+function showAvatar(node: HTMLElement, owner: Account) {
+  void owner.avatar(node.dataset.mxc!).then((url) => {
+    if (!url || !node.isConnected) return
+    const img = new Image()
+    img.alt = ''
+    img.src = url
+    node.replaceChildren(img)
   })
 }
 function showShare() {
@@ -575,6 +568,7 @@ function renderRoom(r: RoomInfo, reset = false) {
   if (reset) timeline!.clear()
   timeline!.render(parts)
   showPictures()
+  showSenders()
   if (reset || keep) stream.scrollTop = stream.scrollHeight
   else if (first && events.findIndex((m) => m.id === first) > 0)
     stream.scrollTop = y + stream.scrollHeight - height
@@ -594,6 +588,12 @@ function showPictures() {
     const image = user.pictures.get(file)
     showPicture(slot, file, image)
     if (!image) nearPictures?.observe(slot)
+  })
+}
+function showSenders() {
+  document.querySelectorAll<HTMLElement>('.history [data-mxc]:not(:has(img))').forEach((node) => {
+    if (user.avatars.has(node.dataset.mxc!)) showAvatar(node, user)
+    else nearPictures?.observe(node)
   })
 }
 async function expand(m: Message) {

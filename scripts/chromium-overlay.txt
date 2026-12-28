@@ -652,6 +652,7 @@ chromium/src/components/strings/privacy_sandbox_strings_zh-TW.xtb
 chromium/src/components/strings/privacy_sandbox_strings_zu.xtb
 chromium/src/components/viz/common/quads/render_pass_io.cc
 chromium/src/components/viz/service/display/skia_renderer.cc
+chromium/src/content/browser/service_host/service_process_host_impl.cc
 chromium/src/content/browser/webui/url_data_manager_backend.cc
 chromium/src/content/public/common/url_utils.cc
 chromium/src/extensions/strings/extensions_chromium_strings.grdp
@@ -758,6 +759,9 @@ chromium/src/pdf/pdf_view_web_plugin.cc
 chromium/src/pdf/pdf_view_web_plugin.h
 chromium/src/pdf/pdfium/pdfium_engine.cc
 chromium/src/pdf/pdfium/pdfium_engine.h
+chromium/src/sandbox/policy/features.cc
+chromium/src/sandbox/policy/win/sandbox_win.cc
+chromium/src/sandbox/policy/win/sandbox_win.h
 chromium/src/services/audio/loopback_source.h
 chromium/src/services/audio/output_controller.cc
 chromium/src/services/audio/output_controller.h

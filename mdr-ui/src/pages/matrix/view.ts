@@ -233,7 +233,7 @@ export function message(m: Message, previous?: Message) {
     )
     .join('')
   return `<div class="event${m.mine ? ' mine' : ''}${group ? ' grouped' : ''}" data-id="${esc(m.id)}">
-    ${m.mine ? '' : group ? '<span class="space-avatar"></span>' : avatar(m.name, m.sender)}
+    ${m.mine ? '' : group ? '<span class="space-avatar"></span>' : avatar(m.name, m.sender, m.avatar)}
     <div class="payload"><div class="bubble${picture ? ' with-picture' : ''}">
       ${!group && !m.mine ? `<strong dir="auto" title="${esc(m.sender)}">${esc(m.name)}</strong>` : ''}
       ${reply}${file || `<span dir="auto" class="message-text">${messageText(m)}</span>`}

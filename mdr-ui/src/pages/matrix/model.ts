@@ -18,6 +18,7 @@ export interface Message {
   id: string
   sender: string // Matrix user ID
   name: string // display name
+  avatar?: string // mxc://... only, like RoomInfo.avatar
   body: string
   time: number // Unix milliseconds
   mine: boolean

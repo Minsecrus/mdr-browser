@@ -28,6 +28,10 @@ public static class TestDesktop {
   struct CopyData { public IntPtr id; public int size; public IntPtr data; }
 
   [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern IntPtr CreateDesktop(string name, IntPtr device, IntPtr mode, int flags, uint access, IntPtr security);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern IntPtr OpenDesktop(string name, int flags, bool inherit, uint access);
+  [DllImport("user32.dll", SetLastError = true)] static extern bool GetUserObjectSecurity(IntPtr handle, ref int info, byte[] descriptor, int length, out int needed);
+  [DllImport("user32.dll", SetLastError = true)] static extern bool SetUserObjectSecurity(IntPtr handle, ref int info, byte[] descriptor);
+  [DllImport("user32.dll")] static extern bool CloseDesktop(IntPtr desktop);
   [DllImport("user32.dll", SetLastError = true)] static extern bool SetThreadDesktop(IntPtr desktop);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern ushort RegisterClass(ref WndClass c);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr CreateWindowEx(int ex, string cls, string title, int style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
@@ -73,6 +77,15 @@ public static class TestDesktop {
     string name = "mdr-test-" + System.Diagnostics.Process.GetCurrentProcess().Id;
     IntPtr desktop = CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero);
     if (desktop == IntPtr.Zero) throw new System.ComponentModel.Win32Exception();
+    // On a new desktop, Windows lets app containers read but not write objects.
+    // Chromium runs its network process in one. It then fails to load user32.dll,
+    // and crashes over and over. Use the permissions of the normal desktop.
+    IntPtr normal = OpenDesktop("Default", 0, false, 0x20000);
+    var permissions = new byte[16384];
+    int dacl = 4, needed;
+    if (normal == IntPtr.Zero || !GetUserObjectSecurity(normal, ref dacl, permissions, permissions.Length, out needed) ||
+        !SetUserObjectSecurity(desktop, ref dacl, permissions)) throw new System.ComponentModel.Win32Exception();
+    CloseDesktop(normal);
     var ready = new ManualResetEvent(false);
     IntPtr tray = IntPtr.Zero;
     var thread = new Thread(() => {
