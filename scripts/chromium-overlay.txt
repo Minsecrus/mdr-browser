@@ -211,6 +211,7 @@ chromium/src/chrome/browser/chrome_content_browser_client_navigation_throttles.c
 chromium/src/chrome/browser/download/chrome_download_manager_delegate.cc
 chromium/src/chrome/browser/file_select_helper.cc
 chromium/src/chrome/browser/file_select_helper.h
+chromium/src/chrome/browser/history/history_utils.cc
 chromium/src/chrome/browser/mdr/BUILD.gn
 chromium/src/chrome/browser/mdr/mdr_background_pages.cc
 chromium/src/chrome/browser/mdr/mdr_background_pages.h
@@ -321,6 +322,8 @@ chromium/src/chrome/browser/resources/pdf/pdf_internal_plugin_wrapper.ts
 chromium/src/chrome/browser/resources/pdf/pdf_viewer.css
 chromium/src/chrome/browser/resources/pdf/pdf_viewer.html
 chromium/src/chrome/browser/resources/pdf/pdf_viewer.ts
+chromium/src/chrome/browser/search/search.cc
+chromium/src/chrome/browser/sessions/chrome_serialized_navigation_driver.cc
 chromium/src/chrome/browser/ui/actions/chrome_action_id.h
 chromium/src/chrome/browser/ui/bookmarks/bookmark_bar_controller.cc
 chromium/src/chrome/browser/ui/browser_actions.cc
@@ -378,6 +381,7 @@ chromium/src/chrome/common/mdr/mdr_file_extensions.h
 chromium/src/chrome/common/mdr/mdr_frame.mojom
 chromium/src/chrome/common/mdr/mdr_url_constants.cc
 chromium/src/chrome/common/mdr/mdr_url_constants.h
+chromium/src/chrome/common/webui_url_constants.h
 chromium/src/chrome/install_static/chromium_install_modes.h
 chromium/src/chrome/installer/mini_installer/chrome.release
 chromium/src/chrome/installer/mini_installer/mini_installer_constants.cc

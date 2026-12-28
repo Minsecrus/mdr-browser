@@ -340,7 +340,7 @@ Implement `MdrAssetsDataSource : public content::URLDataSource` (`content/public
   - App icon: replace `chrome/app/theme/chromium/win/chromium.ico` (or override via `BRANDING` / `IDR_MAINFRAME` resource).
 - **De-Clutter**:
   - Suppress first-run sentinel dialogs, default-browser infobars, Google sign-in/sync/Glic promos, and UMA reporting via local pref defaults in `chrome/browser/mdr/mdr_prefs.cc` + skipping unneeded promo controllers in `BrowserWindowFeatures::Init()` (`chrome/browser/ui/browser_window/internal/browser_window_features.cc:267`).
-  - Override default New Tab URL (`chrome://newtab` -> `mdr://home`) via `BrowserURLHandlerCreated` (`chrome/browser/chrome_content_browser_client.cc:560`) or `chrome/browser/ui/browser_navigator.cc` while preserving `chrome://settings`, `chrome://extensions`, `chrome://flags`.
+  - The new tab page is `mdr://home/` under its own address: `kChromeUINewTabURL` (`chrome/common/webui_url_constants.h`) names it, `search::IsNewTabOrigin` (`chrome/browser/search/search.cc`) recognizes it, and `BrowserURLHandlerCreated` no longer rewrites `chrome://newtab`. `chrome://settings`, `chrome://extensions`, `chrome://flags` are unchanged.
 
 ### 5.2 Top App Bar (`ToolbarView`, `LocationBarView`), Theme Tinting & 4-Slot Fonts
 - **Status Pills & Custom Toolbar Order (`chrome/browser/ui/views/toolbar/toolbar_view.h/.cc`)**:

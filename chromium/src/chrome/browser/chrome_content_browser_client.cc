@@ -5367,21 +5367,6 @@ ChromeContentBrowserClient::GetForcedColorsForWebContents(
       .forced_colors;
 }
 
-namespace {
-
-bool HandleMdrNewTabURLRewrite(GURL* url,
-                               content::BrowserContext* /*browser_context*/) {
-  if (url->SchemeIs(content::kChromeUIScheme) &&
-      (url->host() == chrome::kChromeUINewTabHost ||
-       url->host() == chrome::kChromeUINewTabPageHost)) {
-    *url = GURL(mdr::kMdrHomeUrl);
-    return true;
-  }
-  return false;
-}
-
-}  // namespace
-
 void ChromeContentBrowserClient::BrowserURLHandlerCreated(
     BrowserURLHandler* handler) {
   // The group policy NTP URL handler must be registered before the other NTP
@@ -5402,14 +5387,9 @@ void ChromeContentBrowserClient::BrowserURLHandlerCreated(
   // Handler to rewrite chrome://newtab and chrome-native:// URLs on Android.
   handler->AddHandlerPair(&chrome::android::HandleAndroidNativePageURL,
                           &chrome::android::HandleAndroidNativePageURLReverse);
-#else   // BUILDFLAG(IS_ANDROID)
-  // Route New Tab pages to MDR Browser's self-contained mdr://home/.
-  handler->AddHandlerPair(&HandleMdrNewTabURLRewrite,
-                          BrowserURLHandler::null_handler());
-  // Handler to rewrite chrome://newtab for InstantExtended.
-  handler->AddHandlerPair(&search::HandleNewTabURLRewrite,
-                          &search::HandleNewTabURLReverseRewrite);
 #endif  // BUILDFLAG(IS_ANDROID)
+  // MDR: the new tab page has an address of its own, mdr://home/. No other
+  // page stands in for it, so Chromium's rewrite of chrome://newtab is gone.
 
   // chrome: & friends.
   handler->AddHandlerPair(&ChromeContentBrowserClient::HandleWebUI,

@@ -6,7 +6,12 @@
 
 #include "base/containers/fixed_flat_set.h"
 #include "base/strings/string_util.h"
+#include "chrome/common/webui_url_constants.h"
 #include "url/gurl.h"
+
+// A new tab opens the home page.
+static_assert(std::string_view(chrome::kChromeUINewTabURL) ==
+              mdr::kMdrHomeUrl);
 
 namespace mdr {
 

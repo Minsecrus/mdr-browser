@@ -91,13 +91,7 @@ bool IsUnifiedHomeUrl(const GURL& url) {
   }
   // Fuse all built-in mdr:// and lab:// surfaces (Home, Reader/PDF, Sync,
   // Settings, etc.) edge-to-edge with the top chrome without inner card gaps.
-  if (url.SchemeIs(kMdrScheme) || url.SchemeIs(kLabScheme)) {
-    return true;
-  }
-  if (url.SchemeIs("chrome") && url.host() == "newtab") {
-    return true;
-  }
-  return false;
+  return url.SchemeIs(kMdrScheme) || url.SchemeIs(kLabScheme);
 }
 
 // Layer-backed transparent overlay composited above WebContents inside
